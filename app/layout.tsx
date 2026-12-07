@@ -14,7 +14,6 @@ import {
   YandexMetrikaNoscript,
 } from "@/components/analytics/site-analytics";
 import { YandexPageHits } from "@/components/analytics/yandex-page-hits";
-import { CloneTrap } from "@/components/analytics/clone-trap";
 import {
   GOOGLE_SITE_VERIFICATION,
   YANDEX_VERIFICATION,
@@ -109,7 +108,6 @@ export default async function RootLayout({
         <YandexMetrikaNoscript />
         <SiteAnalytics />
         <YandexPageHits />
-        <CloneTrap />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
