@@ -31,9 +31,9 @@ type SeoPageKey =
 const seoContent: Record<SeoPageKey, Record<Locale, LocalizedSeoContent>> = {
   home: {
     az: {
-      title: "FitNest — Bakı idman zalları, bir abunə ilə fitness mərkəzləri",
+      title: "FitNest: Bakı idman zalları, bir abunə ilə fitness mərkəzləri",
       description:
-        "Bakı və Azərbaycanda idman zalları, hovuzlar, yoqa və pilates. Bir FitNest abunəliyi ilə QR giriş — paketi seç və yaxın zalı tap.",
+        "Bakı və Azərbaycanda idman zalları, hovuzlar, yoqa və pilates. Bir FitNest abunəliyi ilə QR giriş. Paketi seç və yaxın zalı tap.",
       keywords: [
         "FitNest",
         "idman zalı",
@@ -44,35 +44,35 @@ const seoContent: Record<SeoPageKey, Record<Locale, LocalizedSeoContent>> = {
       ],
     },
     en: {
-      title: "FitNest — Baku gyms and fitness centers, one subscription",
+      title: "FitNest: Baku gyms and fitness centers, one subscription",
       description:
-        "Gyms, pools, yoga and pilates in Baku and Azerbaijan. One FitNest plan, QR access — choose a package and find a gym nearby.",
+        "Gyms, pools, yoga and pilates in Baku and Azerbaijan. One FitNest plan, QR access. Choose a package and find a gym nearby.",
       keywords: ["FitNest", "Baku gym", "fitness center", "gym subscription", "wellness"],
     },
     ru: {
-      title: "FitNest — спортзалы Баку и фитнес-центры по одной подписке",
+      title: "FitNest: спортзалы Баку и фитнес-центры по одной подписке",
       description:
-        "Залы, бассейны, йога и пилатес в Баку и Азербайджане. Одна подписка FitNest, вход по QR — выберите тариф и найдите зал рядом.",
+        "Залы, бассейны, йога и пилатес в Баку и Азербайджане. Одна подписка FitNest, вход по QR. Выберите тариф и найдите зал рядом.",
       keywords: ["FitNest", "спортзал Баку", "фитнес-центр", "фитнес подписка"],
     },
   },
   offers: {
     az: {
-      title: "FitNest abunəlik planları — idman zalı üzvlüyü",
+      title: "FitNest abunəlik planları: idman zalı üzvlüyü",
       description:
-        "Bronze, Silver, Gold və Platinum paketlərini müqayisə et. Bir abunə ilə Bakı idman zallarına QR giriş — 1, 3, 6 və 12 aylıq.",
+        "Bronze, Silver, Gold və Platinum paketlərini müqayisə et. Bir abunə ilə Bakı idman zallarına QR giriş. 1, 3, 6 və 12 aylıq.",
       keywords: ["abunəlik", "idman zalı üzvlüyü", "fitness plan", "FitNest paket"],
     },
     en: {
-      title: "FitNest subscription plans — gym membership",
+      title: "FitNest subscription plans: gym membership",
       description:
-        "Compare Bronze, Silver, Gold and Platinum. One subscription, QR access to Baku gyms — 1, 3, 6 or 12 months.",
+        "Compare Bronze, Silver, Gold and Platinum. One subscription, QR access to Baku gyms. 1, 3, 6 or 12 months.",
       keywords: ["gym membership", "fitness subscription", "FitNest plans"],
     },
     ru: {
-      title: "Тарифы FitNest — абонемент в спортзал",
+      title: "Тарифы FitNest: абонемент в спортзал",
       description:
-        "Сравните Bronze, Silver, Gold и Platinum. Одна подписка, QR-вход в залы Баку — 1, 3, 6 или 12 месяцев.",
+        "Сравните Bronze, Silver, Gold и Platinum. Одна подписка, QR-вход в залы Баку. 1, 3, 6 или 12 месяцев.",
       keywords: ["абонемент", "фитнес подписка", "тариф FitNest"],
     },
   },
@@ -117,7 +117,7 @@ const seoContent: Record<SeoPageKey, Record<Locale, LocalizedSeoContent>> = {
     az: {
       title: "Korporativ",
       description:
-        "Əməkdaşlarınıza fitness mərkəzlərinə giriş verən korporativ wellness benefiti. Motivasiya, sağlamlıq və komanda ruhu — bir paketdə.",
+        "Əməkdaşlarınıza fitness mərkəzlərinə giriş verən korporativ wellness benefiti. Motivasiya, sağlamlıq və komanda ruhu. Bir paketdə.",
       keywords: ["korporativ", "FitNest biznes", "komanda fitness", "wellness benefit"],
     },
     en: {
@@ -155,19 +155,19 @@ const seoContent: Record<SeoPageKey, Record<Locale, LocalizedSeoContent>> = {
   },
   about: {
     az: {
-      title: "Haqqımızda — FitNest fitness abunəlik platforması",
+      title: "Haqqımızda: FitNest fitness abunəlik platforması",
       description:
         "FitNest bir abunə ilə Bakı və Azərbaycanda idman zallarına çıxış verir. QR giriş, çevik paketlər, yüzlərlə fitness mərkəzi.",
       keywords: ["Haqqımızda", "FitNest", "fitness abunəlik", "idman zalı Bakı"],
     },
     en: {
-      title: "About FitNest — gym subscription in Azerbaijan",
+      title: "About FitNest: gym subscription in Azerbaijan",
       description:
         "FitNest opens gyms across Baku and Azerbaijan with one plan. QR check-in, flexible packages, hundreds of fitness centers.",
       keywords: ["About us", "FitNest", "gym subscription", "Baku gyms"],
     },
     ru: {
-      title: "О FitNest — фитнес-подписка в Азербайджане",
+      title: "О FitNest: фитнес-подписка в Азербайджане",
       description:
         "FitNest открывает залы в Баку и Азербайджане по одной подписке. QR-вход, гибкие тарифы, сотни фитнес-центров.",
       keywords: ["О нас", "FitNest", "фитнес-подписка", "спортзалы Баку"],
@@ -175,21 +175,21 @@ const seoContent: Record<SeoPageKey, Record<Locale, LocalizedSeoContent>> = {
   },
   faq: {
     az: {
-      title: "FAQ — FitNest abunəlik və idman zalları",
+      title: "FAQ: FitNest abunəlik və idman zalları",
       description:
         "FitNest necə işləyir, abunəlik paketləri, Bakı idman zalları və QR giriş haqqında tez-tez verilən suallar.",
       keywords: ["FAQ", "FitNest suallar", "idman zalı abunəlik", "QR giriş"],
     },
     en: {
-      title: "FAQ — FitNest plans, gyms and QR access",
+      title: "FAQ: FitNest plans, gyms and QR access",
       description:
-        "How FitNest works, subscription plans, Baku gyms, and QR check-in — frequently asked questions.",
+        "How FitNest works, subscription plans, Baku gyms, and QR check-in, frequently asked questions.",
       keywords: ["FAQ", "FitNest questions", "gym subscription", "QR check-in"],
     },
     ru: {
-      title: "FAQ — подписка FitNest, залы и QR-вход",
+      title: "FAQ: подписка FitNest, залы и QR-вход",
       description:
-        "Как работает FitNest, тарифы, залы Баку и QR-вход — часто задаваемые вопросы.",
+        "Как работает FitNest, тарифы, залы Баку и QR-вход, часто задаваемые вопросы.",
       keywords: ["FAQ", "вопросы FitNest", "фитнес подписка", "QR вход"],
     },
   },
@@ -252,19 +252,19 @@ const seoContent: Record<SeoPageKey, Record<Locale, LocalizedSeoContent>> = {
     az: {
       title: "Bakı və Azərbaycanda idman zalları | FitNest",
       description:
-        "Bakı və ölkə üzrə fitness mərkəzləri, hovuzlar, yoqa və pilates. Bir abunəliklə QR giriş — yaxın zalı tap və müqayisə et.",
+        "Bakı və ölkə üzrə fitness mərkəzləri, hovuzlar, yoqa və pilates. Bir abunəliklə QR giriş. Yaxın zalı tap və müqayisə et.",
       keywords: ["idman zalları", "Bakı gym", "fitness mərkəzləri", "FitNest zallar"],
     },
     en: {
       title: "Gyms and fitness centers in Baku | FitNest",
       description:
-        "Gyms, pools, yoga and pilates studios in Baku and Azerbaijan. One subscription, QR access — find a gym near you.",
+        "Gyms, pools, yoga and pilates studios in Baku and Azerbaijan. One subscription, QR access. Find a gym near you.",
       keywords: ["Baku gyms", "fitness centers", "Azerbaijan gym", "FitNest"],
     },
     ru: {
       title: "Спортзалы и фитнес-центры в Баку | FitNest",
       description:
-        "Залы, бассейны, студии йоги и пилатеса в Баку и Азербайджане. Одна подписка, вход по QR — найдите зал рядом.",
+        "Залы, бассейны, студии йоги и пилатеса в Баку и Азербайджане. Одна подписка, вход по QR. Найдите зал рядом.",
       keywords: ["спортзалы Баку", "фитнес-центры", "Азербайджан", "FitNest"],
     },
   },

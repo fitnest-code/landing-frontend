@@ -1,85 +1,70 @@
+import { SealCheckIcon } from "@phosphor-icons/react/ssr";
 import { getMessages } from "@/lib/i18n/server";
 import Container from "@/components/common/Container";
 import { getLandingStatsServer } from "@/lib/api/landing";
 import { withGymCount } from "@/lib/i18n/with-gym-count";
-import SectionHeading from "../components/SectionHeading";
-import Reveal from "../components/Reveal";
+import { cn } from "@/lib/utils";
+import Reveal, { Stagger } from "../components/Reveal";
+import WhyArt from "../components/WhyArt";
 
 const WhySubscribe = async () => {
   const { messages, locale } = await getMessages();
   const t = messages.home;
   const stats = await getLandingStatsServer(locale);
-  const whyRightItems = t.whyRightItems.map((item) =>
-    withGymCount(item, stats?.gymCount),
-  );
+  const arts = [
+    { art: "qr", label: t.whyQrButton, confirmed: t.howQrChips[1] },
+    { art: "network" },
+    { art: "search", label: t.whySearch },
+    { art: "activities" },
+  ] as const;
 
   return (
-    <section className="overflow-x-clip bg-surface py-16 md:py-20">
+    <section className="overflow-x-clip bg-surface py-16 md:py-24">
       <Container className="flex flex-col gap-10">
-        <SectionHeading
-          eyebrow={t.whyEyebrow}
-          title={t.whyHeading}
-          titleClassName="font-manrope text-heading"
-        />
-        <div className="relative mx-auto w-full max-w-[1036px]">
-          <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-2 lg:gap-0 lg:py-6">
-            <Reveal
-              variant="left"
-              className="flex h-full w-full flex-col lg:relative lg:z-0 lg:mr-[-8%]"
-            >
-              <article className="flex h-full min-h-[280px] w-full flex-col rounded-[30px] border border-energy bg-surface p-6 shadow-[0px_28px_76px_rgba(0,157,166,0.24)] sm:min-h-[360px] sm:p-8 md:p-10 lg:-rotate-2 dark:bg-page dark:shadow-none">
-                <h3 className="mb-5 font-manrope text-[28px] font-extrabold leading-[1.3] text-ink sm:text-[32px] md:text-[40px] md:leading-[60px]">
-                  {t.whyLeftTitle}
-                </h3>
-                <ul className="flex flex-1 flex-col gap-4">
-                  {t.whyLeftItems.map((item) => (
-                    <li key={item} className="flex items-start gap-3">
-                      <img
-                        src="/icons/home/close-circle.svg"
-                        alt=""
-                        width={29}
-                        height={29}
-                        className="mt-0.5 size-7 shrink-0"
-                      />
-                      <span className="text-base font-semibold leading-6 text-ink">
-                        {item}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            </Reveal>
-
-            <Reveal
-              variant="right"
-              delay={0.12}
-              className="flex h-full w-full flex-col lg:relative lg:z-10 lg:-ml-[8%]"
-            >
-              <article className="flex h-full min-h-[280px] w-full flex-col rounded-[30px] border border-cyan bg-[linear-gradient(315deg,#00DBDB_0%,#14234B_100%)] p-6 shadow-[0px_28px_76px_rgba(0,157,166,0.24)] sm:min-h-[360px] sm:p-8 md:p-10 lg:rotate-2">
-                <h3 className="mb-5 font-manrope text-[28px] font-extrabold leading-[1.3] text-white sm:text-[32px] md:text-[40px] md:leading-[60px]">
-                  {t.whyRightTitle}
-                </h3>
-                <ul className="flex flex-1 flex-col gap-4">
-                  {whyRightItems.map((item) => (
-                    <li key={item} className="flex items-start gap-3">
-                      <span className="mt-0.5 flex size-[27px] shrink-0 items-center justify-center rounded-full border border-white bg-[rgba(13,24,52,0.2)]">
-                        <img
-                          src="/icons/home/check-white.svg"
-                          alt=""
-                          width={18}
-                          height={18}
-                        />
-                      </span>
-                      <span className="text-base font-semibold leading-6 text-white">
-                        {item}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            </Reveal>
+        <Reveal
+          variant="up"
+          className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-12"
+        >
+          <div className="flex flex-col items-start gap-4">
+            <p className="flex items-center gap-2 rounded-xl bg-cyan px-3 py-1.5 text-sm font-medium text-brand">
+              <SealCheckIcon size={16} />
+              {t.whyEyebrow}
+            </p>
+            <h2 className="whitespace-pre-line text-[2rem] leading-[1.2] text-heading md:text-5xl">
+              {t.whyHeading}
+            </h2>
           </div>
-        </div>
+          <p className="text-base leading-7 text-title md:text-lg lg:whitespace-pre-line lg:pb-1 lg:text-right">
+            {t.whySubtitle}
+          </p>
+        </Reveal>
+
+        <Stagger
+          className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:[&>*]:col-span-5 lg:[&>*:nth-child(2)]:col-span-7 lg:[&>*:nth-child(3)]:col-span-7"
+          delay={0.15}
+        >
+          {t.whyCards.map((card, index) => {
+            const textFirst = arts[index].art === "network";
+
+            return (
+              <article
+                key={card.title}
+                className={cn(
+                  "relative flex h-full min-h-80 gap-6 overflow-hidden rounded-3xl border-4 border-surface bg-black/[0.04] p-7 shadow-[0_16px_40px_rgba(2,22,42,0.08)] dark:border-white/5 dark:bg-white/5",
+                  textFirst ? "flex-col md:flex-row" : "flex-col-reverse",
+                )}
+              >
+                <div className={cn("flex max-w-md flex-col gap-2", textFirst && "md:max-w-64")}>
+                  <h3 className="text-2xl text-heading">{withGymCount(card.title, stats?.gymCount)}</h3>
+                  <p className="text-base leading-6 text-title">{card.desc}</p>
+                </div>
+                <div className="flex-1">
+                  <WhyArt {...arts[index]} />
+                </div>
+              </article>
+            );
+          })}
+        </Stagger>
       </Container>
     </section>
   );

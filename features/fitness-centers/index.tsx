@@ -53,6 +53,7 @@ const FitnessCentersPage = async ({ membership }: FitnessCentersPageProps) => {
   return (
     <div className="bg-page text-ink">
       <FitnessCentersHeroSection
+        gyms={gymsPage.items}
         gymCount={
           stats?.gymCount && stats.gymCount > 0
             ? stats.gymCount

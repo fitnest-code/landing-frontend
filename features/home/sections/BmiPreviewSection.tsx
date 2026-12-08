@@ -59,7 +59,7 @@ const BmiPreviewSection = async () => {
           </Reveal>
 
           <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:flex lg:flex-col lg:items-center lg:gap-[35px]">
-            <div className="flex h-[104px] w-full items-center justify-center gap-2.5 rounded-2xl border border-border-muted bg-cyan/15 px-3 sm:h-[116px] sm:gap-3 sm:px-4 lg:max-w-[194px] dark:bg-[#205B7D]">
+            <div className="fn-lift flex h-[104px] w-full items-center justify-center gap-2.5 rounded-2xl border border-border-muted bg-cyan/15 px-3 sm:h-[116px] sm:gap-3 sm:px-4 lg:max-w-[194px] dark:bg-[#205B7D]">
               <img
                 src="/icons/home/person.svg"
                 alt=""
@@ -79,7 +79,7 @@ const BmiPreviewSection = async () => {
                 </p>
               </div>
             </div>
-            <div className="flex h-[104px] w-full items-center justify-center gap-2.5 rounded-2xl border border-border-muted bg-cyan/15 px-3 sm:h-[116px] sm:gap-3 sm:px-4 lg:max-w-[194px] dark:bg-[#205B7D]">
+            <div className="fn-lift flex h-[104px] w-full items-center justify-center gap-2.5 rounded-2xl border border-border-muted bg-cyan/15 px-3 sm:h-[116px] sm:gap-3 sm:px-4 lg:max-w-[194px] dark:bg-[#205B7D]">
               <img
                 src="/icons/home/scale.svg"
                 alt=""

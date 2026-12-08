@@ -48,7 +48,7 @@ const FilterSelect = ({
           }
           setOpen((current) => !current);
         }}
-        className="inline-flex h-12 items-center gap-3 rounded-[32px] border border-[#90A1B9] bg-surface px-4 text-base font-semibold leading-6 text-ink"
+        className="inline-flex h-12 items-center gap-3 rounded-xl border border-border-muted bg-surface px-4 text-base font-semibold leading-6 text-ink"
       >
         <span>{selected?.label ?? label}</span>
         <img
@@ -183,7 +183,7 @@ const FiltersSection = ({
       <button
         type="button"
         onClick={onReset}
-        className="inline-flex h-12 items-center gap-3 rounded-[32px] border border-[#90A1B9] bg-surface px-4 text-base font-semibold leading-6 text-desc"
+        className="inline-flex h-12 items-center gap-3 rounded-xl border border-border-muted bg-surface px-4 text-base font-semibold leading-6 text-desc"
       >
         <img
           src="/icons/gyms/reset.svg"
@@ -201,7 +201,7 @@ const FiltersSection = ({
     return (
       <div className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-3">
-          <label className="flex h-12 min-w-0 flex-1 items-center gap-3 rounded-[32px] border border-[#90A1B9] bg-surface px-4">
+          <label className="flex h-12 min-w-0 flex-1 items-center gap-3 rounded-xl border border-border-muted bg-surface px-4">
             <img
               src="/icons/gyms/search.svg"
               alt=""
@@ -226,7 +226,7 @@ const FiltersSection = ({
             aria-label={t.centers.filtersTitle}
             onClick={() => setFiltersOpen(true)}
             className={cn(
-              "relative flex size-12 shrink-0 items-center justify-center rounded-full border border-[#90A1B9] bg-surface transition-colors",
+              "relative flex size-12 shrink-0 items-center justify-center rounded-xl border border-border-muted bg-surface transition-colors",
               (filtersOpen || activeFilterCount > 0) && "border-cyan",
             )}
           >
@@ -260,7 +260,7 @@ const FiltersSection = ({
 
   return (
     <div className="flex flex-col gap-3 border-b border-border-muted pb-3 lg:flex-row lg:items-center lg:justify-between">
-      <label className="flex h-12 w-full items-center gap-3 rounded-[32px] border border-[#90A1B9] bg-surface px-4 lg:max-w-[302px]">
+      <label className="flex h-12 w-full items-center gap-3 rounded-xl border border-border-muted bg-surface px-4 lg:max-w-[302px]">
         <img
           src="/icons/gyms/search.svg"
           alt=""

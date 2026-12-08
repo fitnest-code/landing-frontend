@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Inter } from "next/font/google";
-import localFont from "next/font/local";
+import { Onest } from "next/font/google";
 import icon from "@/public/Logo.png";
 import { QueryProvider } from "@/lib/providers/query-provider";
 import { ThemeProvider } from "@/lib/providers/theme-provider";
@@ -19,16 +18,10 @@ import {
   YANDEX_VERIFICATION,
 } from "@/components/analytics/constants";
 
-const inter = Inter({
+// Onest covers all three locales, including Azerbaijani "ə" and Cyrillic.
+const onest = Onest({
   subsets: ["latin", "latin-ext", "cyrillic"],
-  variable: "--font-inter-family",
-  display: "swap",
-});
-
-const manrope = localFont({
-  src: "./fonts/Manrope-Variable.ttf",
-  variable: "--font-manrope-family",
-  weight: "200 800",
+  variable: "--font-onest-family",
   display: "swap",
 });
 
@@ -99,10 +92,10 @@ export default async function RootLayout({
     <html
       lang={locale}
       suppressHydrationWarning
-      className={manrope.variable}
+      className={onest.variable}
     >
       <body
-        className={`${inter.variable} ${manrope.variable} ${inter.className} antialiased`}
+        className={`${onest.className} antialiased`}
       >
         <GoogleTagManagerNoscript />
         <YandexMetrikaNoscript />

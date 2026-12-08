@@ -4,6 +4,7 @@ export type MembershipTier = "bronze" | "silver" | "gold" | "platinum";
 
 export type LandingStats = {
   gymCount: number;
+  trainerCount?: number;
   platinumGymCount: number;
   monthlyVisitLimit: number;
   packageCount: number;

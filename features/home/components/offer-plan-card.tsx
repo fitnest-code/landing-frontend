@@ -61,7 +61,7 @@ const OfferPlanCard = ({ package_data }: OfferPlanCardProps) => {
             {duration_months > 0
               ? `${duration_months} ${t.home.monthlyPlan}`
               : t.home.trialPlan}{" "}
-            —{" "}
+            -{" "}
             {visit_limit > 0
               ? `${visit_limit} ${t.home.entry}`
               : t.home.unlimitedEntry}

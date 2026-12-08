@@ -32,17 +32,17 @@ export const newsArticles: NewsArticle[] = [
       az: [
         "FitNest şəbəkəsinə bu ay 6 yeni tərəfdaş zal qoşuldu. Nərimanov, Yasamal və Xırdalanda yerləşən zallar artıq tətbiqdə aktivdir.",
         "Abunəçilər mövcud paketlərlə bu zallara QR kodla daxil ola, məşq tarixçəsində ziyarətləri izləyə bilərlər.",
-        "Yaxın həftələrdə daha çox məhəllədə yeni zallar əlavə olunacaq — tətbiqdə “Zallar” bölməsini yoxlayın.",
+        "Yaxın həftələrdə daha çox məhəllədə yeni zallar əlavə olunacaq. Tətbiqdə “Zallar” bölməsini yoxlayın.",
       ],
       en: [
         "Six new partner gyms joined FitNest this month. Locations in Narimanov, Yasamal and Khirdalan are already live in the app.",
         "Members can check in with QR using their current plan and track visits in workout history.",
-        "More neighbourhoods will be added in the coming weeks — check the Gyms tab in the app.",
+        "More neighbourhoods will be added in the coming weeks. Check the Gyms tab in the app.",
       ],
       ru: [
         "В этом месяце к FitNest присоединились ещё 6 партнёрских залов. Площадки в Нариманове, Ясамале и Хырдалане уже доступны в приложении.",
         "Подписчики могут входить по QR со своим текущим тарифом и видеть визиты в истории тренировок.",
-        "В ближайшие недели появятся новые районы — следите за разделом «Залы» в приложении.",
+        "В ближайшие недели появятся новые районы. Следите за разделом «Залы» в приложении.",
       ],
     },
   },
@@ -76,7 +76,7 @@ export const newsArticles: NewsArticle[] = [
         "The update is available on the App Store and Google Play. Update the app and start tracking your progress.",
       ],
       ru: [
-        "В последнем обновлении FitNest появилась самая ожидаемая функция — личная статистика тренировок.",
+        "В последнем обновлении FitNest появилась самая ожидаемая функция: личная статистика тренировок.",
         "В новом разделе «Активность» на одном экране видны месячные визиты, любимые залы, недельный тренд и оставшийся лимит входов.",
         "Обновление уже доступно в App Store и Google Play. Обновите приложение и следите за прогрессом.",
       ],
@@ -113,7 +113,7 @@ export const newsArticles: NewsArticle[] = [
       ],
       ru: [
         "Ежегодная конференция FitNest состоится 3 октября. Вместе будут партнёрские залы, корпоративные клиенты и наша команда.",
-        "В программе — презентации продуктов, развитие сети и панели с экспертами отрасли.",
+        "В программе: презентации продуктов, развитие сети и панели с экспертами отрасли.",
         "Регистрация откроется в приложении и по нашей контактной почте.",
       ],
     },
@@ -212,17 +212,17 @@ export const newsArticles: NewsArticle[] = [
       az: [
         "Tətbiqə süni intellekt dəstəyi əlavə olundu. Zal tövsiyələri və axtarış nəticələri indi daha dəqiqdir.",
         "Yeni alqoritmlər məşq vərdişinizə uyğun zalları və vaxtları önə çıxarır.",
-        "Funksiya mərhələli şəkildə aktivləşəcək — tətbiqi yeniləyin.",
+        "Funksiya mərhələli şəkildə aktivləşəcək. Tətbiqi yeniləyin.",
       ],
       en: [
         "AI support is now in the app. Gym recommendations and search results are more accurate.",
         "The new algorithms highlight gyms and time slots that match how you train.",
-        "The feature will roll out in stages — update the app to get it.",
+        "The feature will roll out in stages. Update the app to get it.",
       ],
       ru: [
         "В приложении появилась поддержка ИИ. Рекомендации залов и поиск стали точнее.",
         "Новые алгоритмы выделяют залы и слоты, которые лучше совпадают с вашим графиком.",
-        "Функция включается поэтапно — обновите приложение.",
+        "Функция включается поэтапно. Обновите приложение.",
       ],
     },
   },

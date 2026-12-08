@@ -10,7 +10,7 @@ import {
 import { useI18n } from "@/lib/i18n/provider";
 import { useMemo } from "react";
 import Image from "next/image";
-import { ChevronDown } from "lucide-react";
+import { CaretDownIcon, CheckIcon } from "@phosphor-icons/react";
 import AzerbaijanFlag from "@/public/images/AzerbaijanFlag.svg";
 import EnglishFlag from "@/public/images/EnglishFlag.svg";
 import RussianFlag from "@/public/images/RussianFlag.svg";
@@ -35,20 +35,18 @@ const NavbarRight = () => {
 
   return (
     <div className="flex items-center gap-3 md:gap-5">
-      <div className="flex items-center">
-        <div className="flex items-center pr-2">
-          <ThemeToggle />
-        </div>
+      <div className="flex items-center gap-2">
+        <ThemeToggle />
         <Select
           value={locale}
           onValueChange={(value) => setLocale(value as "az" | "en" | "ru")}
         >
           <SelectTrigger
             aria-label={`Select language. Current language: ${currentLocale.label}`}
-            className="h-12 w-auto cursor-pointer rounded-none border-y-0 border-x border-border-muted bg-transparent px-2 shadow-none [&>svg]:hidden"
+            className="!h-11 w-auto cursor-pointer rounded-xl border border-border-muted !bg-transparent py-0 pr-3 pl-2 shadow-none backdrop-blur-md transition-colors hover:border-cyan hover:!bg-cyan/15 data-[state=open]:border-cyan data-[state=open]:!bg-cyan/15 [&>svg]:hidden [&[data-state=open]_.fn-caret]:rotate-180"
           >
-            <div className="flex items-center gap-1">
-              <span className="relative size-7 overflow-hidden rounded-full outline outline-1 outline-[#E5E6F2] outline-offset-[-1px]">
+            <div className="flex items-center gap-2">
+              <span className="relative size-6 overflow-hidden rounded-full outline outline-1 outline-[#E5E6F2] outline-offset-[-1px]">
                 <Image
                   src={currentLocale.flag}
                   alt={currentLocale.label}
@@ -57,40 +55,37 @@ const NavbarRight = () => {
                   className="object-cover"
                 />
               </span>
-              <span className="hidden text-base font-medium text-ink md:inline">
+              <span className="hidden text-sm font-semibold text-ink md:inline">
                 {locale.toUpperCase()}
               </span>
-              <ChevronDown className="size-4 text-ink" />
+              <CaretDownIcon weight="bold" className="fn-caret size-3.5 text-ink transition-transform duration-200" />
             </div>
           </SelectTrigger>
           <SelectContent
             align="end"
             side="bottom"
-            sideOffset={6}
-            className="z-[60] w-[168px] min-w-[168px] overflow-hidden rounded-t-[2px] rounded-b-xl border border-border-muted bg-surface p-1.5 text-ink shadow-lg [&_[data-slot=select-item]]:w-full"
+            sideOffset={8}
+            className="z-[60] w-[188px] min-w-[188px] overflow-hidden rounded-2xl border border-border-muted bg-surface/95 p-1.5 text-ink shadow-2xl backdrop-blur-xl dark:border-white/10 [&_[data-slot=select-item]]:w-full"
           >
-            <SelectGroup className="flex w-full flex-col">
-              {LOCALE_ORDER.map((lang, index) => {
+            <SelectGroup className="flex w-full flex-col gap-1">
+              {LOCALE_ORDER.map((lang) => {
                 const meta = locales[lang];
                 const isActive = lang === locale;
-                const isLast = index === LOCALE_ORDER.length - 1;
 
                 return (
                   <SelectItem
                     key={lang}
                     value={lang}
                     className={cn(
-                      "w-full cursor-pointer rounded-none border-0 p-0 text-ink",
+                      "group w-full cursor-pointer rounded-xl border-0 p-0 text-ink",
                       "focus:bg-transparent focus:text-ink data-[highlighted]:bg-transparent data-[highlighted]:text-ink",
                       "[&>span.absolute]:hidden [&>span:last-child]:block [&>span:last-child]:w-full",
                     )}
                   >
                     <div
                       className={cn(
-                        "flex w-full items-center gap-2.5 px-3 py-2.5",
-                        isActive
-                          ? "border-b border-cyan"
-                          : !isLast && "border-b border-[#EAEAEA]",
+                        "flex w-full items-center gap-3 rounded-xl px-2.5 py-2 transition-colors group-data-[highlighted]:bg-cyan/10",
+                        isActive && "bg-cyan/15 font-semibold",
                       )}
                     >
                       <span className="relative size-6 shrink-0 overflow-hidden rounded-full bg-white outline outline-1 outline-[#E5E6F2] outline-offset-[-1px]">
@@ -102,9 +97,12 @@ const NavbarRight = () => {
                           className="object-cover"
                         />
                       </span>
-                      <span className="flex-1 text-left text-sm font-normal leading-5 text-ink">
+                      <span className="flex-1 text-left text-sm leading-5 text-ink">
                         {meta.label}
                       </span>
+                      {isActive && (
+                        <CheckIcon weight="bold" className="size-4 text-turquoise" />
+                      )}
                     </div>
                   </SelectItem>
                 );

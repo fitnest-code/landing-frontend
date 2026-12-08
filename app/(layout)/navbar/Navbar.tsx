@@ -1,6 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { motion, useScroll } from "framer-motion";
+import { usePathname } from "next/navigation";
+import { stripLocaleFromPathname } from "@/lib/i18n/config";
+import DownloadAppButton from "./DownloadAppButton";
 import HamburgerMenu from "./HamburgerMenu";
 import Logo from "./Logo";
 import NavbarRight from "./NavbarRight";
@@ -10,6 +14,10 @@ import { cn } from "@/lib/utils";
 const Navbar = () => {
   const navRef = useRef<HTMLDivElement>(null);
   const [isScrolled, setIsScrolled] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const isHome = stripLocaleFromPathname(usePathname() || "/") === "/";
+  // Only the home page has a dark hero for the header to sit on.
+  const overHero = isHome && !isScrolled;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -42,19 +50,35 @@ const Navbar = () => {
     <div
       ref={navRef}
       className={cn(
-        "fixed inset-x-0 top-0 z-50 border-b border-border-muted bg-surface transition-[box-shadow,background-color] duration-300",
-        isScrolled && "bg-surface/90 shadow-sm backdrop-blur-md",
+        "fixed inset-x-0 top-0 z-50 px-3 transition-[padding] duration-300 md:px-8",
+        overHero ? "fn-over-hero pt-5 pb-3 md:pt-8" : "py-3",
       )}
     >
-      <header className="mx-auto grid w-full grid-cols-[auto_1fr_auto] items-center gap-3 overflow-visible px-5 py-5 md:px-10 md:py-6 xl:px-20">
-        <div className="justify-self-start overflow-visible">
+      <header className="relative mx-auto grid w-full grid-cols-[auto_1fr_auto] items-center gap-3 rounded-[20px] p-2">
+        {/* Blur sits on its own layer: on the header it would trap the fixed mobile menu. */}
+        <div
+          aria-hidden
+          className={cn(
+            "absolute inset-0 -z-10 rounded-[inherit] border backdrop-blur-xl transition-colors duration-300",
+            overHero
+              ? "border-white/15 bg-white/10"
+              : "border-border-muted bg-surface/85 shadow-lg",
+          )}
+        />
+        <div className="flex items-center gap-3 pl-2 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-4 motion-safe:duration-700">
+          <HamburgerMenu />
           <Logo />
         </div>
         <Navication />
-        <div className="flex items-center justify-end gap-3 md:gap-5">
+        <div className="col-start-3 flex items-center justify-end gap-2 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-4 motion-safe:duration-700 motion-safe:delay-150 motion-safe:fill-mode-backwards">
           <NavbarRight />
-          <HamburgerMenu />
+          <DownloadAppButton />
         </div>
+        <motion.div
+          aria-hidden
+          style={{ scaleX: scrollYProgress }}
+          className="absolute inset-x-5 bottom-0 h-0.5 origin-left bg-cyan"
+        />
       </header>
     </div>
   );

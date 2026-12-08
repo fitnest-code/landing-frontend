@@ -227,7 +227,7 @@ const GymsFilterModal = ({
     label: option.label ?? c.allOption,
   }));
   const membershipHint = draft.membership
-    ? `${membershipOptions.find((o) => o.value === draft.membership)?.label} — ${c.membershipPackageHint}`
+    ? `${membershipOptions.find((o) => o.value === draft.membership)?.label}: ${c.membershipPackageHint}`
     : c.membershipAllHint;
   const audienceOptions = [
     { value: "", label: c.allOption },
