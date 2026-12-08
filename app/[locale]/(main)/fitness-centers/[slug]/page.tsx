@@ -32,10 +32,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const categories = (gym?.categories ?? []).map((item) => item.trim()).filter(Boolean);
   const title =
     locale === "en"
-      ? `${name}, gym in ${city}`
+      ? `${name} — gym in ${city}`
       : locale === "ru"
-        ? `${name}, спортзал в городе ${city}`
-        : `${name}, ${city} idman zalı`;
+        ? `${name} — спортзал в городе ${city}`
+        : `${name} — ${city} idman zalı`;
   const fromApi = gym?.description?.trim();
   const generated =
     locale === "en"

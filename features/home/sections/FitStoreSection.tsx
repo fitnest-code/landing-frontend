@@ -77,7 +77,7 @@ const FitStoreSection = async () => {
         <Stagger className="grid w-full min-w-0 flex-1 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" variant="rise" delay={0.09}>
           {items.map((item) => {
             const cardClassName =
-              "fn-lift group flex h-full flex-col gap-5 rounded-2xl border border-border-muted bg-surface p-5 transition-colors duration-200 hover:border-cyan hover:shadow-[0px_18px_40px_rgba(0,157,166,0.16)] dark:bg-[#012438]";
+              "group flex h-full flex-col gap-5 rounded-2xl border border-border-muted bg-surface p-5 transition-colors duration-200 hover:border-cyan hover:shadow-[0px_18px_40px_rgba(0,157,166,0.16)] dark:bg-[#012438]";
             const cardBody = (
               <>
                 <div className="relative h-[156px] overflow-hidden rounded-xl">

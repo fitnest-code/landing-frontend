@@ -1,5 +1,5 @@
 "use client";
-import { CaretRightIcon, ListIcon, XIcon } from "@phosphor-icons/react";
+import { ChevronRight, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -66,7 +66,7 @@ const HamburgerMenu = () => {
               exit={{ rotate: 90, opacity: 0 }}
               transition={{ duration: 0.2 }}
             >
-              <ListIcon className="size-7 text-heading" />
+              <Menu className="text-heading" />
             </motion.div>
           ) : (
             <motion.div
@@ -76,7 +76,7 @@ const HamburgerMenu = () => {
               exit={{ rotate: -90, opacity: 0 }}
               transition={{ duration: 0.2 }}
             >
-              <XIcon className="size-7 text-[var(--fn-heading)]" />
+              <X className="text-heading" />
             </motion.div>
           )}
         </AnimatePresence>
@@ -101,11 +101,11 @@ const HamburgerMenu = () => {
         {open && (
           <motion.div
             key="mobile-menu"
-            initial={{ x: "-100%" }}
+            initial={{ x: "100%" }}
             animate={{ x: 0 }}
-            exit={{ x: "-100%" }}
+            exit={{ x: "100%" }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="fixed top-0 left-0 z-10 h-dvh w-screen overflow-y-auto bg-surface pt-16 shadow-md xs:w-[320px]"
+            className="absolute -top-8 -right-3 z-10 min-h-screen w-screen bg-surface pt-16 shadow-md xs:w-[320px]"
           >
             <div className="flex h-full flex-col p-5 text-ink">
               <ul>
@@ -120,7 +120,7 @@ const HamburgerMenu = () => {
                       )}
                     >
                       {item.name}
-                      <CaretRightIcon />
+                      <ChevronRight />
                     </Link>
                   </li>
                 ))}
@@ -131,7 +131,7 @@ const HamburgerMenu = () => {
                   setOpen(false);
                   setDownloadModalOpen(true);
                 }}
-                className="mt-6 inline-flex h-11 cursor-pointer items-center justify-center rounded-xl bg-cyan px-4 text-base font-semibold text-brand transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_8px_20px_rgba(0,219,219,0.35)] active:scale-[0.98]"
+                className="mt-6 inline-flex h-11 cursor-pointer items-center justify-center rounded-lg bg-cyan px-4 text-base font-semibold text-white transition-all duration-300 hover:scale-[1.02] hover:bg-[#FF6A42] hover:shadow-[0_8px_20px_rgba(0,219,219,0.35)] active:scale-[0.98]"
               >
                 {t.nav.downloadApp}
               </button>

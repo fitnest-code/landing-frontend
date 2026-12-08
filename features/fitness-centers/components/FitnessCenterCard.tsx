@@ -34,18 +34,7 @@ const CategoryLine = ({
       {categoryItems.map((item) => (
         <span key={item.name} className="inline-flex items-center gap-1.5">
           {item.iconUrl ? (
-            <img
-              src={item.iconUrl}
-              alt=""
-              className="size-5 object-contain"
-              // The image can fail before React attaches onError, so check on mount too.
-              ref={(img) => {
-                if (img?.complete && !img.naturalWidth) img.hidden = true;
-              }}
-              onError={(event) => {
-                event.currentTarget.hidden = true;
-              }}
-            />
+            <img src={item.iconUrl} alt="" className="size-5 object-contain" />
           ) : null}
           {item.name}
         </span>
@@ -146,7 +135,7 @@ const FitnessCenterCard = ({
   return (
     <Link
       href={href}
-      className="fn-lift group flex h-full min-w-0 flex-col justify-between gap-6 rounded-[32px] border border-border-muted bg-surface p-4 transition-colors duration-200 hover:border-cyan hover:bg-page hover:shadow-[0px_24px_50px_rgba(0,157,166,0.16)] sm:p-5"
+      className="group flex h-full min-w-0 flex-col justify-between gap-6 rounded-[32px] border border-border-muted bg-surface p-4 transition-colors duration-200 hover:border-cyan hover:bg-page hover:shadow-[0px_24px_50px_rgba(0,157,166,0.16)] sm:p-5"
     >
       <div className="flex flex-col gap-6">
         <div className="relative h-[200px] overflow-hidden rounded-2xl sm:h-[250px]">

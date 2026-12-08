@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import HeroSection from "./sections/HeroSection";
-import PartnerLogos from "./sections/PartnerLogos";
+import StatsBar from "./sections/StatsBar";
 import HowItWorks from "./sections/HowItWorks";
 import WhySubscribe from "./sections/WhySubscribe";
 import GymsSection from "./sections/GymsSection";
@@ -17,12 +17,16 @@ export default function HomePage() {
     <div className="flex flex-col gap-12 bg-page pb-12 text-ink md:gap-16 md:pb-20 overflow-x-clip">
       <div>
         <HeroSection />
-        <Suspense fallback={null}>
-          <PartnerLogos />
-        </Suspense>
-        <HowItWorks />
+        <Reveal variant="blur" amount={0.2}>
+          <StatsBar />
+        </Reveal>
+        <Reveal variant="blur">
+          <HowItWorks />
+        </Reveal>
       </div>
-      <WhySubscribe />
+      <Reveal variant="left">
+        <WhySubscribe />
+      </Reveal>
       <Reveal variant="tilt">
         <GymsSection />
       </Reveal>

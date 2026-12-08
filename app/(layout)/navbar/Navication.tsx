@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BarbellIcon, CaretDownIcon, StorefrontIcon } from "@phosphor-icons/react";
+import { ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/lib/i18n/provider";
 import { addLocaleToPathname, stripLocaleFromPathname } from "@/lib/i18n/config";
@@ -70,7 +70,7 @@ const Navication = () => {
 
   const linkClass = (active: boolean) =>
     cn(
-      "relative whitespace-nowrap text-sm font-medium leading-7 text-ink transition-colors hover:text-turquoise 2xl:text-base",
+      "relative whitespace-nowrap text-base font-medium leading-7 text-ink transition-colors hover:text-turquoise 2xl:text-lg",
       "after:absolute after:-bottom-1 after:left-1/2 after:h-0.5 after:w-5 after:-translate-x-1/2 after:rounded-full after:bg-turquoise after:transition-all after:duration-300",
       active
         ? "text-turquoise after:w-5 after:opacity-100"
@@ -78,7 +78,7 @@ const Navication = () => {
     );
 
   return (
-    <nav className="hidden min-w-0 items-center justify-center gap-6 xl:flex 2xl:gap-8">
+    <nav className="hidden min-w-0 w-full items-center justify-center gap-5 xl:flex 2xl:gap-8">
       <div
         className="relative"
         ref={menuRef}
@@ -97,8 +97,7 @@ const Navication = () => {
           )}
         >
           {t.nav.halls}
-          <CaretDownIcon
-            weight="bold"
+          <ChevronDown
             className={cn(
               "size-4 transition-transform duration-200",
               open && "rotate-180",
@@ -110,29 +109,27 @@ const Navication = () => {
             role="menu"
             className="absolute top-full left-1/2 z-20 w-max min-w-[200px] -translate-x-1/2 pt-3"
           >
-            <div className="origin-top rounded-2xl border border-border-muted bg-surface p-2 shadow-xl motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95 motion-safe:slide-in-from-top-2">
-              {[
-                { href: hallsPath, label: t.nav.hallsDropdown, Icon: BarbellIcon },
-                { href: fitStorePath, label: t.footer.fitStore, Icon: StorefrontIcon },
-              ].map(({ href, label, Icon }) => (
-                <Link
-                  key={href}
-                  href={href}
-                  role="menuitem"
-                  onClick={() => setOpen(false)}
-                  className={cn(
-                    "group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors hover:bg-cyan/10",
-                    isRouteActive(href) ? "bg-cyan/10 text-turquoise" : "text-ink",
-                  )}
-                >
-                  <span className="flex size-9 items-center justify-center rounded-lg bg-cyan/15 text-turquoise transition-colors duration-300 group-hover:bg-cyan group-hover:text-brand">
-                    <Icon weight="duotone" className="size-5" />
-                  </span>
-                  <span className="transition-transform duration-300 motion-safe:group-hover:translate-x-1">
-                    {label}
-                  </span>
-                </Link>
-              ))}
+            <div className="rounded-xl border border-border-muted bg-surface p-2 shadow-lg">
+              <Link
+                href={hallsPath}
+                onClick={() => setOpen(false)}
+                className={cn(
+                  "block rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-page hover:text-turquoise",
+                  isRouteActive(hallsPath) ? "text-turquoise" : "text-ink",
+                )}
+              >
+                {t.nav.hallsDropdown}
+              </Link>
+              <Link
+                href={fitStorePath}
+                onClick={() => setOpen(false)}
+                className={cn(
+                  "block rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-page hover:text-turquoise",
+                  isRouteActive(fitStorePath) ? "text-turquoise" : "text-ink",
+                )}
+              >
+                {t.footer.fitStore}
+              </Link>
             </div>
           </div>
         ) : null}

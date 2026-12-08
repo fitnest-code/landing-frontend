@@ -14,7 +14,7 @@ html {
 }
 
 @utility font-manrope {
-  font-family: var(--font-onest-family), "Onest", sans-serif;
+  font-family: var(--font-manrope-family), "Manrope", sans-serif;
 }
 
 @theme {
@@ -140,16 +140,16 @@ html {
   --color-success-500: #2d5a27;
   --color-success-600: #1b3617;
 
-  --default-font-family: var(--font-onest-family), "Onest", sans-serif;
-  --font-geist-sans: var(--font-onest-family), "Onest", sans-serif;
+  --default-font-family: var(--font-inter-family), "Inter", sans-serif;
+  --font-geist-sans: var(--font-inter-family), "Inter", sans-serif;
   --font-geist-mono: "SF Mono", "SF Mono", "SF Pro Display", "SF Pro Icons",
     "Helvetica Neue", "Helvetica", "Arial", sans-serif;
 
-  --font-display: var(--font-onest-family), "Onest", sans-serif;
-  --font-sora: var(--font-onest-family), "Onest", sans-serif;
-  --font-inter: var(--font-onest-family), "Onest", sans-serif;
-  --font-manrope: var(--font-onest-family), "Onest", sans-serif;
-  --font-sans: var(--font-onest-family), "Onest", sans-serif;
+  --font-display: var(--font-inter-family), "Inter", sans-serif;
+  --font-sora: var(--font-manrope-family), "Manrope", sans-serif;
+  --font-inter: var(--font-inter-family), "Inter", sans-serif;
+  --font-manrope: var(--font-manrope-family), "Manrope", sans-serif;
+  --font-sans: var(--font-inter-family), "Inter", sans-serif;
   --animate-breathe: breathe 3.2s ease-in-out infinite;
   /* header sizes  */
   --text-h1: 52px;
@@ -227,8 +227,8 @@ html {
 @theme inline {
   --color-background: var(--color-softblue-1000);
   --color-foreground: var(--color-gray-50);
-  --font-sans: var(--font-onest-family), "Onest", sans-serif;
-  --font-manrope: var(--font-onest-family), "Onest", sans-serif;
+  --font-sans: var(--font-inter-family), "Inter", sans-serif;
+  --font-manrope: var(--font-manrope-family), "Manrope", sans-serif;
   --font-mono: var(--font-geist-mono);
 
   --color-sidebar-ring: var(--sidebar-ring);
@@ -507,53 +507,4 @@ body[data-scroll-locked][data-scroll-locked] {
   mask-composite: exclude;
 
   pointer-events: none;
-}
-
-/* Header sitting on the home hero: light foreground; panels it opens keep theme colours. */
-.fn-over-hero {
-  --color-ink: #fff;
-  --color-heading: #fff;
-  --color-border-muted: rgb(255 255 255 / 0.3);
-  --color-page: rgb(255 255 255 / 0.15);
-}
-.fn-over-hero a[aria-label="FitNest"] {
-  color: #fff;
-}
-.fn-over-hero .bg-surface {
-  --color-ink: var(--fn-ink);
-  --color-heading: var(--fn-heading);
-  --color-turquoise: var(--fn-turquoise);
-  --color-border-muted: var(--fn-border);
-  --color-page: var(--fn-page);
-}
-
-/* Shared card hover: lift, and zoom the cover photo inside it. */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .fn-lift {
-    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .fn-lift:hover {
-    translate: 0 -8px;
-  }
-  .fn-lift img.object-cover {
-    transition: scale 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .fn-lift:hover img.object-cover {
-    scale: 1.08;
-  }
-}
-
-/* Cross-fade between light and dark (see ThemeToggle). */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.6s;
-  animation-timing-function: ease-in-out;
-}
-
-/* Headings everywhere use the hero's weight. Unlayered, so it wins over utility classes. */
-h1,
-h2,
-h3 {
-  font-weight: 500;
-  letter-spacing: -0.01em;
 }

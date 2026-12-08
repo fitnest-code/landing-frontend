@@ -4,7 +4,7 @@ import { getLandingStatsServer } from "@/lib/api/landing";
 import { Stagger } from "../components/Reveal";
 
 const formatStat = (value: number | null | undefined) => {
-  if (value === null || value === undefined) return "-";
+  if (value === null || value === undefined) return "—";
   return new Intl.NumberFormat("en-US").format(value);
 };
 

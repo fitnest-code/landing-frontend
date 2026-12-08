@@ -1,47 +1,85 @@
-import { ArrowRightIcon } from "@phosphor-icons/react/ssr";
 import { getMessages } from "@/lib/i18n/server";
 import Container from "@/components/common/Container";
-import Reveal, { Stagger } from "../components/Reveal";
-import StepArt from "../components/StepArt";
+import SectionHeading from "../components/SectionHeading";
+import IconBox from "../components/IconBox";
+import { Stagger } from "../components/Reveal";
+import TiltCard from "../components/TiltCard";
+
+const STEP_ICONS = [
+  "/icons/home/user.svg",
+  "/icons/home/layers.svg",
+  "/icons/home/map-pin-how.svg",
+  "/icons/home/qr.svg",
+];
 
 const HowItWorks = async () => {
   const { messages } = await getMessages();
   const t = messages.home;
 
   return (
-    <section id="how-it-works" className="scroll-mt-28 overflow-x-clip bg-page py-16 md:py-24">
-      <Container className="flex flex-col gap-12">
-        <Reveal variant="up" className="flex flex-col items-center gap-5 text-center">
-          <h2 className="whitespace-pre-line text-[2rem] leading-[1.2] text-heading md:text-5xl">
-            {t.howHeading}
-          </h2>
-        </Reveal>
+    <section id="how-it-works" className="scroll-mt-28 overflow-x-clip bg-page py-16 md:py-20">
+      <Container className="flex flex-col gap-10">
+        <SectionHeading
+          eyebrow={t.howEyebrow}
+          title={t.howHeading}
+          titleClassName="font-manrope text-heading"
+        />
+        <Stagger className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4" variant="scale" delay={0.1}>
+          {t.howItems.map((item, index) => {
+            const isLast = index === t.howItems.length - 1;
 
-        <Stagger className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4" delay={0.18}>
-          {t.howItems.map((item, index) => (
-            <article
-              key={item.title}
-              className="relative flex h-full flex-col items-start rounded-3xl bg-black/[0.04] p-6 dark:bg-white/5"
-            >
-              <p className="text-sm text-title">{item.step}</p>
-              <h3 className="mt-1 text-xl text-heading">{item.title}</h3>
-              <div className="w-full flex-1">
-                <StepArt step={index} chips={t.howQrChips} />
-              </div>
-              <p className="rounded-xl bg-surface px-4 py-2 text-sm text-heading">{item.tag}</p>
-              {/* Belongs to the right-hand card: the next card would paint over the previous one's. */}
-              {index > 0 && (
-                <span
-                  aria-hidden
-                  className="absolute top-1/2 -left-7 z-10 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full bg-page lg:flex"
-                >
-                  <span className="flex size-7 items-center justify-center rounded-full bg-cyan text-brand">
-                    <ArrowRightIcon size={14} weight="bold" />
+            return (
+              <TiltCard key={item.title} intensity={8}>
+              <article
+                className={`group flex min-h-0 flex-col gap-1 rounded-[20px] px-5 py-6 transition-all duration-300 sm:min-h-[216px] sm:px-[26px] sm:py-7 ${
+                  isLast
+                    ? "bg-brand-navy text-white hover:bg-energy hover:shadow-[0px_18px_40px_rgba(255,106,66,0.28)] dark:bg-[#F4F7FB] dark:text-brand-navy dark:hover:bg-energy dark:hover:text-white"
+                    : "border border-border-muted bg-surface hover:shadow-[0px_18px_40px_rgba(0,157,166,0.16)]"
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <IconBox
+                    tone={isLast ? "light" : "cyan"}
+                    className={
+                      isLast
+                        ? "transition-colors duration-300 group-hover:bg-white/20 group-hover:text-white dark:bg-cyan/15 dark:text-turquoise dark:group-hover:bg-white/20 dark:group-hover:text-white"
+                        : undefined
+                    }
+                  >
+                    <img src={STEP_ICONS[index]} alt="" width={22} height={22} />
+                  </IconBox>
+                  <span
+                    className={`text-[15px] font-extrabold transition-colors duration-300 ${
+                      isLast
+                        ? "text-white/70 group-hover:text-white dark:text-[#85888E] dark:group-hover:text-white"
+                        : "text-[#85888E] dark:text-title"
+                    }`}
+                  >
+                    {index + 1}
                   </span>
-                </span>
-              )}
-            </article>
-          ))}
+                </div>
+                <h3
+                  className={`pt-3 font-manrope text-xl font-extrabold leading-[30px] transition-colors duration-300 ${
+                    isLast
+                      ? "text-white group-hover:text-white dark:text-brand-navy dark:group-hover:text-white"
+                      : "text-ink"
+                  }`}
+                >
+                  {item.title}
+                </h3>
+                <p
+                  className={`whitespace-pre-line text-sm leading-5 transition-colors duration-300 ${
+                    isLast
+                      ? "text-white/85 group-hover:text-white dark:text-title dark:group-hover:text-white"
+                      : "text-title"
+                  }`}
+                >
+                  {item.desc}
+                </p>
+              </article>
+              </TiltCard>
+            );
+          })}
         </Stagger>
       </Container>
     </section>

@@ -18,12 +18,12 @@ export type RevealVariant =
   | "up";
 
 const hiddenFor: Record<RevealVariant, Record<string, number | string>> = {
-  rise: { opacity: 0, y: 64 },
-  up: { opacity: 0, y: 64 },
-  blur: { opacity: 0, y: 48, filter: "blur(12px)" },
-  scale: { opacity: 0, scale: 0.88, y: 40 },
-  left: { opacity: 0, x: -80, filter: "blur(6px)" },
-  right: { opacity: 0, x: 80, filter: "blur(6px)" },
+  rise: { opacity: 0, y: 32 },
+  up: { opacity: 0, y: 32 },
+  blur: { opacity: 0, y: 20, filter: "blur(12px)" },
+  scale: { opacity: 0, scale: 0.94, y: 20 },
+  left: { opacity: 0, x: -36, filter: "blur(6px)" },
+  right: { opacity: 0, x: 36, filter: "blur(6px)" },
   fade: { opacity: 0 },
   tilt: { opacity: 0, y: 32, rotateX: 10, filter: "blur(8px)" },
 };
@@ -51,7 +51,7 @@ export const Reveal = ({
   children,
   variant = "blur",
   delay = 0,
-  duration = 0.9,
+  duration = 0.75,
   className,
   amount = 0.15,
   once = true,

@@ -2,22 +2,35 @@ import Link from "next/link";
 import { getMessages } from "@/lib/i18n/server";
 import { addLocaleToPathname } from "@/lib/i18n/config";
 import Container from "@/components/common/Container";
-import GymSlider from "@/features/fitness-centers/components/GymSlider";
-import { getLandingGymsV2PageServer } from "@/lib/api/landing-v2";
+import FitnessCenterCard from "@/features/fitness-centers/components/FitnessCenterCard";
+import type { MembershipTier } from "../components/MembershipBadge";
+import SectionHeading from "../components/SectionHeading";
 import HomeArrow from "../components/HomeArrow";
+import { Stagger } from "../components/Reveal";
+import { getHomeGymsServer, type LandingGym } from "@/lib/api/landing";
+
+const toTier = (membership: LandingGym["membership"]): MembershipTier => {
+  if (
+    membership === "silver" ||
+    membership === "gold" ||
+    membership === "platinum"
+  ) {
+    return membership;
+  }
+  return "bronze";
+};
 
 const GymsSection = async () => {
   const { messages, locale } = await getMessages();
   const t = messages.home;
-  const { items } = await getLandingGymsV2PageServer(locale);
+  const gyms = await getHomeGymsServer(locale);
 
   return (
     <section id="gyms" className="scroll-mt-28 bg-page py-16 md:py-20">
-      <Container>
-        <GymSlider
-          gyms={items}
+      <Container className="flex flex-col gap-10">
+        <SectionHeading
+          eyebrow={t.gymsEyebrow}
           title={t.gymsHeading}
-          titleAs="h2"
           action={
             <Link
               href={addLocaleToPathname("/fitness-centers", locale)}
@@ -28,6 +41,22 @@ const GymsSection = async () => {
             </Link>
           }
         />
+        {gyms.length === 0 ? null : (
+          <Stagger className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" variant="scale" delay={0.09}>
+            {gyms.map((gym) => (
+              <FitnessCenterCard
+                key={gym.gymId}
+                name={gym.name}
+                location={gym.location || gym.city || "—"}
+                image={gym.coverImageUrl || ""}
+                category={gym.category || ""}
+                categoryItems={gym.categoryItems}
+                membership={toTier(gym.membership)}
+                href={addLocaleToPathname(`/fitness-centers/${gym.gymId}`, locale)}
+              />
+            ))}
+          </Stagger>
+        )}
       </Container>
     </section>
   );

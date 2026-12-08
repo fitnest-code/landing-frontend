@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return createPageMetadata({
     title: "Əlaqə",
     description:
-      "FitNest App Store, Google Play və WhatsApp əlaqə linkləri, bir səhifədə.",
+      "FitNest App Store, Google Play və WhatsApp əlaqə linkləri — bir səhifədə.",
     pathname: "/elaqe",
     locale,
     keywords: ["FitNest", "Əlaqə", "App Store", "Google Play", "WhatsApp"],

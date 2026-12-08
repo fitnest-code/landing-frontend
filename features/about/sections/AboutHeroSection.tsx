@@ -16,11 +16,11 @@ const AboutHeroSection = async ({
   const t = messages.about;
   const items = [
     {
-      value: gymCount ? <NumberTicker value={gymCount} /> : "-",
+      value: gymCount ? <NumberTicker value={gymCount} /> : "—",
       label: t.gymsLabel,
     },
     {
-      value: packageCount ? <NumberTicker value={packageCount} /> : "-",
+      value: packageCount ? <NumberTicker value={packageCount} /> : "—",
       label: t.packagesLabel,
     },
     { value: <NumberTicker value={3} />, label: t.languagesLabel },
