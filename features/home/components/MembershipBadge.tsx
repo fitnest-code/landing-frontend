@@ -1,25 +1,22 @@
+import type { Icon } from "@phosphor-icons/react";
+import { CrownIcon, MedalIcon, ShieldStarIcon, TrophyIcon } from "@phosphor-icons/react/ssr";
 import { cn } from "@/lib/utils";
 
 export type MembershipTier = "bronze" | "silver" | "gold" | "platinum";
 
-const solidStyles: Record<MembershipTier, string> = {
-  bronze:
-    "bg-bronze text-white dark:bg-[linear-gradient(135deg,rgba(216,166,115,0)_0%,#B97A3C_100%)]",
-  silver:
-    "bg-silver text-brand dark:bg-[linear-gradient(128deg,rgba(229,232,236,0)_0%,rgba(191,200,217,0.7)_67%,#9BAAC7_100%)] dark:text-white",
-  gold: "bg-gold text-gold-text dark:bg-[linear-gradient(128deg,rgba(231,183,95,0)_0%,rgba(235,191,103,0.5)_50%,#A88B5B_100%)] dark:text-white",
-  platinum:
-    "bg-platinum text-white dark:bg-[linear-gradient(180deg,#9F9F9F_0%,#545454_40%,#5B5B5D_55%,#8E8E8E_100%)]",
+/** Shared with the pricing cards, so a plan looks the same everywhere. */
+export const TIER_SURFACE: Record<MembershipTier, string> = {
+  bronze: "bg-[linear-gradient(135deg,#f6e0c8,#d8a673_55%,#e9c6a0)] text-brand",
+  silver: "bg-[linear-gradient(135deg,#f3f5f9,#c1cadb_55%,#dfe5ee)] text-brand",
+  gold: "bg-[linear-gradient(135deg,#fdf3d3,#f0cd78_55%,#f8e3ab)] text-brand",
+  platinum: "bg-[linear-gradient(135deg,#69696d,#3a3a3f_55%,#5b5b5f)] text-white",
 };
 
-const gradientStyles: Record<MembershipTier, string> = {
-  bronze:
-    "bg-[linear-gradient(128deg,rgba(216,166,115,0)_0%,rgba(216,166,115,0.7)_67%,#D8A673_100%)] text-white",
-  silver:
-    "bg-[linear-gradient(128deg,rgba(229,232,236,0)_0%,rgba(191,200,217,0.7)_67%,#9BAAC7_100%)] text-white",
-  gold: "bg-[linear-gradient(128deg,rgba(231,183,95,0)_0%,rgba(235,191,103,0.5)_50%,#A88B5B_100%)] text-white",
-  platinum:
-    "bg-[linear-gradient(180deg,#9F9F9F_0%,#545454_40%,#5B5B5D_55%,#8E8E8E_100%)] text-white",
+export const TIER_ICON: Record<MembershipTier, Icon> = {
+  bronze: MedalIcon,
+  silver: ShieldStarIcon,
+  gold: TrophyIcon,
+  platinum: CrownIcon,
 };
 
 export const MEMBERSHIP_LABELS: Record<MembershipTier, string> = {
@@ -39,7 +36,6 @@ export const MEMBERSHIP_DISCOUNTS: Record<MembershipTier, string> = {
 type MembershipBadgeProps = {
   tier: MembershipTier;
   size?: "sm" | "lg";
-  variant?: "solid" | "gradient";
   className?: string;
   showDiscount?: boolean;
   discountLabel?: string;
@@ -48,7 +44,6 @@ type MembershipBadgeProps = {
 const MembershipBadge = ({
   tier,
   size = "sm",
-  variant = "solid",
   className,
   showDiscount = true,
   discountLabel,
@@ -57,17 +52,20 @@ const MembershipBadge = ({
     ? `${MEMBERSHIP_LABELS[tier]} ${discountLabel ?? MEMBERSHIP_DISCOUNTS[tier]}`
     : MEMBERSHIP_LABELS[tier];
 
+  const TierIcon = TIER_ICON[tier];
+
   return (
     <span
       className={cn(
-        "inline-flex w-fit shrink-0 items-center justify-center rounded-full font-bold",
+        "inline-flex w-fit shrink-0 items-center justify-center rounded-full font-medium",
         size === "lg"
-          ? "h-9 min-w-[144px] px-3 text-base leading-6"
-          : "h-[26px] px-3 text-xs leading-[18px]",
-        variant === "gradient" ? gradientStyles[tier] : solidStyles[tier],
+          ? "h-10 gap-2 px-5 text-base"
+          : "h-7 gap-1.5 pr-3 pl-2 text-sm",
+        TIER_SURFACE[tier],
         className,
       )}
     >
+      <TierIcon size={size === "lg" ? 20 : 16} weight="fill" aria-hidden />
       {label}
     </span>
   );

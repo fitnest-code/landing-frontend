@@ -1,20 +1,37 @@
+import {
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  CaretLeftIcon,
+  CheckCircleIcon,
+  InfoIcon,
+  MapPinIcon,
+  NoteIcon,
+} from "@phosphor-icons/react/ssr";
 import Container from "@/components/common/Container";
-import MembershipBadge, {
+import RemoteImage from "@/components/common/RemoteImage";
+import {
   MEMBERSHIP_LABELS,
+  TIER_ICON,
+  TIER_SURFACE,
   type MembershipTier,
 } from "@/features/home/components/MembershipBadge";
 import { addLocaleToPathname } from "@/lib/i18n/config";
 import { getLandingGymServer, type LandingGymDetail } from "@/lib/api/landing";
 import { getMessages } from "@/lib/i18n/server";
 import { createAbsoluteUrl, getLocalizedUrl } from "@/lib/seo";
+import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import FitnessGallery from "./FitnessGallery";
-import { Reveal } from "@/components/animation";
+import LazyGymMap from "./LazyGymMap";
+import WorkHours from "./WorkHours";
 
 interface FitnessCenterDetailsProps {
   slug: string;
 }
+
+const rowClass = "flex flex-col gap-2.5 py-6";
+const rowTitleClass = "flex items-center gap-2.5 text-lg text-heading";
 
 const TIERS: MembershipTier[] = ["bronze", "silver", "gold", "platinum"];
 
@@ -36,31 +53,6 @@ const accessTiers = (gym: LandingGymDetail): MembershipTier[] => {
   return TIERS.slice(min);
 };
 
-const ThemeIcon = ({
-  name,
-  size = 16,
-}: {
-  name: "location" | "clock";
-  size?: number;
-}) => (
-  <>
-    <img
-      src={`/icons/gym-details/${name}.svg`}
-      alt=""
-      width={size}
-      height={size}
-      className={`mt-0.5 shrink-0 dark:hidden ${size === 14 ? "size-3.5" : "size-4"}`}
-    />
-    <img
-      src={`/icons/gym-details/${name}-dark.svg`}
-      alt=""
-      width={size}
-      height={size}
-      className={`mt-0.5 hidden shrink-0 dark:block ${size === 14 ? "size-3.5" : "size-4"}`}
-    />
-  </>
-);
-
 const FitnessCenterDetails = async ({ slug }: FitnessCenterDetailsProps) => {
   const { messages, locale } = await getMessages();
   const gym = await getLandingGymServer(locale, slug);
@@ -69,7 +61,7 @@ const FitnessCenterDetails = async ({ slug }: FitnessCenterDetailsProps) => {
   const name = gym.name;
   const t = messages.centers;
   const address = [gym.location, gym.rayon, gym.city].filter(Boolean).join(", ");
-  const hours = gym.workHours.length > 0 ? gym.workHours : [];
+  const hours = gym.workHours;
   const categoryItems = gym.categoryItems?.filter((item) => item.name) ?? [];
   const categoryLabel =
     categoryItems.length > 0
@@ -77,11 +69,12 @@ const FitnessCenterDetails = async ({ slug }: FitnessCenterDetailsProps) => {
       : gym.categories.length > 0
         ? gym.categories.join(" & ")
         : gym.category?.trim() || "";
-  const amenities = gym.amenities.length > 0 ? gym.amenities.join(" • ") : "";
   const description = gym.description?.trim() || "";
   const note = gym.note?.trim() || "";
   const tiers = accessTiers(gym);
-  const lowestTier = MEMBERSHIP_LABELS[tiers[0] ?? toTier(gym.membership)];
+  const entryTier = tiers[0] ?? toTier(gym.membership);
+  const lowestTier = MEMBERSHIP_LABELS[entryTier];
+  const TierIcon = TIER_ICON[entryTier];
   const accessHint = (
     tiers.length > 1 ? t.gymAccessHint : t.gymAccessHintSingle
   ).replace("{tier}", lowestTier);
@@ -90,12 +83,12 @@ const FitnessCenterDetails = async ({ slug }: FitnessCenterDetailsProps) => {
     gym.longitude != null &&
     Number.isFinite(gym.latitude) &&
     Number.isFinite(gym.longitude);
-  const mapSrc = hasCoords
-    ? `https://www.openstreetmap.org/export/embed.html?bbox=${gym.longitude! - 0.01}%2C${gym.latitude! - 0.01}%2C${gym.longitude! + 0.01}%2C${gym.latitude! + 0.01}&layer=mapnik&marker=${gym.latitude}%2C${gym.longitude}`
-    : null;
-  const mapsLink = hasCoords
-    ? `https://www.openstreetmap.org/?mlat=${gym.latitude}&mlon=${gym.longitude}#map=16/${gym.latitude}/${gym.longitude}`
-    : `https://www.openstreetmap.org/search?query=${encodeURIComponent(address || name)}`;
+  const directionsLink = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+    hasCoords ? `${gym.latitude},${gym.longitude}` : `${name}, ${address}`,
+  )}`;
+  // The cover is the gym's logo and sits beside the name, so the gallery starts with real photos.
+  const withoutLogo = gym.galleryImageUrls.filter((url) => url !== gym.coverImageUrl);
+  const photos = withoutLogo.length > 0 ? withoutLogo : gym.galleryImageUrls;
 
   const gymSchema = {
     "@context": "https://schema.org",
@@ -128,217 +121,136 @@ const FitnessCenterDetails = async ({ slug }: FitnessCenterDetailsProps) => {
   };
 
   return (
-    <Container className="pb-16 pt-5 md:pb-24 md:pt-5">
+    <Container className="flex flex-col gap-8 pt-8 pb-16 md:pb-24">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(gymSchema) }}
       />
       <Link
         href={addLocaleToPathname("/fitness-centers", locale)}
-        className="mb-4 inline-flex w-fit items-center gap-2 rounded-lg px-4 py-3 text-base font-semibold leading-6 text-[#00DBDB]"
+        className="group inline-flex w-fit items-center gap-2 text-base text-title transition-colors duration-300 hover:text-turquoise"
       >
-        <svg
-          width={24}
-          height={24}
-          viewBox="0 0 24 24"
-          fill="none"
-          className="size-6 text-turquoise"
-          aria-hidden
-        >
-          <path
-            d="M14.43 5.93L8.36 12L14.43 18.07"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeMiterlimit="10"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+        <CaretLeftIcon size={18} className="transition-transform duration-300 motion-safe:group-hover:-translate-x-1" />
         {t.eyebrow}
       </Link>
 
-      <Reveal variant="blur" duration={0.8}>
-        <section className="flex flex-col gap-10 rounded-2xl border border-border-muted bg-surface p-5 md:p-6">
-          <div className="flex flex-col gap-2">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <h1 className="font-semibold text-[32px] leading-[44px] text-heading md:text-[44px] md:leading-[66px]">
-                {name}
-              </h1>
-              <MembershipBadge
-                tier={toTier(gym.membership)}
-                size="lg"
-                showDiscount={false}
-                className="dark:!bg-platinum dark:!bg-none"
-              />
-            </div>
-            {categoryItems.length > 0 ? (
-              <div className="flex flex-wrap items-center gap-3">
-                {categoryItems.map((item) => (
-                  <span key={item.name} className="inline-flex items-center gap-2 text-2xl font-bold leading-9 text-turquoise">
-                    {item.iconUrl ? (
-                      <img src={item.iconUrl} alt="" className="size-8 object-contain" />
-                    ) : null}
-                    {item.name}
-                  </span>
-                ))}
-              </div>
-            ) : categoryLabel ? (
-              <p className="text-2xl font-bold leading-9 text-turquoise">
-                {categoryLabel}
-              </p>
-            ) : null}
+      <header className="flex items-center gap-4 sm:gap-6">
+        <div className="relative size-20 shrink-0 overflow-hidden rounded-3xl border border-border-muted bg-surface sm:size-28">
+          <RemoteImage src={gym.coverImageUrl || ""} alt="" fill className="object-cover" sizes="112px" />
+        </div>
+        <div className="flex min-w-0 flex-col gap-1.5">
+          <h1 className="text-2xl leading-tight text-balance text-heading sm:text-4xl md:text-5xl">{name}</h1>
+          {categoryLabel && <p className="text-base text-turquoise sm:text-lg">{categoryLabel}</p>}
+        </div>
+      </header>
+
+      {photos.length > 0 && (
+        <FitnessGallery
+          images={photos}
+          name={name}
+          labels={{ all: t.allPhotos, previous: t.previousImage, next: t.nextImage, close: t.closeFilters }}
+        />
+      )}
+
+      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_380px] lg:grid-rows-[auto_1fr]">
+        {/* Same shape, colours and icon as the plan's pricing card. */}
+        <section
+          className={cn(
+            "relative flex flex-col justify-between gap-6 overflow-hidden rounded-3xl p-6 lg:col-start-2",
+            TIER_SURFACE[entryTier],
+          )}
+        >
+          <TierIcon aria-hidden weight="duotone" className="absolute -top-5 -right-6 size-36 opacity-20" />
+          <div className="relative flex flex-col gap-2">
+            <h2 className="text-base">{t.gymAccess}</h2>
+            <ul className="flex flex-wrap gap-x-5 gap-y-2">
+              {tiers.map((tier) => {
+                const Icon = TIER_ICON[tier];
+                return (
+                  <li key={tier} className="flex items-center gap-2 text-2xl">
+                    <Icon aria-hidden weight="fill" size={24} />
+                    {MEMBERSHIP_LABELS[tier]}
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="max-w-72 text-base">{accessHint}</p>
           </div>
-
-          <div className="flex flex-col gap-10 lg:flex-row lg:items-stretch">
-            <div className="min-w-0 flex-1">
-              <FitnessGallery
-                images={gym.galleryImageUrls}
-                name={name}
-                previousLabel={t.previousImage}
-                nextLabel={t.nextImage}
-              />
-            </div>
-
-            <div className="flex min-w-0 flex-1 flex-col justify-between gap-10">
-              <div className="flex flex-col gap-10">
-                <div className="flex flex-col gap-5">
-                  <h2 className="text-[36px] font-semibold leading-[52px] text-ink">
-                    {t.aboutGym}
-                  </h2>
-                  <div className="flex flex-col gap-7">
-                    {description ? (
-                      <p className="text-base font-medium leading-6 text-ink">
-                        {description}
-                      </p>
-                    ) : null}
-                    {amenities ? (
-                      <div className="flex flex-col gap-2">
-                        <h3 className="text-xl font-bold leading-[30px] text-ink">
-                          {t.amenities}
-                        </h3>
-                        <p className="text-base font-medium leading-6 text-ink">
-                          {amenities}
-                        </p>
-                      </div>
-                    ) : null}
-                    {note ? (
-                      <div className="rounded-xl border border-border-muted bg-page px-4 py-3">
-                        <p className="text-sm font-bold leading-5 text-turquoise">{t.note}</p>
-                        <p className="mt-1 text-base font-medium leading-6 text-ink">{note}</p>
-                      </div>
-                    ) : null}
-                  </div>
-                </div>
-
-                <div className="flex flex-col gap-6 border-t border-[#557C9F] pb-2 pt-5 dark:border-[#174663] md:flex-row md:items-start md:justify-between">
-                  <div className="flex min-w-0 items-start gap-1">
-                    <ThemeIcon name="location" />
-                    <span className="text-sm font-normal leading-5 text-turquoise">
-                      {t.address}:
-                    </span>
-                    <span className="text-xs font-medium leading-[18px] text-desc-2">
-                      {address || "-"}
-                    </span>
-                  </div>
-                  <div className="flex shrink-0 items-start gap-1">
-                    <ThemeIcon name="clock" size={14} />
-                    <span className="w-[70px] text-center text-sm font-normal leading-5 text-turquoise">
-                      {t.workHoursTitle}:
-                    </span>
-                    <div className="flex flex-col gap-1">
-                      {hours.length > 0 ? (
-                        hours.map((line) => (
-                          <span
-                            key={line}
-                            className="text-xs font-medium leading-[18px] text-desc-2"
-                          >
-                            {line}
-                          </span>
-                        ))
-                      ) : (
-                        <span className="text-xs font-medium leading-[18px] text-desc-2">
-                          -
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <a
-                href={mapsLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block overflow-hidden rounded-2xl"
-              >
-                {mapSrc ? (
-                  <iframe
-                    title={t.map}
-                    src={mapSrc}
-                    className="h-[200px] w-full border-0 md:h-[291px]"
-                    loading="lazy"
-                    referrerPolicy="no-referrer"
-                  />
-                ) : (
-                  <img
-                    src="/images/gym-details/map.webp"
-                    alt={t.map}
-                    className="h-[200px] w-full object-cover md:h-[291px]"
-                  />
-                )}
-              </a>
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-6 rounded-2xl bg-brand-navy-800 p-7 dark:bg-brand-navy-200 md:flex-row md:items-center md:justify-between">
-            <div className="flex max-w-[539px] flex-col gap-3">
-              <p className="text-base font-bold leading-6 text-cyan dark:text-[#00DBDB]">
-                {t.gymAccess}
-              </p>
-              <div className="flex flex-wrap items-center gap-6">
-                {tiers.map((tier, index) => (
-                  <span key={tier} className="flex items-center gap-6">
-                    {index > 0 ? (
-                      <span className="size-1 rounded-full bg-white dark:bg-brand-navy" />
-                    ) : null}
-                    <MembershipBadge
-                      tier={tier}
-                      variant="gradient"
-                      showDiscount={false}
-                    />
-                  </span>
-                ))}
-              </div>
-              <p className="text-base font-normal leading-6 text-desc dark:text-title">
-                {accessHint}
-              </p>
-            </div>
-            <Link
-              href={addLocaleToPathname("/offers", locale)}
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-cyan px-4 text-base font-semibold text-white dark:text-brand-navy"
-            >
-              {t.viewSubscriptions}
-              <svg
-                width={24}
-                height={24}
-                viewBox="0 0 24 24"
-                fill="none"
-                className="size-6 text-white dark:text-brand"
-                aria-hidden
-              >
-                <path
-                  d="M9.57 5.93L15.64 12L9.57 18.07"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeMiterlimit="10"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </Link>
-          </div>
+          <Link
+            href={addLocaleToPathname("/offers", locale)}
+            className="group relative flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-6 py-2 text-center text-base font-medium text-brand transition-colors duration-300 hover:bg-cyan focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan"
+          >
+            {t.viewSubscriptions}
+            <ArrowRightIcon
+              size={18}
+              className="transition-transform duration-300 motion-safe:group-hover:translate-x-1"
+            />
+          </Link>
         </section>
-      </Reveal>
+
+        {/* One card to read from top to bottom. */}
+        <div className="flex flex-col divide-y divide-border-muted rounded-3xl border border-border-muted bg-surface px-5 shadow-[0_12px_32px_rgba(2,22,42,0.06)] sm:px-8 md:col-span-2 md:row-start-2 lg:col-span-1 lg:col-start-1 lg:row-span-2 lg:row-start-1 dark:bg-page">
+          {address && (
+            <section className={rowClass}>
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+                <h2 className={rowTitleClass}>
+                  <MapPinIcon size={20} className="text-turquoise" />
+                  {t.address}
+                </h2>
+                <a
+                  href={directionsLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex w-fit items-center gap-1.5 text-base text-turquoise"
+                >
+                  {/* The line draws itself from left to right. */}
+                  <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-[position:0_100%] bg-no-repeat pb-0.5 transition-[background-size] duration-300 group-hover:bg-[length:100%_1px]">
+                    {t.directions}
+                  </span>
+                  <ArrowUpRightIcon
+                    size={16}
+                    className="transition-transform duration-300 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+                  />
+                </a>
+              </div>
+              <p className="text-base text-title">{address}</p>
+            </section>
+          )}
+          {hours.length > 0 && (
+            <section className={rowClass}>
+              <WorkHours lines={hours} titleClassName={rowTitleClass} />
+            </section>
+          )}
+          {gym.amenities.length > 0 && (
+            <section className={rowClass}>
+              <h2 className={rowTitleClass}>
+                <CheckCircleIcon size={20} className="text-turquoise" />
+                {t.amenities}
+              </h2>
+              <p className="text-base leading-7 text-title">{gym.amenities.join(", ")}</p>
+            </section>
+          )}
+          {note && (
+            <section className={rowClass}>
+              <h2 className={rowTitleClass}>
+                <NoteIcon size={20} className="text-turquoise" />
+                {t.note}
+              </h2>
+              <p className="text-base leading-7 text-title">{note}</p>
+            </section>
+          )}
+          {description && (
+            <section className={rowClass}>
+              <h2 className={rowTitleClass}>
+                <InfoIcon size={20} className="text-turquoise" />
+                {t.aboutGym}
+              </h2>
+              <p className="text-base leading-7 text-title">{description}</p>
+            </section>
+          )}
+        </div>
+        {hasCoords && <LazyGymMap gyms={[{ ...gym, minEntryMembership: entryTier }]} single />}
+      </div>
     </Container>
   );
 };

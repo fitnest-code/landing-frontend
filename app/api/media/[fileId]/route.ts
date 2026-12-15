@@ -8,6 +8,16 @@ const apiBase = (
   process.env.API_BASE_URL ?? "https://api-dev.fitnest.az/api/v1"
 ).replace(/\/$/, "");
 
+// DEV has gyms copied from production, but not their photo files. Production never takes this path.
+const photoFallback = /api-dev\.|fitnest-development/.test(apiBase) ? "https://fitnest.az/api/media" : null;
+
+const fetchImage = (url: string) =>
+  fetch(url, {
+    headers: { Accept: "image/*" },
+    next: { revalidate: 86400 },
+    signal: AbortSignal.timeout(20_000),
+  });
+
 type RouteContext = { params: Promise<{ fileId: string }> };
 
 export async function GET(_request: Request, context: RouteContext) {
@@ -18,11 +28,10 @@ export async function GET(_request: Request, context: RouteContext) {
 
   let upstream: Response;
   try {
-    upstream = await fetch(`${apiBase}/public/landing/media/${fileId}`, {
-      headers: { Accept: "image/*" },
-      next: { revalidate: 86400 },
-      signal: AbortSignal.timeout(20_000),
-    });
+    upstream = await fetchImage(`${apiBase}/public/landing/media/${fileId}`);
+    if (!upstream.ok && photoFallback) {
+      upstream = await fetchImage(`${photoFallback}/${fileId}`);
+    }
   } catch {
     return new NextResponse(null, { status: 502 });
   }

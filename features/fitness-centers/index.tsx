@@ -1,79 +1,29 @@
-import { Suspense } from "react";
 import Container from "@/components/common/Container";
 import { getMessages } from "@/lib/i18n/server";
-import { getLandingStatsServer, type LandingListFilters } from "@/lib/api/landing";
-import {
-  LANDING_GYMS_V2_PAGE_SIZE,
-  getLandingGymFiltersV2Server,
-  getLandingGymsV2PageServer,
-} from "@/lib/api/landing-v2";
-import FitnessCentersHeroSection from "./sections/FitnessCentersHeroSection";
+import { getLandingStatsServer } from "@/lib/api/landing";
+import { getAllLandingGymsV2Server, getLandingGymFiltersV2Server } from "@/lib/api/landing-v2";
 import FitnessCentersListSection from "./sections/FitnessCentersListSection";
-import GymListSkeleton from "./components/GymListSkeleton";
-import GymPreviewSkeleton from "./components/GymPreviewSkeleton";
+import { toMembership } from "./lib/membership";
 
-const MEMBERSHIP_VALUES = new Set(["bronze", "silver", "gold", "platinum"]);
+const FitnessCentersPage = async ({ membership }: { membership?: string | null }) => {
+  const { locale, messages } = await getMessages();
 
-type FitnessCentersPageProps = {
-  membership?: string | null;
-};
-
-const ListFallback = () => (
-  <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-6">
-    <aside className="w-full overflow-hidden rounded-[22px] border border-[rgba(220,230,235,0.9)] bg-surface p-4 lg:w-[628px] lg:shrink-0">
-      <div className="mb-5 space-y-2 px-3">
-        <div className="h-7 w-40 animate-pulse rounded-md bg-page" />
-        <div className="h-5 w-52 animate-pulse rounded-md bg-page" />
-      </div>
-      <div className="mb-5 h-12 animate-pulse rounded-[32px] bg-page" />
-      <GymListSkeleton />
-    </aside>
-    <div className="min-w-0 flex-1">
-      <GymPreviewSkeleton />
-    </div>
-  </div>
-);
-
-const FitnessCentersPage = async ({ membership }: FitnessCentersPageProps) => {
-  const { locale } = await getMessages();
-  const membershipFilter =
-    membership && MEMBERSHIP_VALUES.has(membership.toLowerCase())
-      ? membership.toLowerCase()
-      : undefined;
-  const listFilters: LandingListFilters | undefined = membershipFilter
-    ? { membership: membershipFilter }
-    : undefined;
-
-  const [stats, gymsPage, gymFilters] = await Promise.all([
+  const [stats, gyms, filters] = await Promise.all([
     getLandingStatsServer(locale),
-    getLandingGymsV2PageServer(locale, 1, LANDING_GYMS_V2_PAGE_SIZE, listFilters),
+    getAllLandingGymsV2Server(locale, { membership: toMembership(membership) }),
     getLandingGymFiltersV2Server(locale),
   ]);
 
   return (
     <div className="bg-page text-ink">
-      <FitnessCentersHeroSection
-        gyms={gymsPage.items}
-        gymCount={
-          stats?.gymCount && stats.gymCount > 0
-            ? stats.gymCount
-            : gymsPage.total > 0
-              ? gymsPage.total
-              : gymsPage.items.length || null
-        }
-      />
-      <Container className="pb-16 pt-6 md:pb-24 md:pt-8">
-        <Suspense fallback={<ListFallback />}>
-          <FitnessCentersListSection
-            gyms={gymsPage.items}
-            total={gymsPage.total}
-            page={gymsPage.page}
-            pageSize={gymsPage.pageSize || LANDING_GYMS_V2_PAGE_SIZE}
-            cities={gymFilters.cities}
-            rayonsByCity={gymFilters.rayonsByCity}
-            categories={gymFilters.categories}
-          />
-        </Suspense>
+      <Container className="flex flex-col gap-10 py-12 md:py-16">
+        <div className="flex flex-col items-center gap-3 text-center">
+          <h1 className="text-[2rem] leading-[1.2] text-heading md:text-5xl">
+            {messages.centers.heroTitle.replace("{n}", String(stats?.gymCount || gyms.length || "-"))}
+          </h1>
+          <p className="max-w-xl text-base leading-7 text-title">{messages.centers.heroDescription}</p>
+        </div>
+        <FitnessCentersListSection gyms={gyms} filters={filters} />
       </Container>
     </div>
   );

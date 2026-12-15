@@ -17,6 +17,8 @@ export type LandingGymV2 = {
   location: string | null;
   city: string | null;
   rayon: string | null;
+  latitude: number | null;
+  longitude: number | null;
   category: string | null;
   categories: string[];
   categoryItems?: LandingCategoryItem[];
@@ -26,8 +28,6 @@ export type LandingGymV2 = {
 
 export type LandingGymDetailV2 = LandingGymV2 & {
   galleryImageUrls: string[];
-  latitude: number | null;
-  longitude: number | null;
   workHours: string[];
   accessMemberships: MembershipTier[];
   description: string | null;
@@ -162,6 +162,24 @@ export async function getLandingGymsV2Page(
     return emptyPage(page, pageSize);
   }
 }
+
+/** Every gym for the filters: the map shows all of them, and the API returns at most 50 at a time. */
+async function allPages(
+  getPage: (page: number) => Promise<LandingPageV2<LandingGymV2>>,
+): Promise<LandingGymV2[]> {
+  const first = await getPage(1);
+  const pages = Math.ceil(first.total / LANDING_MAX_PAGE_SIZE);
+  const rest = await Promise.all(
+    Array.from({ length: Math.max(pages - 1, 0) }, (_, index) => getPage(index + 2)),
+  );
+  return [first, ...rest].flatMap((page) => page.items);
+}
+
+export const getAllLandingGymsV2Server = (locale: string, filters?: LandingListFilters) =>
+  allPages((page) => getLandingGymsV2PageServer(locale, page, LANDING_MAX_PAGE_SIZE, filters));
+
+export const getAllLandingGymsV2 = (locale: string, filters?: LandingListFilters) =>
+  allPages((page) => getLandingGymsV2Page(locale, page, LANDING_MAX_PAGE_SIZE, filters));
 
 export async function getLandingGymFiltersV2Server(
   locale: string,

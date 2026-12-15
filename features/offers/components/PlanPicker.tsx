@@ -3,18 +3,13 @@
 import { useId, useMemo, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import {
-  CheckCircleIcon,
-  CrownIcon,
-  MedalIcon,
-  ShieldStarIcon,
-  TrophyIcon,
-  type Icon,
-} from "@phosphor-icons/react";
+import { CheckCircleIcon } from "@phosphor-icons/react";
 import { useI18n } from "@/lib/i18n/provider";
 import { addLocaleToPathname } from "@/lib/i18n/config";
 import {
   MEMBERSHIP_LABELS,
+  TIER_ICON,
+  TIER_SURFACE,
   type MembershipTier,
 } from "@/features/home/components/MembershipBadge";
 import type { SubscriptionPackage } from "@/features/offers/api/types";
@@ -27,21 +22,6 @@ export type PlanDuration = (typeof PLAN_DURATIONS)[number];
 
 const TIER_ORDER: MembershipTier[] = ["bronze", "silver", "gold", "platinum"];
 const POPULAR_TIER: MembershipTier = "platinum";
-
-// Metallic panels built around the tier badge colours.
-const TIER_PANEL: Record<MembershipTier, string> = {
-  bronze: "bg-[linear-gradient(135deg,#f6e0c8,#d8a673_55%,#e9c6a0)] text-brand",
-  silver: "bg-[linear-gradient(135deg,#f3f5f9,#c1cadb_55%,#dfe5ee)] text-brand",
-  gold: "bg-[linear-gradient(135deg,#fdf3d3,#f0cd78_55%,#f8e3ab)] text-brand",
-  platinum: "bg-[linear-gradient(135deg,#69696d,#3a3a3f_55%,#5b5b5f)] text-white",
-};
-
-const TIER_ICON: Record<MembershipTier, Icon> = {
-  bronze: MedalIcon,
-  silver: ShieldStarIcon,
-  gold: TrophyIcon,
-  platinum: CrownIcon,
-};
 
 const fallbackPlans: Record<
   MembershipTier,
@@ -191,7 +171,7 @@ const PlanPicker = ({
                 </span>
               )}
 
-              <div className={cn("relative overflow-hidden rounded-[1.125rem] p-5", TIER_PANEL[plan.tier])}>
+              <div className={cn("relative overflow-hidden rounded-[1.125rem] p-5", TIER_SURFACE[plan.tier])}>
                 <TierIcon
                   aria-hidden
                   weight="duotone"

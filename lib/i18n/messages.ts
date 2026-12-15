@@ -270,6 +270,10 @@ export type Messages = {
     eyebrow: string;
     heroTitle: string;
     heroDescription: string;
+    found: string;
+    mapHintCtrl: string;
+    mapHintCommand: string;
+    mapHintTouch: string;
     searchPlace: string;
     cityDistrict: string;
     rayon: string;
@@ -278,25 +282,8 @@ export type Messages = {
     loadMore: string;
     allOption: string;
     reset: string;
-    filtersTitle: string;
-    filtersSubtitle: string;
-    notSelected: string;
-    membershipPackage: string;
-    membershipPackageHint: string;
-    membershipAllHint: string;
-    showAll: string;
-    workoutTypes: string;
-    forWhom: string;
-    forMale: string;
-    forFemale: string;
-    forMixed: string;
-    clearFilters: string;
-    showResults: string;
     closeFilters: string;
-    listTitle: string;
-    listSubtitle: string;
     listEmpty: string;
-    openDetails: string;
     workHours: string;
     detailsAria: string;
     detailsSubtitle: string;
@@ -317,6 +304,15 @@ export type Messages = {
     gymAccessHint: string;
     gymAccessHintSingle: string;
     viewSubscriptions: string;
+    directions: string;
+    allPhotos: string;
+    openUntil: string;
+    opensAt: string;
+    closedNow: string;
+    closedDay: string;
+    everyDay: string;
+    women: string;
+    men: string;
   };
   faq: {
     eyebrow: string;
@@ -1046,6 +1042,10 @@ const az: Messages = {
     heroTitle: "{n} mərkəz  bir abunədə",
     heroDescription:
       "Zallar, hovuzlar, yoqa, pilates studiyaları, boks klubları. Paket səviyyəsinə görə filtrlə, sənə yaxınını tap.",
+    found: "Tapıldı: {n}",
+    mapHintCtrl: "Xəritəni böyütmək üçün Ctrl düyməsini basıb sürüşdür",
+    mapHintCommand: "Xəritəni böyütmək üçün ⌘ düyməsini basıb sürüşdür",
+    mapHintTouch: "Xəritəni iki barmaqla hərəkət etdir",
     searchPlace: "Məkan axtar",
     cityDistrict: "Şəhər",
     rayon: "Rayon",
@@ -1054,25 +1054,8 @@ const az: Messages = {
     loadMore: "Daha çox",
     allOption: "Hamısı",
     reset: "Sıfırla",
-    filtersTitle: "Filterlər",
-    filtersSubtitle: "Nəticələri dəqiqləşdir",
-    notSelected: "Seçilməyib",
-    membershipPackage: "Abunəlik paketi",
-    membershipPackageHint: "Paketinə daxil olan zallar",
-    membershipAllHint: "Bütün abunəlik paketləri göstərilir",
-    showAll: "Hamısını göstər",
-    workoutTypes: "Məşq növləri",
-    forWhom: "Kim üçün",
-    forMale: "Kişi",
-    forFemale: "Qadın",
-    forMixed: "Qarışıq",
-    clearFilters: "Təmizlə",
-    showResults: "{n} nəticəni göstər",
     closeFilters: "Bağla",
-    listTitle: "Bütün zallar",
-    listSubtitle: "Sənə yaxın mərkəzlər",
     listEmpty: "Uyğun mərkəz tapılmadı.",
-    openDetails: "Tam detal səhifəsi",
     workHours: "İş saatları",
     detailsAria: "detalları",
     detailsSubtitle: "Daha güclü, sağlam və enerjili olmaq üçün ideal məkan.",
@@ -1097,6 +1080,15 @@ const az: Messages = {
     gymAccessHintSingle:
       "{tier} paketi ilə giriş. Tətbiqdə QR oxut, məşqə başla.",
     viewSubscriptions: "Abunəliklərə bax",
+    directions: "Yol tarifi al",
+    allPhotos: "Bütün şəkillər ({n})",
+    openUntil: "İndi açıqdır, {time}-dək",
+    opensAt: "Bağlıdır, açılış: {time}",
+    closedNow: "İndi bağlıdır",
+    closedDay: "Bağlıdır",
+    everyDay: "Hər gün",
+    women: "Qadınlar",
+    men: "Kişilər",
   },
   faq: {
     eyebrow: "FAQ",
@@ -1982,6 +1974,10 @@ const en: Messages = {
     heroTitle: "{n} centers in one subscription",
     heroDescription:
       "Gyms, pools, yoga and pilates studios, boxing clubs. Filter by plan level and find what’s near you.",
+    found: "Found: {n}",
+    mapHintCtrl: "Hold Ctrl and scroll to zoom the map",
+    mapHintCommand: "Hold ⌘ and scroll to zoom the map",
+    mapHintTouch: "Use two fingers to move the map",
     searchPlace: "Search location",
     cityDistrict: "City",
     rayon: "District",
@@ -1990,25 +1986,8 @@ const en: Messages = {
     loadMore: "Load more",
     allOption: "All",
     reset: "Reset",
-    filtersTitle: "Filters",
-    filtersSubtitle: "Refine results",
-    notSelected: "Not selected",
-    membershipPackage: "Membership package",
-    membershipPackageHint: "Gyms in your plan",
-    membershipAllHint: "All membership packages are shown",
-    showAll: "Show all",
-    workoutTypes: "Workout types",
-    forWhom: "For whom",
-    forMale: "Men",
-    forFemale: "Women",
-    forMixed: "Mixed",
-    clearFilters: "Clear",
-    showResults: "Show {n} results",
     closeFilters: "Close",
-    listTitle: "All gyms",
-    listSubtitle: "Centers near you",
     listEmpty: "No matching centers found.",
-    openDetails: "Full details page",
     workHours: "Working hours",
     detailsAria: "details",
     detailsSubtitle:
@@ -2034,6 +2013,15 @@ const en: Messages = {
     gymAccessHintSingle:
       "Access with the {tier} plan. Scan the QR in the app and start training.",
     viewSubscriptions: "View subscriptions",
+    directions: "Get directions",
+    allPhotos: "All photos ({n})",
+    openUntil: "Open now, until {time}",
+    opensAt: "Closed, opens at {time}",
+    closedNow: "Closed now",
+    closedDay: "Closed",
+    everyDay: "Every day",
+    women: "Women",
+    men: "Men",
   },
   faq: {
     eyebrow: "FAQ",
@@ -2904,6 +2892,10 @@ const ru: Messages = {
     heroTitle: "{n} центров в одной подписке",
     heroDescription:
       "Залы, бассейны, студии йоги и пилатеса, бокс-клубы. Фильтруйте по уровню пакета и найдите ближайший.",
+    found: "Найдено: {n}",
+    mapHintCtrl: "Чтобы изменить масштаб, прокрутите карту с нажатой клавишей Ctrl",
+    mapHintCommand: "Чтобы изменить масштаб, прокрутите карту с нажатой клавишей ⌘",
+    mapHintTouch: "Двигайте карту двумя пальцами",
     searchPlace: "Поиск места",
     cityDistrict: "Город",
     rayon: "Район",
@@ -2912,25 +2904,8 @@ const ru: Messages = {
     loadMore: "Ещё",
     allOption: "Все",
     reset: "Сброс",
-    filtersTitle: "Фильтры",
-    filtersSubtitle: "Уточните результаты",
-    notSelected: "Не выбрано",
-    membershipPackage: "Пакет подписки",
-    membershipPackageHint: "Залы вашего пакета",
-    membershipAllHint: "Показаны все пакеты",
-    showAll: "Показать все",
-    workoutTypes: "Виды тренировок",
-    forWhom: "Для кого",
-    forMale: "Мужчины",
-    forFemale: "Женщины",
-    forMixed: "Смешанный",
-    clearFilters: "Очистить",
-    showResults: "Показать {n} результатов",
     closeFilters: "Закрыть",
-    listTitle: "Все залы",
-    listSubtitle: "Центры рядом с вами",
     listEmpty: "Подходящих центров не найдено.",
-    openDetails: "Полная страница",
     workHours: "Часы работы",
     detailsAria: "подробности",
     detailsSubtitle: "Идеальное место, чтобы стать сильнее и энергичнее.",
@@ -2955,6 +2930,15 @@ const ru: Messages = {
     gymAccessHintSingle:
       "Вход с пакетом {tier}. Отсканируйте QR в приложении и начинайте.",
     viewSubscriptions: "Смотреть подписки",
+    directions: "Построить маршрут",
+    allPhotos: "Все фото ({n})",
+    openUntil: "Открыто до {time}",
+    opensAt: "Закрыто, откроется в {time}",
+    closedNow: "Сейчас закрыто",
+    closedDay: "Закрыто",
+    everyDay: "Каждый день",
+    women: "Женщины",
+    men: "Мужчины",
   },
   faq: {
     eyebrow: "FAQ",
