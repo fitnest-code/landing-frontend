@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getMessages } from "@/lib/i18n/server";
 import { addLocaleToPathname } from "@/lib/i18n/config";
 import Container from "@/components/common/Container";
+import TitleReveal from "@/components/animation/TitleReveal";
 import Reveal from "../components/Reveal";
 
 const BmiPreviewSection = async () => {
@@ -38,14 +39,10 @@ const BmiPreviewSection = async () => {
         <Container className="relative z-10 grid grid-cols-1 items-start gap-8 py-12 sm:gap-10 sm:py-16 lg:min-h-[630px] lg:grid-cols-[minmax(0,411px)_minmax(140px,1fr)_auto] lg:items-center lg:py-20">
           <Reveal variant="left" className="flex w-full max-w-[411px] flex-col">
             <div className="flex w-full max-w-[411px] flex-col gap-8 lg:gap-10">
-              <div className="flex flex-col gap-4">
-                <p className="text-lg font-bold leading-7 text-turquoise">
-                  {t.bmiEyebrow}
-                </p>
-                <h2 className="whitespace-pre-line font-manrope text-[32px] font-extrabold leading-[1.3] text-heading md:text-[40px] md:leading-[60px]">
-                  {t.bmiHeading}
+              <div>
+                <h2 className="whitespace-pre-line font-manrope text-[32px] font-extrabold leading-[1.3] text-heading md:text-[40px] md:leading-[1.2]">
+                  <TitleReveal text={t.bmiHeading} />
                 </h2>
-                <p className="text-base leading-6 text-title">{t.bmiDescription}</p>
               </div>
               <Link
                 href={addLocaleToPathname("/bmi", locale)}

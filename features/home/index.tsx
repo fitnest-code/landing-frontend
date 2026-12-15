@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import ScrollSection from "@/components/animation/ScrollSection";
 import CampaignSlider from "./sections/CampaignSlider";
 import HeroSection from "./sections/HeroSection";
 import PartnerLogos from "./sections/PartnerLogos";
@@ -11,7 +12,6 @@ import AppSection from "./sections/AppSection";
 import EcosystemSection from "./sections/EcosystemSection";
 import FitStoreSection from "./sections/FitStoreSection";
 import BmiPreviewSection from "./sections/BmiPreviewSection";
-import Reveal from "./components/Reveal";
 
 // Checked on the server for each render, so the slide disappears when the campaign ends.
 const isHemreylikActive = () =>
@@ -29,30 +29,32 @@ export default function HomePage() {
         </Suspense>
         <HowItWorks />
       </div>
-      <WhySubscribe />
-      <Reveal variant="tilt">
+      <ScrollSection>
+        <WhySubscribe />
+      </ScrollSection>
+      <ScrollSection>
         <GymsSection />
-      </Reveal>
-      <Reveal variant="tilt">
+      </ScrollSection>
+      <ScrollSection>
         <Suspense fallback={null}>
           <SubscriptionSectionServer />
         </Suspense>
-      </Reveal>
-      <Reveal variant="blur">
+      </ScrollSection>
+      <ScrollSection>
         <PaymentBanner />
-      </Reveal>
-      <Reveal variant="right">
+      </ScrollSection>
+      <ScrollSection>
         <AppSection />
-      </Reveal>
-      <Reveal variant="left">
+      </ScrollSection>
+      <ScrollSection>
         <EcosystemSection />
-      </Reveal>
-      <Reveal variant="scale">
+      </ScrollSection>
+      <ScrollSection>
         <FitStoreSection />
-      </Reveal>
-      <Reveal variant="blur">
+      </ScrollSection>
+      <ScrollSection>
         <BmiPreviewSection />
-      </Reveal>
+      </ScrollSection>
     </div>
   );
 }

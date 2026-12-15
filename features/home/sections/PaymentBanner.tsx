@@ -1,112 +1,85 @@
-"use client";
-
-import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { useI18n } from "@/lib/i18n/provider";
+import { ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
+import { getMessages } from "@/lib/i18n/server";
 import { addLocaleToPathname } from "@/lib/i18n/config";
 import Container from "@/components/common/Container";
 import { cn } from "@/lib/utils";
-import HomeArrow from "../components/HomeArrow";
-import PaymentEllipse from "@/features/payment-options/components/PaymentEllipse";
+import { Stagger } from "../components/Reveal";
+import SectionHeading from "../components/SectionHeading";
 
-const SLIDES = [
-  {
-    id: "abb",
-    ellipse: "/images/payment-options/abb-hero-ellipse.webp",
-  },
-  {
-    id: "coin",
-    ellipse: "/images/payment-options/coin-hero-dark.webp",
-  },
-  {
-    id: "bob",
-    ellipse: "/images/payment-options/bob-hero-ellipse.webp",
-  },
-] as const;
+const PaymentBanner = async () => {
+  const { messages, locale } = await getMessages();
+  const t = messages.paymentOptions;
 
-const PaymentBanner = () => {
-  const { t, locale } = useI18n();
-  const [slide, setSlide] = useState(0);
-  const copy = {
-    abb: {
-      title: t.paymentOptions.abbTitle,
-      subtitle: t.home.paymentSubtitle,
+  // Backgrounds start in the picture's own colour, so its cut corner does not show.
+  const cards = [
+    {
+      id: "birbank",
+      title: t.birbankTitle,
+      description: t.birbankDescription,
+      image: "birbank-hero.webp",
+      background: "bg-[linear-gradient(#d4033f,#7d0027_55%)]",
     },
-    coin: {
-      title: t.paymentOptions.coinTitle,
-      subtitle: t.paymentOptions.coinDescription,
+    {
+      id: "abb",
+      title: t.abbTitle,
+      description: t.abbDescription,
+      image: "abb-hero.webp",
+      background: "bg-[linear-gradient(#004dce,#002a8c_55%)]",
     },
-    bob: {
-      title: t.paymentOptions.bobTitle,
-      subtitle: t.paymentOptions.bobDescription,
+    {
+      id: "bob",
+      title: t.bobTitle,
+      description: t.bobDescription,
+      image: "bob-hero-ellipse.webp",
+      background: "bg-[linear-gradient(#02a1f5,#004e96_55%)]",
     },
-  } as const;
-  const current = SLIDES[slide];
-  const currentCopy = copy[current.id];
-
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setSlide((currentSlide) => (currentSlide + 1) % SLIDES.length);
-    }, 6500);
-    return () => window.clearInterval(timer);
-  }, [slide]);
+    {
+      id: "coin",
+      title: t.coinTitle,
+      description: t.coinDescription,
+      image: "coin-hero-dark.webp",
+      background: "bg-[linear-gradient(#06263c,#0a3a55_70%)]",
+    },
+  ];
 
   return (
-    <section className="relative overflow-hidden bg-surface">
-      {SLIDES.map((item, index) => (
-        <div
-          key={item.id}
-          className={cn(
-            "absolute inset-0 transition-opacity duration-500",
-            slide === index ? "opacity-100" : "pointer-events-none opacity-0",
-          )}
-          aria-hidden={slide !== index}
-        >
-          <PaymentEllipse src={item.ellipse} />
-        </div>
-      ))}
-
-      <Container className="relative z-10 flex min-h-[280px] flex-col justify-between gap-8 py-10 md:min-h-[360px] md:py-12 lg:h-[clamp(400px,32vw,720px)]">
-        <div className="relative max-w-[507px]">
-          <p className="text-lg font-bold leading-7 text-turquoise">
-            {current.id === "coin"
-              ? t.paymentOptions.coinEyebrow
-              : t.home.paymentEyebrow}
-          </p>
-          <h2 className="mt-4 whitespace-pre-line font-manrope text-[32px] font-extrabold leading-[1.3] text-heading md:mt-8 md:text-[40px] md:leading-[60px]">
-            {currentCopy.title}
-          </h2>
-          <p className="mt-2 whitespace-pre-line text-base leading-6 text-title">
-            {currentCopy.subtitle}
-          </p>
-        </div>
-
-        <div className="flex max-w-[507px] items-center justify-between gap-6">
-          <Link
-            href={addLocaleToPathname("/payment-options", locale)}
-            className="inline-flex items-center gap-2 text-base font-semibold text-turquoise transition-colors hover:text-cyan"
-          >
-            {t.home.details}
-            <HomeArrow className="size-6" />
-          </Link>
-          <div className="flex items-center gap-3">
-            {SLIDES.map((item, index) => (
-              <button
-                key={item.id}
-                type="button"
-                aria-label={`Slide ${index + 1}`}
-                aria-current={slide === index}
-                onClick={() => setSlide(index)}
-                className={cn(
-                  "cursor-pointer rounded-full transition-all",
-                  slide === index
-                    ? "size-4 bg-cyan"
-                    : "size-3 bg-heading/40 hover:bg-heading/70",
-                )}
-              />
-            ))}
-          </div>
-        </div>
+    <section className="bg-surface py-16 md:py-24">
+      <Container className="flex flex-col gap-12">
+        <SectionHeading title={messages.home.paymentEyebrow} centered />
+        <Stagger className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4" variant="rise" delay={0.1}>
+          {cards.map((card) => (
+            <Link
+              key={card.id}
+              href={addLocaleToPathname(`/payment-options/${card.id}`, locale)}
+              className={cn(
+                "group relative flex h-full flex-col overflow-hidden rounded-3xl text-white transition-[translate,box-shadow] duration-300 hover:shadow-[0_24px_48px_rgba(2,22,42,0.25)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan motion-safe:hover:-translate-y-1.5",
+                card.background,
+              )}
+            >
+              <div className="relative aspect-[3/2] w-full overflow-hidden mask-b-from-75%">
+                <Image
+                  src={`/images/payment-options/${card.image}`}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1280px) 420px, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover object-right transition-transform duration-700 motion-safe:group-hover:scale-105"
+                />
+              </div>
+              <div className="relative flex flex-1 flex-col items-start gap-3 p-6 pt-2">
+                <h3 className="text-2xl leading-tight text-balance">
+                  {card.title}
+                </h3>
+                <p className="text-sm leading-6 text-white/85">{card.description}</p>
+                <span className="mt-auto inline-flex min-h-11 items-center gap-2 rounded-full bg-white/15 px-5 py-2.5 text-sm font-medium backdrop-blur-sm transition-colors group-hover:bg-cyan group-hover:text-brand">
+                  {t.learnMore}
+                  <ArrowUpRightIcon aria-hidden weight="bold" />
+                </span>
+              </div>
+            </Link>
+          ))}
+        </Stagger>
       </Container>
     </section>
   );

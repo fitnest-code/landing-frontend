@@ -151,7 +151,7 @@ html {
   --font-manrope: var(--font-onest-family), "Onest", sans-serif;
   --font-sans: var(--font-onest-family), "Onest", sans-serif;
   --animate-breathe: breathe 3.2s ease-in-out infinite;
-  --animate-slide-progress: slide-progress 6.5s linear;
+  --animate-marquee: marquee 60s linear infinite;
   /* header sizes  */
   --text-h1: 52px;
   --text-h2: 48px;
@@ -215,9 +215,9 @@ html {
   }
 }
 
-@keyframes slide-progress {
-  from {
-    transform: scaleX(0.1);
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
   }
 }
 
@@ -226,10 +226,7 @@ html {
     scroll-behavior: auto;
   }
 
-  .animate-slide-progress {
-    animation: none;
-  }
-
+  .animate-marquee,
   .animate-breathe {
     animation: none;
   }

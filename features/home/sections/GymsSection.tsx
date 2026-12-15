@@ -18,6 +18,7 @@ const GymsSection = async () => {
           gyms={items}
           title={t.gymsHeading}
           titleAs="h2"
+          centered
           action={
             <Link
               href={addLocaleToPathname("/fitness-centers", locale)}

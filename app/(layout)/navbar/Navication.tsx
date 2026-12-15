@@ -2,16 +2,20 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BarbellIcon, CaretDownIcon, StorefrontIcon } from "@phosphor-icons/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, type Dispatch, type SetStateAction } from "react";
 import { useI18n } from "@/lib/i18n/provider";
 import { addLocaleToPathname, stripLocaleFromPathname } from "@/lib/i18n/config";
 import { cn } from "@/lib/utils";
 
-const Navication = () => {
+type NavicationProps = {
+  open: boolean;
+  setOpen: Dispatch<SetStateAction<boolean>>;
+};
+
+const Navication = ({ open, setOpen }: NavicationProps) => {
   const pathname = usePathname();
   const normalizedPathname = stripLocaleFromPathname(pathname || "/");
   const { t, locale } = useI18n();
-  const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const hallsPath = addLocaleToPathname("/fitness-centers", locale);
@@ -45,7 +49,7 @@ const Navication = () => {
 
   const scheduleClose = () => {
     clearCloseTimer();
-    closeTimer.current = setTimeout(() => setOpen(false), 120);
+    closeTimer.current = setTimeout(() => setOpen(false), 200);
   };
 
   useEffect(() => {
@@ -66,7 +70,7 @@ const Navication = () => {
       document.removeEventListener("mousedown", onPointer);
       document.removeEventListener("keydown", onKey);
     };
-  }, [open]);
+  }, [open, setOpen]);
 
   const linkClass = (active: boolean) =>
     cn(
@@ -78,9 +82,10 @@ const Navication = () => {
     );
 
   return (
-    <nav className="hidden min-w-0 items-center justify-center gap-6 xl:flex 2xl:gap-8">
+    <nav className="hidden min-w-0 items-center justify-center self-stretch gap-6 xl:flex 2xl:gap-8">
       <div
-        className="relative"
+        // Reaches the header's edge, so the pointer never leaves it on the way to the menu.
+        className="-mb-2 flex items-center self-stretch pb-2"
         ref={menuRef}
         onMouseEnter={openMenu}
         onMouseLeave={scheduleClose}
@@ -106,34 +111,31 @@ const Navication = () => {
           />
         </button>
         {open ? (
+          // Positioned against the header, whose glass extends behind it.
           <div
             role="menu"
-            className="absolute top-full left-1/2 z-20 w-max min-w-[200px] -translate-x-1/2 pt-3"
+            className="absolute inset-x-0 top-full flex h-20 items-center justify-center gap-3 pb-2 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-2 motion-safe:duration-300"
           >
-            <div className="origin-top rounded-2xl border border-border-muted bg-surface p-2 shadow-xl motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95 motion-safe:slide-in-from-top-2">
-              {[
-                { href: hallsPath, label: t.nav.hallsDropdown, Icon: BarbellIcon },
-                { href: fitStorePath, label: t.footer.fitStore, Icon: StorefrontIcon },
-              ].map(({ href, label, Icon }) => (
-                <Link
-                  key={href}
-                  href={href}
-                  role="menuitem"
-                  onClick={() => setOpen(false)}
-                  className={cn(
-                    "group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors hover:bg-cyan/10",
-                    isRouteActive(href) ? "bg-cyan/10 text-turquoise" : "text-ink",
-                  )}
-                >
-                  <span className="flex size-9 items-center justify-center rounded-lg bg-cyan/15 text-turquoise transition-colors duration-300 group-hover:bg-cyan group-hover:text-brand">
-                    <Icon weight="duotone" className="size-5" />
-                  </span>
-                  <span className="transition-transform duration-300 motion-safe:group-hover:translate-x-1">
-                    {label}
-                  </span>
-                </Link>
-              ))}
-            </div>
+            {[
+              { href: hallsPath, label: t.nav.hallsDropdown, Icon: BarbellIcon },
+              { href: fitStorePath, label: t.footer.fitStore, Icon: StorefrontIcon },
+            ].map(({ href, label, Icon }) => (
+              <Link
+                key={href}
+                href={href}
+                role="menuitem"
+                onClick={() => setOpen(false)}
+                className={cn(
+                  "group flex min-w-48 items-center gap-3 rounded-xl px-3 py-2.5 text-base font-medium transition-colors hover:bg-cyan/15",
+                  isRouteActive(href) ? "bg-cyan/10 text-turquoise" : "text-ink",
+                )}
+              >
+                <span className="flex size-10 items-center justify-center rounded-lg bg-cyan/15 text-turquoise transition-colors duration-300 group-hover:bg-cyan group-hover:text-brand">
+                  <Icon weight="duotone" className="size-5" />
+                </span>
+                {label}
+              </Link>
+            ))}
           </div>
         ) : null}
       </div>

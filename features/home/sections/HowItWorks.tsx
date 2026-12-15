@@ -1,7 +1,8 @@
 import { ArrowRightIcon } from "@phosphor-icons/react/ssr";
 import { getMessages } from "@/lib/i18n/server";
 import Container from "@/components/common/Container";
-import Reveal, { Stagger } from "../components/Reveal";
+import { Stagger } from "../components/Reveal";
+import SectionHeading from "../components/SectionHeading";
 import StepArt from "../components/StepArt";
 
 const HowItWorks = async () => {
@@ -11,11 +12,7 @@ const HowItWorks = async () => {
   return (
     <section id="how-it-works" className="scroll-mt-28 overflow-x-clip bg-page py-16 md:py-24">
       <Container className="flex flex-col gap-12">
-        <Reveal variant="up" className="flex flex-col items-center gap-5 text-center">
-          <h2 className="whitespace-pre-line text-[2rem] leading-[1.2] text-heading md:text-5xl">
-            {t.howHeading}
-          </h2>
-        </Reveal>
+        <SectionHeading title={t.howHeading} centered />
 
         <Stagger className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4" delay={0.18}>
           {t.howItems.map((item, index) => (

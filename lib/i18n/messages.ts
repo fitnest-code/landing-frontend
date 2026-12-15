@@ -299,8 +299,6 @@ export type Messages = {
     workHours: string;
     detailsAria: string;
     detailsSubtitle: string;
-    previousGym: string;
-    nextGym: string;
     previousImage: string;
     nextImage: string;
     aboutGym: string;
@@ -703,7 +701,7 @@ const az: Messages = {
       "Mərkəzinizi FitNest şəbəkəsinə qoşun. Yeni üzvlər qazanın, doluluq artırın, gəlirinizi böyüdün.",
     partnerCta: "Tərəfdaş ol",
     storeEyebrow: "FitStore",
-    storeHeading: "Məşqdən\nsonrasıda bizdə.",
+    storeHeading: "Məşqdən\nsonrası da bizdə.",
     storeDescription:
       "FitStore: FitNest tətbiqinin daxilində idman və sağlamlıq məhsulları bölməsi. Tərəfdaş mağazaların təkliflərini kəşf et, endirimlə sifariş ver.",
     storeCta: "FitStore tanı",
@@ -824,7 +822,7 @@ const az: Messages = {
     birbankTitle: "Birbank kartı ilə ödə",
     birbankDescription:
       "FitNest abunəliyini Birbank debet və taksit kartları, həmçinin “Böl ödə” imkanı ilə əldə et.",
-    abbTitle: "Abb kartı ilə ödə",
+    abbTitle: "ABB kartı ilə ödə",
     abbDescription:
       "FitNest abunəliyini ABB debet və taksit kartları, həmçinin “İndi al, sonra ödə” imkanı ilə əldə et.",
     coinEyebrow: "FitNest Coin",
@@ -1076,8 +1074,6 @@ const az: Messages = {
     workHours: "İş saatları",
     detailsAria: "detalları",
     detailsSubtitle: "Daha güclü, sağlam və enerjili olmaq üçün ideal məkan.",
-    previousGym: "Əvvəlki zal",
-    nextGym: "Növbəti zal",
     previousImage: "Əvvəlki şəkil",
     nextImage: "Növbəti şəkil",
     aboutGym: "Zal haqqında",
@@ -2014,8 +2010,6 @@ const en: Messages = {
     detailsAria: "details",
     detailsSubtitle:
       "An ideal place to become stronger, healthier, and more energetic.",
-    previousGym: "Previous gym",
-    nextGym: "Next gym",
     previousImage: "Previous image",
     nextImage: "Next image",
     aboutGym: "About the gym",
@@ -2936,8 +2930,6 @@ const ru: Messages = {
     workHours: "Часы работы",
     detailsAria: "подробности",
     detailsSubtitle: "Идеальное место, чтобы стать сильнее и энергичнее.",
-    previousGym: "Предыдущий зал",
-    nextGym: "Следующий зал",
     previousImage: "Предыдущее фото",
     nextImage: "Следующее фото",
     aboutGym: "О зале",

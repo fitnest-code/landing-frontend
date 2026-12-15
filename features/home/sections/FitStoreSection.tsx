@@ -6,6 +6,7 @@ import {
   getHomeStoresServer,
   storeImageSrc,
 } from "@/lib/api/landing";
+import TitleReveal from "@/components/animation/TitleReveal";
 import { Stagger } from "../components/Reveal";
 import TiltCard from "../components/TiltCard";
 import RemoteImage from "@/components/common/RemoteImage";
@@ -51,14 +52,10 @@ const FitStoreSection = async () => {
     <section className="bg-page py-16 md:py-20">
       <Container className="flex flex-col items-start gap-10 xl:flex-row xl:items-center">
         <div className="flex w-full max-w-[411px] flex-col gap-10">
-          <div className="flex flex-col gap-4">
-            <p className="text-lg font-bold leading-7 text-turquoise">
-              {t.storeEyebrow}
-            </p>
-            <h2 className="whitespace-pre-line font-manrope text-[32px] font-extrabold leading-[1.3] text-heading md:text-[40px] md:leading-[60px]">
-              {t.storeHeading}
+          <div>
+            <h2 className="whitespace-pre-line font-manrope text-[32px] font-extrabold leading-[1.3] text-heading md:text-[40px] md:leading-[1.2]">
+              <TitleReveal text={t.storeHeading} />
             </h2>
-            <p className="text-base leading-6 text-title">{t.storeDescription}</p>
           </div>
           <Link
             href={addLocaleToPathname("/fit-market", locale)}

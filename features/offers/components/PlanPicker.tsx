@@ -1,10 +1,20 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  CheckCircleIcon,
+  CrownIcon,
+  MedalIcon,
+  ShieldStarIcon,
+  TrophyIcon,
+  type Icon,
+} from "@phosphor-icons/react";
 import { useI18n } from "@/lib/i18n/provider";
 import { addLocaleToPathname } from "@/lib/i18n/config";
-import MembershipBadge, {
+import {
+  MEMBERSHIP_LABELS,
   type MembershipTier,
 } from "@/features/home/components/MembershipBadge";
 import type { SubscriptionPackage } from "@/features/offers/api/types";
@@ -16,6 +26,22 @@ export const PLAN_DURATIONS = [1, 3, 6, 12] as const;
 export type PlanDuration = (typeof PLAN_DURATIONS)[number];
 
 const TIER_ORDER: MembershipTier[] = ["bronze", "silver", "gold", "platinum"];
+const POPULAR_TIER: MembershipTier = "platinum";
+
+// Metallic panels built around the tier badge colours.
+const TIER_PANEL: Record<MembershipTier, string> = {
+  bronze: "bg-[linear-gradient(135deg,#f6e0c8,#d8a673_55%,#e9c6a0)] text-brand",
+  silver: "bg-[linear-gradient(135deg,#f3f5f9,#c1cadb_55%,#dfe5ee)] text-brand",
+  gold: "bg-[linear-gradient(135deg,#fdf3d3,#f0cd78_55%,#f8e3ab)] text-brand",
+  platinum: "bg-[linear-gradient(135deg,#69696d,#3a3a3f_55%,#5b5b5f)] text-white",
+};
+
+const TIER_ICON: Record<MembershipTier, Icon> = {
+  bronze: MedalIcon,
+  silver: ShieldStarIcon,
+  gold: TrophyIcon,
+  platinum: CrownIcon,
+};
 
 const fallbackPlans: Record<
   MembershipTier,
@@ -27,13 +53,12 @@ const fallbackPlans: Record<
   platinum: { price: 205, original: 255 },
 };
 
-const normalizeTier = (name: string): MembershipTier | null => {
-  const lower = name.toLowerCase();
-  if (lower.includes("bronze")) return "bronze";
-  if (lower.includes("silver")) return "silver";
-  if (lower.includes("gold")) return "gold";
-  if (lower.includes("platinum")) return "platinum";
-  return null;
+// Matched by id: the API translates names ("Бронза"), ids are the same in every language.
+const PACKAGE_ID: Record<MembershipTier, string> = {
+  bronze: "1",
+  silver: "2",
+  gold: "3",
+  platinum: "4",
 };
 
 const featuresFromOption = (
@@ -47,7 +72,7 @@ const featuresFromOption = (
     .map((benefit) => benefit.description?.trim())
     .filter((description): description is string => Boolean(description));
   const unique = [...new Set([...fromServices, ...fromBenefits])];
-  return unique.length > 0 ? unique.slice(0, 4) : fallback;
+  return unique.length > 0 ? unique.slice(0, 6) : fallback;
 };
 
 type PlanPickerProps = {
@@ -60,11 +85,13 @@ const PlanPicker = ({
   initialDuration = 1,
 }: PlanPickerProps) => {
   const { t, locale } = useI18n();
+  const highlightId = useId();
+  const reduceMotion = useReducedMotion();
   const [duration, setDuration] = useState<PlanDuration>(initialDuration);
 
   const plans = useMemo(() => {
     return TIER_ORDER.map((tier) => {
-      const match = packages.find((pkg) => normalizeTier(pkg.name) === tier);
+      const match = packages.find((pkg) => String(pkg.package_id) === PACKAGE_ID[tier]);
       const option = match?.options.find(
         (item) => item.duration_months === duration,
       );
@@ -90,147 +117,137 @@ const PlanPicker = ({
         price,
         original,
         savings,
+        visits: option?.visit_limit,
         features: featuresFromOption(option, defaultFeatures),
       };
     });
   }, [packages, duration, t.home.planFeatures]);
 
   return (
-    <div className="flex flex-col items-center">
-      <Stagger
-        className="grid w-full max-w-[640px] grid-cols-4 gap-1 overflow-visible pt-8 sm:gap-4"
-        itemClassName="h-full min-w-0 overflow-visible"
-        variant="scale"
-        delay={0.06}
+    <div className="flex flex-col items-center gap-12">
+      <div
+        role="group"
+        aria-label={t.home.plansEyebrow}
+        className="grid w-full max-w-[480px] grid-cols-4 rounded-full bg-black/[0.04] p-1.5 dark:bg-white/5"
       >
-        {PLAN_DURATIONS.map((month) => {
-          const active = duration === month;
-          const isYear = month === 12;
-          return (
-            <div key={month} className="relative min-w-0 overflow-visible cursor-pointer">
-              {isYear ? (
-                <span className="pointer-events-none absolute top-0 right-0 z-10 -translate-y-1/2 whitespace-nowrap rounded-full bg-energy px-1.5 py-[3px] text-[9px] font-semibold leading-[14px] text-white sm:px-2.5 sm:text-[10px] lg:translate-x-1/2">
-                  {t.home.bestValue}
-                </span>
-              ) : null}
-              <button
-                type="button"
-                onClick={() => setDuration(month)}
-                className={cn(
-                  "h-11 w-full cursor-pointer rounded-t-[14px] border-x-[1.5px] border-t-[1.5px] px-1 text-[11px] font-bold leading-6 transition-colors sm:px-4 sm:text-base",
-                  active
-                    ? "border-brand-navy bg-brand-navy-800 text-white"
-                    : "border-border-muted bg-surface text-ink hover:border-cyan hover:text-turquoise",
-                )}
-              >
-                {month} {t.home.monthShort}
-              </button>
-            </div>
-          );
-        })}
-      </Stagger>
+        {PLAN_DURATIONS.map((month) => (
+          <button
+            key={month}
+            type="button"
+            aria-pressed={duration === month}
+            onClick={() => setDuration(month)}
+            className={cn(
+              "relative h-11 cursor-pointer rounded-full text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-cyan sm:text-base",
+              duration === month
+                ? "text-white dark:text-brand"
+                : "text-heading hover:text-desc-2 dark:hover:text-cyan",
+            )}
+          >
+            {duration === month && (
+              // One shared element: it slides from the old option to the new one.
+              <motion.span
+                aria-hidden
+                layoutId={highlightId}
+                transition={
+                  reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 32 }
+                }
+                className="absolute inset-0 rounded-full bg-brand shadow-md dark:bg-cyan"
+              />
+            )}
+            <span className="relative">
+              {month} {t.home.monthShort}
+            </span>
+            {month === 12 && (
+              <span className="pointer-events-none absolute -top-4 right-0 rounded-full bg-energy px-2 py-0.5 text-[10px] font-semibold whitespace-nowrap text-brand-navy">
+                {t.home.bestValue}
+              </span>
+            )}
+          </button>
+        ))}
+      </div>
 
       <Stagger
-        className="relative grid w-full grid-cols-1 gap-4 rounded-2xl border border-border-muted p-3 pt-10 sm:grid-cols-2 xl:grid-cols-4"
+        className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4"
         variant="rise"
         delay={0.1}
       >
-        {plans.map((plan) => (
-          <article
-            key={plan.tier}
-            className="group relative flex h-full min-w-0 flex-col items-start gap-7 rounded-2xl bg-[#F4F8FA] p-5 outline outline-1 outline-offset-[-1px] outline-transparent transition-all hover:bg-white hover:outline-[#00DBDB] sm:p-7 dark:bg-page dark:outline-border-muted dark:hover:bg-page dark:hover:outline-cyan"
-          >
-              <div className="flex w-full flex-col gap-3">
-                <MembershipBadge tier={plan.tier} showDiscount={false} />
-                <div className="flex w-full items-start justify-between gap-3">
-                  <div className="flex min-w-0 flex-col">
-                    {plan.original > plan.price ? (
+        {plans.map((plan) => {
+          const popular = plan.tier === POPULAR_TIER;
+          const TierIcon = TIER_ICON[plan.tier];
+
+          return (
+            <article
+              key={plan.tier}
+              className={cn(
+                "relative flex h-full flex-col rounded-3xl border bg-surface p-2.5 transition-[translate,box-shadow,border-color] duration-300 hover:border-cyan motion-safe:hover:-translate-y-1.5 dark:bg-page",
+                popular
+                  ? "border-cyan shadow-[0_24px_60px_rgba(0,157,166,0.25)]"
+                  : "border-border-muted shadow-[0_12px_32px_rgba(2,22,42,0.06)] hover:shadow-[0_24px_48px_rgba(2,22,42,0.12)]",
+              )}
+            >
+              {popular && (
+                <span className="absolute -top-4 right-6 z-10 rotate-[-2deg] rounded-full bg-cyan px-4 py-1.5 text-sm font-medium text-brand shadow-lg">
+                  {t.home.mostPopular}
+                </span>
+              )}
+
+              <div className={cn("relative overflow-hidden rounded-[1.125rem] p-5", TIER_PANEL[plan.tier])}>
+                <TierIcon
+                  aria-hidden
+                  weight="duotone"
+                  className="absolute -right-5 -bottom-5 size-32 opacity-20"
+                />
+                <div className="relative">
+                  <h3 className="flex items-center gap-2 text-2xl">
+                    <TierIcon aria-hidden weight="fill" size={24} />
+                    {MEMBERSHIP_LABELS[plan.tier]}
+                  </h3>
+                  <p className="mt-1 min-h-6 text-base">
+                    {plan.visits ? `${plan.visits} ${t.home.entry}` : null}
+                  </p>
+                  {/* Keeps its height without a discount, so prices line up across cards. */}
+                  <p className="mt-6 flex min-h-6 items-center gap-2 text-sm">
+                    {plan.savings > 0 && (
                       <>
-                        <div className="flex items-center gap-1.5">
-                          <span className="text-lg font-bold leading-7 text-[#214A6E] line-through">
-                            {formatManat(plan.original)}
-                          </span>
-                          <img
-                            src="/icons/subscription/manat.svg"
-                            alt=""
-                            width={12}
-                            height={14}
-                            className="h-3.5 w-3 opacity-90"
-                          />
-                        </div>
-                        {plan.savings > 0 ? (
-                          <div className="flex items-center gap-1.5">
-                            <span className="text-sm font-semibold leading-5 text-[#0FAD17]">
-                              {formatManat(plan.savings)}
-                            </span>
-                            <img
-                              src="/icons/subscription/manat-green.svg"
-                              alt=""
-                              width={8}
-                              height={9}
-                              className="h-2.5 w-2"
-                            />
-                            <span className="text-sm font-semibold leading-5 text-[#0FAD17]">
-                              {t.home.savingsLabel}
-                            </span>
-                          </div>
-                        ) : null}
+                        <del>{formatManat(plan.original)} ₼</del>
+                        <span className="rounded-full bg-white px-2 py-0.5 font-medium text-success-600">
+                          {formatManat(plan.savings)} ₼ {t.home.savingsLabel}
+                        </span>
                       </>
-                    ) : (
-                      <span className="text-sm font-medium leading-5 text-title">
-                        &nbsp;
-                      </span>
                     )}
-                  </div>
-                  <div className="flex shrink-0 items-center gap-2">
-                    <span className="text-[36px] font-bold leading-[52px] text-heading">
-                      {formatManat(plan.price)}
+                  </p>
+                  <p className="flex items-baseline gap-2">
+                    <span className="text-4xl font-medium">{formatManat(plan.price)} ₼</span>
+                    <span className="text-base">
+                      / {duration} {t.home.monthShort}
                     </span>
-                    <span className="flex items-center gap-1.5 text-sm font-bold leading-5 text-title">
-                      <span>₼</span>
-                    </span>
-                  </div>
+                  </p>
                 </div>
               </div>
 
-              <ul className="flex w-full flex-1 flex-col gap-2.5">
+              <ul className="flex flex-1 flex-col gap-3 px-3 py-6">
                 {plan.features.map((feature) => (
-                  <li
-                    key={feature}
-                    className="flex min-w-0 items-center gap-2.5 text-sm font-medium leading-5 text-title"
-                  >
-                    <img
-                      src="/icons/subscription/check.svg"
-                      alt=""
-                      width={14}
-                      height={14}
-                      className="size-3.5 shrink-0"
-                    />
+                  <li key={feature} className="flex items-start gap-2.5 text-sm leading-5 text-ink">
+                    <CheckCircleIcon aria-hidden size={20} className="shrink-0 text-desc-2 dark:text-cyan" />
                     {feature}
                   </li>
                 ))}
               </ul>
 
-              <div className="mt-auto flex w-full flex-col gap-3">
-                <Link
-                  href={addLocaleToPathname(
-                    `/fitness-centers?membership=${plan.tier}`,
-                    locale,
-                  )}
-                  className="relative z-10 inline-flex h-12 items-center justify-center gap-2 rounded-lg px-4 text-base font-semibold text-[#00DBDB] transition-colors hover:bg-[#E6FBFB]"
-                >
-                  {t.offers.includedGyms}
-                  <img
-                    src="/icons/subscription/arrow-right.svg"
-                    alt=""
-                    width={24}
-                    height={24}
-                    className="size-6"
-                  />
-                </Link>
-              </div>
+              <Link
+                href={addLocaleToPathname(`/fitness-centers?membership=${plan.tier}`, locale)}
+                className={cn(
+                  "flex min-h-12 items-center justify-center rounded-full px-4 py-2 text-center text-base font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan",
+                  popular
+                    ? "bg-cyan text-brand hover:bg-brand hover:text-white dark:hover:bg-white dark:hover:text-brand"
+                    : "bg-page text-heading hover:bg-cyan hover:text-brand dark:bg-white/10",
+                )}
+              >
+                {t.offers.includedGyms}
+              </Link>
             </article>
-        ))}
+          );
+        })}
       </Stagger>
     </div>
   );

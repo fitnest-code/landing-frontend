@@ -1,10 +1,10 @@
-import { SealCheckIcon } from "@phosphor-icons/react/ssr";
 import { getMessages } from "@/lib/i18n/server";
 import Container from "@/components/common/Container";
 import { getLandingStatsServer } from "@/lib/api/landing";
 import { withGymCount } from "@/lib/i18n/with-gym-count";
 import { cn } from "@/lib/utils";
-import Reveal, { Stagger } from "../components/Reveal";
+import { Stagger } from "../components/Reveal";
+import SectionHeading from "../components/SectionHeading";
 import WhyArt from "../components/WhyArt";
 
 const WhySubscribe = async () => {
@@ -20,24 +20,8 @@ const WhySubscribe = async () => {
 
   return (
     <section className="overflow-x-clip bg-surface py-16 md:py-24">
-      <Container className="flex flex-col gap-10">
-        <Reveal
-          variant="up"
-          className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-12"
-        >
-          <div className="flex flex-col items-start gap-4">
-            <p className="flex items-center gap-2 rounded-xl bg-cyan px-3 py-1.5 text-sm font-medium text-brand">
-              <SealCheckIcon size={16} />
-              {t.whyEyebrow}
-            </p>
-            <h2 className="whitespace-pre-line text-[2rem] leading-[1.2] text-heading md:text-5xl">
-              {t.whyHeading}
-            </h2>
-          </div>
-          <p className="text-base leading-7 text-title md:text-lg lg:whitespace-pre-line lg:pb-1 lg:text-right">
-            {t.whySubtitle}
-          </p>
-        </Reveal>
+      <Container className="flex flex-col gap-12">
+        <SectionHeading title={t.whyHeading} centered />
 
         <Stagger
           className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:[&>*]:col-span-5 lg:[&>*:nth-child(2)]:col-span-7 lg:[&>*:nth-child(3)]:col-span-7"

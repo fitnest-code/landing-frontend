@@ -14,13 +14,9 @@ const SubscriptionSection = ({ packages }: SubscriptionSectionProps) => {
   const { t } = useI18n();
 
   return (
-    <section id="plans" className="scroll-mt-28 bg-surface py-16 md:py-20">
-      <Container className="flex flex-col gap-10">
-        <SectionHeading
-          eyebrow={t.home.plansEyebrow}
-          title={t.home.plansHeading}
-          description={t.home.plansDescription}
-        />
+    <section id="plans" className="scroll-mt-28 bg-surface py-16 md:py-24">
+      <Container className="flex flex-col gap-12">
+        <SectionHeading title={t.home.plansHeading} centered />
         <PlanPicker packages={packages} />
       </Container>
     </section>

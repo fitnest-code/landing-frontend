@@ -1,17 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import Container from "@/components/common/Container";
+import { animate, motion, useMotionValue, useReducedMotion } from "framer-motion";
+import { ArrowUpRightIcon } from "@phosphor-icons/react";
 import { useI18n } from "@/lib/i18n/provider";
 import { addLocaleToPathname } from "@/lib/i18n/config";
 import { cn } from "@/lib/utils";
+
+const SLIDE_SECONDS = 6.5;
 
 const CampaignSlider = ({ showHemreylik }: { showHemreylik: boolean }) => {
   const { t: messages, locale } = useI18n();
   const t = messages.hemreylik;
   const [active, setActive] = useState(0);
+  const highlightId = useId();
+  const reduceMotion = useReducedMotion();
 
   const slides = [
     {
@@ -19,7 +24,6 @@ const CampaignSlider = ({ showHemreylik }: { showHemreylik: boolean }) => {
       href: "/hemreylik",
       image: "/images/hemreylik/slide-hemreylik.webp",
       background: "bg-[#02305d]",
-      bar: "bg-black/20",
       title: t.title,
       subtitle: t.subtitle,
       tab: t.tabs.hemreylik,
@@ -30,7 +34,6 @@ const CampaignSlider = ({ showHemreylik }: { showHemreylik: boolean }) => {
       href: "/payment-options/birbank",
       image: "/images/hemreylik/slide-birbank-bol-ode.webp",
       background: "bg-[#440d54]",
-      bar: "bg-black/50",
       title: t.slides.bolOdeTitle,
       subtitle: t.slides.bolOdeSubtitle,
       tab: t.tabs.bolOde,
@@ -41,7 +44,6 @@ const CampaignSlider = ({ showHemreylik }: { showHemreylik: boolean }) => {
       href: "/payment-options/abb",
       image: "/images/hemreylik/slide-abb.webp",
       background: "bg-[#0041b4]",
-      bar: "bg-black/50",
       title: t.slides.abbTitle,
       subtitle: t.slides.abbSubtitle,
       tab: t.tabs.abb,
@@ -52,7 +54,6 @@ const CampaignSlider = ({ showHemreylik }: { showHemreylik: boolean }) => {
       href: "/payment-options/birbank",
       image: "/images/hemreylik/slide-birbank-card.webp",
       background: "bg-[#fdf6fc]",
-      bar: "bg-brand-navy/80",
       title: t.slides.cardTitle,
       subtitle: "",
       tab: t.tabs.card,
@@ -60,82 +61,149 @@ const CampaignSlider = ({ showHemreylik }: { showHemreylik: boolean }) => {
     },
   ].filter((slide) => showHemreylik || slide.id !== "hemreylik");
 
-  return (
-    <section className="group relative grid overflow-hidden">
-      {slides.map((slide, index) => (
-        <Link
-          key={slide.id}
-          href={addLocaleToPathname(slide.href, locale)}
-          inert={index !== active}
-          className={cn(
-            "relative col-start-1 row-start-1 flex flex-col pb-16 transition-opacity duration-500 md:pb-[129px] lg:h-[clamp(426px,41.6vw,800px)] lg:justify-center",
-            slide.background,
-            index === active ? "opacity-100" : "opacity-0",
-          )}
-        >
-          <Image
-            src={slide.image}
-            alt=""
-            width={1920}
-            height={799}
-            priority={index === 0}
-            sizes="(min-width: 1024px) 100vw, 200vw"
-            className="h-[220px] w-full object-cover object-right sm:h-[300px] lg:absolute lg:inset-0 lg:h-full lg:object-center"
-          />
-          <Container className="relative z-10 py-8 lg:py-0">
-            <h2
-              className={cn(
-                "max-w-[768px] whitespace-pre-line font-manrope text-[28px] font-extrabold leading-[1.3] md:text-[40px] md:leading-[60px] lg:max-w-[45%]",
-                slide.light ? "text-brand-navy" : "text-white",
-              )}
-            >
-              {slide.title.split("**").map((part, partIndex) =>
-                partIndex % 2 ? (
-                  <span key={partIndex} className="text-[#f24fd1]">
-                    {part}
-                  </span>
-                ) : (
-                  part
-                ),
-              )}
-            </h2>
-            {slide.subtitle ? (
-              <p className="mt-4 max-w-[507px] whitespace-pre-line text-base font-medium leading-6 text-white lg:max-w-[38%]">
-                {slide.subtitle}
-              </p>
-            ) : null}
-          </Container>
-        </Link>
-      ))}
+  // One line for all campaigns: each slide fills its own share of the width.
+  const progress = useMotionValue(0);
+  const fill = useRef<ReturnType<typeof animate> | null>(null);
+  const paused = useRef(false);
+  const count = slides.length;
 
+  useEffect(() => {
+    const start = active / count;
+    const end = (active + 1) / count;
+    if (reduceMotion) {
+      progress.set(end);
+      return;
+    }
+    const run = () => {
+      fill.current = animate(progress, end, {
+        duration: SLIDE_SECONDS,
+        ease: "linear",
+        onComplete: () => setActive((active + 1) % count),
+      });
+      if (paused.current) fill.current.pause();
+    };
+    // After the last campaign the line starts over instead of running backwards.
+    if (active === 0 && progress.get() > 0.999) progress.set(0);
+    // Already there when the previous slide just finished; otherwise a tab was clicked.
+    const glide =
+      Math.abs(progress.get() - start) < 0.001
+        ? null
+        : animate(progress, start, { duration: 0.6, ease: "easeInOut", onComplete: run });
+    if (!glide) run();
+
+    return () => {
+      glide?.stop();
+      fill.current?.stop();
+      fill.current = null;
+    };
+  }, [active, count, progress, reduceMotion]);
+
+  const setPaused = (value: boolean) => {
+    paused.current = value;
+    if (value) fill.current?.pause();
+    else fill.current?.play();
+  };
+
+  return (
+    <section className="flex flex-col gap-3 px-3 pb-3 md:px-5 md:pb-5">
       <div
-        className={cn(
-          "absolute inset-x-0 bottom-0 z-20 transition-colors duration-500",
-          slides[active].bar,
-        )}
+        className="grid overflow-hidden rounded-3xl"
+        onPointerEnter={(event) => event.pointerType === "mouse" && setPaused(true)}
+        onPointerLeave={() => setPaused(false)}
+        onFocus={(event) => event.target.matches(":focus-visible") && setPaused(true)}
+        onBlur={() => setPaused(false)}
       >
-        <Container className="flex h-16 items-center justify-between gap-3 md:h-[129px]">
-          {slides.map((slide, index) => (
-            <button
-              key={slide.id}
-              type="button"
-              aria-label={slide.tab}
-              aria-current={index === active}
-              onClick={() => setActive(index)}
-              className="flex h-full flex-1 cursor-pointer flex-col items-center justify-center gap-[9px] text-center text-base font-bold leading-6 text-white"
-            >
-              <span className="hidden max-w-[207px] md:block">{slide.tab}</span>
-              <span className="h-0.5 w-full max-w-[133px] overflow-hidden rounded bg-[#7e7e7e]">
-                {index === active ? (
-                  <span
-                    className="block h-full origin-left animate-slide-progress bg-white group-has-[:focus-visible]:[animation-play-state:paused] group-hover:[animation-play-state:paused]"
-                    onAnimationEnd={() => setActive((active + 1) % slides.length)}
-                  />
-                ) : null}
+        {slides.map((slide, index) => (
+          <Link
+            key={slide.id}
+            href={addLocaleToPathname(slide.href, locale)}
+            inert={index !== active}
+            className={cn(
+              "relative col-start-1 row-start-1 flex flex-col transition-opacity duration-500 lg:h-[clamp(400px,40vw,780px)] lg:justify-center",
+              slide.background,
+              index === active ? "opacity-100" : "opacity-0",
+            )}
+          >
+            <Image
+              src={slide.image}
+              alt=""
+              width={1920}
+              height={799}
+              sizes="(min-width: 1024px) 100vw, 200vw"
+              className={cn(
+                "h-[220px] w-full object-cover object-right transition-transform duration-[6500ms] ease-out sm:h-[300px] lg:absolute lg:inset-0 lg:h-full lg:object-center",
+                index === active && "motion-safe:scale-[1.03]",
+              )}
+            />
+            <div className="relative z-10 flex flex-1 flex-col items-start gap-4 p-6 md:p-10 lg:max-w-[50%] lg:flex-none xl:px-16">
+              <h2
+                className={cn(
+                  "text-[2rem] leading-[1.15] text-balance whitespace-pre-line md:text-5xl",
+                  slide.light ? "text-brand-navy" : "text-white",
+                )}
+              >
+                {slide.title.split("**").map((part, partIndex) =>
+                  partIndex % 2 ? (
+                    <span key={partIndex} className="text-[#f24fd1]">
+                      {part}
+                    </span>
+                  ) : (
+                    part
+                  ),
+                )}
+              </h2>
+              {slide.subtitle ? (
+                <p className="max-w-md text-base leading-7 whitespace-pre-line text-white/90 md:text-lg">
+                  {slide.subtitle}
+                </p>
+              ) : null}
+              <span
+                className={cn(
+                  "mt-auto inline-flex items-center gap-2 rounded-xl px-6 py-3 font-semibold transition-colors lg:mt-4",
+                  slide.light
+                    ? "bg-brand text-white hover:bg-cyan hover:text-brand"
+                    : "bg-white text-brand hover:bg-cyan",
+                )}
+              >
+                {messages.paymentOptions.learnMore}
+                <ArrowUpRightIcon aria-hidden weight="bold" />
               </span>
-            </button>
-          ))}
-        </Container>
+            </div>
+          </Link>
+        ))}
+      </div>
+
+      <div className="relative flex overflow-hidden rounded-2xl bg-black/[0.04] md:p-1.5 md:pb-2.5 dark:bg-white/5">
+        {slides.map((slide, index) => (
+          <button
+            key={slide.id}
+            type="button"
+            aria-label={slide.tab}
+            aria-current={index === active}
+            onClick={() => setActive(index)}
+            className={cn(
+              "relative flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-xl px-3 py-2 text-center text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-cyan md:min-h-14 lg:text-base",
+              index === active ? "text-heading" : "text-desc-2 hover:text-heading dark:text-title",
+            )}
+          >
+            {index === active && (
+              <motion.span
+                layoutId={highlightId}
+                transition={
+                  reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 34 }
+                }
+                className="absolute inset-0 rounded-xl bg-surface shadow-sm max-md:hidden dark:bg-white/10"
+              />
+            )}
+            <span className="relative hidden leading-5 md:block">{slide.tab}</span>
+          </button>
+        ))}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-heading/10 max-md:inset-x-4 max-md:top-1/2 max-md:bottom-auto max-md:-translate-y-1/2 max-md:overflow-hidden max-md:rounded-full"
+        >
+          <motion.span style={{ scaleX: progress }} className="block h-full origin-left bg-cyan" />
+        </span>
       </div>
     </section>
   );

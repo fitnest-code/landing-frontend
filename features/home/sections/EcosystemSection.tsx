@@ -14,13 +14,13 @@ const EcosystemSection = async () => {
 
   return (
     <section id="business" className="scroll-mt-28 bg-surface py-16 md:py-20 dark:bg-[#012438]">
-      <Container className="flex flex-col gap-10">
-        <SectionHeading eyebrow={t.ecoEyebrow} title={t.ecoHeading} />
-        <Stagger className="grid grid-cols-1 gap-[22px]" variant="scale" delay={0.12}>
+      <Container className="grid items-center gap-10 lg:grid-cols-2">
+        <SectionHeading title={t.ecoHeading} />
+        <Stagger className="grid" variant="scale" delay={0.12}>
           <TiltCard intensity={7}>
             <Link
               href={addLocaleToPathname("/partner", locale)}
-              className="fn-lift flex h-full min-h-0 flex-col rounded-3xl border border-border-muted bg-surface p-6 transition-all hover:border-cyan hover:shadow-[0px_18px_40px_rgba(0,157,166,0.16)] sm:min-h-[300px] sm:p-8 md:max-w-[640px]"
+              className="fn-lift flex h-full min-h-0 flex-col rounded-3xl border border-border-muted bg-surface p-6 transition-all hover:border-cyan hover:shadow-[0px_18px_40px_rgba(0,157,166,0.16)] sm:min-h-[300px] sm:p-8"
             >
               <IconBox>
                 <img src="/icons/home/house.svg" alt="" width={22} height={22} />

@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 
 const LOCALE_ORDER = ["az", "en", "ru"] as const;
 
-const NavbarRight = () => {
+const NavbarRight = ({ overHero }: { overHero: boolean }) => {
   const { locale, setLocale } = useI18n();
 
   const locales = useMemo(
@@ -64,8 +64,11 @@ const NavbarRight = () => {
           <SelectContent
             align="end"
             side="bottom"
-            sideOffset={8}
-            className="z-[60] w-[188px] min-w-[188px] overflow-hidden rounded-2xl border border-border-muted bg-surface/95 p-1.5 text-ink shadow-2xl backdrop-blur-xl dark:border-white/10 [&_[data-slot=select-item]]:w-full"
+            sideOffset={14}
+            className={cn(
+              "z-[60] w-[188px] min-w-[188px] overflow-hidden rounded-[20px] border border-border-muted bg-surface/85 p-2 text-ink shadow-lg backdrop-blur-xl [&_[data-slot=select-item]]:w-full",
+              overHero && "fn-over-hero border-white/15 bg-white/10",
+            )}
           >
             <SelectGroup className="flex w-full flex-col gap-1">
               {LOCALE_ORDER.map((lang) => {
