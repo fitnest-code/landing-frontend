@@ -547,6 +547,13 @@ body[data-scroll-locked][data-scroll-locked] {
   --color-page: var(--fn-page);
 }
 
+/* The slider line on a gym page filling up. */
+@keyframes fn-fill {
+  from {
+    scale: 0 1;
+  }
+}
+
 /* Shared card hover: lift, and zoom the cover photo inside it. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .fn-lift {

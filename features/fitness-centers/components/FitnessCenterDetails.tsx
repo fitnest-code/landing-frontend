@@ -1,5 +1,4 @@
 import {
-  ArrowRightIcon,
   ArrowUpRightIcon,
   CaretLeftIcon,
   CheckCircleIcon,
@@ -7,23 +6,17 @@ import {
   MapPinIcon,
   NoteIcon,
 } from "@phosphor-icons/react/ssr";
-import Container from "@/components/common/Container";
 import RemoteImage from "@/components/common/RemoteImage";
-import {
-  MEMBERSHIP_LABELS,
-  TIER_ICON,
-  TIER_SURFACE,
-  type MembershipTier,
-} from "@/features/home/components/MembershipBadge";
+import type { MembershipTier } from "@/features/home/components/MembershipBadge";
 import { addLocaleToPathname } from "@/lib/i18n/config";
 import { getLandingGymServer, type LandingGymDetail } from "@/lib/api/landing";
 import { getMessages } from "@/lib/i18n/server";
 import { createAbsoluteUrl, getLocalizedUrl } from "@/lib/seo";
-import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import FitnessGallery from "./FitnessGallery";
+import GymHero from "./GymHero";
 import LazyGymMap from "./LazyGymMap";
+import PlanStack from "./PlanStack";
 import WorkHours from "./WorkHours";
 
 interface FitnessCenterDetailsProps {
@@ -73,11 +66,6 @@ const FitnessCenterDetails = async ({ slug }: FitnessCenterDetailsProps) => {
   const note = gym.note?.trim() || "";
   const tiers = accessTiers(gym);
   const entryTier = tiers[0] ?? toTier(gym.membership);
-  const lowestTier = MEMBERSHIP_LABELS[entryTier];
-  const TierIcon = TIER_ICON[entryTier];
-  const accessHint = (
-    tiers.length > 1 ? t.gymAccessHint : t.gymAccessHintSingle
-  ).replace("{tier}", lowestTier);
   const hasCoords =
     gym.latitude != null &&
     gym.longitude != null &&
@@ -121,75 +109,53 @@ const FitnessCenterDetails = async ({ slug }: FitnessCenterDetailsProps) => {
   };
 
   return (
-    <Container className="flex flex-col gap-8 pt-8 pb-16 md:pb-24">
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(gymSchema) }}
       />
-      <Link
-        href={addLocaleToPathname("/fitness-centers", locale)}
-        className="group inline-flex w-fit items-center gap-2 text-base text-title transition-colors duration-300 hover:text-turquoise"
-      >
-        <CaretLeftIcon size={18} className="transition-transform duration-300 motion-safe:group-hover:-translate-x-1" />
-        {t.eyebrow}
-      </Link>
-
-      <header className="flex items-center gap-4 sm:gap-6">
-        <div className="relative size-20 shrink-0 overflow-hidden rounded-3xl border border-border-muted bg-surface sm:size-28">
-          <RemoteImage src={gym.coverImageUrl || ""} alt="" fill className="object-cover" sizes="112px" />
-        </div>
-        <div className="flex min-w-0 flex-col gap-1.5">
-          <h1 className="text-2xl leading-tight text-balance text-heading sm:text-4xl md:text-5xl">{name}</h1>
-          {categoryLabel && <p className="text-base text-turquoise sm:text-lg">{categoryLabel}</p>}
-        </div>
-      </header>
-
-      {photos.length > 0 && (
-        <FitnessGallery
-          images={photos}
-          name={name}
-          labels={{ all: t.allPhotos, previous: t.previousImage, next: t.nextImage, close: t.closeFilters }}
-        />
-      )}
-
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_380px] lg:grid-rows-[auto_1fr]">
-        {/* Same shape, colours and icon as the plan's pricing card. */}
-        <section
-          className={cn(
-            "relative flex flex-col justify-between gap-6 overflow-hidden rounded-3xl p-6 lg:col-start-2",
-            TIER_SURFACE[entryTier],
-          )}
-        >
-          <TierIcon aria-hidden weight="duotone" className="absolute -top-5 -right-6 size-36 opacity-20" />
-          <div className="relative flex flex-col gap-2">
-            <h2 className="text-base">{t.gymAccess}</h2>
-            <ul className="flex flex-wrap gap-x-5 gap-y-2">
-              {tiers.map((tier) => {
-                const Icon = TIER_ICON[tier];
-                return (
-                  <li key={tier} className="flex items-center gap-2 text-2xl">
-                    <Icon aria-hidden weight="fill" size={24} />
-                    {MEMBERSHIP_LABELS[tier]}
-                  </li>
-                );
-              })}
-            </ul>
-            <p className="max-w-72 text-base">{accessHint}</p>
-          </div>
+      <GymHero
+        images={photos}
+        name={name}
+        labels={{
+          all: t.allPhotos,
+          previous: t.previousImage,
+          next: t.nextImage,
+          close: t.closeFilters,
+          pause: t.pausePhotos,
+          play: t.playPhotos,
+        }}
+        back={
           <Link
-            href={addLocaleToPathname("/offers", locale)}
-            className="group relative flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-6 py-2 text-center text-base font-medium text-brand transition-colors duration-300 hover:bg-cyan focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan"
+            href={addLocaleToPathname("/fitness-centers", locale)}
+            className="group inline-flex w-fit items-center gap-2 text-base transition-colors duration-300 hover:text-cyan"
           >
-            {t.viewSubscriptions}
-            <ArrowRightIcon
-              size={18}
-              className="transition-transform duration-300 motion-safe:group-hover:translate-x-1"
-            />
+            <CaretLeftIcon size={18} className="transition-transform duration-300 motion-safe:group-hover:-translate-x-1" />
+            {t.eyebrow}
           </Link>
-        </section>
+        }
+        title={
+          <header className="flex min-w-0 flex-col gap-3 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-6 motion-safe:duration-1000">
+            <div className="flex items-center gap-3">
+              <div className="relative size-12 shrink-0 overflow-hidden rounded-xl bg-white md:size-14">
+                <RemoteImage src={gym.coverImageUrl || ""} alt="" fill className="object-cover" sizes="56px" />
+              </div>
+              {categoryLabel && <p className="text-base md:text-lg">{categoryLabel}</p>}
+            </div>
+            <h1 className="text-3xl leading-tight font-medium text-balance sm:text-4xl md:text-6xl">{name}</h1>
+          </header>
+        }
+      />
+      {/* Same edges as the photo above. */}
+      <div className="grid gap-3 px-3 pb-16 md:grid-cols-2 md:gap-5 md:px-5 md:pb-24 lg:grid-cols-[minmax(0,1fr)_clamp(380px,36%,560px)] lg:grid-rows-[auto_1fr]">
+        <PlanStack
+          tiers={tiers}
+          href={addLocaleToPathname("/offers", locale)}
+          labels={{ title: t.gymAccess, hint: t.gymAccessHint, link: t.viewSubscriptions }}
+        />
 
         {/* One card to read from top to bottom. */}
-        <div className="flex flex-col divide-y divide-border-muted rounded-3xl border border-border-muted bg-surface px-5 shadow-[0_12px_32px_rgba(2,22,42,0.06)] sm:px-8 md:col-span-2 md:row-start-2 lg:col-span-1 lg:col-start-1 lg:row-span-2 lg:row-start-1 dark:bg-page">
+        <div className="flex flex-col divide-y divide-border-muted rounded-3xl border border-border-muted bg-surface px-5 shadow-[0_12px_32px_rgba(2,22,42,0.06)] md:col-span-2 md:px-10 md:row-start-2 lg:col-span-1 lg:col-start-1 lg:row-span-2 lg:row-start-1 dark:bg-page">
           {address && (
             <section className={rowClass}>
               <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
@@ -251,7 +217,7 @@ const FitnessCenterDetails = async ({ slug }: FitnessCenterDetailsProps) => {
         </div>
         {hasCoords && <LazyGymMap gyms={[{ ...gym, minEntryMembership: entryTier }]} single />}
       </div>
-    </Container>
+    </>
   );
 };
 

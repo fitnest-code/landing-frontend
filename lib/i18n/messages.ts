@@ -302,10 +302,11 @@ export type Messages = {
     map: string;
     gymAccess: string;
     gymAccessHint: string;
-    gymAccessHintSingle: string;
     viewSubscriptions: string;
     directions: string;
     allPhotos: string;
+    pausePhotos: string;
+    playPhotos: string;
     openUntil: string;
     opensAt: string;
     closedNow: string;
@@ -1076,12 +1077,12 @@ const az: Messages = {
     map: "Xəritə",
     gymAccess: "Bu zala giriş",
     gymAccessHint:
-      "{tier} və daha yuxarı paketlərlə giriş. Tətbiqdə QR oxut, məşqə başla.",
-    gymAccessHintSingle:
       "{tier} paketi ilə giriş. Tətbiqdə QR oxut, məşqə başla.",
     viewSubscriptions: "Abunəliklərə bax",
     directions: "Yol tarifi al",
     allPhotos: "Bütün şəkillər ({n})",
+    pausePhotos: "Şəkilləri dayandır",
+    playPhotos: "Şəkilləri oynat",
     openUntil: "İndi açıqdır, {time}-dək",
     opensAt: "Bağlıdır, açılış: {time}",
     closedNow: "İndi bağlıdır",
@@ -2009,12 +2010,12 @@ const en: Messages = {
     map: "Map",
     gymAccess: "Access to this gym",
     gymAccessHint:
-      "Access with {tier} and above. Scan the QR in the app and start training.",
-    gymAccessHintSingle:
       "Access with the {tier} plan. Scan the QR in the app and start training.",
     viewSubscriptions: "View subscriptions",
     directions: "Get directions",
     allPhotos: "All photos ({n})",
+    pausePhotos: "Pause photos",
+    playPhotos: "Play photos",
     openUntil: "Open now, until {time}",
     opensAt: "Closed, opens at {time}",
     closedNow: "Closed now",
@@ -2926,12 +2927,12 @@ const ru: Messages = {
     map: "Карта",
     gymAccess: "Вход в этот зал",
     gymAccessHint:
-      "Вход с пакетом {tier} и выше. Отсканируйте QR в приложении и начинайте.",
-    gymAccessHintSingle:
       "Вход с пакетом {tier}. Отсканируйте QR в приложении и начинайте.",
     viewSubscriptions: "Смотреть подписки",
     directions: "Построить маршрут",
     allPhotos: "Все фото ({n})",
+    pausePhotos: "Остановить показ фото",
+    playPhotos: "Включить показ фото",
     openUntil: "Открыто до {time}",
     opensAt: "Закрыто, откроется в {time}",
     closedNow: "Сейчас закрыто",
