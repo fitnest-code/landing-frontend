@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import ScrollSection from "@/components/animation/ScrollSection";
 import CampaignSlider from "./sections/CampaignSlider";
 import HeroSection from "./sections/HeroSection";
+import PartnerBanner from "./sections/PartnerBanner";
 import PartnerLogos from "./sections/PartnerLogos";
 import HowItWorks from "./sections/HowItWorks";
 import WhySubscribe from "./sections/WhySubscribe";
@@ -50,6 +51,9 @@ export default function HomePage() {
       </ScrollSection>
       <ScrollSection>
         <BmiPreviewSection />
+      </ScrollSection>
+      <ScrollSection>
+        <PartnerBanner />
       </ScrollSection>
     </div>
   );
