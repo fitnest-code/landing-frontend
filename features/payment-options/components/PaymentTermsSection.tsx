@@ -1,4 +1,5 @@
 import Container from "@/components/common/Container";
+import { cn } from "@/lib/utils";
 
 type TermsRow = {
   period: string;
@@ -11,6 +12,8 @@ type PaymentTermsSectionProps = {
   periodColumn: string;
   commissionColumn: string;
   rows: TermsRow[];
+  /** Continues the section above instead of starting a new one. */
+  nested?: boolean;
 };
 
 const PaymentTermsSection = ({
@@ -19,15 +22,32 @@ const PaymentTermsSection = ({
   periodColumn,
   commissionColumn,
   rows,
+  nested = false,
 }: PaymentTermsSectionProps) => {
+  const TitleTag = nested ? "h3" : "h2";
+
   return (
-    <section className="bg-surface py-16 md:py-20">
+    <section
+      className={
+        nested ? "-mt-6 pb-16 md:-mt-10 md:pb-20" : "bg-surface py-16 md:py-20"
+      }
+    >
       <Container className="flex flex-col gap-10">
         <div className="flex max-w-[640px] flex-col gap-4">
-          <h2 className="font-manrope text-[30px] font-extrabold leading-[46px] text-heading">
+          <TitleTag
+            className={cn(
+              "font-manrope font-extrabold text-heading",
+              nested ? "text-xl leading-[30px]" : "text-[30px] leading-[46px]",
+            )}
+          >
             {termsTitle}
-          </h2>
-          <p className="max-w-[489px] text-base leading-6 text-title">
+          </TitleTag>
+          <p
+            className={cn(
+              "text-base leading-6 text-title",
+              !nested && "max-w-[489px]",
+            )}
+          >
             {termsDescription}
           </p>
         </div>

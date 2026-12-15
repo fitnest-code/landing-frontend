@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Container from "@/components/common/Container";
@@ -50,14 +51,17 @@ const PaymentHeroPanel = ({
 
   return (
     <section className={cn("relative w-full", isDark ? "bg-[#011729]" : "bg-page")}>
-      <div className="relative w-full overflow-hidden lg:min-h-[600px]">
+      <div
+        className="relative w-full overflow-hidden xl:aspect-(--panel-ratio) xl:min-h-[600px]"
+        style={{ "--panel-ratio": `${imageWidth}/${imageHeight}` } as CSSProperties}
+      >
         {imageSrc.endsWith(".svg") ? (
           <img
             src={imageSrc}
             alt={imageAlt}
             width={imageWidth}
             height={imageHeight}
-            className="block h-[220px] w-full object-cover object-[72%_center] sm:h-[300px] lg:absolute lg:inset-0 lg:h-full lg:min-h-[600px] lg:object-right"
+            className="block h-[220px] w-full object-cover object-[72%_center] sm:h-[300px] xl:absolute xl:inset-0 xl:h-full xl:min-h-[600px] xl:object-right"
           />
         ) : (
           <Image
@@ -67,13 +71,13 @@ const PaymentHeroPanel = ({
             height={imageHeight}
             priority={priority}
             sizes="100vw"
-            className="block h-[220px] w-full object-cover object-[72%_center] sm:h-[300px] lg:absolute lg:inset-0 lg:h-full lg:min-h-[600px] lg:object-right"
+            className="block h-[220px] w-full object-cover object-[72%_center] sm:h-[300px] xl:absolute xl:inset-0 xl:h-full xl:min-h-[600px] xl:object-right"
           />
         )}
 
-        <Container className="relative z-10 py-8 sm:py-10 lg:absolute lg:inset-0 lg:flex lg:flex-col lg:justify-center lg:py-16 xl:py-20">
-          <div className="flex flex-col gap-6 md:gap-8 lg:gap-[45px]">
-            <div className="flex flex-col gap-6 md:gap-8 lg:gap-[71px]">
+        <Container className="relative z-10 py-8 sm:py-10 xl:absolute xl:inset-0 xl:flex xl:flex-col xl:justify-center xl:py-20">
+          <div className="flex flex-col gap-6 md:gap-8 xl:gap-[45px]">
+            <div className="flex flex-col gap-6 md:gap-8 xl:gap-[71px]">
               <div className="max-w-[507px]">
                 <SectionHeading
                   eyebrow={eyebrow}
@@ -86,11 +90,11 @@ const PaymentHeroPanel = ({
                 />
               </div>
               {stats && stats.length > 0 ? (
-                <div className="grid w-full max-w-[720px] grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-4 lg:flex lg:flex-nowrap lg:items-start lg:gap-x-[41px]">
+                <div className="grid w-full max-w-[720px] grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-4 xl:flex xl:flex-nowrap xl:max-w-[min(720px,38vw)] xl:items-start xl:gap-x-4">
                   {stats.map((stat) => (
                     <div
                       key={`${stat.value}-${stat.label}`}
-                      className="flex min-w-0 items-center gap-3 lg:flex-1 lg:gap-1.5"
+                      className="flex min-w-0 items-center gap-3 xl:gap-1.5"
                     >
                       <div className="flex size-11 shrink-0 items-center justify-center rounded-[13px] bg-cyan/15 sm:size-[46px]">
                         {stat.icon === "percent" ? (

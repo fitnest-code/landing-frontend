@@ -151,6 +151,7 @@ html {
   --font-manrope: var(--font-manrope-family), "Manrope", sans-serif;
   --font-sans: var(--font-inter-family), "Inter", sans-serif;
   --animate-breathe: breathe 3.2s ease-in-out infinite;
+  --animate-slide-progress: slide-progress 6.5s linear;
   /* header sizes  */
   --text-h1: 52px;
   --text-h2: 48px;
@@ -214,9 +215,19 @@ html {
   }
 }
 
+@keyframes slide-progress {
+  from {
+    transform: scaleX(0.1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .animate-slide-progress {
+    animation: none;
   }
 
   .animate-breathe {

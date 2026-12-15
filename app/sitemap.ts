@@ -7,7 +7,9 @@ import { createAbsoluteUrl } from "@/lib/seo";
 const staticRoutes = [
   "/",
   "/offers",
+  "/hemreylik",
   "/payment-options",
+  "/payment-options/birbank",
   "/payment-options/abb",
   "/payment-options/coin",
   "/payment-options/bob",

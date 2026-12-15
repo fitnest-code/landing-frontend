@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import CampaignSlider from "./sections/CampaignSlider";
 import HeroSection from "./sections/HeroSection";
 import StatsBar from "./sections/StatsBar";
 import HowItWorks from "./sections/HowItWorks";
@@ -12,10 +13,15 @@ import FitStoreSection from "./sections/FitStoreSection";
 import BmiPreviewSection from "./sections/BmiPreviewSection";
 import Reveal from "./components/Reveal";
 
+// Checked on the server for each render, so the slide disappears when the campaign ends.
+const isHemreylikActive = () =>
+  Date.now() <= Date.parse("2026-12-31T23:59:59+04:00");
+
 export default function HomePage() {
   return (
     <div className="flex flex-col gap-12 bg-page pb-12 text-ink md:gap-16 md:pb-20 overflow-x-clip">
       <div>
+        <CampaignSlider showHemreylik={isHemreylikActive()} />
         <HeroSection />
         <Reveal variant="blur" amount={0.2}>
           <StatsBar />

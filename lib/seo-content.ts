@@ -24,6 +24,8 @@ type SeoPageKey =
   | "paymentSuccess"
   | "paymentError"
   | "paymentOptions"
+  | "hemreylik"
+  | "paymentOptionsBirbank"
   | "paymentOptionsAbb"
   | "paymentOptionsCoin"
   | "paymentOptionsBob";
@@ -342,7 +344,7 @@ const seoContent: Record<SeoPageKey, Record<Locale, LocalizedSeoContent>> = {
     az: {
       title: "Xüsusi ödəniş imkanları",
       description:
-        "ABB və Bank of Baku kartları ilə 0% komissiya və 12 ayadək taksit, FitNest Coin ilə endirim və tərəfdaş təklifləri.",
+        "Birbank, ABB və Bank of Baku kartları ilə 0% komissiya və 12 ayadək taksit, FitNest Coin ilə endirim və tərəfdaş təklifləri.",
       keywords: [
         "ABB",
         "Bank of Baku",
@@ -355,7 +357,7 @@ const seoContent: Record<SeoPageKey, Record<Locale, LocalizedSeoContent>> = {
     en: {
       title: "Special payment options",
       description:
-        "Pay with ABB and Bank of Baku cards at 0% commission and up to 12 months installment, plus FitNest Coin perks.",
+        "Pay with Birbank, ABB and Bank of Baku cards at 0% commission and up to 12 months installment, plus FitNest Coin perks.",
       keywords: [
         "ABB",
         "Bank of Baku",
@@ -368,7 +370,7 @@ const seoContent: Record<SeoPageKey, Record<Locale, LocalizedSeoContent>> = {
     ru: {
       title: "Особые способы оплаты",
       description:
-        "Карты ABB и Bank of Baku с 0% комиссией и рассрочкой до 12 месяцев, а также бонусы FitNest Coin.",
+        "Карты Birbank, ABB и Bank of Baku с 0% комиссией и рассрочкой до 12 месяцев, а также бонусы FitNest Coin.",
       keywords: [
         "ABB",
         "Bank of Baku",
@@ -377,6 +379,46 @@ const seoContent: Record<SeoPageKey, Record<Locale, LocalizedSeoContent>> = {
         "оплата",
         "подписка",
       ],
+    },
+  },
+  hemreylik: {
+    az: {
+      title: "Həmrəylik endirimləri",
+      description:
+        "1-31 dekabr: 3, 6 və 12 aylıq FitNest abunəliklərinə 30%-dək Həmrəylik endirimi.",
+      keywords: ["Həmrəylik", "endirim", "kampaniya", "FitNest abunəlik"],
+    },
+    en: {
+      title: "Solidarity discounts",
+      description:
+        "1-31 December: up to 30% off 3, 6 and 12 month FitNest memberships.",
+      keywords: ["Solidarity", "discount", "campaign", "FitNest subscription"],
+    },
+    ru: {
+      title: "Скидки солидарности",
+      description:
+        "1–31 декабря: скидка до 30% на подписки FitNest на 3, 6 и 12 месяцев.",
+      keywords: ["солидарность", "скидка", "кампания", "подписка FitNest"],
+    },
+  },
+  paymentOptionsBirbank: {
+    az: {
+      title: "Birbank kartı və Böl-Ödə ilə ödəniş",
+      description:
+        "FitNest abunəliyini Birbank kartları ilə 0% komissiya və 12 ayadək taksitlə, yaxud Böl-Ödə ilə 4 hissədə əldə et.",
+      keywords: ["Birbank", "Böl ödə", "taksit", "0% komissiya", "FitNest abunəlik"],
+    },
+    en: {
+      title: "Pay with Birbank cards and Böl-Ödə",
+      description:
+        "Get a FitNest subscription with Birbank cards at 0% commission and up to 12 months installment, or in 4 parts with Böl-Ödə.",
+      keywords: ["Birbank", "Böl ödə", "installment", "0% commission", "FitNest subscription"],
+    },
+    ru: {
+      title: "Оплата картой Birbank и Böl-Ödə",
+      description:
+        "Оформите подписку FitNest картами Birbank с 0% комиссией и рассрочкой до 12 месяцев или 4 частями через Böl-Ödə.",
+      keywords: ["Birbank", "Böl ödə", "рассрочка", "0% комиссия", "подписка FitNest"],
     },
   },
   paymentOptionsAbb: {

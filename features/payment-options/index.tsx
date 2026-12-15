@@ -8,6 +8,7 @@ import QrDownloadBar from "./components/QrDownloadBar";
 const PaymentOptionsPage = async () => {
   const { messages, locale } = await getMessages();
   const t = messages.paymentOptions;
+  const birbankHref = addLocaleToPathname("/payment-options/birbank", locale);
   const abbHref = addLocaleToPathname("/payment-options/abb", locale);
   const coinHref = addLocaleToPathname("/payment-options/coin", locale);
   const bobHref = addLocaleToPathname("/payment-options/bob", locale);
@@ -20,10 +21,25 @@ const PaymentOptionsPage = async () => {
   return (
     <div className="flex flex-col gap-10 bg-page text-ink">
       <PaymentHeroPanel
-        imageSrc="/images/payment-options/abb-panel.svg"
+        imageSrc="/images/payment-options/birbank-panel.webp"
+        imageAlt={t.birbankTitle}
+        imageWidth={1440}
+        imageHeight={786}
+        eyebrow={t.eyebrow}
+        title={t.birbankTitle}
+        description={t.birbankDescription}
+        variant="light"
+        stats={stats}
+        ctaHref={birbankHref}
+        ctaLabel={t.learnMore}
+        titleAs="h1"
+        priority
+      />
+      <PaymentHeroPanel
+        imageSrc="/images/payment-options/abb-panel.webp"
         imageAlt={t.abbTitle}
         imageWidth={1440}
-        imageHeight={708}
+        imageHeight={806}
         eyebrow={t.eyebrow}
         title={t.abbTitle}
         description={t.abbDescription}
@@ -31,8 +47,6 @@ const PaymentOptionsPage = async () => {
         stats={stats}
         ctaHref={abbHref}
         ctaLabel={t.learnMore}
-        titleAs="h1"
-        priority
       />
       <PaymentHeroPanel
         imageSrc="/images/payment-options/coin-panel.svg"

@@ -145,8 +145,27 @@ export type Messages = {
     ctaTitle: string;
     ctaDescription: string;
   };
+  hemreylik: {
+    title: string;
+    subtitle: string;
+    termsTitle: string;
+    termsDescription: string;
+    discounts: { months: string; text: string; percent: string; price: string }[];
+    period: { title: string; description: string };
+    rules: { title: string; description: string }[];
+    slides: {
+      bolOdeTitle: string;
+      bolOdeSubtitle: string;
+      abbTitle: string;
+      abbSubtitle: string;
+      cardTitle: string;
+    };
+    tabs: { hemreylik: string; bolOde: string; abb: string; card: string };
+  };
   paymentOptions: {
     eyebrow: string;
+    birbankTitle: string;
+    birbankDescription: string;
     abbTitle: string;
     abbDescription: string;
     coinEyebrow: string;
@@ -174,6 +193,34 @@ export type Messages = {
       periodColumn: string;
       commissionColumn: string;
       rows: { period: string; fee: string }[];
+      planTitle: string;
+      planDescription: string;
+      planFacts: { label: string; value: string }[];
+      planNotes: string[];
+      planListTitle: string;
+      planItems: { title: string; description: string }[];
+    };
+    birbankDetail: {
+      back: string;
+      heroTitle: string;
+      cardsValue: string;
+      cardsLabel: string;
+      flashValue: string;
+      flashLabel: string;
+      howTitle: string;
+      howDescription: string;
+      steps: { title: string; description: string }[];
+      termsTitle: string;
+      termsDescription: string;
+      periodColumn: string;
+      commissionColumn: string;
+      rows: { period: string; fee: string }[];
+      planTitle: string;
+      planDescription: string;
+      planFacts: { label: string; value: string }[];
+      planNotes: string[];
+      planListTitle: string;
+      planItems: string[];
     };
     bobDetail: {
       back: string;
@@ -741,11 +788,48 @@ const az: Messages = {
     ctaDescription:
       "Abunəlik yalnız FitNest tətbiqi üzərindən alınır. Endir, paketini seç və ilk məşqinə bu gün başla.",
   },
+  hemreylik: {
+    title: "Həmrəylik endirimləri",
+    subtitle: "3, 6 və 12 aylıq abunəlikləri\nHəmrəylik qiyməti ilə al.",
+    termsTitle: "Kampaniya şərtləri",
+    termsDescription: "3, 6 və 12 aylıq abunəliklərdə 30%-dək endirim qazan!",
+    discounts: [
+      { months: "3", text: "aylıq al - ", percent: "20 % endirim", price: "Platinum • 675 AZN əvəzinə 540 AZN" },
+      { months: "6", text: "aylıq al - ", percent: "25 % endirim", price: "Platinum • 1.350 AZN əvəzinə 1.012,50 AZN" },
+      { months: "12", text: "aylıq al - ", percent: "30 % endirim", price: "Platinum • 2.700 AZN əvəzinə 1.890 AZN" },
+    ],
+    period: {
+      title: "Kampaniya 1-31 dekabr keçərlidir.",
+      description: "31 dekabr 23:59, Bakı vaxtı",
+    },
+    rules: [
+      { title: "Hər istifadəçi", description: "1 dəfə yararlana bilər." },
+      { title: "1 aylıq abunəlik", description: "kampaniyaya daxil deyil." },
+      { title: "Endirim", description: "avtomatik əlavə olunur." },
+      { title: "FitCoin", description: "endirimli məbləğə tətbiq olunur." },
+    ],
+    slides: {
+      bolOdeTitle: "Məşqi yox,\nÖdənişi **BÖL**",
+      bolOdeSubtitle: "FitNest abunəliyini Birbank “Böl ödə” ilə hissə-hissə ödə",
+      abbTitle: "ABB ilə indi al, sonra ödə",
+      abbSubtitle: "3, 6 və 12 aylıq abunəliklər üçün keçərlidir.",
+      cardTitle: "Birbank debet və taksit kartları ilə ödə",
+    },
+    tabs: {
+      hemreylik: "Həmrəylik endirimləri",
+      bolOde: "Birbank ilə Böl-Ödə",
+      abb: "ABB ilə indi al, sonra ödə",
+      card: "Birbank debet və taksit kartları ilə ödə",
+    },
+  },
   paymentOptions: {
     eyebrow: "Xüsusi ödəniş imkanları",
+    birbankTitle: "Birbank kartı ilə ödə",
+    birbankDescription:
+      "FitNest abunəliyini Birbank debet və taksit kartları, həmçinin “Böl ödə” imkanı ilə əldə et.",
     abbTitle: "Abb kartı ilə ödə",
     abbDescription:
-      "Debet və taksit kartlarından istifadə et, FitNest abunəliyini daha rahat əldə et.",
+      "FitNest abunəliyini ABB debet və taksit kartları, həmçinin “İndi al, sonra ödə” imkanı ilə əldə et.",
     coinEyebrow: "FitNest Coin",
     coinTitle: "Coin qazan və daha\nçox faydalan",
     coinDescription:
@@ -762,10 +846,11 @@ const az: Messages = {
     learnMore: "Ətraflı bax",
     abbDetail: {
       back: "Xüsusi təkliflər",
-      heroTitle: "ABB kartı ilə FitNest abunəliyini taksitlə əldə et",
+      heroTitle:
+        "FitNest abunəliyini\n**ABB debet və taksit kartları,**\nhəmçinin **“indi al, sonra ödə”**\nimkanı ilə əldə et.",
       cardsValue: "ABB kartları",
       cardsLabel: "Debet və taksit kartları",
-      howTitle: "Necə istifadə etməli?",
+      howTitle: "1. Kartlar",
       howDescription:
         "ABB kart sahibləri FitNest abunəliyini taksit imkanından istifadə edərək əldə edə bilərlər. Abunəlik ödənişini daha rahat şəkildə hissələrə böl və məşqlərinə davam et.",
       steps: [
@@ -791,6 +876,74 @@ const az: Messages = {
         { period: "3 ay", fee: "0 %" },
         { period: "6 ay", fee: "0 %" },
         { period: "12 ay", fee: "0 %" },
+      ],
+      planTitle: "2. İndi al, sonra ödə",
+      planDescription: "Konkret limit və müddət müraciətin nəticəsinə görə müəyyən olunur.",
+      planFacts: [
+        { label: "Məbləğ", value: "100–5000 ₼" },
+        { label: "Müddət", value: "24 ayadək" },
+        { label: "İllik faiz", value: "Müştəri üçün yoxdur" },
+        { label: "FİFD", value: "0% – 30.23%" },
+      ],
+      planNotes: ["Zaminsiz və girovsuz"],
+      planListTitle: "Ödəniş planı",
+      planItems: [
+        { title: "2 həftədən bir", description: "Daha tez-tez, kiçik hissələrlə" },
+        { title: "Ayda 1 dəfə", description: "Aylıq rahat ödəniş" },
+      ],
+    },
+    birbankDetail: {
+      back: "Xüsusi təkliflər",
+      heroTitle: "FitNest abunəliyini\n**Birbank debet və taksit kartları,**\nhəmçinin **“Böl ödə”** imkanı ilə əldə et.",
+      cardsValue: "Birbank kartları",
+      cardsLabel: "Debet və taksit kartları",
+      flashValue: "Böl-Ödə",
+      flashLabel: "Sürətli və rahat ödəniş",
+      howTitle: "1. Kartlar",
+      howDescription:
+        "Birkart sahibləri FitNest abunəliyini taksit imkanından istifadə edərək əldə edə bilərlər. Abunəlik ödənişini daha rahat şəkildə hissələrə böl və məşqlərinə davam et.",
+      steps: [
+        {
+          title: "Abunəliyi seç",
+          description: "Sənə uyğun FitNest abunəliyini seç.",
+        },
+        {
+          title: "Birbank kartını seç",
+          description: "Ödəniş zamanı Birbank kartından\nistifadə et.",
+        },
+        {
+          title: "Taksitlə ödə",
+          description: "Seçdiyin taksit müddətinə böl və məşqlərinə başla.",
+        },
+      ],
+      termsTitle: "Taksit şərtləri",
+      termsDescription:
+        "FitNest abunəliyini aşağıdakı taksit müddətləri ilə komissiyasız əldə edə bilərsiz.",
+      periodColumn: "Taksit müddəti",
+      commissionColumn: "Komissiya",
+      rows: [
+        { period: "3 ay", fee: "0 %" },
+        { period: "6 ay", fee: "0 %" },
+        { period: "12 ay", fee: "0 %" },
+      ],
+      planTitle: "2. Böl-Ödə",
+      planDescription: "Abunəliyi dərhal əldə et, məbləği 2 ay ərzində 4 bərabər hissədə ödə.",
+      planFacts: [
+        { label: "Limit", value: "50-400 ₼" },
+        { label: "Ödəniş", value: "4 hissə" },
+        { label: "Müddət", value: "2 ay" },
+        { label: "Faiz", value: "0%" },
+      ],
+      planNotes: [
+        "Ödənişə əməl etsən, faiz və komissiya yoxdur.",
+        "Kartında pul olması tələb olunmur.",
+      ],
+      planListTitle: "Kimlər müraciət edə bilər",
+      planItems: [
+        "18–67 yaş",
+        "Rəsmi gəlir",
+        "Son iş yerində ən azı 3 ay staj (pensiyaçılar üçün staj tələbi yoxdur)",
+        "FİN kod və Birbank-da qeydiyyatlı mobil nömrə",
       ],
     },
     bobDetail: {
@@ -1574,12 +1727,49 @@ const en: Messages = {
     ctaDescription:
       "Subscriptions are purchased only in the FitNest app. Download it, pick your plan, and start your first workout today.",
   },
+  hemreylik: {
+    title: "Solidarity discounts",
+    subtitle: "Get 3, 6 and 12 month memberships\nat the Solidarity price.",
+    termsTitle: "Campaign terms",
+    termsDescription: "Save up to 30% on 3, 6 and 12 month memberships!",
+    discounts: [
+      { months: "3", text: "months - ", percent: "20% off", price: "Platinum • 540 AZN instead of 675 AZN" },
+      { months: "6", text: "months - ", percent: "25% off", price: "Platinum • 1,012.50 AZN instead of 1,350 AZN" },
+      { months: "12", text: "months - ", percent: "30% off", price: "Platinum • 1,890 AZN instead of 2,700 AZN" },
+    ],
+    period: {
+      title: "Valid from 1 to 31 December.",
+      description: "Until 31 December 23:59, Baku time",
+    },
+    rules: [
+      { title: "Each user", description: "can use the offer once." },
+      { title: "1 month membership", description: "is not part of the campaign." },
+      { title: "The discount", description: "is applied automatically." },
+      { title: "FitCoin", description: "applies to the discounted amount." },
+    ],
+    slides: {
+      bolOdeTitle: "Don't split your workout,\n**SPLIT** the payment",
+      bolOdeSubtitle: "Pay for your FitNest membership in parts with Birbank “Böl ödə”",
+      abbTitle: "Buy now, pay later with ABB",
+      abbSubtitle: "Valid for 3, 6 and 12 month memberships.",
+      cardTitle: "Pay with Birbank debit and installment cards",
+    },
+    tabs: {
+      hemreylik: "Solidarity discounts",
+      bolOde: "Birbank Böl-Ödə",
+      abb: "Buy now, pay later with ABB",
+      card: "Birbank debit and installment cards",
+    },
+  },
   paymentOptions: {
     ...az.paymentOptions,
     eyebrow: "Special payment options",
+    birbankTitle: "Pay with a Birbank card",
+    birbankDescription:
+      "Get your FitNest subscription with Birbank debit and installment cards, or with “Böl ödə”.",
     abbTitle: "Pay with an ABB card",
     abbDescription:
-      "Use debit and installment cards to get your FitNest subscription more easily.",
+      "Get your FitNest subscription with ABB debit and installment cards, or with “Buy now, pay later”.",
     coinEyebrow: "FitNest Coin",
     coinTitle: "Earn Coin and get\nmore out of it",
     coinDescription:
@@ -1597,10 +1787,11 @@ const en: Messages = {
     abbDetail: {
       ...az.paymentOptions.abbDetail,
       back: "Special offers",
-      heroTitle: "Get a FitNest subscription in installments with an ABB card",
+      heroTitle:
+        "Get your FitNest subscription with\n**ABB debit and installment cards,**\nor with **“Buy now, pay later”**.",
       cardsValue: "ABB cards",
       cardsLabel: "Debit and installment cards",
-      howTitle: "How to use it?",
+      howTitle: "1. Cards",
       howDescription:
         "ABB cardholders can get a FitNest subscription with installment payments. Split the payment more easily and keep training.",
       steps: [
@@ -1626,6 +1817,74 @@ const en: Messages = {
         { period: "3 months", fee: "0 %" },
         { period: "6 months", fee: "0 %" },
         { period: "12 months", fee: "0 %" },
+      ],
+      planTitle: "2. Buy now, pay later",
+      planDescription: "Your exact limit and term depend on the result of your application.",
+      planFacts: [
+        { label: "Amount", value: "100–5000 ₼" },
+        { label: "Term", value: "Up to 24 months" },
+        { label: "Annual interest", value: "None for customers" },
+        { label: "APR", value: "0% – 30.23%" },
+      ],
+      planNotes: ["No guarantor or collateral"],
+      planListTitle: "Payment plan",
+      planItems: [
+        { title: "Every 2 weeks", description: "More often, in smaller parts" },
+        { title: "Once a month", description: "Easy monthly payment" },
+      ],
+    },
+    birbankDetail: {
+      back: "Special offers",
+      heroTitle: "Get your FitNest subscription with\n**Birbank debit and installment cards,**\nor with **“Böl ödə”**.",
+      cardsValue: "Birbank cards",
+      cardsLabel: "Debit and installment cards",
+      flashValue: "Böl-Ödə",
+      flashLabel: "Fast and easy payment",
+      howTitle: "1. Cards",
+      howDescription:
+        "Birkart holders can get a FitNest subscription with installment payments. Split the payment more easily and keep training.",
+      steps: [
+        {
+          title: "Choose a plan",
+          description: "Pick the FitNest subscription that fits you.",
+        },
+        {
+          title: "Choose a Birbank card",
+          description: "Use your Birbank card\nat checkout.",
+        },
+        {
+          title: "Pay in installments",
+          description: "Split it over your chosen term and start training.",
+        },
+      ],
+      termsTitle: "Installment terms",
+      termsDescription:
+        "You can get a FitNest subscription with the installment terms below, commission-free.",
+      periodColumn: "Installment term",
+      commissionColumn: "Commission",
+      rows: [
+        { period: "3 months", fee: "0 %" },
+        { period: "6 months", fee: "0 %" },
+        { period: "12 months", fee: "0 %" },
+      ],
+      planTitle: "2. Böl-Ödə",
+      planDescription: "Get your subscription right away and pay in 4 equal parts over 2 months.",
+      planFacts: [
+        { label: "Limit", value: "50-400 ₼" },
+        { label: "Payment", value: "4 parts" },
+        { label: "Term", value: "2 months" },
+        { label: "Interest", value: "0%" },
+      ],
+      planNotes: [
+        "No interest or commission if you pay on time.",
+        "You don't need money on your card.",
+      ],
+      planListTitle: "Who can apply",
+      planItems: [
+        "Age 18–67",
+        "Official income",
+        "At least 3 months at your current job (not required for pensioners)",
+        "FIN code and a mobile number registered with Birbank",
       ],
     },
     bobDetail: {
@@ -2402,12 +2661,49 @@ const ru: Messages = {
     ctaDescription:
       "Подписка оформляется только в приложении FitNest. Скачайте, выберите пакет и начните первую тренировку сегодня.",
   },
+  hemreylik: {
+    title: "Скидки солидарности",
+    subtitle: "Абонементы на 3, 6 и 12 месяцев\nпо цене кампании солидарности.",
+    termsTitle: "Условия кампании",
+    termsDescription: "Скидка до 30% на абонементы на 3, 6 и 12 месяцев!",
+    discounts: [
+      { months: "3", text: "месяца - ", percent: "скидка 20 %", price: "Platinum • 540 AZN вместо 675 AZN" },
+      { months: "6", text: "месяцев - ", percent: "скидка 25 %", price: "Platinum • 1 012,50 AZN вместо 1 350 AZN" },
+      { months: "12", text: "месяцев - ", percent: "скидка 30 %", price: "Platinum • 1 890 AZN вместо 2 700 AZN" },
+    ],
+    period: {
+      title: "Кампания действует 1–31 декабря.",
+      description: "До 31 декабря 23:59 по бакинскому времени",
+    },
+    rules: [
+      { title: "Каждый пользователь", description: "может воспользоваться 1 раз." },
+      { title: "Абонемент на 1 месяц", description: "не участвует в кампании." },
+      { title: "Скидка", description: "применяется автоматически." },
+      { title: "FitCoin", description: "применяется к сумме со скидкой." },
+    ],
+    slides: {
+      bolOdeTitle: "Делите не тренировку,\nа **ОПЛАТУ**",
+      bolOdeSubtitle: "Оплачивайте подписку FitNest частями с Birbank «Böl ödə»",
+      abbTitle: "Купите сейчас, платите позже с ABB",
+      abbSubtitle: "Действует для абонементов на 3, 6 и 12 месяцев.",
+      cardTitle: "Оплачивайте дебетовыми и рассрочными картами Birbank",
+    },
+    tabs: {
+      hemreylik: "Скидки солидарности",
+      bolOde: "Birbank Böl-Ödə",
+      abb: "ABB: купите сейчас, платите позже",
+      card: "Дебетовые и рассрочные карты Birbank",
+    },
+  },
   paymentOptions: {
     ...en.paymentOptions,
     eyebrow: "Особые способы оплаты",
+    birbankTitle: "Оплачивайте картой Birbank",
+    birbankDescription:
+      "Оформите подписку FitNest дебетовыми и рассрочными картами Birbank или через «Böl ödə».",
     abbTitle: "Оплачивайте картой ABB",
     abbDescription:
-      "Используйте дебетовые и рассрочные карты, чтобы оформить подписку FitNest удобнее.",
+      "Оформите подписку FitNest дебетовыми и рассрочными картами ABB или по программе «Купи сейчас, плати позже».",
     coinEyebrow: "FitNest Coin",
     coinTitle: "Копите Coin и\nполучайте больше",
     coinDescription:
@@ -2425,10 +2721,11 @@ const ru: Messages = {
     abbDetail: {
       ...en.paymentOptions.abbDetail,
       back: "Спецпредложения",
-      heroTitle: "Оформите подписку FitNest в рассрочку картой ABB",
+      heroTitle:
+        "Оформите подписку FitNest\n**дебетовыми и рассрочными картами ABB**\nили по программе\n**«Купи сейчас, плати позже»**.",
       cardsValue: "Карты ABB",
       cardsLabel: "Дебетовые и рассрочные карты",
-      howTitle: "Как пользоваться?",
+      howTitle: "1. Карты",
       howDescription:
         "Держатели карт ABB могут оформить подписку FitNest в рассрочку. Разделите платёж удобнее и продолжайте тренировки.",
       steps: [
@@ -2454,6 +2751,74 @@ const ru: Messages = {
         { period: "3 месяца", fee: "0 %" },
         { period: "6 месяцев", fee: "0 %" },
         { period: "12 месяцев", fee: "0 %" },
+      ],
+      planTitle: "2. Купи сейчас, плати позже",
+      planDescription: "Точный лимит и срок определяются по результату заявки.",
+      planFacts: [
+        { label: "Сумма", value: "100–5000 ₼" },
+        { label: "Срок", value: "До 24 месяцев" },
+        { label: "Годовой процент", value: "Для клиента нет" },
+        { label: "ФГПС", value: "0% – 30.23%" },
+      ],
+      planNotes: ["Без поручителя и залога"],
+      planListTitle: "План платежей",
+      planItems: [
+        { title: "Раз в 2 недели", description: "Чаще, небольшими частями" },
+        { title: "Раз в месяц", description: "Удобный ежемесячный платёж" },
+      ],
+    },
+    birbankDetail: {
+      back: "Спецпредложения",
+      heroTitle: "Оформите подписку FitNest\n**дебетовыми и рассрочными картами Birbank**\nили через **«Böl ödə»**.",
+      cardsValue: "Карты Birbank",
+      cardsLabel: "Дебетовые и рассрочные карты",
+      flashValue: "Böl-Ödə",
+      flashLabel: "Быстрая и удобная оплата",
+      howTitle: "1. Карты",
+      howDescription:
+        "Держатели Birkart могут оформить подписку FitNest в рассрочку. Разделите платёж удобнее и продолжайте тренировки.",
+      steps: [
+        {
+          title: "Выберите тариф",
+          description: "Выберите подходящую подписку FitNest.",
+        },
+        {
+          title: "Выберите карту Birbank",
+          description: "При оплате используйте\nкарту Birbank.",
+        },
+        {
+          title: "Оплатите в рассрочку",
+          description: "Разделите на выбранный срок и начните тренировки.",
+        },
+      ],
+      termsTitle: "Условия рассрочки",
+      termsDescription:
+        "Подписку FitNest можно оформить на указанные сроки без комиссии.",
+      periodColumn: "Срок рассрочки",
+      commissionColumn: "Комиссия",
+      rows: [
+        { period: "3 месяца", fee: "0 %" },
+        { period: "6 месяцев", fee: "0 %" },
+        { period: "12 месяцев", fee: "0 %" },
+      ],
+      planTitle: "2. Böl-Ödə",
+      planDescription: "Получите подписку сразу и оплатите 4 равными частями за 2 месяца.",
+      planFacts: [
+        { label: "Лимит", value: "50-400 ₼" },
+        { label: "Оплата", value: "4 части" },
+        { label: "Срок", value: "2 месяца" },
+        { label: "Процент", value: "0%" },
+      ],
+      planNotes: [
+        "При своевременной оплате нет процентов и комиссии.",
+        "Деньги на карте не требуются.",
+      ],
+      planListTitle: "Кто может подать заявку",
+      planItems: [
+        "Возраст 18–67 лет",
+        "Официальный доход",
+        "Стаж на последнем месте работы от 3 месяцев (для пенсионеров не требуется)",
+        "FİN-код и мобильный номер, зарегистрированный в Birbank",
       ],
     },
     bobDetail: {

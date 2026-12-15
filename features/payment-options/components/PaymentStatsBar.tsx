@@ -5,12 +5,16 @@ type PaymentStatsBarProps = {
   cardsValue: string;
   cardsLabel: string;
   iconBase: string;
+  flashValue?: string;
+  flashLabel?: string;
 };
 
 const PaymentStatsBar = async ({
   cardsValue,
   cardsLabel,
   iconBase,
+  flashValue,
+  flashLabel,
 }: PaymentStatsBarProps) => {
   const { messages } = await getMessages();
   const t = messages.paymentOptions;
@@ -18,7 +22,7 @@ const PaymentStatsBar = async ({
     { icon: "percent" as const, value: t.zeroPercent, label: t.commission },
     { icon: "calendar" as const, value: t.upTo12Months, label: t.installment },
     { icon: "cards" as const, value: cardsValue, label: cardsLabel },
-    { icon: "flash" as const, value: t.fast, label: t.easyPayment },
+    { icon: "flash" as const, value: flashValue ?? t.fast, label: flashLabel ?? t.easyPayment },
   ];
 
   const iconSrc = {

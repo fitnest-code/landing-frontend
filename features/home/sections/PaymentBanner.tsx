@@ -30,7 +30,7 @@ const PaymentBanner = () => {
   const copy = {
     abb: {
       title: t.paymentOptions.abbTitle,
-      subtitle: t.paymentOptions.abbDescription,
+      subtitle: t.home.paymentSubtitle,
     },
     coin: {
       title: t.paymentOptions.coinTitle,
