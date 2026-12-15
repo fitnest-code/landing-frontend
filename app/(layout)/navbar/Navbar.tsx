@@ -14,7 +14,6 @@ import { cn } from "@/lib/utils";
 const Navbar = () => {
   const navRef = useRef<HTMLDivElement>(null);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
   const { scrollYProgress } = useScroll();
   const isHome = stripLocaleFromPathname(usePathname() || "/") === "/";
   // Only the home page has a dark hero for the header to sit on.
@@ -47,6 +46,13 @@ const Navbar = () => {
     return () => observer.disconnect();
   }, []);
 
+  const glass = cn(
+    "border backdrop-blur-xl transition-[background-color,border-color] duration-300",
+    overHero
+      ? "border-white/15 bg-white/10"
+      : "border-border-muted bg-surface/85 shadow-lg",
+  );
+
   return (
     <div
       ref={navRef}
@@ -59,14 +65,7 @@ const Navbar = () => {
         {/* Blur sits on its own layer: on the header it would trap the fixed mobile menu. */}
         <div
           aria-hidden
-          className={cn(
-            "absolute inset-x-0 top-0 -z-10 rounded-[inherit] border backdrop-blur-xl transition-[bottom,background-color,border-color] duration-300 ease-out",
-            // The open menu is part of the header: the same glass grows around it.
-            menuOpen ? "-bottom-20" : "bottom-0",
-            overHero
-              ? "border-white/15 bg-white/10"
-              : "border-border-muted bg-surface/85 shadow-lg",
-          )}
+          className={cn("absolute inset-0 -z-10 rounded-[inherit]", glass)}
         >
           <motion.div
             style={{ scaleX: scrollYProgress }}
@@ -77,7 +76,7 @@ const Navbar = () => {
           <HamburgerMenu />
           <Logo />
         </div>
-        <Navication open={menuOpen} setOpen={setMenuOpen} />
+        <Navication glass={glass} />
         <div className="col-start-3 flex items-center justify-end gap-2 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-4 motion-safe:duration-700 motion-safe:delay-150 motion-safe:fill-mode-backwards">
           <NavbarRight overHero={overHero} />
           <DownloadAppButton />

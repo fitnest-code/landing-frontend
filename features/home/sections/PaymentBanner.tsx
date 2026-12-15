@@ -45,7 +45,7 @@ const PaymentBanner = async () => {
   ];
 
   return (
-    <section className="bg-surface py-16 md:py-24">
+    <section className="bg-page py-section">
       <Container className="flex flex-col gap-12">
         <SectionHeading title={messages.home.paymentEyebrow} centered />
         <Stagger className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4" variant="rise" delay={0.1}>

@@ -3,34 +3,46 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { LandingGymLogo } from "@/lib/api/landing-v2";
-import { toMonochromeLogo } from "./monochrome-logo";
+import { toMonochromeLogo, type LogoPictures } from "./monochrome-logo";
 
 const SLOTS = 12;
 const SWAP_MS = 2000;
-const converted = new Map<string, string>();
+const converted = new Map<string, LogoPictures>();
 
 const GymLogo = ({ url, name }: { url: string; name: string }) => {
-  const [src, setSrc] = useState(() => converted.get(url));
+  const [pictures, setPictures] = useState(() => converted.get(url));
 
   useEffect(() => {
     if (converted.has(url)) return;
     const image = new window.Image();
     image.onload = () => {
-      let result = url;
+      let result: LogoPictures = { grey: url, colored: url };
       try {
         result = toMonochromeLogo(image);
       } catch {
         // Keep the original picture if it cannot be converted.
       }
       converted.set(url, result);
-      setSrc(result);
+      setPictures(result);
     };
     image.src = url;
   }, [url]);
 
-  if (!src) return null;
+  if (!pictures) return null;
+  // Both pictures grow together, so the colours fade in exactly over the grey logo.
+  const place =
+    "absolute top-1/5 left-1/8 h-3/5 w-3/4 object-contain transition-transform duration-500 ease-out motion-safe:group-hover:scale-105";
   return (
-    <img src={src} alt={name} className="absolute top-1/5 left-1/8 h-3/5 w-3/4 object-contain" />
+    <>
+      <img src={pictures.grey} alt={name} className={place} />
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-white opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100"
+        style={{ backgroundColor: pictures.background }}
+      >
+        <img src={pictures.colored} alt="" className={place} />
+      </div>
+    </>
   );
 };
 
@@ -61,7 +73,9 @@ const swapOne = ({ shown, lastSlot }: Cards, count: number): Cards => {
 const LogoRotator = ({ logos }: { logos: LandingGymLogo[] }) => {
   const [cards, setCards] = useState(() => initialCards(logos.length));
   const reduceMotion = useReducedMotion();
-  const canRotate = !reduceMotion && logos.length > 1;
+  const [hovered, setHovered] = useState(false);
+  // A logo must not change under the pointer.
+  const canRotate = !reduceMotion && !hovered && logos.length > 1;
 
   useEffect(() => {
     if (!canRotate) return;
@@ -70,7 +84,11 @@ const LogoRotator = ({ logos }: { logos: LandingGymLogo[] }) => {
   }, [canRotate, logos.length]);
 
   return (
-    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+    <ul
+      className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"
+      onPointerEnter={(event) => event.pointerType === "mouse" && setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+    >
       {cards.shown.map((index, slot) => {
         const logo = logos[index % logos.length];
 
@@ -78,7 +96,7 @@ const LogoRotator = ({ logos }: { logos: LandingGymLogo[] }) => {
           // Cards stay white in dark mode because the logos are drawn in dark grey.
           <li
             key={slot}
-            className="relative aspect-[3/2] overflow-hidden rounded-xl border border-black/5 bg-white"
+            className="group relative aspect-[3/2] overflow-hidden rounded-xl border border-black/5 bg-white"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.div

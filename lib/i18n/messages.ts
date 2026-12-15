@@ -66,6 +66,7 @@ export type Messages = {
     stats: { value: string; label: string }[];
     howTitle: string;
     howEyebrow: string;
+    trustedBy: string;
     howHeading: string;
     howItems: { step: string; title: string; tag: string }[];
     howQrChips: string[];
@@ -600,6 +601,7 @@ const az: Messages = {
     ],
     howTitle: "Dörd sadə addım. Məşqə hazırsan.",
     howEyebrow: "Necə işləyir",
+    trustedBy: "{n} tərəfdaş bizə güvənir",
     howHeading: "Dörd sadə addım.\nMəşqə hazırsan.",
     howItems: [
       { step: "Birinci addım", title: "Tətbiqi endir", tag: "App Store və Google Play" },
@@ -1524,6 +1526,7 @@ const en: Messages = {
     ],
     howTitle: "Four simple steps. You're ready to train.",
     howEyebrow: "How it works",
+    trustedBy: "Trusted by {n} partners",
     howHeading: "Four simple steps.\nYou're ready to train.",
     howItems: [
       { step: "Step one", title: "Download the app", tag: "App Store and Google Play" },
@@ -2460,6 +2463,7 @@ const ru: Messages = {
     ],
     howTitle: "Четыре простых шага. И вы готовы к тренировке.",
     howEyebrow: "Как это работает",
+    trustedBy: "Нам доверяют партнёры: {n}",
     howHeading: "Четыре простых шага.\nИ вы готовы к тренировке.",
     howItems: [
       { step: "Шаг первый", title: "Скачайте приложение", tag: "App Store и Google Play" },

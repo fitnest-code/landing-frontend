@@ -10,11 +10,11 @@ const HowItWorks = async () => {
   const t = messages.home;
 
   return (
-    <section id="how-it-works" className="scroll-mt-28 overflow-x-clip bg-page py-16 md:py-24">
+    <section id="how-it-works" className="scroll-mt-28 overflow-x-clip bg-page py-section">
       <Container className="flex flex-col gap-12">
         <SectionHeading title={t.howHeading} centered />
 
-        <Stagger className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4" delay={0.18}>
+        <Stagger className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4" delay={0.18}>
           {t.howItems.map((item, index) => (
             <article
               key={item.title}
@@ -30,7 +30,7 @@ const HowItWorks = async () => {
               {index > 0 && (
                 <span
                   aria-hidden
-                  className="absolute top-1/2 -left-7 z-10 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full bg-page lg:flex"
+                  className="absolute top-1/2 -left-8 z-10 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full bg-page lg:flex"
                 >
                   <span className="flex size-7 items-center justify-center rounded-full bg-cyan text-brand">
                     <ArrowRightIcon size={14} weight="bold" />

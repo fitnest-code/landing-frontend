@@ -41,8 +41,8 @@ const GymSlider = ({
   const cards = [...set, ...set];
 
   return (
-    <div className="flex flex-col gap-8">
-      <div className={cn("flex flex-col gap-4", centered && "items-center text-center")}>
+    <div className={cn("flex flex-col", centered ? "gap-12" : "gap-8")}>
+      <div className={cn("flex flex-col", centered ? "items-center gap-6 text-center" : "gap-4")}>
         <div className="flex flex-col gap-3">
           {eyebrow && (
             <p className="flex items-center gap-2 text-sm text-heading">
@@ -50,7 +50,7 @@ const GymSlider = ({
               {eyebrow}
             </p>
           )}
-          <Title className="text-[2rem] leading-[1.15] text-heading md:text-5xl">
+          <Title className="text-[2rem] leading-[1.2] text-heading md:text-5xl">
             {Title === "h1" ? title : <TitleReveal text={title} />}
           </Title>
           {description && <p className="max-w-xl text-base leading-7 text-title">{description}</p>}
@@ -71,7 +71,7 @@ const GymSlider = ({
               <li
                 key={index}
                 aria-hidden={isCopy || undefined}
-                className={cn("w-72 shrink-0 pr-4 md:w-80", isCopy && "motion-reduce:hidden")}
+                className={cn("w-72 shrink-0 pr-5 md:w-80", isCopy && "motion-reduce:hidden")}
               >
                 <Link
                   tabIndex={isCopy ? -1 : undefined}

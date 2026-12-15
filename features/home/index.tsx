@@ -9,7 +9,6 @@ import GymsSection from "./sections/GymsSection";
 import SubscriptionSectionServer from "./sections/SubscriptionSectionServer";
 import PaymentBanner from "./sections/PaymentBanner";
 import AppSection from "./sections/AppSection";
-import EcosystemSection from "./sections/EcosystemSection";
 import FitStoreSection from "./sections/FitStoreSection";
 import BmiPreviewSection from "./sections/BmiPreviewSection";
 
@@ -19,7 +18,7 @@ const isHemreylikActive = () =>
 
 export default function HomePage() {
   return (
-    <div className="flex flex-col gap-12 bg-page pb-12 text-ink md:gap-16 md:pb-20 overflow-x-clip">
+    <div className="flex flex-col bg-page text-ink overflow-x-clip">
       <div>
         {/* The header floats over the hero, so the hero must stay first. */}
         <HeroSection />
@@ -45,9 +44,6 @@ export default function HomePage() {
       </ScrollSection>
       <ScrollSection>
         <AppSection />
-      </ScrollSection>
-      <ScrollSection>
-        <EcosystemSection />
       </ScrollSection>
       <ScrollSection>
         <FitStoreSection />

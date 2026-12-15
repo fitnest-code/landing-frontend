@@ -1,11 +1,14 @@
 const MAX_SIDE = 480;
 const INK = 75; // dark grey
 
+export type LogoPictures = { grey: string; colored: string; background?: string };
+
 /**
  * Redraws a logo as dark grey on transparent, cropped to its artwork. Gym logos come on white,
  * black or coloured backgrounds, so "ink" is whatever differs from the top-left pixel.
+ * Also returns the same crop in its own colours, with the background it was drawn on.
  */
-export function toMonochromeLogo(image: HTMLImageElement): string {
+export function toMonochromeLogo(image: HTMLImageElement): LogoPictures {
   const scale = Math.min(1, MAX_SIDE / Math.max(image.naturalWidth, image.naturalHeight));
   const width = Math.max(1, Math.round(image.naturalWidth * scale));
   const height = Math.max(1, Math.round(image.naturalHeight * scale));
@@ -43,8 +46,15 @@ export function toMonochromeLogo(image: HTMLImageElement): string {
   const cropped = document.createElement("canvas");
   cropped.width = right - left + 1;
   cropped.height = bottom - top + 1;
-  cropped
-    .getContext("2d")
-    ?.drawImage(canvas, left, top, cropped.width, cropped.height, 0, 0, cropped.width, cropped.height);
-  return cropped.toDataURL();
+  const output = cropped.getContext("2d");
+  if (!output) throw new Error("canvas unavailable");
+  output.drawImage(canvas, -left, -top);
+  const grey = cropped.toDataURL();
+  output.clearRect(0, 0, cropped.width, cropped.height);
+  output.drawImage(image, -left, -top, width, height);
+  return {
+    grey,
+    colored: cropped.toDataURL(),
+    background: a < 20 ? undefined : `rgb(${r} ${g} ${b})`,
+  };
 }

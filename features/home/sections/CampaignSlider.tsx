@@ -105,7 +105,7 @@ const CampaignSlider = ({ showHemreylik }: { showHemreylik: boolean }) => {
   };
 
   return (
-    <section className="flex flex-col gap-3 px-3 pb-3 md:px-5 md:pb-5">
+    <section className="flex flex-col gap-3 px-3 md:px-5">
       <div
         className="grid overflow-hidden rounded-3xl"
         onPointerEnter={(event) => event.pointerType === "mouse" && setPaused(true)}

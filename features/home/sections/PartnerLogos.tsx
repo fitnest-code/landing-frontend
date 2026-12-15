@@ -16,12 +16,12 @@ const PartnerLogos = async () => {
   if (unique.length === 0) return null;
 
   return (
-    <section className="bg-page pt-6 md:pt-10">
+    <section className="bg-page pt-section">
       <Container>
         <div className="rounded-3xl bg-black/[0.04] p-3 dark:bg-white/5">
           <LogoRotator logos={unique} />
-          <p className="pt-5 pb-3 text-center text-sm font-medium text-ink">
-            {withGymCount(messages.home.whyCards[1].title, stats?.gymCount)}
+          <p className="px-3 pt-6 pb-4 text-center text-base font-medium text-ink">
+            {withGymCount(messages.home.trustedBy, stats?.gymCount)}
           </p>
         </div>
       </Container>

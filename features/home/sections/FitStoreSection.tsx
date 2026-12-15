@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { getMessages } from "@/lib/i18n/server";
 import { addLocaleToPathname } from "@/lib/i18n/config";
 import Container from "@/components/common/Container";
@@ -6,10 +5,9 @@ import {
   getHomeStoresServer,
   storeImageSrc,
 } from "@/lib/api/landing";
-import TitleReveal from "@/components/animation/TitleReveal";
-import { Stagger } from "../components/Reveal";
-import TiltCard from "../components/TiltCard";
-import RemoteImage from "@/components/common/RemoteImage";
+import CtaLink from "../components/CtaLink";
+import SectionHeading from "../components/SectionHeading";
+import StoreSlider, { type StoreSlide } from "../components/StoreSlider";
 
 const FALLBACK_IMAGES = [
   "/images/home/store-protein.webp",
@@ -17,24 +15,18 @@ const FALLBACK_IMAGES = [
   "/images/home/store-gear.svg",
 ];
 
-const DARK_FALLBACK_IMAGES = [
-  "/images/home/store-protein-dark.webp",
-  "/images/home/store-clothes-dark.webp",
-  "/images/home/store-gear-dark.svg",
-];
-
 const FitStoreSection = async () => {
   const { messages, locale } = await getMessages();
   const t = messages.home;
   const apiItems = await getHomeStoresServer(locale);
-  const items =
+  const items: StoreSlide[] =
     apiItems.length > 0
       ? apiItems.map((item) => ({
           key: String(item.storeId),
           name: item.name,
-          subtitle: item.discounts[0] ?? item.city ?? item.addressText ?? "",
+          subtitle: item.city ?? item.addressText ?? "",
+          badge: item.discounts[0]?.replace(/^(?=\d+%$)/, "-"),
           image: storeImageSrc(item.coverImageUrl),
-          darkImage: undefined as string | undefined,
           href: item.socialUrl?.trim() || addLocaleToPathname("/fit-market", locale),
           external: Boolean(item.socialUrl?.trim()),
         }))
@@ -43,79 +35,18 @@ const FitStoreSection = async () => {
           name: item.title,
           subtitle: item.subtitle,
           image: FALLBACK_IMAGES[index] ?? FALLBACK_IMAGES[0],
-          darkImage: DARK_FALLBACK_IMAGES[index] ?? DARK_FALLBACK_IMAGES[0],
           href: addLocaleToPathname("/fit-market", locale),
           external: false,
         }));
 
   return (
-    <section className="bg-page py-16 md:py-20">
-      <Container className="flex flex-col items-start gap-10 xl:flex-row xl:items-center">
-        <div className="flex w-full max-w-[411px] flex-col gap-10">
-          <div>
-            <h2 className="whitespace-pre-line font-manrope text-[32px] font-extrabold leading-[1.3] text-heading md:text-[40px] md:leading-[1.2]">
-              <TitleReveal text={t.storeHeading} />
-            </h2>
-          </div>
-          <Link
-            href={addLocaleToPathname("/fit-market", locale)}
-            className="inline-flex h-12 w-fit items-center gap-2 rounded-lg bg-button px-4 text-base font-semibold text-white transition-colors hover:bg-[#FF6A42]"
-          >
-            {t.storeCta}
-            <img
-              src="/icons/home/arrow-right.svg"
-              alt=""
-              width={24}
-              height={24}
-                className="brightness-0 invert"
-            />
-          </Link>
+    <section className="bg-page py-section">
+      <Container className="flex flex-col gap-12">
+        <div className="flex flex-col items-center gap-6">
+          <SectionHeading centered title={t.storeHeading} />
+          <CtaLink href={addLocaleToPathname("/fit-market", locale)}>{t.storeCta}</CtaLink>
         </div>
-        <Stagger className="grid w-full min-w-0 flex-1 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" variant="rise" delay={0.09}>
-          {items.map((item) => {
-            const cardClassName =
-              "fn-lift group flex h-full flex-col gap-5 rounded-2xl border border-border-muted bg-surface p-5 transition-colors duration-200 hover:border-cyan hover:shadow-[0px_18px_40px_rgba(0,157,166,0.16)] dark:bg-[#012438]";
-            const cardBody = (
-              <>
-                <div className="relative h-[156px] overflow-hidden rounded-xl">
-                  <RemoteImage
-                    src={item.image}
-                    fallback="/images/first.png"
-                    alt={item.name}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 280px"
-                  />
-                </div>
-                <div className="flex flex-col gap-1">
-                  <h3 className="text-base font-bold leading-6 text-ink">
-                    {item.name}
-                  </h3>
-                  <p className="text-xs leading-[18px] text-title">{item.subtitle}</p>
-                </div>
-              </>
-            );
-
-            return (
-              <TiltCard key={item.key} intensity={8}>
-                {item.external ? (
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={cardClassName}
-                  >
-                    {cardBody}
-                  </a>
-                ) : (
-                  <Link href={item.href} className={cardClassName}>
-                    {cardBody}
-                  </Link>
-                )}
-              </TiltCard>
-            );
-          })}
-        </Stagger>
+        <StoreSlider stores={items} />
       </Container>
     </section>
   );

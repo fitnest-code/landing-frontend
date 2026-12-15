@@ -1,18 +1,14 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BarbellIcon, CaretDownIcon, StorefrontIcon } from "@phosphor-icons/react";
-import { useEffect, useRef, type Dispatch, type SetStateAction } from "react";
+import { CaretDownIcon } from "@phosphor-icons/react";
+import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/lib/i18n/provider";
 import { addLocaleToPathname, stripLocaleFromPathname } from "@/lib/i18n/config";
 import { cn } from "@/lib/utils";
 
-type NavicationProps = {
-  open: boolean;
-  setOpen: Dispatch<SetStateAction<boolean>>;
-};
-
-const Navication = ({ open, setOpen }: NavicationProps) => {
+const Navication = ({ glass }: { glass: string }) => {
+  const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const normalizedPathname = stripLocaleFromPathname(pathname || "/");
   const { t, locale } = useI18n();
@@ -70,7 +66,7 @@ const Navication = ({ open, setOpen }: NavicationProps) => {
       document.removeEventListener("mousedown", onPointer);
       document.removeEventListener("keydown", onKey);
     };
-  }, [open, setOpen]);
+  }, [open]);
 
   const linkClass = (active: boolean) =>
     cn(
@@ -85,7 +81,7 @@ const Navication = ({ open, setOpen }: NavicationProps) => {
     <nav className="hidden min-w-0 items-center justify-center self-stretch gap-6 xl:flex 2xl:gap-8">
       <div
         // Reaches the header's edge, so the pointer never leaves it on the way to the menu.
-        className="-mb-2 flex items-center self-stretch pb-2"
+        className="relative -mb-2 flex items-center self-stretch pb-2"
         ref={menuRef}
         onMouseEnter={openMenu}
         onMouseLeave={scheduleClose}
@@ -97,11 +93,12 @@ const Navication = ({ open, setOpen }: NavicationProps) => {
           aria-expanded={open}
           aria-haspopup="menu"
           className={cn(
-            "inline-flex cursor-pointer items-center gap-1.5",
-            linkClass(isHallsMenu),
+            "inline-flex cursor-pointer items-center gap-1.5 transition-colors",
+            isHallsMenu || open ? "text-turquoise" : "text-ink",
           )}
         >
-          {t.nav.halls}
+          {/* The line belongs to the text only, not to the arrow. */}
+          <span className={linkClass(isHallsMenu || open)}>{t.nav.halls}</span>
           <CaretDownIcon
             weight="bold"
             className={cn(
@@ -111,28 +108,25 @@ const Navication = ({ open, setOpen }: NavicationProps) => {
           />
         </button>
         {open ? (
-          // Positioned against the header, whose glass extends behind it.
+          // Same glass as the header, hanging from its bottom edge.
           <div
             role="menu"
-            className="absolute inset-x-0 top-full flex h-20 items-center justify-center gap-3 pb-2 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-2 motion-safe:duration-300"
+            className={cn(
+              "absolute -inset-x-4 top-full flex flex-col items-start gap-2 rounded-b-2xl border-t-0 px-4 py-3 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200",
+              glass,
+            )}
           >
             {[
-              { href: hallsPath, label: t.nav.hallsDropdown, Icon: BarbellIcon },
-              { href: fitStorePath, label: t.footer.fitStore, Icon: StorefrontIcon },
-            ].map(({ href, label, Icon }) => (
+              { href: hallsPath, label: t.nav.hallsDropdown },
+              { href: fitStorePath, label: t.footer.fitStore },
+            ].map(({ href, label }) => (
               <Link
                 key={href}
                 href={href}
                 role="menuitem"
                 onClick={() => setOpen(false)}
-                className={cn(
-                  "group flex min-w-48 items-center gap-3 rounded-xl px-3 py-2.5 text-base font-medium transition-colors hover:bg-cyan/15",
-                  isRouteActive(href) ? "bg-cyan/10 text-turquoise" : "text-ink",
-                )}
+                className={linkClass(isRouteActive(href))}
               >
-                <span className="flex size-10 items-center justify-center rounded-lg bg-cyan/15 text-turquoise transition-colors duration-300 group-hover:bg-cyan group-hover:text-brand">
-                  <Icon weight="duotone" className="size-5" />
-                </span>
                 {label}
               </Link>
             ))}

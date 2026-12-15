@@ -19,7 +19,7 @@ const WhySubscribe = async () => {
   ] as const;
 
   return (
-    <section className="overflow-x-clip bg-surface py-16 md:py-24">
+    <section className="overflow-x-clip bg-surface py-section">
       <Container className="flex flex-col gap-12">
         <SectionHeading title={t.whyHeading} centered />
 

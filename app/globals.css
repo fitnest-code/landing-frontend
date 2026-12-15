@@ -18,6 +18,8 @@ html {
 }
 
 @theme {
+  /* Space above and below every home section (py-section). */
+  --spacing-section: clamp(4.5rem, 8vw, 7rem);
   --color-brand: #14234b;
   --color-brand-navy: #011729;
   --color-brand-navy-200: #10334d;
