@@ -18,7 +18,7 @@ html {
 }
 
 @theme {
-  /* Space above and below every home section (py-section). */
+  /* Space around home sections (py-section). Neighbours with the same background: only one of them adds it. */
   --spacing-section: clamp(4.5rem, 8vw, 7rem);
   --color-brand: #14234b;
   --color-brand-navy: #011729;

@@ -18,7 +18,7 @@ const AppSection = async () => {
   }));
 
   return (
-    <section className="bg-page px-3 py-section md:px-5">
+    <section className="bg-page px-3 md:px-5">
       <div className="relative isolate overflow-hidden rounded-3xl bg-[linear-gradient(160deg,#e9fbfc_10%,#8ee9ec_60%,#1fcfd3)] dark:bg-[linear-gradient(160deg,#04293d_10%,#04495a_60%,#078a93)]">
         {/* Soft light falling from the top, like a studio lamp. */}
         <div
