@@ -7,8 +7,8 @@ import linkedinIcon from "@/public/icons/linkedin.svg";
 import tiktokIcon from "@/public/icons/tiktok.svg";
 import yticon from "@/public/icons/youtube.svg";
 import Link from "next/link";
-import { Mail, Phone } from "lucide-react";
-import ToTopBtn from "./ToTopBtn";
+import { Reveal } from "@/components/animation/Reveal";
+import Container from "@/components/common/Container";
 import { useI18n } from "@/lib/i18n/provider";
 import { addLocaleToPathname, stripLocaleFromPathname } from "@/lib/i18n/config";
 import { usePathname } from "next/navigation";
@@ -37,7 +37,7 @@ const Footer = ({ email, phone }: FooterProps) => {
     const active =
       currentPath === path ||
       (path !== "/" && currentPath.startsWith(`${path}/`));
-    return active ? "text-cyan" : "hover:text-cyan";
+    return active ? "text-turquoise" : "transition-colors hover:text-turquoise";
   };
 
   const platformLinks = [
@@ -90,122 +90,99 @@ const Footer = ({ email, phone }: FooterProps) => {
     },
   ];
 
+  const columns = [
+    { title: t.footer.platform, links: platformLinks },
+    { title: t.footer.company, links: companyLinks },
+    { title: t.footer.partnership, links: partnershipLinks },
+  ];
+
   return (
-    <footer id="download-app" className="relative z-50 scroll-mt-28 bg-[#011729] text-white dark:bg-[#012438]">
-      <ToTopBtn />
-      <div className="mx-auto flex max-w-[1280px] flex-col gap-[18px] px-5 py-8 md:px-20 md:pt-20 md:pb-5">
-        <div className="flex flex-col gap-10 lg:flex-row lg:justify-between">
-          <div className="flex min-h-[220px] flex-col justify-between gap-8">
-            <div className="flex flex-col gap-[18px]">
-              <Link href={homePath} className="inline-flex h-[38px] w-[110px]">
-                <img
-                  src="/icons/home/logo-white.svg"
-                  alt="FitNest"
-                  width={110}
-                  height={38}
-                  className="h-[38px] w-[110px] object-contain"
-                />
-              </Link>
-              <p className="max-w-[300px] text-sm leading-5 text-desc">
-                {t.footer.tagline}
-              </p>
-            </div>
-            <StoreBadges dark />
-          </div>
-
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:flex lg:gap-16">
-            <div className="flex w-[118px] flex-col gap-4">
-              <p className="text-xs font-bold leading-[18px] text-title">
-                {t.footer.platform}
-              </p>
-              <ul className="flex flex-col gap-3 text-sm font-medium leading-5">
-                {platformLinks.map((item) => (
-                  <li key={item.label}>
-                    <Link href={item.href} className={footerLinkClass(item.href)}>
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="flex w-[118px] flex-col gap-4">
-              <p className="text-xs font-bold leading-[18px] text-title">
-                {t.footer.company}
-              </p>
-              <ul className="flex flex-col gap-3 text-sm font-medium leading-5">
-                {companyLinks.map((item) => (
-                  <li key={item.label}>
-                    <Link href={item.href} className={footerLinkClass(item.href)}>
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="flex w-[118px] flex-col gap-4">
-              <p className="text-xs font-bold leading-[18px] text-title">
-                {t.footer.partnership}
-              </p>
-              <ul className="flex flex-col gap-3 text-sm font-medium leading-5">
-                {partnershipLinks.map((item) => (
-                  <li key={item.label}>
-                    <Link href={item.href} className={footerLinkClass(item.href)}>
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+    <footer
+      id="download-app"
+      className="relative z-50 scroll-mt-28 overflow-hidden border-t border-black/10 bg-page text-ink dark:border-white/10"
+    >
+      <Container className="pt-16">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-4 xl:grid-cols-[2fr_1fr_1fr_1fr_1.3fr]">
+          <div className="col-span-full flex flex-col items-start gap-5 xl:col-span-1">
+            <Link href={homePath} aria-label="FitNest">
+              <img src="/icons/home/logo.svg" alt="" width={110} height={38} className="dark:hidden" />
+              <img src="/icons/home/logo-white.svg" alt="" width={110} height={38} className="hidden dark:block" />
+            </Link>
+            <p className="max-w-xs text-sm leading-6 text-ink/70">{t.footer.tagline}</p>
+            <div className="flex flex-wrap gap-2">
+              {socials.map((social) => (
+                <Link
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  className="flex size-11 items-center justify-center rounded-xl border border-black/10 bg-black/[0.03] transition-colors hover:border-cyan hover:bg-cyan/15 dark:border-white/10 dark:bg-white/5"
+                >
+                  {/* The files are white; black in light mode. */}
+                  <Image src={social.icon} width={18} height={18} alt="" className="brightness-0 dark:invert" />
+                </Link>
+              ))}
             </div>
           </div>
 
-          <div className="flex w-full max-w-[227px] flex-col gap-4">
-            <p className="text-xs font-bold leading-[18px] text-title">
-              {t.footer.contact}
-            </p>
-            <div className="flex flex-col gap-3">
-              <a
-                href={toTelHref(contactPhone)}
-                className="inline-flex items-center gap-2 text-sm font-medium leading-5"
-              >
-                <Phone className="size-4 text-cyan" />
+          {columns.map((column) => (
+            <nav key={column.title} aria-label={column.title} className="flex flex-col gap-5">
+              <p className="text-xs text-ink/70">{column.title}</p>
+              <ul className="flex flex-col items-start gap-4 text-sm">
+                {column.links.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href} className={footerLinkClass(item.href)}>
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+
+          <div className="flex flex-col gap-5 max-md:col-span-full">
+            <p className="text-xs text-ink/70">{t.footer.contact}</p>
+            <div className="flex flex-col items-start gap-4 text-sm">
+              <a href={toTelHref(contactPhone)} className="transition-colors hover:text-turquoise">
                 {contactPhone}
               </a>
-              <a
-                href={toMailtoHref(contactEmail)}
-                className="inline-flex items-center gap-2 text-sm font-medium leading-5"
-              >
-                <Mail className="size-4 text-cyan" />
+              <a href={toMailtoHref(contactEmail)} className="break-all transition-colors hover:text-turquoise">
                 {contactEmail}
               </a>
-              <div className="flex items-center gap-2 pt-2">
-                {socials.map((social) => (
-                  <Link
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex size-[38px] items-center justify-center rounded-[11px] border border-desc-2 transition-all duration-200 hover:scale-105 hover:border-cyan hover:bg-cyan/10"
-                    aria-label={social.label}
-                  >
-                    <Image
-                      src={social.icon}
-                      width={16}
-                      height={16}
-                      className="size-4"
-                      alt=""
-                      aria-hidden="true"
-                    />
-                  </Link>
-                ))}
-              </div>
             </div>
           </div>
         </div>
-        <div className="mt-4 h-px w-full bg-brand" />
-        <p className="py-3 text-center text-xs leading-[18px] text-white">
-          {t.footer.copyright}
-        </p>
-      </div>
+
+        <div className="mt-12 flex flex-col gap-5 border-t border-black/10 py-6 sm:flex-row sm:items-center sm:justify-between dark:border-white/10">
+          <p className="text-sm text-ink/70">{t.footer.copyright}</p>
+          <StoreBadges />
+        </div>
+      </Container>
+
+      {/* The name across the whole width, cut by the bottom edge. */}
+      <Container className="pt-8">
+        <Reveal variant="rise">
+          <svg viewBox="0 0 1000 200" aria-hidden className="block w-full">
+            <defs>
+              <linearGradient id="footer-word" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#00dbdb" />
+                <stop offset="1" stopColor="#00dbdb" stopOpacity="0.35" />
+              </linearGradient>
+            </defs>
+            <text
+              x="-22"
+              y="232"
+              textLength="1026"
+              lengthAdjust="spacingAndGlyphs"
+              fill="url(#footer-word)"
+              className="text-[300px] font-bold"
+            >
+              FitNest
+            </text>
+          </svg>
+        </Reveal>
+      </Container>
     </footer>
   );
 };
