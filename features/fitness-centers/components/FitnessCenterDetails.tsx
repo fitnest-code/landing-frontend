@@ -281,7 +281,7 @@ const FitnessCenterDetails = async ({ slug }: FitnessCenterDetailsProps) => {
                   />
                 ) : (
                   <img
-                    src="/images/gym-details/map.png"
+                    src="/images/gym-details/map.webp"
                     alt={t.map}
                     className="h-[200px] w-full object-cover md:h-[291px]"
                   />

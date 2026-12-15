@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { APP_STORE_URL, GOOGLE_PLAY_URL } from "@/lib/constants/app-links";
 import { cn } from "@/lib/utils";
 
@@ -9,9 +10,12 @@ type AppPhonesShowcaseProps = {
 
 const AppPhonesShowcase = ({ className }: AppPhonesShowcaseProps) => {
   return (
-    <img
-      src="/images/home/fitnest-app/Container.png"
+    <Image
+      src="/images/home/fitnest-app/Container.webp"
       alt="FitNest app"
+      width={1600}
+      height={1528}
+      sizes="(min-width: 1024px) 608px, 100vw"
       className={cn("h-auto w-full", className)}
       draggable={false}
     />

@@ -12,15 +12,15 @@ import PaymentEllipse from "@/features/payment-options/components/PaymentEllipse
 const SLIDES = [
   {
     id: "abb",
-    ellipse: "/images/payment-options/abb-hero-ellipse.svg",
+    ellipse: "/images/payment-options/abb-hero-ellipse.webp",
   },
   {
     id: "coin",
-    ellipse: "/images/payment-options/coin-hero-dark.svg",
+    ellipse: "/images/payment-options/coin-hero-dark.webp",
   },
   {
     id: "bob",
-    ellipse: "/images/payment-options/bob-hero-ellipse.svg",
+    ellipse: "/images/payment-options/bob-hero-ellipse.webp",
   },
 ] as const;
 

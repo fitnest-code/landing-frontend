@@ -49,7 +49,7 @@ const PaymentOptionsPage = async () => {
         ctaLabel={t.learnMore}
       />
       <PaymentHeroPanel
-        imageSrc="/images/payment-options/coin-panel.svg"
+        imageSrc="/images/payment-options/coin-panel.webp"
         imageAlt={t.coinTitle}
         imageWidth={1440}
         imageHeight={708}
@@ -61,7 +61,7 @@ const PaymentOptionsPage = async () => {
         ctaLabel={t.learnMore}
       />
       <PaymentHeroPanel
-        imageSrc="/images/payment-options/bob-panel.svg"
+        imageSrc="/images/payment-options/bob-panel.webp"
         imageAlt={t.bobTitle}
         imageWidth={1440}
         imageHeight={708}

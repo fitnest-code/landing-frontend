@@ -11,7 +11,7 @@ import { useI18n } from "@/lib/i18n/provider";
 import { useMemo } from "react";
 import Image from "next/image";
 import { ChevronDown } from "lucide-react";
-import AzerbaijanFlag from "@/public/images/AzerbaijanFlag.svg";
+import AzerbaijanFlag from "@/public/images/AzerbaijanFlag.webp";
 import EnglishFlag from "@/public/images/EnglishFlag.svg";
 import RussianFlag from "@/public/images/RussianFlag.svg";
 import ThemeToggle from "./ThemeToggle";

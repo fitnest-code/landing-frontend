@@ -9,10 +9,10 @@ import { Navigation } from "swiper/modules";
 import "swiper/css";
 
 const FALLBACK_GALLERY = [
-  "/images/gym-details/zal.png",
-  "/images/gym-details/bar.png",
-  "/images/gym-details/hamam.png",
-  "/images/gym-details/thumbnails.png",
+  "/images/gym-details/zal.webp",
+  "/images/gym-details/bar.webp",
+  "/images/gym-details/hamam.webp",
+  "/images/gym-details/thumbnails.webp",
 ];
 
 interface FitnessGalleryProps {

@@ -11,14 +11,14 @@ import TiltCard from "../components/TiltCard";
 import RemoteImage from "@/components/common/RemoteImage";
 
 const FALLBACK_IMAGES = [
-  "/images/home/store-protein.svg",
-  "/images/home/store-clothes.svg",
+  "/images/home/store-protein.webp",
+  "/images/home/store-clothes.webp",
   "/images/home/store-gear.svg",
 ];
 
 const DARK_FALLBACK_IMAGES = [
-  "/images/home/store-protein-dark.svg",
-  "/images/home/store-clothes-dark.svg",
+  "/images/home/store-protein-dark.webp",
+  "/images/home/store-clothes-dark.webp",
   "/images/home/store-gear-dark.svg",
 ];
 

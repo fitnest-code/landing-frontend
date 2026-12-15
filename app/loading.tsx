@@ -1,10 +1,10 @@
 
-import LoadingGift from '@/public/Loading.gif'
+import LoadingGift from '@/public/Loading.webp'
 
 const loading = () => {
     return (
         <div className='min-h-screen flex items-center justify-center'>
-            <img src={LoadingGift.src} alt="loading" className='w-full md:w-1/4 h-45' />
+            <img loading="lazy" src={LoadingGift.src} alt="loading" className='w-full md:w-1/4 h-45' />
         </div>
     )
 }

@@ -26,7 +26,7 @@ const inter = Inter({
 });
 
 const manrope = localFont({
-  src: "./fonts/Manrope-Variable.ttf",
+  src: "./fonts/Manrope-Variable.woff2",
   variable: "--font-manrope-family",
   weight: "200 800",
   display: "swap",

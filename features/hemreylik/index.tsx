@@ -33,7 +33,7 @@ const HemreylikPage = async () => {
           alt=""
           fill
           priority
-          sizes="100vw"
+          sizes="(min-width: 1024px) 100vw, 250vw"
           className="object-cover object-[70%_center]"
         />
         <div className="absolute inset-0 bg-[#02305d]/50 md:hidden" />

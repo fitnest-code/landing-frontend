@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { getMessages } from "@/lib/i18n/server";
 import { addLocaleToPathname } from "@/lib/i18n/config";
@@ -16,15 +17,19 @@ const HeroSection = async () => {
 
   return (
     <section className="relative overflow-hidden bg-page">
-      <img
-        src="/images/home/hero-bg.svg"
+      <Image
+        src="/images/home/hero-bg.webp"
         alt=""
-        className="absolute inset-0 h-full w-full object-cover object-right dark:hidden"
+        fill
+        sizes="(min-width: 1024px) 100vw, 1500px"
+        className="object-cover object-right dark:hidden"
       />
-      <img
-        src="/images/home/hero-bg-dark.svg"
+      <Image
+        src="/images/home/hero-bg-dark.webp"
         alt=""
-        className="absolute inset-0 hidden h-full w-full object-cover object-right dark:block"
+        fill
+        sizes="(min-width: 1024px) 100vw, 1500px"
+        className="hidden object-cover object-right dark:block"
       />
       <div className="relative z-10 mx-auto grid w-full max-w-[1600px] px-5 py-10 md:px-10 md:py-16 lg:grid-cols-[minmax(20rem,519px)_minmax(0,1fr)] lg:items-center lg:gap-[80px] xl:gap-[206px] xl:px-20">
         <Reveal variant="blur" amount={0.05} className="flex w-full max-w-[519px] flex-col">

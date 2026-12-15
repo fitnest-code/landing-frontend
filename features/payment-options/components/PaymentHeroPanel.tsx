@@ -55,25 +55,15 @@ const PaymentHeroPanel = ({
         className="relative w-full overflow-hidden xl:aspect-(--panel-ratio) xl:min-h-[600px]"
         style={{ "--panel-ratio": `${imageWidth}/${imageHeight}` } as CSSProperties}
       >
-        {imageSrc.endsWith(".svg") ? (
-          <img
-            src={imageSrc}
-            alt={imageAlt}
-            width={imageWidth}
-            height={imageHeight}
-            className="block h-[220px] w-full object-cover object-[72%_center] sm:h-[300px] xl:absolute xl:inset-0 xl:h-full xl:min-h-[600px] xl:object-right"
-          />
-        ) : (
-          <Image
-            src={imageSrc}
-            alt={imageAlt}
-            width={imageWidth}
-            height={imageHeight}
-            priority={priority}
-            sizes="100vw"
-            className="block h-[220px] w-full object-cover object-[72%_center] sm:h-[300px] xl:absolute xl:inset-0 xl:h-full xl:min-h-[600px] xl:object-right"
-          />
-        )}
+        <Image
+          src={imageSrc}
+          alt={imageAlt}
+          width={imageWidth}
+          height={imageHeight}
+          priority={priority}
+          sizes="100vw"
+          className="block h-[220px] w-full object-cover object-[72%_center] sm:h-[300px] xl:absolute xl:inset-0 xl:h-full xl:min-h-[600px] xl:object-right"
+        />
 
         <Container className="relative z-10 py-8 sm:py-10 xl:absolute xl:inset-0 xl:flex xl:flex-col xl:justify-center xl:py-20">
           <div className="flex flex-col gap-6 md:gap-8 xl:gap-[45px]">

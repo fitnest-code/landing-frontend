@@ -13,6 +13,8 @@ const PaymentEllipse = ({ src, className }: PaymentEllipseProps) => (
     )}
   >
     <img
+      // Hidden on small screens; lazy keeps phones from downloading it.
+      loading="lazy"
       src={src}
       alt=""
       className="h-full w-auto max-w-none object-contain object-right"

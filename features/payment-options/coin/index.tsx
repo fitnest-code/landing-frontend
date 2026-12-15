@@ -11,7 +11,7 @@ const CoinDetailPage = async () => {
   return (
     <div className="bg-page text-ink">
       <PaymentDetailHero
-        ellipseSrc="/images/payment-options/coin-hero-dark.svg"
+        ellipseSrc="/images/payment-options/coin-hero-dark.webp"
         title={t.heroTitle}
         backLabel={t.back}
         backHref={backHref}

@@ -250,7 +250,7 @@ const FitnessCenterPreview = ({ gym }: FitnessCenterPreviewProps) => {
             />
           ) : (
             <img
-              src="/images/gym-details/map.png"
+              src="/images/gym-details/map.webp"
               alt={t.centers.map}
               className="h-[220px] w-full object-cover md:h-[291px]"
             />

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { getMessages } from "@/lib/i18n/server";
 import { addLocaleToPathname } from "@/lib/i18n/config";
@@ -18,15 +19,19 @@ const BmiPreviewSection = async () => {
   return (
     <section className="relative overflow-hidden bg-surface">
       <div className="relative lg:min-h-[630px]">
-        <img
-          src="/images/home/bmi-visual.svg"
+        <Image
+          src="/images/home/bmi-visual.webp"
           alt=""
-          className="absolute inset-0 hidden h-full w-full object-cover object-center lg:block dark:!hidden"
+          fill
+          sizes="100vw"
+          className="hidden object-cover object-center lg:block dark:!hidden"
         />
-        <img
-          src="/images/home/bmi-visual-dark.svg"
+        <Image
+          src="/images/home/bmi-visual-dark.webp"
           alt=""
-          className="absolute inset-0 hidden h-full w-full object-cover object-center dark:lg:block"
+          fill
+          sizes="100vw"
+          className="hidden object-cover object-center dark:lg:block"
         />
         <div className="absolute inset-0 hidden bg-gradient-to-r from-surface from-0% via-surface/20 via-45% to-transparent lg:block" />
 

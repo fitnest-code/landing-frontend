@@ -5,16 +5,16 @@ import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 /** Outer device chrome — stays fixed while screens crossfade inside. */
-const PHONE_FRAME = "/images/home/iphone/frame.svg";
+const PHONE_FRAME = "/images/home/iphone/frame.webp";
 
 /** Inner UI pages only (279×606 inside 304×627 frame). Home first; skip the oversized welcome-coin popup. */
 const SCREENS = [
-  "/images/home/iphone/screen-2.svg",
-  "/images/home/iphone/screen-6.svg",
-  "/images/home/iphone/screen-3.svg",
-  "/images/home/iphone/screen-4.svg",
-  "/images/home/iphone/screen-5.svg",
-  "/images/home/iphone/screen.svg",
+  "/images/home/iphone/screen-2.webp",
+  "/images/home/iphone/screen-6.webp",
+  "/images/home/iphone/screen-3.webp",
+  "/images/home/iphone/screen-4.webp",
+  "/images/home/iphone/screen-5.webp",
+  "/images/home/iphone/screen.webp",
 ] as const;
 
 /** Screen inset inside the frame — 12.5×10.5 padding on the 304×627 chrome. */
@@ -91,25 +91,6 @@ const PhoneScreensCarousel = ({
             exit={{ x: "28%", opacity: 0 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           />
-        </AnimatePresence>
-
-        <AnimatePresence>
-          {!ready ? (
-            <motion.div
-              key="spinner"
-              className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-[#011729]/15"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.25 }}
-            >
-              <img
-                src="/Loading.gif"
-                alt=""
-                className="h-14 w-14 object-contain sm:h-16 sm:w-16"
-              />
-            </motion.div>
-          ) : null}
         </AnimatePresence>
       </div>
 
