@@ -2,7 +2,15 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { CaretLeftIcon, CaretRightIcon, ImagesIcon, PauseIcon, PlayIcon, XIcon } from "@phosphor-icons/react";
+import {
+  ArrowLeft01Icon,
+  ArrowRight01Icon,
+  Cancel01Icon,
+  Image02Icon,
+  PauseIcon,
+  PlayIcon,
+} from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import RemoteImage from "@/components/common/RemoteImage";
 import { lockBodyScroll, unlockBodyScroll } from "@/lib/lock-body-scroll";
 import { cn } from "@/lib/utils";
@@ -86,7 +94,7 @@ const GymHero = ({ images, name, labels, back, title }: GymHeroProps) => {
                 onClick={() => setViewing(active)}
                 className="flex h-11 w-fit shrink-0 cursor-pointer items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 text-base backdrop-blur-md transition-colors duration-300 hover:border-cyan hover:bg-cyan hover:text-brand focus-visible:outline-2 focus-visible:outline-white"
               >
-                <ImagesIcon size={20} />
+                <HugeiconsIcon aria-hidden icon={Image02Icon} size={20} />
                 {labels.all.replace("{n}", String(images.length))}
               </button>
               <button
@@ -95,7 +103,7 @@ const GymHero = ({ images, name, labels, back, title }: GymHeroProps) => {
                 aria-label={paused ? labels.play : labels.pause}
                 className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors duration-300 hover:text-cyan focus-visible:outline-2 focus-visible:outline-white motion-reduce:hidden"
               >
-                {paused ? <PlayIcon size={16} weight="fill" /> : <PauseIcon size={16} weight="fill" />}
+                <HugeiconsIcon aria-hidden icon={paused ? PlayIcon : PauseIcon} size={18} />
               </button>
             </div>
           )}
@@ -198,7 +206,7 @@ const PhotoViewer = ({ images, name, labels, current, onChange, onClose }: Photo
               {current + 1} / {images.length}
             </p>
             <button type="button" autoFocus onClick={() => dialogRef.current?.close()} aria-label={labels.close} className={roundButton}>
-              <XIcon size={20} weight="bold" />
+              <HugeiconsIcon aria-hidden icon={Cancel01Icon} size={22} />
             </button>
           </div>
         </div>
@@ -234,7 +242,7 @@ const PhotoViewer = ({ images, name, labels, current, onChange, onClose }: Photo
                 aria-label={labels.previous}
                 className={cn(roundButton, "absolute top-1/2 left-0 -translate-y-1/2 max-sm:hidden")}
               >
-                <CaretLeftIcon size={22} weight="bold" />
+                <HugeiconsIcon aria-hidden icon={ArrowLeft01Icon} size={26} />
               </button>
               <button
                 type="button"
@@ -242,7 +250,7 @@ const PhotoViewer = ({ images, name, labels, current, onChange, onClose }: Photo
                 aria-label={labels.next}
                 className={cn(roundButton, "absolute top-1/2 right-0 -translate-y-1/2 max-sm:hidden")}
               >
-                <CaretRightIcon size={22} weight="bold" />
+                <HugeiconsIcon aria-hidden icon={ArrowRight01Icon} size={26} />
               </button>
             </>
           )}

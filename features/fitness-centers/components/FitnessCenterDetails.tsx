@@ -1,11 +1,12 @@
 import {
-  ArrowUpRightIcon,
-  CaretLeftIcon,
-  CheckCircleIcon,
-  InfoIcon,
-  MapPinIcon,
-  NoteIcon,
-} from "@phosphor-icons/react/ssr";
+  ArrowLeft01Icon,
+  ArrowUpRight01Icon,
+  Dumbbell01Icon,
+  InformationCircleIcon,
+  Location01Icon,
+  Note01Icon,
+} from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import RemoteImage from "@/components/common/RemoteImage";
 import type { MembershipTier } from "@/features/home/components/MembershipBadge";
 import { addLocaleToPathname } from "@/lib/i18n/config";
@@ -14,10 +15,12 @@ import { getMessages } from "@/lib/i18n/server";
 import { createAbsoluteUrl, getLocalizedUrl } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { gymGridClass } from "../lib/gym-page";
+import { cn } from "@/lib/utils";
+import { gymCardClass, gymGridClass } from "../lib/gym-page";
 import GymHero from "./GymHero";
 import LazyGymMap from "./LazyGymMap";
 import PlanStack from "./PlanStack";
+import SectionTitle from "./SectionTitle";
 import WorkHours from "./WorkHours";
 
 interface FitnessCenterDetailsProps {
@@ -25,7 +28,6 @@ interface FitnessCenterDetailsProps {
 }
 
 const rowClass = "flex flex-col gap-2.5 py-6";
-const rowTitleClass = "flex items-center gap-2.5 text-lg text-heading";
 
 const TIERS: MembershipTier[] = ["bronze", "silver", "gold", "platinum"];
 
@@ -131,7 +133,7 @@ const FitnessCenterDetails = async ({ slug }: FitnessCenterDetailsProps) => {
             href={addLocaleToPathname("/fitness-centers", locale)}
             className="group inline-flex w-fit items-center gap-2 text-base transition-colors duration-300 hover:text-cyan"
           >
-            <CaretLeftIcon size={18} className="transition-transform duration-300 motion-safe:group-hover:-translate-x-1" />
+            <HugeiconsIcon aria-hidden icon={ArrowLeft01Icon} size={20} className="transition-transform duration-300 motion-safe:group-hover:-translate-x-1" />
             {t.eyebrow}
           </Link>
         }
@@ -156,14 +158,11 @@ const FitnessCenterDetails = async ({ slug }: FitnessCenterDetailsProps) => {
         />
 
         {/* One card to read from top to bottom. */}
-        <div className="flex flex-col divide-y divide-border-muted rounded-3xl border border-border-muted bg-surface px-5 shadow-[0_12px_32px_rgba(2,22,42,0.06)] md:col-span-2 md:px-10 md:row-start-2 lg:col-span-1 lg:col-start-1 lg:row-span-2 lg:row-start-1 dark:bg-page">
+        <div className={cn(gymCardClass, "flex flex-col divide-y divide-border-muted px-5 md:col-span-2 md:px-10 md:row-start-2 lg:col-span-1 lg:col-start-1 lg:row-span-2 lg:row-start-1")}>
           {address && (
             <section className={rowClass}>
               <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-                <h2 className={rowTitleClass}>
-                  <MapPinIcon size={20} className="text-turquoise" />
-                  {t.address}
-                </h2>
+                <SectionTitle icon={Location01Icon}>{t.address}</SectionTitle>
                 <a
                   href={directionsLink}
                   target="_blank"
@@ -174,8 +173,10 @@ const FitnessCenterDetails = async ({ slug }: FitnessCenterDetailsProps) => {
                   <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-[position:0_100%] bg-no-repeat pb-0.5 transition-[background-size] duration-300 group-hover:bg-[length:100%_1px]">
                     {t.directions}
                   </span>
-                  <ArrowUpRightIcon
-                    size={16}
+                  <HugeiconsIcon
+                    aria-hidden
+                    icon={ArrowUpRight01Icon}
+                    size={18}
                     className="transition-transform duration-300 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
                   />
                 </a>
@@ -185,33 +186,24 @@ const FitnessCenterDetails = async ({ slug }: FitnessCenterDetailsProps) => {
           )}
           {hours.length > 0 && (
             <section className={rowClass}>
-              <WorkHours lines={hours} titleClassName={rowTitleClass} />
+              <WorkHours lines={hours} />
             </section>
           )}
           {gym.amenities.length > 0 && (
             <section className={rowClass}>
-              <h2 className={rowTitleClass}>
-                <CheckCircleIcon size={20} className="text-turquoise" />
-                {t.amenities}
-              </h2>
+              <SectionTitle icon={Dumbbell01Icon}>{t.amenities}</SectionTitle>
               <p className="text-base leading-7 text-title">{gym.amenities.join(", ")}</p>
             </section>
           )}
           {note && (
             <section className={rowClass}>
-              <h2 className={rowTitleClass}>
-                <NoteIcon size={20} className="text-turquoise" />
-                {t.note}
-              </h2>
+              <SectionTitle icon={Note01Icon}>{t.note}</SectionTitle>
               <p className="text-base leading-7 text-title">{note}</p>
             </section>
           )}
           {description && (
             <section className={rowClass}>
-              <h2 className={rowTitleClass}>
-                <InfoIcon size={20} className="text-turquoise" />
-                {t.aboutGym}
-              </h2>
+              <SectionTitle icon={InformationCircleIcon}>{t.aboutGym}</SectionTitle>
               <p className="text-base leading-7 text-title">{description}</p>
             </section>
           )}

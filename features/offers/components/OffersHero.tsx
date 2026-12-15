@@ -1,29 +1,18 @@
-import Container from "@/components/common/Container";
-import SectionHeading from "@/features/home/components/SectionHeading";
 import { getMessages } from "@/lib/i18n/server";
-
-import { Reveal } from "@/components/animation";
 
 const OffersHero = async () => {
   const { messages } = await getMessages();
+  const t = messages.offers;
 
   return (
-    <section className="relative overflow-hidden bg-surface">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -left-14 -top-80 h-[523px] w-[668px] rounded-full bg-[linear-gradient(180deg,rgba(4,34,86,0.61)_0%,rgba(0,106,133,0.38)_55%,rgba(0,163,179,0.01)_100%)] blur-[150px]"
-      />
-      <Container className="relative py-16 md:py-20">
-        <Reveal variant="blur" duration={0.8}>
-          <SectionHeading
-            eyebrow={messages.offers.eyebrow}
-            title={messages.offers.heroTitle}
-            description={messages.offers.heroDescription}
-            titleAs="h1"
-          />
-        </Reveal>
-      </Container>
-    </section>
+    <header className="mx-auto flex max-w-3xl flex-col items-center gap-5 text-center">
+      <h1 className="text-[2rem] leading-[1.2] font-medium text-balance md:whitespace-pre-line text-heading md:text-5xl">
+        {t.heroTitle}
+      </h1>
+      <p className="max-w-xl text-base leading-7 text-pretty text-desc-2 md:text-lg dark:text-title">
+        {t.heroDescription}
+      </p>
+    </header>
   );
 };
 

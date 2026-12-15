@@ -1,10 +1,11 @@
-import { ClockIcon } from "@phosphor-icons/react/ssr";
+import { Clock01Icon } from "@hugeicons/core-free-icons";
 import type { Locale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/server";
 import { cn } from "@/lib/utils";
 import { bakuNow, clock, dayRange, openStatus, parseWorkHours, weekRows } from "../lib/work-hours";
+import SectionTitle from "./SectionTitle";
 
-const WorkHours = async ({ lines, titleClassName }: { lines: string[]; titleClassName: string }) => {
+const WorkHours = async ({ lines }: { lines: string[] }) => {
   const { messages, locale } = await getMessages();
   const t = messages.centers;
   const weeks = parseWorkHours(lines, locale as Locale);
@@ -16,10 +17,7 @@ const WorkHours = async ({ lines, titleClassName }: { lines: string[]; titleClas
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-        <h2 className={titleClassName}>
-          <ClockIcon size={20} className="text-turquoise" />
-          {t.workHoursTitle}
-        </h2>
+        <SectionTitle icon={Clock01Icon}>{t.workHoursTitle}</SectionTitle>
         {status && (
           <p className={cn("flex items-center gap-2 text-base", open ? "text-heading" : "text-title")}>
             <span aria-hidden className={cn("size-2 rounded-full", open ? "bg-green-500" : "bg-energy")} />

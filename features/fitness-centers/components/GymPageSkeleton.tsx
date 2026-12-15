@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { gymGridClass, heroBoxClass, heroSectionClass } from "../lib/gym-page";
+import { gymCardClass, gymGridClass, heroBoxClass, heroSectionClass, planCardClass } from "../lib/gym-page";
 
 const line = "animate-pulse rounded-full bg-black/[0.06] dark:bg-white/10";
 const block = "animate-pulse rounded-3xl bg-black/[0.04] dark:bg-white/5";
@@ -21,8 +21,11 @@ const GymPageSkeleton = () => (
       </div>
     </div>
     <div className={gymGridClass}>
-      <div className={cn(block, "h-64 md:max-lg:h-full lg:col-start-2")} />
-      <div className="flex flex-col divide-y divide-border-muted rounded-3xl border border-border-muted bg-surface px-5 md:col-span-2 md:row-start-2 md:px-10 lg:col-span-1 lg:col-start-1 lg:row-span-2 lg:row-start-1 dark:bg-page">
+      <div className={cn(gymCardClass, planCardClass)}>
+        <div className={cn(line, "my-1 h-5 w-52")} />
+        <div className={cn(block, "h-64 md:max-lg:h-auto md:max-lg:min-h-64 md:max-lg:flex-1")} />
+      </div>
+      <div className={cn(gymCardClass, "flex flex-col divide-y divide-border-muted px-5 md:col-span-2 md:row-start-2 md:px-10 lg:col-span-1 lg:col-start-1 lg:row-span-2 lg:row-start-1")}>
         {["w-1/2", "w-2/3", "w-3/4", "w-full"].map((width) => (
           <div key={width} className="flex flex-col gap-4 py-7">
             <div className={cn(line, "h-5 w-32")} />

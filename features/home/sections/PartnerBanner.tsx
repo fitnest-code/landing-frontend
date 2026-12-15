@@ -14,7 +14,7 @@ const PartnerBanner = async () => {
 
   return (
     <section className="bg-page px-3 pt-section md:px-5">
-      <div className="rounded-3xl bg-[linear-gradient(135deg,#011729_0%,#03344d_55%,#00788a_100%)] py-14 md:py-16">
+      <div className="rounded-3xl bg-[linear-gradient(135deg,#011729_0%,#0a2a47_60%,#14426a_100%)] py-14 md:py-16">
         <Container className="flex flex-col items-center gap-5">
           <SectionHeading
             centered

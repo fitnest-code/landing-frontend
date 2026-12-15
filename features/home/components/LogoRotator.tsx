@@ -3,30 +3,14 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { LandingGymLogo } from "@/lib/api/landing-v2";
-import { toMonochromeLogo, type LogoPictures } from "./monochrome-logo";
+import { cn } from "@/lib/utils";
+import { useLogoPictures } from "./monochrome-logo";
 
 const SLOTS = 12;
 const SWAP_MS = 2000;
-const converted = new Map<string, LogoPictures>();
 
 const GymLogo = ({ url, name }: { url: string; name: string }) => {
-  const [pictures, setPictures] = useState(() => converted.get(url));
-
-  useEffect(() => {
-    if (converted.has(url)) return;
-    const image = new window.Image();
-    image.onload = () => {
-      let result: LogoPictures = { grey: url, colored: url };
-      try {
-        result = toMonochromeLogo(image);
-      } catch {
-        // Keep the original picture if it cannot be converted.
-      }
-      converted.set(url, result);
-      setPictures(result);
-    };
-    image.src = url;
-  }, [url]);
+  const pictures = useLogoPictures(url);
 
   if (!pictures) return null;
   // Both pictures grow together, so the colours fade in exactly over the grey logo.
@@ -34,10 +18,11 @@ const GymLogo = ({ url, name }: { url: string; name: string }) => {
     "absolute top-1/5 left-1/8 h-3/5 w-3/4 object-contain transition-transform duration-500 ease-out motion-safe:group-hover:scale-105";
   return (
     <>
-      <img src={pictures.grey} alt={name} className={place} />
+      {/* The dark grey logo becomes white on the navy cards. */}
+      {pictures.grey && <img src={pictures.grey} alt={name} className={cn(place, "dark:opacity-85 dark:brightness-0 dark:invert")} />}
       <div
         aria-hidden
-        className="absolute inset-0 bg-white opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100"
+        className={cn("absolute inset-0 bg-white transition-opacity duration-500 ease-out group-hover:opacity-100", pictures.grey && "opacity-0")}
         style={{ backgroundColor: pictures.background }}
       >
         <img src={pictures.colored} alt="" className={place} />
@@ -93,10 +78,9 @@ const LogoRotator = ({ logos }: { logos: LandingGymLogo[] }) => {
         const logo = logos[index % logos.length];
 
         return (
-          // Cards stay white in dark mode because the logos are drawn in dark grey.
           <li
             key={slot}
-            className="group relative aspect-[3/2] overflow-hidden rounded-xl border border-black/5 bg-white"
+            className="group relative aspect-[3/2] overflow-hidden rounded-xl border border-black/5 bg-white dark:border-white/10 dark:bg-surface"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.div

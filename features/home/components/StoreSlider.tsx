@@ -52,7 +52,7 @@ const StoreSlider = ({ stores }: { stores: StoreSlide[] }) => {
                   />
                 </div>
                 {store.badge && (
-                  <span className="absolute top-4 right-4 rounded-full bg-cyan px-3 py-1 text-sm font-semibold text-brand">
+                  <span className="absolute top-4 right-4 rounded-full bg-white px-3 py-1 text-sm font-semibold text-brand">
                     {store.badge}
                   </span>
                 )}

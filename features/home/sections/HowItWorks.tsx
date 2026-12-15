@@ -32,7 +32,7 @@ const HowItWorks = async () => {
                   aria-hidden
                   className="absolute top-1/2 -left-8 z-10 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full bg-page lg:flex"
                 >
-                  <span className="flex size-7 items-center justify-center rounded-full bg-cyan text-brand">
+                  <span className="flex size-7 items-center justify-center rounded-full bg-brand text-white dark:bg-white/15">
                     <ArrowRightIcon size={14} weight="bold" />
                   </span>
                 </span>

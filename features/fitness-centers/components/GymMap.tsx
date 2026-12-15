@@ -3,7 +3,8 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
-import { XIcon } from "@phosphor-icons/react";
+import { Cancel01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import { LngLatBounds, Map as MapView, NavigationControl, type ExpressionSpecification, type GeoJSONSource, setWorkerUrl } from "maplibre-gl";
 import type { LandingGymV2 } from "@/lib/api/landing-v2";
 import { addLocaleToPathname } from "@/lib/i18n/config";
@@ -240,7 +241,7 @@ const GymMap = ({ gyms, single = false }: GymMapProps) => {
             aria-label={t.centers.closeFilters}
             className="absolute -top-3 -right-1 flex size-9 items-center justify-center rounded-full bg-cyan text-brand"
           >
-            <XIcon size={16} weight="bold" />
+            <HugeiconsIcon aria-hidden icon={Cancel01Icon} size={18} />
           </button>
         </div>
       )}

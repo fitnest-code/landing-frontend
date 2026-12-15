@@ -165,9 +165,11 @@ const Footer = ({ email, phone }: FooterProps) => {
         <Reveal variant="rise">
           <svg viewBox="0 0 1000 200" aria-hidden className="block w-full">
             <defs>
-              <linearGradient id="footer-word" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#00dbdb" />
-                <stop offset="1" stopColor="#00dbdb" stopOpacity="0.35" />
+              {/* Measured on the drawing, not the letters, whose lower part is cut off. */}
+              <linearGradient id="footer-word" gradientUnits="userSpaceOnUse" x1="0" y1="200" x2="0" y2="10">
+                <stop offset="0" stopColor="#b8f5f3" />
+                <stop offset="0.45" stopColor="#00dbdb" />
+                <stop offset="1" stopColor="#006f80" />
               </linearGradient>
             </defs>
             <text

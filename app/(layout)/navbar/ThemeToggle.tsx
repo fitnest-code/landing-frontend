@@ -29,7 +29,7 @@ const ThemeToggle = ({ className }: ThemeToggleProps) => {
       aria-label={t.nav.toggleTheme}
       onClick={toggleTheme}
       className={cn(
-        "group inline-flex size-11 cursor-pointer items-center justify-center rounded-xl border border-border-muted text-turquoise backdrop-blur-md transition-colors hover:border-cyan hover:bg-cyan/15",
+        "group inline-flex size-11 cursor-pointer items-center justify-center rounded-xl border border-border-muted text-ink backdrop-blur-md transition-colors hover:border-cyan hover:bg-cyan/15",
         className,
       )}
     >

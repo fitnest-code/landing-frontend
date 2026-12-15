@@ -74,8 +74,6 @@ export type Messages = {
     whyHeading: string;
     whySubtitle: string;
     whyCards: { title: string; desc: string }[];
-    whyQrButton: string;
-    whySearch: string;
     gymsEyebrow: string;
     gymsHeading: string;
     allGyms: string;
@@ -85,7 +83,6 @@ export type Messages = {
     viewPlans: string;
     plansEyebrow: string;
     plansHeading: string;
-    plansDescription: string;
     monthShort: string;
     mostPopular: string;
     bestValue: string;
@@ -147,9 +144,14 @@ export type Messages = {
     appHeading: string;
     appDescription: string;
     benefits: { label: string; value?: string; checked?: boolean }[];
-    durationsEyebrow: string;
-    durationsHeading: string;
-    durationCards: { months: number; label: string; description: string }[];
+    moreFeatures: string;
+    lessFeatures: string;
+    faq: {
+      title: string;
+      description: string;
+      contact: string;
+      items: { question: string; answer: string }[];
+    };
     ctaTitle: string;
     ctaDescription: string;
   };
@@ -615,8 +617,6 @@ const az: Messages = {
       { title: "Yaxınlığındakı mərkəz", desc: "Harada olsan, sənə ən yaxın mərkəzi seçirsən." },
       { title: "Fərqli aktivliklər", desc: "Zal, hovuz, yoqa, pilates və daha çox." },
     ],
-    whyQrButton: "QR ilə daxil ol",
-    whySearch: "Yaxınlıqdakı mərkəzi tap",
     gymsEyebrow: "Zallar",
     gymsHeading: "Şəhərin ən yaxşı məkanları.",
     allGyms: "Bütün zallar",
@@ -625,12 +625,10 @@ const az: Messages = {
     subscriptionDescription: "ilə daha balanslı, sağlam və aktiv həyata addım at.",
     viewPlans: "Planlara bax",
     plansEyebrow: "Abunəlik",
-    plansHeading: "Hər abunəlikdə 12 giriş.\nFərq zallardadır.",
-    plansDescription:
-      "Bronze, Silver, Gold və Platinum abunəlikləri daxil olan məkanların sayı və xidmət çeşidinin genişliyinə görə fərqlənir. Hər növbəti abunəlik əvvəlki abunəliklərə daxil olan bütün məkan və xidmətləri də əhatə edir.",
+    plansHeading: "Ayda 12 giriş.\nZalı sən seç.",
     monthShort: "ay",
     mostPopular: "Ən çox seçilən",
-    bestValue: "ƏN SƏRFƏLİ",
+    bestValue: "Ən sərfəli",
     selectPackage: "Paketi seç",
     savingsLabel: "qənaət",
     planFeatures: {
@@ -732,9 +730,9 @@ const az: Messages = {
   },
   offers: {
     eyebrow: "Abunəlik",
-    heroTitle: "Hər abunəlikdə 12 giriş.\nFərq zallardadır.",
+    heroTitle: "Ayda 12 giriş.\nZalı sən seç.",
     heroDescription:
-      "Bronze, Silver, Gold və Platinum abunəlikləri daxil olan məkanların sayı və xidmət çeşidinin genişliyinə görə fərqlənir. Hər növbəti abunəlik əvvəlki abunəliklərə daxil olan bütün məkan və xidmətləri də əhatə edir.",
+      "Bronze ilə başla, Platinum ilə bütün zalların qapısını aç.",
     months: "ay",
     whatAwaits: "planlarında səni nələr gözləyir?",
     includedGyms: "Paketə daxil olan zallar",
@@ -753,30 +751,50 @@ const az: Messages = {
       { label: "Nutrisioloq qəbulu", value: "ayda 1 dəfə" },
       { label: "Məşqçi ilə konsultasiya", value: "ayda 3 dəfə" },
     ],
-    durationsEyebrow: "Müddətlər",
-    durationsHeading: "Öz ritminə uyğun müddət seç",
-    durationCards: [
-      {
-        months: 1,
-        label: "çevik",
-        description: "Öhdəliksiz sına. İstənilən vaxt dayandır.",
-      },
-      {
-        months: 3,
-        label: "populyar",
-        description: "Vərdiş yaratmaq üçün optimal başlanğıc.",
-      },
-      {
-        months: 6,
-        label: "sərfəli",
-        description: "Ciddi hədəflər üçün daha yaxşı şərtlər.",
-      },
-      {
-        months: 12,
-        label: "maksimum",
-        description: "İl boyu məşq. Ən sərfəli tarif.",
-      },
-    ],
+    moreFeatures: "Daha {n} üstünlük",
+    lessFeatures: "Daha az göstər",
+    faq: {
+      title: "Tez-tez verilən suallar",
+      description: "Abunəlik və ödəniş haqqında bilməli olduqların.",
+      contact: "Bizə yaz",
+      items: [
+        {
+          question: "Abunəliyi necə alım?",
+          answer:
+            "FitNest tətbiqində “Abunəlik” bölməsinə keç, paketini seç və ödəniş et. Paket ödənişdən dərhal sonra aktiv olur.",
+        },
+        {
+          question: "Paketlər nə ilə fərqlənir?",
+          answer:
+            "Zalların sayı, xidmətlər və tərəfdaş endirimləri ilə. Hər növbəti paketə əvvəlki paketlərin zalları və xidmətləri də daxildir.",
+        },
+        {
+          question: "Giriş sayı nə deməkdir?",
+          answer:
+            "Paketə daxil olan bütün zallar üzrə ümumi giriş limitindir. Girişlərini bir zalda da, fərqli zallarda da istifadə edə bilərsən.",
+        },
+        {
+          question: "Hansı üsullarla ödəmək olar?",
+          answer:
+            "Bank kartı, Apple Pay və ya Google Pay ilə.",
+        },
+        {
+          question: "Paketimi dəyişə bilərəm?",
+          answer:
+            "Bəli, cari paketin giriş limiti bitəndən sonra. Tətbiqdə “Abunəliyi dəyiş” düyməsinə toxun.",
+        },
+        {
+          question: "Abunəlik avtomatik yenilənir?",
+          answer:
+            "Yalnız 1 aylıq abunəlikdə “Avtomatik yenilənmə”ni aktiv etmisənsə. Onu aktiv abunəlik ekranında söndürə bilərsən.",
+        },
+        {
+          question: "Abunəliyi ləğv edə bilərəm?",
+          answer:
+            "Xeyr, alınmış abunəlik ləğv edilmir. Avtomatik yenilənməni isə söndürə bilərsən.",
+        },
+      ],
+    },
     ctaTitle: "Abunəliyini seçdin? Tətbiqdə aktivləşdir.",
     ctaDescription:
       "Abunəlik yalnız FitNest tətbiqi üzərindən alınır. Endir, paketini seç və ilk məşqinə bu gün başla.",
@@ -1074,7 +1092,7 @@ const az: Messages = {
     address: "Ünvan",
     workHoursTitle: "İş saatları",
     map: "Xəritə",
-    gymAccess: "Bu zala giriş",
+    gymAccess: "Dəstəklənən abunəliklər",
     viewSubscriptions: "Abunəliklərə bax",
     directions: "Yol tarifi al",
     allPhotos: "Bütün şəkillər ({n})",
@@ -1534,8 +1552,6 @@ const en: Messages = {
       { title: "A center near you", desc: "Wherever you are, choose the closest one." },
       { title: "Many activities", desc: "Gym, pool, yoga, pilates and more." },
     ],
-    whyQrButton: "Enter with QR",
-    whySearch: "Find a center nearby",
     gymsEyebrow: "Gyms",
     gymsHeading: "The city's best venues.",
     allGyms: "All gyms",
@@ -1545,12 +1561,10 @@ const en: Messages = {
       "for a healthier, balanced and more active lifestyle.",
     viewPlans: "View plans",
     plansEyebrow: "Plans",
-    plansHeading: "12 visits on every plan.\nThe difference is the gyms.",
-    plansDescription:
-      "Bronze, Silver, Gold and Platinum differ by the number of venues and the range of services. Each higher plan also includes everything from the levels below.",
+    plansHeading: "12 visits a month.\nYou pick the gym.",
     monthShort: "mo",
     mostPopular: "Most popular",
-    bestValue: "BEST VALUE",
+    bestValue: "Best value",
     selectPackage: "Choose plan",
     savingsLabel: "saved",
     planFeatures: {
@@ -1654,9 +1668,9 @@ const en: Messages = {
   offers: {
     ...az.offers,
     eyebrow: "Plans",
-    heroTitle: "12 visits on every plan.\nThe difference is the gyms.",
+    heroTitle: "12 visits a month.\nYou pick the gym.",
     heroDescription:
-      "Bronze, Silver, Gold and Platinum differ by the number of venues and the range of services. Each higher plan also includes everything from the levels below.",
+      "Start with Bronze. Open every gym door with Platinum.",
     months: "mo",
     whatAwaits: "plans: what is included?",
     includedGyms: "Gyms included in package",
@@ -1675,30 +1689,50 @@ const en: Messages = {
       { label: "Nutritionist session", value: "once per month" },
       { label: "Coach consultation", value: "3 times per month" },
     ],
-    durationsEyebrow: "Durations",
-    durationsHeading: "Pick the term that matches your rhythm",
-    durationCards: [
-      {
-        months: 1,
-        label: "flexible",
-        description: "Try with no commitment. Stop anytime.",
-      },
-      {
-        months: 3,
-        label: "popular",
-        description: "The best start for building a habit.",
-      },
-      {
-        months: 6,
-        label: "value",
-        description: "Better terms for serious goals.",
-      },
-      {
-        months: 12,
-        label: "maximum",
-        description: "Train all year. The best rate.",
-      },
-    ],
+    moreFeatures: "{n} more benefits",
+    lessFeatures: "Show less",
+    faq: {
+      title: "Frequently asked questions",
+      description: "What to know about plans and payment.",
+      contact: "Contact us",
+      items: [
+        {
+          question: "How do I get a subscription?",
+          answer:
+            "Open “Subscription” in the FitNest app, choose your plan and pay. The plan becomes active right after payment.",
+        },
+        {
+          question: "How do the plans differ?",
+          answer:
+            "By the number of gyms, the services and the partner discounts. Each higher plan also includes the gyms and services of the plans below it.",
+        },
+        {
+          question: "What does the number of visits mean?",
+          answer:
+            "It is your total visit limit across all gyms in your plan. Use your visits at one gym or at different ones.",
+        },
+        {
+          question: "How can I pay?",
+          answer:
+            "By bank card, Apple Pay or Google Pay.",
+        },
+        {
+          question: "Can I change my plan?",
+          answer:
+            "Yes, once you have used all the visits on your current plan. Tap “Change subscription” in the app.",
+        },
+        {
+          question: "Does my subscription renew automatically?",
+          answer:
+            "Only if you turned on auto-renewal for a 1-month subscription. You can turn it off on the active subscription screen.",
+        },
+        {
+          question: "Can I cancel my subscription?",
+          answer:
+            "No, a purchased subscription cannot be cancelled. You can turn off auto-renewal.",
+        },
+      ],
+    },
     ctaTitle: "Chose a plan? Activate it in the app.",
     ctaDescription:
       "Subscriptions are purchased only in the FitNest app. Download it, pick your plan, and start your first workout today.",
@@ -2005,7 +2039,7 @@ const en: Messages = {
     address: "Address",
     workHoursTitle: "Working hours",
     map: "Map",
-    gymAccess: "Access to this gym",
+    gymAccess: "Supported subscriptions",
     viewSubscriptions: "View subscriptions",
     directions: "Get directions",
     allPhotos: "All photos ({n})",
@@ -2465,8 +2499,6 @@ const ru: Messages = {
       { title: "Центр рядом с вами", desc: "Где бы вы ни были, выбирайте ближайший." },
       { title: "Разные активности", desc: "Зал, бассейн, йога, пилатес и не только." },
     ],
-    whyQrButton: "Войти по QR",
-    whySearch: "Найти центр рядом",
     gymsEyebrow: "Залы",
     gymsHeading: "Лучшие площадки города.",
     allGyms: "Все залы",
@@ -2476,12 +2508,10 @@ const ru: Messages = {
       "для более сбалансированной и активной жизни.",
     viewPlans: "Смотреть планы",
     plansEyebrow: "Подписка",
-    plansHeading: "12 визитов в каждом тарифе.\nРазница только в залах.",
-    plansDescription:
-      "Bronze, Silver, Gold и Platinum отличаются числом площадок и набором услуг. Каждый следующий тариф включает всё из предыдущих.",
+    plansHeading: "12 посещений в месяц.\nЗал выбираете вы.",
     monthShort: "мес",
     mostPopular: "Самый популярный",
-    bestValue: "ВЫГОДНЕЕ ВСЕГО",
+    bestValue: "Выгоднее всего",
     selectPackage: "Выбрать пакет",
     savingsLabel: "экономия",
     planFeatures: {
@@ -2584,38 +2614,58 @@ const ru: Messages = {
   offers: {
     ...en.offers,
     eyebrow: "Подписка",
-    heroTitle: "12 визитов в каждом тарифе.\nРазница только в залах.",
+    heroTitle: "12 посещений в месяц.\nЗал выбираете вы.",
     heroDescription:
-      "Bronze, Silver, Gold и Platinum отличаются числом площадок и набором услуг. Каждый следующий тариф включает всё из предыдущих.",
+      "Начните с Bronze. С Platinum открыты двери всех залов.",
     months: "мес",
     whatAwaits: "планах: что включено?",
     includedGyms: "Залы в составе пакета",
     appHeading: "Сделайте шаг к здоровому образу жизни",
     appDescription: "чтобы держать тело, разум и мотивацию в балансе.",
-    durationsEyebrow: "Сроки",
-    durationsHeading: "Выберите срок под свой ритм",
-    durationCards: [
-      {
-        months: 1,
-        label: "гибкий",
-        description: "Без обязательств. Остановите в любой момент.",
-      },
-      {
-        months: 3,
-        label: "популярный",
-        description: "Оптимальный старт, чтобы закрепить привычку.",
-      },
-      {
-        months: 6,
-        label: "выгодный",
-        description: "Лучшие условия для серьёзных целей.",
-      },
-      {
-        months: 12,
-        label: "максимум",
-        description: "Тренировки весь год. Самый выгодный тариф.",
-      },
-    ],
+    moreFeatures: "Ещё преимущества: {n}",
+    lessFeatures: "Свернуть",
+    faq: {
+      title: "Частые вопросы",
+      description: "Что нужно знать о подписке и оплате.",
+      contact: "Напишите нам",
+      items: [
+        {
+          question: "Как оформить подписку?",
+          answer:
+            "Откройте раздел «Подписка» в приложении FitNest, выберите пакет и оплатите. Пакет станет активным сразу после оплаты.",
+        },
+        {
+          question: "Чем отличаются пакеты?",
+          answer:
+            "Числом залов, услугами и скидками у партнёров. В каждый следующий пакет входят залы и услуги предыдущих.",
+        },
+        {
+          question: "Что означает число посещений?",
+          answer:
+            "Это общий лимит посещений для всех залов пакета. Можно ходить в один зал или в разные.",
+        },
+        {
+          question: "Как можно оплатить?",
+          answer:
+            "Банковской картой, через Apple Pay или Google Pay.",
+        },
+        {
+          question: "Можно ли сменить пакет?",
+          answer:
+            "Да, когда закончатся посещения в текущем пакете. Нажмите «Изменить подписку» в приложении.",
+        },
+        {
+          question: "Продлевается ли подписка автоматически?",
+          answer:
+            "Только если вы включили автопродление для подписки на 1 месяц. Отключить его можно на экране активной подписки.",
+        },
+        {
+          question: "Можно ли отменить подписку?",
+          answer:
+            "Нет, купленную подписку отменить нельзя. Автопродление можно отключить.",
+        },
+      ],
+    },
     ctaTitle: "Выбрали тариф? Активируйте в приложении.",
     ctaDescription:
       "Подписка оформляется только в приложении FitNest. Скачайте, выберите пакет и начните первую тренировку сегодня.",
@@ -2920,7 +2970,7 @@ const ru: Messages = {
     address: "Адрес",
     workHoursTitle: "Часы работы",
     map: "Карта",
-    gymAccess: "Вход в этот зал",
+    gymAccess: "Поддерживаемые подписки",
     viewSubscriptions: "Смотреть подписки",
     directions: "Построить маршрут",
     allPhotos: "Все фото ({n})",

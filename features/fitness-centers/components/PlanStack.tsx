@@ -2,15 +2,30 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRightIcon } from "@phosphor-icons/react";
+import {
+  ArrowRight02Icon,
+  CreditCardIcon,
+} from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import {
   MEMBERSHIP_LABELS,
+  MetalFace,
   TIER_ICON,
   TIER_SURFACE,
   TIER_SURFACE_HOVER,
   type MembershipTier,
 } from "@/features/home/components/MembershipBadge";
 import { cn } from "@/lib/utils";
+import { gymCardClass, planCardClass } from "../lib/gym-page";
+import SectionTitle from "./SectionTitle";
+
+/** A tone of each metal for the text on the card. */
+const TIER_TEXT: Record<MembershipTier, string> = {
+  bronze: "text-[#69380f]",
+  silver: "text-[#47556f]",
+  gold: "text-[#755204]",
+  platinum: "text-[#343439]",
+};
 
 /** How far a small card reaches under the open one. */
 const OVERLAP = 32;
@@ -29,10 +44,10 @@ const PlanStack = ({ tiers, href, labels }: PlanStackProps) => {
   const openWidth = `(100cqw - ${(tiers.length - 1) * peek}px)`;
 
   return (
-    <section aria-label={labels.title} className="@container lg:col-start-2">
-      <div className="relative h-64 md:max-lg:h-full">
+    <section className={cn(gymCardClass, planCardClass, "@container")}>
+      <SectionTitle icon={CreditCardIcon}>{labels.title}</SectionTitle>
+      <div className="relative h-64 md:max-lg:h-auto md:max-lg:min-h-64 md:max-lg:flex-1">
         {tiers.map((tier, index) => {
-          const Icon = TIER_ICON[tier];
           const open = index === active;
           const after = index > active;
           return (
@@ -60,10 +75,12 @@ const PlanStack = ({ tiers, href, labels }: PlanStackProps) => {
                   style={{ width: peek }}
                   className={cn(
                     "absolute inset-y-0 z-10 flex cursor-pointer flex-col items-center gap-3 py-5 text-lg motion-safe:animate-in motion-safe:fade-in motion-safe:duration-500",
+                    TIER_TEXT[tier],
                     after ? "right-0" : "left-0",
                   )}
                 >
-                  <Icon aria-hidden weight="fill" size={24} />
+                  {/* Turned the same way as the name. */}
+                  <HugeiconsIcon aria-hidden icon={TIER_ICON[tier].icon} size={24} className={cn("rotate-90", TIER_ICON[tier].color)} />
                   <span className="[writing-mode:vertical-rl]">{MEMBERSHIP_LABELS[tier]}</span>
                 </button>
               )}
@@ -73,22 +90,16 @@ const PlanStack = ({ tiers, href, labels }: PlanStackProps) => {
                 inert={!open}
                 style={{ width: `calc${openWidth}` }}
                 className={cn(
-                  "group relative block h-full rounded-3xl p-4 transition-opacity focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-current motion-reduce:transition-none sm:p-6",
+                  "group relative block h-full overflow-hidden rounded-3xl p-4 transition-opacity focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-current motion-reduce:transition-none sm:p-6",
+                  TIER_TEXT[tier],
                   open ? "opacity-100 delay-150 duration-300" : "opacity-0 duration-100",
                 )}
               >
-                <Icon
-                  aria-hidden
-                  weight="duotone"
-                  className="absolute right-0 bottom-0 size-32 opacity-15"
-                />
-                <span className="relative flex flex-col gap-2">
-                  <span className="pr-7 text-base">{labels.title}</span>
-                  <span className="text-2xl">{MEMBERSHIP_LABELS[tier]}</span>
-                </span>
+                <MetalFace tier={tier} />
                 <span className="sr-only">{labels.link}</span>
-                <ArrowRightIcon
+                <HugeiconsIcon
                   aria-hidden
+                  icon={ArrowRight02Icon}
                   size={24}
                   className="absolute top-4 right-4 transition-transform duration-300 motion-safe:group-hover:translate-x-1 sm:top-6 sm:right-6"
                 />

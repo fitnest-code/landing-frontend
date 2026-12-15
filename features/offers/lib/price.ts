@@ -1,9 +1,4 @@
-export function monthlyPrice(total: number, durationMonths: number): number {
-  if (!Number.isFinite(total)) return 0;
-  if (!durationMonths || durationMonths <= 0) return Math.round(total);
-  return Math.round(total / durationMonths);
-}
-
+/** Whole manats stay whole; a price with qəpik keeps it ("49.9"). */
 export function formatManat(value: number): string {
-  return String(Math.round(value));
+  return String(Math.round(value * 100) / 100);
 }

@@ -206,6 +206,8 @@ export async function getLandingGymFiltersV2Server(
   }
 }
 
+export type LandingGymWithPhoto = LandingGymV2 & { photoUrl: string | null };
+
 export async function getLandingGymV2(
   locale: string,
   gymId: string,

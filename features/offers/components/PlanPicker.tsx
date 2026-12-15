@@ -1,19 +1,20 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
-import { CheckCircleIcon } from "@phosphor-icons/react";
+import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
+import { ArrowRight02Icon, FavouriteIcon, SaleTag01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
 import { useI18n } from "@/lib/i18n/provider";
 import { addLocaleToPathname } from "@/lib/i18n/config";
 import {
-  MEMBERSHIP_LABELS,
-  TIER_ICON,
+  MetalFace,
   TIER_SURFACE,
   TIER_SURFACE_HOVER,
   type MembershipTier,
 } from "@/features/home/components/MembershipBadge";
 import type { SubscriptionPackage } from "@/features/offers/api/types";
+import { planFeatures } from "@/features/offers/lib/plan-feature";
 import { formatManat } from "@/features/offers/lib/price";
 import { cn } from "@/lib/utils";
 import { Stagger } from "@/features/home/components/Reveal";
@@ -23,16 +24,6 @@ export type PlanDuration = (typeof PLAN_DURATIONS)[number];
 
 const TIER_ORDER: MembershipTier[] = ["bronze", "silver", "gold", "platinum"];
 const POPULAR_TIER: MembershipTier = "platinum";
-
-const fallbackPlans: Record<
-  MembershipTier,
-  { price: number; original: number }
-> = {
-  bronze: { price: 47, original: 55 },
-  silver: { price: 72, original: 85 },
-  gold: { price: 132, original: 155 },
-  platinum: { price: 205, original: 255 },
-};
 
 // Matched by id: the API translates names ("Бронза"), ids are the same in every language.
 const PACKAGE_ID: Record<MembershipTier, string> = {
@@ -53,7 +44,70 @@ const featuresFromOption = (
     .map((benefit) => benefit.description?.trim())
     .filter((description): description is string => Boolean(description));
   const unique = [...new Set([...fromServices, ...fromBenefits])];
-  return unique.length > 0 ? unique.slice(0, 6) : fallback;
+  return unique.length > 0 ? unique : fallback;
+};
+
+/** Counts from the old number to the new one when it changes; shows the real number from the start. */
+const RollingNumber = ({ value }: { value: number }) => {
+  const reduceMotion = useReducedMotion();
+  const current = useMotionValue(value);
+  // Whole numbers while it counts, the exact one at the end.
+  const text = useTransform(current, (now) => formatManat(now === value ? now : Math.round(now)));
+
+  useEffect(() => {
+    const controls = animate(current, value, {
+      duration: reduceMotion ? 0 : 0.6,
+      ease: [0.22, 1, 0.36, 1],
+    });
+    return () => controls.stop();
+  }, [current, value, reduceMotion]);
+
+  return <motion.span className="tabular-nums">{text}</motion.span>;
+};
+
+/** A small white label for the most chosen plan and the best-value period. */
+const Tag = ({ icon, className, children }: { icon: IconSvgElement; className?: string; children: string }) => (
+  <span
+    className={cn(
+      "inline-flex items-center gap-1 rounded-full bg-white font-medium whitespace-nowrap text-brand shadow-[0_2px_8px_rgba(2,22,42,0.16)]",
+      className,
+    )}
+  >
+    <HugeiconsIcon aria-hidden icon={icon} size={14} strokeWidth={2} className="text-energy" />
+    {children}
+  </span>
+);
+
+/** Enough to show what sets the plans apart; the rest opens on request. */
+const SHOWN_FEATURES = 8;
+
+const PlanFeatures = ({ features }: { features: ReturnType<typeof planFeatures> }) => {
+  const { t } = useI18n();
+  const [expanded, setExpanded] = useState(false);
+  const hidden = features.length - SHOWN_FEATURES;
+
+  return (
+    <div className="flex flex-1 flex-col items-start gap-3 pt-5 pb-7">
+      <ul className="flex flex-col gap-3">
+        {(expanded ? features : features.slice(0, SHOWN_FEATURES)).map(({ text, icon }) => (
+          <li key={text} className="flex items-start gap-3 text-sm leading-5 text-ink">
+            <HugeiconsIcon aria-hidden icon={icon} size={20} className="shrink-0 text-title" />
+            {text}
+          </li>
+        ))}
+      </ul>
+      {hidden > 0 && (
+        <button
+          type="button"
+          aria-expanded={expanded}
+          onClick={() => setExpanded(!expanded)}
+          className="cursor-pointer rounded py-1 pl-8 text-sm font-medium text-desc-2 underline decoration-current/30 underline-offset-4 transition-colors hover:decoration-current focus-visible:outline-2 focus-visible:outline-cyan dark:text-white"
+        >
+          {expanded ? t.offers.lessFeatures : t.offers.moreFeatures.replace("{n}", String(hidden))}
+        </button>
+      )}
+    </div>
+  );
 };
 
 type PlanPickerProps = {
@@ -71,45 +125,33 @@ const PlanPicker = ({
   const [duration, setDuration] = useState<PlanDuration>(initialDuration);
 
   const plans = useMemo(() => {
-    return TIER_ORDER.map((tier) => {
+    return TIER_ORDER.flatMap((tier) => {
       const match = packages.find((pkg) => String(pkg.package_id) === PACKAGE_ID[tier]);
-      const option = match?.options.find(
-        (item) => item.duration_months === duration,
-      );
-      const defaultFeatures =
-        t.home.planFeatures[tier] ?? t.home.planFeatures.bronze;
-      const months = option?.duration_months ?? duration;
-      const effectiveTotal = option?.price.effective;
-      const baseTotal = option?.price.base;
-      // Show the full total price for the selected duration (not per-month),
-      // so switching 1/3/6/12 visibly changes the amount.
-      const price =
-        effectiveTotal != null
-          ? Math.round(effectiveTotal)
-          : fallbackPlans[tier].price * months;
-      const original =
-        baseTotal != null
-          ? Math.round(baseTotal)
-          : fallbackPlans[tier].original * months;
-      const savings = Math.max(0, original - price);
+      // Not on sale. With no packages at all the API is down: still show the plans, without prices.
+      if (packages.length > 0 && !match?.is_active) return [];
+      const option = match?.options.find((item) => item.duration_months === duration);
 
       return {
         tier,
-        price,
-        original,
-        savings,
+        // The full total for the chosen period, not per month.
+        price: option?.price.effective,
+        original: option?.price.base ?? 0,
+        savings: option ? Math.max(0, option.price.base - option.price.effective) : 0,
         visits: option?.visit_limit,
-        features: featuresFromOption(option, defaultFeatures),
+        features: planFeatures(
+          featuresFromOption(option, t.home.planFeatures[tier] ?? t.home.planFeatures.bronze),
+        ),
       };
     });
   }, [packages, duration, t.home.planFeatures]);
+  const hasSavings = plans.some((plan) => plan.savings > 0);
 
   return (
     <div className="flex flex-col items-center gap-12">
       <div
         role="group"
         aria-label={t.home.plansEyebrow}
-        className="grid w-full max-w-[480px] grid-cols-4 rounded-full bg-black/[0.04] p-1.5 dark:bg-white/5"
+        className="grid w-full max-w-[480px] grid-cols-4 gap-1 rounded-full bg-black/[0.04] p-1.5 dark:bg-white/5"
       >
         {PLAN_DURATIONS.map((month) => (
           <button
@@ -118,12 +160,19 @@ const PlanPicker = ({
             aria-pressed={duration === month}
             onClick={() => setDuration(month)}
             className={cn(
-              "relative h-11 cursor-pointer rounded-full text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-cyan sm:text-base",
+              "group/month relative h-11 cursor-pointer rounded-full text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan sm:text-base",
               duration === month
                 ? "text-white dark:text-brand"
-                : "text-heading hover:text-desc-2 dark:hover:text-cyan",
+                : "text-heading",
             )}
           >
+            {duration !== month && (
+              // A lighter twin of the chosen pill grows under the cursor.
+              <span
+                aria-hidden
+                className="absolute inset-0 scale-90 rounded-full bg-white opacity-0 shadow-[0_2px_8px_rgba(2,22,42,0.1)] transition-[scale,opacity] duration-300 ease-out group-hover/month:scale-100 group-hover/month:opacity-100 group-active/month:scale-95 motion-reduce:transition-none dark:bg-white/15 dark:shadow-none"
+              />
+            )}
             {duration === month && (
               // One shared element: it slides from the old option to the new one.
               <motion.span
@@ -139,89 +188,77 @@ const PlanPicker = ({
               {month} {t.home.monthShort}
             </span>
             {month === 12 && (
-              <span className="pointer-events-none absolute -top-4 right-0 rounded-full bg-energy px-2 py-0.5 text-[10px] font-semibold whitespace-nowrap text-brand-navy">
+              <Tag icon={SaleTag01Icon} className="pointer-events-none absolute -top-5 right-0 py-1 pr-2.5 pl-2 text-xs">
                 {t.home.bestValue}
-              </span>
+              </Tag>
             )}
           </button>
         ))}
       </div>
 
       <Stagger
-        className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4"
+        className="grid w-full grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 xl:grid-cols-4"
         variant="rise"
         delay={0.1}
       >
         {plans.map((plan) => {
-          const popular = plan.tier === POPULAR_TIER;
-          const TierIcon = TIER_ICON[plan.tier];
-
           return (
             <article
               key={plan.tier}
-              className={cn(
-                "group relative flex h-full flex-col rounded-3xl border bg-surface p-2.5 transition-[translate,box-shadow,border-color] duration-300 hover:border-cyan motion-safe:hover:-translate-y-1.5 dark:bg-page",
-                popular
-                  ? "border-cyan shadow-[0_24px_60px_rgba(0,157,166,0.25)]"
-                  : "border-border-muted shadow-[0_12px_32px_rgba(2,22,42,0.06)] hover:shadow-[0_24px_48px_rgba(2,22,42,0.12)]",
-              )}
+              className="group flex h-full flex-col"
             >
-              {popular && (
-                <span className="absolute -top-4 right-6 z-10 rotate-[-2deg] rounded-full bg-cyan px-4 py-1.5 text-sm font-medium text-brand shadow-lg">
-                  {t.home.mostPopular}
-                </span>
-              )}
+              <div
+                className={cn(
+                  "relative aspect-[1.586] overflow-hidden rounded-2xl shadow-[0_16px_32px_-12px_rgba(2,22,42,0.35)] transition-[background-position]",
+                  TIER_SURFACE[plan.tier],
+                  TIER_SURFACE_HOVER,
+                )}
+              >
+                <MetalFace tier={plan.tier} as="h3" />
+                {plan.tier === POPULAR_TIER && (
+                  <Tag icon={FavouriteIcon} className="absolute top-5 left-6 py-1.5 pr-3 pl-2.5 text-xs">
+                    {t.home.mostPopular}
+                  </Tag>
+                )}
+              </div>
 
-              <div className={cn("relative overflow-hidden rounded-[1.125rem] p-5 transition-[background-position]", TIER_SURFACE[plan.tier], TIER_SURFACE_HOVER)}>
-                <TierIcon
-                  aria-hidden
-                  weight="duotone"
-                  className="absolute right-0 bottom-0 size-36 opacity-15"
-                />
-                <div className="relative">
-                  <h3 className="text-2xl">{MEMBERSHIP_LABELS[plan.tier]}</h3>
-                  <p className="mt-1 min-h-6 text-base">
-                    {plan.visits ? `${plan.visits} ${t.home.entry}` : null}
-                  </p>
-                  {/* Keeps its height without a discount, so prices line up across cards. */}
-                  <p className="mt-6 flex min-h-6 items-center gap-2 text-sm">
+              <div className="border-b border-border-muted pt-7 pb-5 text-heading">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                  {plan.price != null && <p className="whitespace-nowrap">
+                    <span className="text-3xl font-medium"><RollingNumber value={plan.price} /> ₼</span>
+                    <span className="text-sm"> / <RollingNumber value={duration} /> {t.home.monthShort}</span>
+                  </p>}
+                  {plan.visits ? <p className="text-sm"><RollingNumber value={plan.visits} /> {t.home.entry}</p> : null}
+                </div>
+                {/* If any plan has a discount, all keep the row, so the lists line up across cards. */}
+                {hasSavings && (
+                  <p className="mt-2 flex min-h-6 items-center gap-2 text-sm">
                     {plan.savings > 0 && (
                       <>
                         <del>{formatManat(plan.original)} ₼</del>
-                        <span className="rounded-full bg-white px-2 py-0.5 font-medium text-success-600">
+                        <span className="rounded-full bg-success-600/10 px-2 py-0.5 font-medium text-success-600 dark:bg-white">
                           {formatManat(plan.savings)} ₼ {t.home.savingsLabel}
                         </span>
                       </>
                     )}
                   </p>
-                  <p className="flex items-baseline gap-2">
-                    <span className="text-4xl font-medium">{formatManat(plan.price)} ₼</span>
-                    <span className="text-base">
-                      / {duration} {t.home.monthShort}
-                    </span>
-                  </p>
-                </div>
+                )}
               </div>
 
-              <ul className="flex flex-1 flex-col gap-3 px-3 py-6">
-                {plan.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2.5 text-sm leading-5 text-ink">
-                    <CheckCircleIcon aria-hidden size={20} className="shrink-0 text-desc-2 dark:text-cyan" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
+              <PlanFeatures features={plan.features} />
 
               <Link
                 href={addLocaleToPathname(`/fitness-centers?membership=${plan.tier}`, locale)}
-                className={cn(
-                  "flex min-h-12 items-center justify-center rounded-full px-4 py-2 text-center text-base font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan",
-                  popular
-                    ? "bg-cyan text-brand hover:bg-brand hover:text-white dark:hover:bg-white dark:hover:text-brand"
-                    : "bg-page text-heading hover:bg-cyan hover:text-brand dark:bg-white/10",
-                )}
+                className="group/link flex min-h-12 items-center justify-center rounded-full bg-brand/[0.06] px-4 py-2 text-center text-base font-medium text-heading transition-colors duration-300 hover:bg-brand hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan dark:bg-white/10 dark:hover:bg-white dark:hover:text-brand"
               >
                 {t.offers.includedGyms}
+                {/* Takes no room until the button is hovered, then slides in after the text. */}
+                <HugeiconsIcon
+                  aria-hidden
+                  icon={ArrowRight02Icon}
+                  size={20}
+                  className="w-0 -translate-x-2 opacity-0 transition-all duration-300 group-hover/link:ml-2 group-hover/link:w-5 group-hover/link:translate-x-0 group-hover/link:opacity-100 motion-reduce:transition-none"
+                />
               </Link>
             </article>
           );
