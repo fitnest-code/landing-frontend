@@ -99,7 +99,7 @@ const Footer = ({ email, phone }: FooterProps) => {
   return (
     <footer
       id="download-app"
-      className="relative z-50 scroll-mt-28 overflow-hidden border-t border-black/10 bg-page text-ink dark:border-white/10"
+      className="relative scroll-mt-28 overflow-hidden border-t border-black/10 bg-page text-ink dark:border-white/10"
     >
       <Container className="pt-16">
         <div className="grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-4 xl:grid-cols-[2fr_1fr_1fr_1fr_1.3fr]">
