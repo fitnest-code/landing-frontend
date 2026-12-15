@@ -154,6 +154,7 @@ html {
   --font-sans: var(--font-onest-family), "Onest", sans-serif;
   --animate-breathe: breathe 3.2s ease-in-out infinite;
   --animate-marquee: marquee 60s linear infinite;
+  --animate-loading-line: loading-line 1.2s ease-in-out infinite;
   /* header sizes  */
   --text-h1: 52px;
   --text-h2: 48px;
@@ -214,6 +215,15 @@ html {
   }
   50% {
     transform: translateY(-10px);
+  }
+}
+
+@keyframes loading-line {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(200%);
   }
 }
 
