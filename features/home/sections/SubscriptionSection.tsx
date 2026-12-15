@@ -14,7 +14,7 @@ const SubscriptionSection = ({ packages }: SubscriptionSectionProps) => {
   const { t } = useI18n();
 
   return (
-    <section id="plans" className="scroll-mt-28 bg-surface pt-section pb-[calc(var(--spacing-section)*1.5)]">
+    <section id="plans" className="scroll-mt-28 bg-surface py-section">
       <Container className="flex flex-col gap-12">
         <SectionHeading title={t.home.plansHeading} centered />
         <PlanPicker packages={packages} />

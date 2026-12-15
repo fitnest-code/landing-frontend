@@ -41,13 +41,13 @@ export default function HomePage() {
         </Suspense>
       </ScrollSection>
       <ScrollSection>
+        <PartnerBanner />
+      </ScrollSection>
+      <ScrollSection>
         <PaymentBanner />
       </ScrollSection>
       <ScrollSection>
         <AppSection />
-      </ScrollSection>
-      <ScrollSection>
-        <PartnerBanner />
       </ScrollSection>
       <ScrollSection>
         <FitStoreSection />

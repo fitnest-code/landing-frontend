@@ -49,12 +49,7 @@ const BmiGauge = ({ bmiLabel, heightLabel, weightLabel, healthyWeightLabel, labe
 
   return (
     <div className="mx-auto grid w-full max-w-5xl gap-5 lg:grid-cols-[3fr_2fr]">
-      <div className={cn(CARD, "relative flex flex-col items-center justify-center gap-8 overflow-hidden p-6 md:p-10")}>
-        <div
-          aria-hidden
-          className="absolute inset-x-0 bottom-0 h-2/3 opacity-15 blur-3xl transition-colors duration-500"
-          style={{ backgroundColor: active.color, borderRadius: "50% 50% 0 0" }}
-        />
+      <div className={cn(CARD, "flex flex-col items-center justify-center p-6 md:p-10")}>
         <div className="relative w-full max-w-lg">
           <svg viewBox="0 0 300 160" aria-hidden className="w-full">
             {TICKS.map((tick) => {
