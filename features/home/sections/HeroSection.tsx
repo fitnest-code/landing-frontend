@@ -30,11 +30,10 @@ const HeroSection = async () => {
         <div className="flex max-w-3xl flex-col gap-6 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-6 motion-safe:duration-1000">
           <h1 className="text-[2rem] font-medium uppercase leading-[1.1] text-balance md:text-6xl xl:text-7xl">
             {t.heroLine1Before} {t.heroLine1Accent}.
-            <span className="block">{t.heroLine2}</span>
-            <span className="block">{t.heroLine3}</span>
+            <span className="block">{withGymCount(t.heroLine2, stats?.gymCount)}</span>
           </h1>
           <p className="max-w-md text-base leading-7 text-white/90">
-            {withGymCount(t.heroDescription, stats?.gymCount)}
+            {t.heroDescription}
           </p>
         </div>
 
