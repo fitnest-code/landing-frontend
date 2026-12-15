@@ -10,6 +10,7 @@ import {
   MEMBERSHIP_LABELS,
   TIER_ICON,
   TIER_SURFACE,
+  TIER_SURFACE_HOVER,
   type MembershipTier,
 } from "@/features/home/components/MembershipBadge";
 import type { SubscriptionPackage } from "@/features/offers/api/types";
@@ -159,7 +160,7 @@ const PlanPicker = ({
             <article
               key={plan.tier}
               className={cn(
-                "relative flex h-full flex-col rounded-3xl border bg-surface p-2.5 transition-[translate,box-shadow,border-color] duration-300 hover:border-cyan motion-safe:hover:-translate-y-1.5 dark:bg-page",
+                "group relative flex h-full flex-col rounded-3xl border bg-surface p-2.5 transition-[translate,box-shadow,border-color] duration-300 hover:border-cyan motion-safe:hover:-translate-y-1.5 dark:bg-page",
                 popular
                   ? "border-cyan shadow-[0_24px_60px_rgba(0,157,166,0.25)]"
                   : "border-border-muted shadow-[0_12px_32px_rgba(2,22,42,0.06)] hover:shadow-[0_24px_48px_rgba(2,22,42,0.12)]",
@@ -171,17 +172,14 @@ const PlanPicker = ({
                 </span>
               )}
 
-              <div className={cn("relative overflow-hidden rounded-[1.125rem] p-5", TIER_SURFACE[plan.tier])}>
+              <div className={cn("relative overflow-hidden rounded-[1.125rem] p-5 transition-[background-position]", TIER_SURFACE[plan.tier], TIER_SURFACE_HOVER)}>
                 <TierIcon
                   aria-hidden
                   weight="duotone"
-                  className="absolute -right-5 -bottom-5 size-32 opacity-20"
+                  className="absolute right-0 bottom-0 size-36 opacity-15"
                 />
                 <div className="relative">
-                  <h3 className="flex items-center gap-2 text-2xl">
-                    <TierIcon aria-hidden weight="fill" size={24} />
-                    {MEMBERSHIP_LABELS[plan.tier]}
-                  </h3>
+                  <h3 className="text-2xl">{MEMBERSHIP_LABELS[plan.tier]}</h3>
                   <p className="mt-1 min-h-6 text-base">
                     {plan.visits ? `${plan.visits} ${t.home.entry}` : null}
                   </p>

@@ -6,6 +6,7 @@ import { CaretLeftIcon, CaretRightIcon, ImagesIcon, PauseIcon, PlayIcon, XIcon }
 import RemoteImage from "@/components/common/RemoteImage";
 import { lockBodyScroll, unlockBodyScroll } from "@/lib/lock-body-scroll";
 import { cn } from "@/lib/utils";
+import { heroBoxClass, heroSectionClass } from "../lib/gym-page";
 
 const roundButton =
   "flex size-12 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white transition-colors duration-300 hover:bg-cyan hover:text-brand focus-visible:outline-2 focus-visible:outline-cyan";
@@ -39,8 +40,8 @@ const GymHero = ({ images, name, labels, back, title }: GymHeroProps) => {
   };
 
   return (
-    <section className="-mt-[var(--fn-navbar-height,5.5rem)] p-3 md:p-5">
-      <div className="relative isolate flex min-h-[min(600px,calc(100svh-1.5rem))] flex-col gap-6 overflow-hidden rounded-3xl bg-slate-900 px-5 pt-[5.5rem] pb-6 text-white md:min-h-[min(720px,calc(100svh-2.5rem))] md:px-10 md:pt-24 md:pb-10">
+    <section className={heroSectionClass}>
+      <div className={heroBoxClass}>
         {images.length > 0 && (
           <button
             type="button"
@@ -69,7 +70,7 @@ const GymHero = ({ images, name, labels, back, title }: GymHeroProps) => {
             ))}
             {/* Shade only where text sits: under the header and along the bottom. */}
             <span aria-hidden className="absolute inset-x-0 top-0 z-20 h-56 bg-linear-to-b from-slate-950/85 via-slate-950/50 to-transparent" />
-            <span aria-hidden className="absolute inset-x-0 bottom-0 z-20 h-4/5 bg-linear-to-t from-slate-950/85 via-slate-950/45 to-transparent" />
+            <span aria-hidden className="absolute inset-x-0 bottom-0 z-20 h-4/5 bg-linear-to-t from-slate-950 via-slate-950/65 via-45% to-transparent" />
           </button>
         )}
 
@@ -79,14 +80,24 @@ const GymHero = ({ images, name, labels, back, title }: GymHeroProps) => {
         <div className="pointer-events-none mt-auto flex flex-col gap-6 pt-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
           {title}
           {images.length > 1 && (
-            <button
-              type="button"
-              onClick={() => setViewing(active)}
-              className="pointer-events-auto flex h-11 w-fit shrink-0 cursor-pointer items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 text-base backdrop-blur-md transition-colors duration-300 hover:border-cyan hover:bg-cyan hover:text-brand focus-visible:outline-2 focus-visible:outline-white"
-            >
-              <ImagesIcon size={20} />
-              {labels.all.replace("{n}", String(images.length))}
-            </button>
+            <div className="pointer-events-auto flex shrink-0 items-center gap-1 lg:flex-row-reverse">
+              <button
+                type="button"
+                onClick={() => setViewing(active)}
+                className="flex h-11 w-fit shrink-0 cursor-pointer items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 text-base backdrop-blur-md transition-colors duration-300 hover:border-cyan hover:bg-cyan hover:text-brand focus-visible:outline-2 focus-visible:outline-white"
+              >
+                <ImagesIcon size={20} />
+                {labels.all.replace("{n}", String(images.length))}
+              </button>
+              <button
+                type="button"
+                onClick={() => setPaused(!paused)}
+                aria-label={paused ? labels.play : labels.pause}
+                className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors duration-300 hover:text-cyan focus-visible:outline-2 focus-visible:outline-white motion-reduce:hidden"
+              >
+                {paused ? <PlayIcon size={16} weight="fill" /> : <PauseIcon size={16} weight="fill" />}
+              </button>
+            </div>
           )}
         </div>
 
@@ -94,42 +105,32 @@ const GymHero = ({ images, name, labels, back, title }: GymHeroProps) => {
           <div
             onPointerEnter={(event) => event.pointerType === "mouse" && setHovered(true)}
             onPointerLeave={() => setHovered(false)}
-            className="flex items-center gap-3"
+            className="absolute inset-x-5 bottom-5 flex gap-1.5 md:inset-x-10 md:bottom-8"
           >
-            <div className="flex min-w-0 flex-1 gap-1.5">
-              {images.map((image, index) => (
-                <button
-                  key={image}
-                  type="button"
-                  aria-label={`${name} ${index + 1}`}
-                  aria-current={index === active}
-                  onClick={() => show(index)}
-                  className="group flex h-8 min-w-0 flex-1 cursor-pointer items-center rounded-md focus-visible:outline-2 focus-visible:outline-white"
-                >
-                  <span className="h-1 w-full overflow-hidden rounded-full bg-white/30 transition-colors duration-300 group-hover:bg-white/60">
-                    {index <= active && (
-                      <span
-                        // The line is the clock: when it is full, the next photo comes.
-                        onAnimationEnd={() => show(next)}
-                        style={{ animationPlayState: running ? "running" : "paused" }}
-                        className={cn(
-                          "block size-full origin-left rounded-full bg-white",
-                          index === active && "bg-cyan motion-safe:animate-[fn-fill_5s_linear]",
-                        )}
-                      />
-                    )}
-                  </span>
-                </button>
-              ))}
-            </div>
-            <button
-              type="button"
-              onClick={() => setPaused(!paused)}
-              aria-label={paused ? labels.play : labels.pause}
-              className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md transition-colors duration-300 hover:text-cyan focus-visible:outline-2 focus-visible:outline-white motion-reduce:hidden"
-            >
-              {paused ? <PlayIcon size={16} weight="fill" /> : <PauseIcon size={16} weight="fill" />}
-            </button>
+            {images.map((image, index) => (
+              <button
+                key={image}
+                type="button"
+                aria-label={`${name} ${index + 1}`}
+                aria-current={index === active}
+                onClick={() => show(index)}
+                className="group flex h-6 min-w-0 flex-1 cursor-pointer items-end rounded-md focus-visible:outline-2 focus-visible:outline-white"
+              >
+                <span className="h-1 w-full overflow-hidden rounded-full bg-white/30 transition-colors duration-300 group-hover:bg-white/60">
+                  {index <= active && (
+                    <span
+                      // The line is the clock: when it is full, the next photo comes.
+                      onAnimationEnd={() => show(next)}
+                      style={{ animationPlayState: running ? "running" : "paused" }}
+                      className={cn(
+                        "block size-full origin-left rounded-full bg-cyan",
+                        index === active && "motion-safe:animate-[fn-fill_5s_linear]",
+                      )}
+                    />
+                  )}
+                </span>
+              </button>
+            ))}
           </div>
         )}
       </div>

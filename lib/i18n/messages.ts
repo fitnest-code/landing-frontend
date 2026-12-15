@@ -301,7 +301,6 @@ export type Messages = {
     workHoursTitle: string;
     map: string;
     gymAccess: string;
-    gymAccessHint: string;
     viewSubscriptions: string;
     directions: string;
     allPhotos: string;
@@ -1076,8 +1075,6 @@ const az: Messages = {
     workHoursTitle: "İş saatları",
     map: "Xəritə",
     gymAccess: "Bu zala giriş",
-    gymAccessHint:
-      "{tier} paketi ilə giriş. Tətbiqdə QR oxut, məşqə başla.",
     viewSubscriptions: "Abunəliklərə bax",
     directions: "Yol tarifi al",
     allPhotos: "Bütün şəkillər ({n})",
@@ -2009,8 +2006,6 @@ const en: Messages = {
     workHoursTitle: "Working hours",
     map: "Map",
     gymAccess: "Access to this gym",
-    gymAccessHint:
-      "Access with the {tier} plan. Scan the QR in the app and start training.",
     viewSubscriptions: "View subscriptions",
     directions: "Get directions",
     allPhotos: "All photos ({n})",
@@ -2926,8 +2921,6 @@ const ru: Messages = {
     workHoursTitle: "Часы работы",
     map: "Карта",
     gymAccess: "Вход в этот зал",
-    gymAccessHint:
-      "Вход с пакетом {tier}. Отсканируйте QR в приложении и начинайте.",
     viewSubscriptions: "Смотреть подписки",
     directions: "Построить маршрут",
     allPhotos: "Все фото ({n})",

@@ -14,6 +14,7 @@ import { getMessages } from "@/lib/i18n/server";
 import { createAbsoluteUrl, getLocalizedUrl } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { gymGridClass } from "../lib/gym-page";
 import GymHero from "./GymHero";
 import LazyGymMap from "./LazyGymMap";
 import PlanStack from "./PlanStack";
@@ -58,9 +59,9 @@ const FitnessCenterDetails = async ({ slug }: FitnessCenterDetailsProps) => {
   const categoryItems = gym.categoryItems?.filter((item) => item.name) ?? [];
   const categoryLabel =
     categoryItems.length > 0
-      ? categoryItems.map((item) => item.name).join(" & ")
+      ? categoryItems.map((item) => item.name).join(" · ")
       : gym.categories.length > 0
-        ? gym.categories.join(" & ")
+        ? gym.categories.join(" · ")
         : gym.category?.trim() || "";
   const description = gym.description?.trim() || "";
   const note = gym.note?.trim() || "";
@@ -135,23 +136,23 @@ const FitnessCenterDetails = async ({ slug }: FitnessCenterDetailsProps) => {
           </Link>
         }
         title={
-          <header className="flex min-w-0 flex-col gap-3 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-6 motion-safe:duration-1000">
-            <div className="flex items-center gap-3">
-              <div className="relative size-12 shrink-0 overflow-hidden rounded-xl bg-white md:size-14">
-                <RemoteImage src={gym.coverImageUrl || ""} alt="" fill className="object-cover" sizes="56px" />
-              </div>
-              {categoryLabel && <p className="text-base md:text-lg">{categoryLabel}</p>}
+          <header className="flex min-w-0 items-center gap-4 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-6 motion-safe:duration-1000 md:gap-6">
+            <div className="relative size-16 shrink-0 overflow-hidden rounded-2xl bg-white md:size-24 md:rounded-3xl">
+              <RemoteImage src={gym.coverImageUrl || ""} alt="" fill className="object-cover" sizes="96px" />
             </div>
-            <h1 className="text-3xl leading-tight font-medium text-balance sm:text-4xl md:text-6xl">{name}</h1>
+            <div className="flex min-w-0 flex-col gap-1 md:gap-2">
+              <h1 className="text-2xl leading-tight font-medium text-balance sm:text-4xl md:text-5xl">{name}</h1>
+              {categoryLabel && <p className="text-base text-white/85 md:text-lg">{categoryLabel}</p>}
+            </div>
           </header>
         }
       />
       {/* Same edges as the photo above. */}
-      <div className="grid gap-3 px-3 pb-16 md:grid-cols-2 md:gap-5 md:px-5 md:pb-24 lg:grid-cols-[minmax(0,1fr)_clamp(380px,36%,560px)] lg:grid-rows-[auto_1fr]">
+      <div className={gymGridClass}>
         <PlanStack
           tiers={tiers}
           href={addLocaleToPathname("/offers", locale)}
-          labels={{ title: t.gymAccess, hint: t.gymAccessHint, link: t.viewSubscriptions }}
+          labels={{ title: t.gymAccess, link: t.viewSubscriptions }}
         />
 
         {/* One card to read from top to bottom. */}

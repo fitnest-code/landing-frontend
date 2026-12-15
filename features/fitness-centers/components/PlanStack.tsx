@@ -7,6 +7,7 @@ import {
   MEMBERSHIP_LABELS,
   TIER_ICON,
   TIER_SURFACE,
+  TIER_SURFACE_HOVER,
   type MembershipTier,
 } from "@/features/home/components/MembershipBadge";
 import { cn } from "@/lib/utils";
@@ -17,10 +18,10 @@ const OVERLAP = 32;
 type PlanStackProps = {
   tiers: MembershipTier[];
   href: string;
-  labels: { title: string; hint: string; link: string };
+  labels: { title: string; link: string };
 };
 
-/** The gym's plans as a pack of cards: the one under the cursor opens, the others shrink beneath it. */
+/** The gym's plans as a pack of cards: the one under the cursor opens, the others shrink beneath it. The open card leads to the plans. */
 const PlanStack = ({ tiers, href, labels }: PlanStackProps) => {
   const [active, setActive] = useState(0);
   // The strip of a small card that stays visible; narrower when there are many.
@@ -29,7 +30,7 @@ const PlanStack = ({ tiers, href, labels }: PlanStackProps) => {
 
   return (
     <section aria-label={labels.title} className="@container lg:col-start-2">
-      <div className="relative h-80 sm:h-72">
+      <div className="relative h-64 md:max-lg:h-full">
         {tiers.map((tier, index) => {
           const Icon = TIER_ICON[tier];
           const open = index === active;
@@ -40,9 +41,10 @@ const PlanStack = ({ tiers, href, labels }: PlanStackProps) => {
               // A tap must only open the card, not also reach the link that appears under the finger.
               onPointerEnter={(event) => event.pointerType === "mouse" && setActive(index)}
               className={cn(
-                "absolute overflow-hidden rounded-3xl shadow-[0_8px_24px_rgba(2,22,42,0.16)] transition-[left,width,top,bottom] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+                "absolute overflow-hidden rounded-3xl shadow-[0_8px_24px_rgba(2,22,42,0.16)] transition-[left,width,top,bottom,background-position]",
                 open ? "inset-y-0" : "inset-y-4",
                 TIER_SURFACE[tier],
+                TIER_SURFACE_HOVER,
               )}
               style={{
                 zIndex: tiers.length - Math.abs(index - active),
@@ -50,7 +52,7 @@ const PlanStack = ({ tiers, href, labels }: PlanStackProps) => {
                 width: open ? `calc${openWidth}` : peek + OVERLAP,
               }}
             >
-              {/* Before the text, so after opening a card Tab goes to its link. */}
+              {/* Before the text, so after opening a card Tab goes to it. */}
               {!open && (
                 <button
                   type="button"
@@ -66,34 +68,31 @@ const PlanStack = ({ tiers, href, labels }: PlanStackProps) => {
                 </button>
               )}
               {/* As wide as the open card at all times, so the text does not jump while the card grows. */}
-              <div
+              <Link
+                href={href}
                 inert={!open}
                 style={{ width: `calc${openWidth}` }}
                 className={cn(
-                  "relative flex h-full flex-col justify-between gap-4 p-4 transition-opacity motion-reduce:transition-none sm:p-6",
+                  "group relative block h-full rounded-3xl p-4 transition-opacity focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-current motion-reduce:transition-none sm:p-6",
                   open ? "opacity-100 delay-150 duration-300" : "opacity-0 duration-100",
                 )}
               >
-                <Icon aria-hidden weight="duotone" className="absolute -top-5 -right-6 size-36 opacity-20" />
-                <div className="relative flex flex-col gap-2">
-                  <h2 className="text-base">{labels.title}</h2>
-                  <p className="flex flex-wrap items-center gap-2 text-2xl">
-                    <Icon aria-hidden weight="fill" size={24} />
-                    {MEMBERSHIP_LABELS[tier]}
-                  </p>
-                  <p className="max-w-72 text-base">{labels.hint.replace("{tier}", MEMBERSHIP_LABELS[tier])}</p>
-                </div>
-                <Link
-                  href={href}
-                  className="group relative flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-4 py-2 text-center text-base leading-5 font-medium text-brand transition-colors duration-300 hover:bg-cyan focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan"
-                >
-                  {labels.link}
-                  <ArrowRightIcon
-                    size={18}
-                    className="shrink-0 transition-transform duration-300 motion-safe:group-hover:translate-x-1"
-                  />
-                </Link>
-              </div>
+                <Icon
+                  aria-hidden
+                  weight="duotone"
+                  className="absolute right-0 bottom-0 size-32 opacity-15"
+                />
+                <span className="relative flex flex-col gap-2">
+                  <span className="pr-7 text-base">{labels.title}</span>
+                  <span className="text-2xl">{MEMBERSHIP_LABELS[tier]}</span>
+                </span>
+                <span className="sr-only">{labels.link}</span>
+                <ArrowRightIcon
+                  aria-hidden
+                  size={24}
+                  className="absolute top-4 right-4 transition-transform duration-300 motion-safe:group-hover:translate-x-1 sm:top-6 sm:right-6"
+                />
+              </Link>
             </div>
           );
         })}

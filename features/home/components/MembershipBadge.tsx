@@ -9,8 +9,12 @@ export const TIER_SURFACE: Record<MembershipTier, string> = {
   bronze: "bg-[linear-gradient(135deg,#f6e0c8,#d8a673_55%,#e9c6a0)] text-brand",
   silver: "bg-[linear-gradient(135deg,#f3f5f9,#c1cadb_55%,#dfe5ee)] text-brand",
   gold: "bg-[linear-gradient(135deg,#fdf3d3,#f0cd78_55%,#f8e3ab)] text-brand",
-  platinum: "bg-[linear-gradient(135deg,#69696d,#3a3a3f_55%,#5b5b5f)] text-white",
+  platinum: "bg-[linear-gradient(135deg,#e2e2e4,#9c9ca1_55%,#c8c8cc)] text-brand",
 };
+
+/** The plan's colours slide across the card, or a panel in a `group`, under the cursor. */
+export const TIER_SURFACE_HOVER =
+  "bg-[length:180%_180%] bg-left-top hover:bg-right-bottom group-hover:bg-right-bottom duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
 
 export const TIER_ICON: Record<MembershipTier, Icon> = {
   bronze: MedalIcon,

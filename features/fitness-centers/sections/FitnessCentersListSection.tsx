@@ -85,9 +85,7 @@ const FitnessCentersListSection = ({ gyms: initialGyms, filters: options }: Fitn
                 "relative h-11 flex-1 cursor-pointer rounded-full px-2 text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-cyan max-[359px]:px-1 max-[359px]:text-xs sm:px-5 sm:text-base",
                 tier !== membership
                   ? "text-heading hover:text-desc-2 dark:hover:text-cyan"
-                  : tier === "platinum"
-                    ? "text-white"
-                    : "text-brand",
+                  : "text-brand",
               )}
             >
               {tier === membership && (
