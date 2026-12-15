@@ -792,11 +792,11 @@ const az: Messages = {
     title: "Həmrəylik endirimləri",
     subtitle: "3, 6 və 12 aylıq abunəlikləri\nHəmrəylik qiyməti ilə al.",
     termsTitle: "Kampaniya şərtləri",
-    termsDescription: "3, 6 və 12 aylıq abunəliklərdə 30%-dək endirim qazan!",
+    termsDescription: "3, 6 və 12 aylıq abunəliklərdə 50%-dək endirim qazan!",
     discounts: [
-      { months: "3", text: "aylıq al - ", percent: "20 % endirim", price: "Platinum • 675 AZN əvəzinə 540 AZN" },
-      { months: "6", text: "aylıq al - ", percent: "25 % endirim", price: "Platinum • 1.350 AZN əvəzinə 1.012,50 AZN" },
-      { months: "12", text: "aylıq al - ", percent: "30 % endirim", price: "Platinum • 2.700 AZN əvəzinə 1.890 AZN" },
+      { months: "3", text: "aylıq al - ", percent: "20 % endirim", price: "Platinum • 600 AZN əvəzinə 480 AZN" },
+      { months: "6", text: "aylıq al - ", percent: "25 % endirim", price: "Platinum • 1.218 AZN əvəzinə 913,50 AZN" },
+      { months: "12", text: "aylıq al - ", percent: "50 % endirim", price: "Platinum • 2.400 AZN əvəzinə 1.200 AZN" },
     ],
     period: {
       title: "Kampaniya 1-31 dekabr keçərlidir.",
@@ -1731,11 +1731,11 @@ const en: Messages = {
     title: "Solidarity discounts",
     subtitle: "Get 3, 6 and 12 month memberships\nat the Solidarity price.",
     termsTitle: "Campaign terms",
-    termsDescription: "Save up to 30% on 3, 6 and 12 month memberships!",
+    termsDescription: "Save up to 50% on 3, 6 and 12 month memberships!",
     discounts: [
-      { months: "3", text: "months - ", percent: "20% off", price: "Platinum • 540 AZN instead of 675 AZN" },
-      { months: "6", text: "months - ", percent: "25% off", price: "Platinum • 1,012.50 AZN instead of 1,350 AZN" },
-      { months: "12", text: "months - ", percent: "30% off", price: "Platinum • 1,890 AZN instead of 2,700 AZN" },
+      { months: "3", text: "months - ", percent: "20% off", price: "Platinum • 480 AZN instead of 600 AZN" },
+      { months: "6", text: "months - ", percent: "25% off", price: "Platinum • 913.50 AZN instead of 1,218 AZN" },
+      { months: "12", text: "months - ", percent: "50% off", price: "Platinum • 1,200 AZN instead of 2,400 AZN" },
     ],
     period: {
       title: "Valid from 1 to 31 December.",
@@ -2665,11 +2665,11 @@ const ru: Messages = {
     title: "Скидки солидарности",
     subtitle: "Абонементы на 3, 6 и 12 месяцев\nпо цене кампании солидарности.",
     termsTitle: "Условия кампании",
-    termsDescription: "Скидка до 30% на абонементы на 3, 6 и 12 месяцев!",
+    termsDescription: "Скидка до 50% на абонементы на 3, 6 и 12 месяцев!",
     discounts: [
-      { months: "3", text: "месяца - ", percent: "скидка 20 %", price: "Platinum • 540 AZN вместо 675 AZN" },
-      { months: "6", text: "месяцев - ", percent: "скидка 25 %", price: "Platinum • 1 012,50 AZN вместо 1 350 AZN" },
-      { months: "12", text: "месяцев - ", percent: "скидка 30 %", price: "Platinum • 1 890 AZN вместо 2 700 AZN" },
+      { months: "3", text: "месяца - ", percent: "скидка 20 %", price: "Platinum • 480 AZN вместо 600 AZN" },
+      { months: "6", text: "месяцев - ", percent: "скидка 25 %", price: "Platinum • 913,50 AZN вместо 1 218 AZN" },
+      { months: "12", text: "месяцев - ", percent: "скидка 50 %", price: "Platinum • 1 200 AZN вместо 2 400 AZN" },
     ],
     period: {
       title: "Кампания действует 1–31 декабря.",

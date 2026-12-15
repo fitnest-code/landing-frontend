@@ -385,19 +385,19 @@ const seoContent: Record<SeoPageKey, Record<Locale, LocalizedSeoContent>> = {
     az: {
       title: "Həmrəylik endirimləri",
       description:
-        "1-31 dekabr: 3, 6 və 12 aylıq FitNest abunəliklərinə 30%-dək Həmrəylik endirimi.",
+        "1-31 dekabr: 3, 6 və 12 aylıq FitNest abunəliklərinə 50%-dək Həmrəylik endirimi.",
       keywords: ["Həmrəylik", "endirim", "kampaniya", "FitNest abunəlik"],
     },
     en: {
       title: "Solidarity discounts",
       description:
-        "1-31 December: up to 30% off 3, 6 and 12 month FitNest memberships.",
+        "1-31 December: up to 50% off 3, 6 and 12 month FitNest memberships.",
       keywords: ["Solidarity", "discount", "campaign", "FitNest subscription"],
     },
     ru: {
       title: "Скидки солидарности",
       description:
-        "1–31 декабря: скидка до 30% на подписки FitNest на 3, 6 и 12 месяцев.",
+        "1–31 декабря: скидка до 50% на подписки FitNest на 3, 6 и 12 месяцев.",
       keywords: ["солидарность", "скидка", "кампания", "подписка FitNest"],
     },
   },
