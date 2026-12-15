@@ -1,14 +1,20 @@
 import Link from "next/link";
 import { ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
 
-/** The one button style under a section title. */
+/** The quiet "see all" link under a section's cards. */
 const CtaLink = ({ href, children }: { href: string; children: React.ReactNode }) => (
   <Link
     href={href}
-    className="inline-flex items-center gap-2 rounded-xl bg-cyan px-6 py-3 font-semibold text-brand transition-[translate,box-shadow] duration-300 hover:shadow-[0_8px_24px_rgba(0,219,219,0.35)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan motion-safe:hover:-translate-y-0.5"
+    className="group mx-auto inline-flex items-center gap-4 rounded-full bg-black/[0.05] py-1.5 pr-1.5 pl-6 font-medium text-heading transition-colors duration-300 hover:bg-black/[0.09] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan dark:bg-white/[0.07] dark:hover:bg-white/[0.12]"
   >
     {children}
-    <ArrowUpRightIcon aria-hidden weight="bold" />
+    <span className="grid size-10 place-items-center rounded-full bg-cyan text-brand">
+      <ArrowUpRightIcon
+        aria-hidden
+        weight="bold"
+        className="transition-transform duration-300 motion-safe:group-hover:rotate-45"
+      />
+    </span>
   </Link>
 );
 

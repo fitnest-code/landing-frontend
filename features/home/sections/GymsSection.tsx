@@ -12,16 +12,14 @@ const GymsSection = async () => {
 
   return (
     <section id="gyms" className="scroll-mt-28 bg-page py-section">
-      <Container>
+      <Container className="flex flex-col gap-12">
         <GymSlider
           gyms={items}
           title={t.gymsHeading}
           titleAs="h2"
           centered
-          action={
-            <CtaLink href={addLocaleToPathname("/fitness-centers", locale)}>{t.allGyms}</CtaLink>
-          }
         />
+        <CtaLink href={addLocaleToPathname("/fitness-centers", locale)}>{t.allGyms}</CtaLink>
       </Container>
     </section>
   );

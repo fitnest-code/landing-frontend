@@ -119,7 +119,6 @@ export type Messages = {
     bmiEyebrow: string;
     bmiHeading: string;
     bmiDescription: string;
-    bmiCta: string;
     heightLabel: string;
     weightLabel: string;
     bmiLow: string;
@@ -716,7 +715,6 @@ const az: Messages = {
     bmiHeading: "Bədən kütlə\nindeksini öyrən.",
     bmiDescription:
       "Boy və çəki məlumatlarını daxil et, BMI-ni hesabla və nəticən haqqında məlumat al.",
-    bmiCta: "BMİ-ni hesabla",
     heightLabel: "Boy",
     weightLabel: "Çəki",
     bmiLow: "Aşağı",
@@ -1643,7 +1641,6 @@ const en: Messages = {
     bmiHeading: "Learn your\nbody mass index.",
     bmiDescription:
       "Enter your height and weight, calculate BMI, and get context on your result.",
-    bmiCta: "Calculate BMI",
     heightLabel: "Height",
     weightLabel: "Weight",
     bmiLow: "Underweight",
@@ -2579,7 +2576,6 @@ const ru: Messages = {
     bmiHeading: "Узнайте индекс\nмассы тела.",
     bmiDescription:
       "Введите рост и вес, рассчитайте ИМТ и получите пояснение к результату.",
-    bmiCta: "Рассчитать ИМТ",
     heightLabel: "Рост",
     weightLabel: "Вес",
     bmiLow: "Недостаток",

@@ -42,11 +42,9 @@ const FitStoreSection = async () => {
   return (
     <section className="bg-page py-section">
       <Container className="flex flex-col gap-12">
-        <div className="flex flex-col items-center gap-6">
-          <SectionHeading centered title={t.storeHeading} />
-          <CtaLink href={addLocaleToPathname("/fit-market", locale)}>{t.storeCta}</CtaLink>
-        </div>
+        <SectionHeading centered title={t.storeHeading} />
         <StoreSlider stores={items} />
+        <CtaLink href={addLocaleToPathname("/fit-market", locale)}>{t.storeCta}</CtaLink>
       </Container>
     </section>
   );

@@ -18,8 +18,6 @@ type GymSliderProps = {
   description?: string;
   titleAs?: "h1" | "h2";
   centered?: boolean;
-  /** Link shown with the title. */
-  action?: React.ReactNode;
 };
 
 // One set of cards must be wider than the strip, or the loop would show a gap.
@@ -33,7 +31,6 @@ const GymSlider = ({
   description,
   titleAs: Title = "h1",
   centered = false,
-  action,
 }: GymSliderProps) => {
   const { locale } = useI18n();
   const set = Array.from({ length: Math.ceil(MIN_CARDS / (gyms.length || 1)) }, () => gyms).flat();
@@ -55,7 +52,6 @@ const GymSlider = ({
           </Title>
           {description && <p className="max-w-xl text-base leading-7 text-title">{description}</p>}
         </div>
-        {action}
       </div>
 
       {/* Runs edge to edge, so cards enter and leave at the sides of the screen. */}
