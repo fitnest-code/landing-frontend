@@ -75,10 +75,10 @@ const FitnessCenterPreview = ({ gym }: FitnessCenterPreviewProps) => {
       : resolved?.category || gym?.category || "";
   const address = useMemo(() => {
     const source = resolved ?? gym;
-    if (!source) return "—";
+    if (!source) return "-";
     return (
       [source.location, source.rayon, source.city].filter(Boolean).join(", ") ||
-      "—"
+      "-"
     );
   }, [resolved, gym]);
   const hours = resolved?.workHours ?? [];
@@ -227,7 +227,7 @@ const FitnessCenterPreview = ({ gym }: FitnessCenterPreviewProps) => {
                 ))
               ) : (
                 <span className="text-xs font-medium leading-[18px] text-desc-2">
-                  —
+                  -
                 </span>
               )}
             </div>

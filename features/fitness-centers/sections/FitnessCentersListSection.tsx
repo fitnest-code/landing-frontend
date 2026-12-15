@@ -47,7 +47,7 @@ const uniqueSorted = (values: Array<string | null | undefined>) =>
   );
 
 const formatLocation = (gym: LandingGymV2) =>
-  [gym.location, gym.rayon, gym.city].filter(Boolean).join(", ") || "—";
+  [gym.location, gym.rayon, gym.city].filter(Boolean).join(", ") || "-";
 
 const toApiFilters = (filters: GymsFiltersValue): LandingListFilters => ({
   q: filters.query.trim() || undefined,
@@ -254,11 +254,11 @@ const FitnessCentersListSection = ({
 
   return (
     <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-6">
-      <aside className="flex w-full flex-col overflow-hidden rounded-[22px] border border-[rgba(220,230,235,0.9)] bg-surface lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:w-[628px] lg:shrink-0">
+      <aside className="flex w-full flex-col overflow-hidden rounded-3xl border border-border-muted bg-surface lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:w-[628px] lg:shrink-0">
         <div className="flex flex-col gap-5 overflow-y-auto p-3 sm:p-4">
           <div className="flex items-start justify-between gap-3 px-3">
             <div>
-              <p className="text-xl font-bold leading-[30px] text-[#13A9A5]">
+              <p className="text-2xl leading-[30px] text-heading">
                 {t.centers.listTitle}
               </p>
               <p className="pt-1 text-base font-normal leading-6 text-[#0B2340] dark:text-ink">

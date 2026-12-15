@@ -71,14 +71,14 @@ const FitMarketDetails = async ({ slug }: FitMarketDetailsProps) => {
             <p className="flex items-center gap-1 text-sm font-medium text-[#00B4CC]">
               <Phone className="size-4" /> {messages.fitMarket.contact}
             </p>
-            <p className="text-xs font-medium text-white">{store.phone || "—"}</p>
+            <p className="text-xs font-medium text-white">{store.phone || "-"}</p>
           </div>
 
           <div className="space-y-1">
             <p className="flex items-center gap-1 text-sm font-medium text-[#00B4CC]">
               <Mail className="size-4" /> Email
             </p>
-            <p className="text-xs font-medium text-white">{store.email || "—"}</p>
+            <p className="text-xs font-medium text-white">{store.email || "-"}</p>
           </div>
 
           <div className="space-y-1">
@@ -86,7 +86,7 @@ const FitMarketDetails = async ({ slug }: FitMarketDetailsProps) => {
               <MapPin className="size-4" /> {messages.fitMarket.address}
             </p>
             <p className="text-xs font-medium text-white">
-              {[store.addressText, store.rayon, store.city].filter(Boolean).join(", ") || "—"}
+              {[store.addressText, store.rayon, store.city].filter(Boolean).join(", ") || "-"}
             </p>
           </div>
         </div>

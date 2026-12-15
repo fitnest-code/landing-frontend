@@ -237,7 +237,7 @@ const FitnessCenterDetails = async ({ slug }: FitnessCenterDetailsProps) => {
                       {t.address}:
                     </span>
                     <span className="text-xs font-medium leading-[18px] text-desc-2">
-                      {address || "—"}
+                      {address || "-"}
                     </span>
                   </div>
                   <div className="flex shrink-0 items-start gap-1">
@@ -257,7 +257,7 @@ const FitnessCenterDetails = async ({ slug }: FitnessCenterDetailsProps) => {
                         ))
                       ) : (
                         <span className="text-xs font-medium leading-[18px] text-desc-2">
-                          —
+                          -
                         </span>
                       )}
                     </div>

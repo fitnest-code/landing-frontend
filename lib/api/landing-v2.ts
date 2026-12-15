@@ -203,3 +203,22 @@ export async function getLandingGymV2(
     return null;
   }
 }
+
+export type LandingGymLogo = { gymId: number; name: string; logoUrl: string };
+
+export async function getLandingGymLogosServer(
+  limit: number,
+): Promise<LandingGymLogo[]> {
+  try {
+    const { data } = await serverApiClientV2.get<{ items?: LandingGymLogo[] }>(
+      `/public/landing/gyms/logos`,
+      { params: { limit } },
+    );
+    return (data.items ?? []).map((logo) => ({
+      ...logo,
+      logoUrl: gymImageSrc(logo.logoUrl),
+    }));
+  } catch {
+    return [];
+  }
+}

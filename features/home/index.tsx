@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import CampaignSlider from "./sections/CampaignSlider";
 import HeroSection from "./sections/HeroSection";
-import StatsBar from "./sections/StatsBar";
+import PartnerLogos from "./sections/PartnerLogos";
 import HowItWorks from "./sections/HowItWorks";
 import WhySubscribe from "./sections/WhySubscribe";
 import GymsSection from "./sections/GymsSection";
@@ -21,18 +21,15 @@ export default function HomePage() {
   return (
     <div className="flex flex-col gap-12 bg-page pb-12 text-ink md:gap-16 md:pb-20 overflow-x-clip">
       <div>
-        <CampaignSlider showHemreylik={isHemreylikActive()} />
+        {/* The header floats over the hero, so the hero must stay first. */}
         <HeroSection />
-        <Reveal variant="blur" amount={0.2}>
-          <StatsBar />
-        </Reveal>
-        <Reveal variant="blur">
-          <HowItWorks />
-        </Reveal>
+        <CampaignSlider showHemreylik={isHemreylikActive()} />
+        <Suspense fallback={null}>
+          <PartnerLogos />
+        </Suspense>
+        <HowItWorks />
       </div>
-      <Reveal variant="left">
-        <WhySubscribe />
-      </Reveal>
+      <WhySubscribe />
       <Reveal variant="tilt">
         <GymsSection />
       </Reveal>
