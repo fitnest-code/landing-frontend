@@ -15,6 +15,7 @@ const BmiPreviewSection = async () => {
           bmiLabel={t.bmiEyebrow}
           heightLabel={t.heightLabel}
           weightLabel={t.weightLabel}
+          healthyWeightLabel={t.bmiHealthyWeight}
           labels={{ underweight: t.bmiLow, normal: t.bmiNormal, overweight: t.bmiOver, obesity: t.bmiObese }}
         />
       </Container>

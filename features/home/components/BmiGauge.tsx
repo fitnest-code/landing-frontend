@@ -4,17 +4,20 @@ import { useState } from "react";
 import { BMI_MAX, BMI_MIN, getBmiMeta } from "@/features/bmi/lib/bmi-utils";
 import { cn } from "@/lib/utils";
 
-const ARC = "M 20 150 A 130 130 0 0 1 280 150";
 const RANGES = [
-  { key: "underweight", from: BMI_MIN, to: 18.5, color: "#68B9FF" },
-  { key: "normal", from: 18.5, to: 25, color: "#00DBDB" },
-  { key: "overweight", from: 25, to: 30, color: "#FF9D02" },
-  { key: "obesity", from: 30, to: BMI_MAX, color: "#EF4444" },
+  { key: "underweight", to: 18.5, color: "#68B9FF" },
+  { key: "normal", to: 25, color: "#00DBDB" },
+  { key: "overweight", to: 30, color: "#FF9D02" },
+  { key: "obesity", to: Infinity, color: "#FF6B6B" },
 ] as const;
 
-const percent = (bmi: number) =>
-  ((Math.min(Math.max(bmi, BMI_MIN), BMI_MAX) - BMI_MIN) / (BMI_MAX - BMI_MIN)) * 100;
+// The dial: one line every 3 degrees over half a circle.
+const TICKS = Array.from({ length: 61 }, (_, index) => {
+  const bmi = BMI_MIN + ((BMI_MAX - BMI_MIN) * index) / 60;
+  return { bmi, angle: index * 3, color: RANGES.find((range) => bmi < range.to)!.color };
+});
 
+const CARD = "rounded-3xl bg-black/[0.04] dark:bg-white/5";
 // Drawn by hand: browsers give the native track a dark colour in light mode.
 const SLIDER = cn(
   "my-2 h-2 w-full cursor-pointer appearance-none rounded-full bg-black/10 bg-linear-to-r from-cyan to-cyan bg-no-repeat dark:bg-white/15",
@@ -27,15 +30,17 @@ type Props = {
   bmiLabel: string;
   heightLabel: string;
   weightLabel: string;
+  healthyWeightLabel: string;
   labels: Record<(typeof RANGES)[number]["key"], string>;
 };
 
-const BmiGauge = ({ bmiLabel, heightLabel, weightLabel, labels }: Props) => {
+const BmiGauge = ({ bmiLabel, heightLabel, weightLabel, healthyWeightLabel, labels }: Props) => {
   const [height, setHeight] = useState(178);
   const [weight, setWeight] = useState(65);
+  const squaredHeight = (height / 100) ** 2;
   // Rounded first, so the range always matches the number on screen.
-  const bmi = Math.round((weight / (height / 100) ** 2) * 10) / 10;
-  const active = getBmiMeta(bmi).key;
+  const bmi = Math.round((weight / squaredHeight) * 10) / 10;
+  const active = RANGES.find((range) => range.key === getBmiMeta(bmi).key)!;
 
   const sliders = [
     { label: heightLabel, unit: "cm", value: height, set: setHeight, min: 140, max: 210 },
@@ -43,58 +48,54 @@ const BmiGauge = ({ bmiLabel, heightLabel, weightLabel, labels }: Props) => {
   ];
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-10 rounded-3xl bg-black/[0.04] p-6 md:p-10 dark:bg-white/5">
-      <div className="relative w-full max-w-md">
-        <svg viewBox="0 0 300 165" aria-hidden className="w-full overflow-visible">
-          {RANGES.map((range) => {
-            const start = percent(range.from);
-            const length = percent(range.to) - start - 1;
-            return (
-              <path
-                key={range.key}
-                d={ARC}
-                pathLength={100}
-                fill="none"
-                stroke={range.color}
-                strokeWidth={14}
-                strokeDasharray={`${length} 200`}
-                strokeDashoffset={-start}
-                className={cn("transition-opacity duration-300", range.key !== active && "opacity-30")}
-              />
-            );
-          })}
-          <g
-            className="origin-[150px_150px] transition-transform duration-300 ease-out motion-reduce:transition-none"
-            style={{ transform: `rotate(${percent(bmi) * 1.8}deg)` }}
-          >
-            <circle cx={20} cy={150} r={12} className="fill-white stroke-brand" strokeWidth={5} />
-          </g>
-        </svg>
-        <output className="absolute inset-x-0 bottom-0 flex flex-col items-center text-center">
-          <span className="text-sm text-title">{bmiLabel}</span>
-          <span className="text-5xl font-medium text-heading tabular-nums md:text-6xl">{bmi.toFixed(1)}</span>
-          <span className="mt-1 font-medium text-heading">{labels[active]}</span>
-        </output>
+    <div className="mx-auto grid w-full max-w-5xl gap-5 lg:grid-cols-[3fr_2fr]">
+      <div className={cn(CARD, "relative flex flex-col items-center justify-center gap-8 overflow-hidden p-6 md:p-10")}>
+        <div
+          aria-hidden
+          className="absolute inset-x-0 bottom-0 h-2/3 opacity-15 blur-3xl transition-colors duration-500"
+          style={{ backgroundColor: active.color, borderRadius: "50% 50% 0 0" }}
+        />
+        <div className="relative w-full max-w-lg">
+          <svg viewBox="0 0 300 160" aria-hidden className="w-full">
+            {TICKS.map((tick) => {
+              const lit = tick.bmi <= Math.max(bmi, BMI_MIN);
+              return (
+                <line
+                  key={tick.angle}
+                  x1={8}
+                  x2={30}
+                  y1={150}
+                  y2={150}
+                  strokeWidth={3}
+                  strokeLinecap="round"
+                  stroke={lit ? tick.color : "currentColor"}
+                  transform={`rotate(${tick.angle} 150 150)`}
+                  className={cn("text-heading transition-[stroke,opacity] duration-300", !lit && "opacity-15")}
+                />
+              );
+            })}
+          </svg>
+          <output className="absolute inset-x-0 bottom-0 flex flex-col items-center text-center">
+            <span className="text-sm text-title max-sm:sr-only">{bmiLabel}</span>
+            <span className="text-5xl leading-tight font-medium text-heading tabular-nums md:text-7xl">
+              {bmi.toFixed(1)}
+            </span>
+            <span
+              className="mt-1 rounded-full px-4 py-1 text-sm font-semibold text-brand transition-colors duration-300"
+              style={{ backgroundColor: active.color }}
+            >
+              {labels[active.key]}
+            </span>
+          </output>
+        </div>
       </div>
 
-      <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
-        {RANGES.map((range) => (
-          <li
-            key={range.key}
-            className={cn("flex items-center gap-2", range.key === active ? "text-heading" : "text-title")}
-          >
-            <span aria-hidden className="size-2.5 rounded-full" style={{ backgroundColor: range.color }} />
-            {labels[range.key]}
-          </li>
-        ))}
-      </ul>
-
-      <div className="grid w-full gap-8 md:grid-cols-2 md:gap-10">
+      <div className="grid gap-5">
         {sliders.map((slider) => (
-          <label key={slider.label} className="flex flex-col items-center gap-3 text-center">
+          <label key={slider.label} className={cn(CARD, "flex flex-col items-center gap-2 p-6 text-center")}>
             <span className="text-sm text-title">{slider.label}</span>
-            <span className="text-2xl text-heading tabular-nums">
-              {slider.value} <span className="text-sm text-title">{slider.unit}</span>
+            <span className="text-3xl text-heading tabular-nums">
+              {slider.value} <span className="text-base text-title">{slider.unit}</span>
             </span>
             <input
               type="range"
@@ -111,6 +112,13 @@ const BmiGauge = ({ bmiLabel, heightLabel, weightLabel, labels }: Props) => {
             />
           </label>
         ))}
+        <div className={cn(CARD, "flex flex-col items-center gap-2 p-6 text-center")}>
+          <p className="text-sm text-title">{healthyWeightLabel}</p>
+          <p className="text-3xl text-heading tabular-nums">
+            {Math.ceil(18.5 * squaredHeight)}–{Math.floor(24.9 * squaredHeight)}{" "}
+            <span className="text-base text-title">kg</span>
+          </p>
+        </div>
       </div>
     </div>
   );

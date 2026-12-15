@@ -72,7 +72,7 @@ const GymSlider = ({
                 <Link
                   tabIndex={isCopy ? -1 : undefined}
                   href={addLocaleToPathname(`/fitness-centers/${gym.gymId}`, locale)}
-                  className="group flex h-full flex-col gap-3 rounded-2xl border border-border-muted bg-surface p-2 transition-all duration-300 ease-out hover:border-cyan hover:shadow-[0_8px_16px_rgba(0,157,166,0.18)] motion-safe:hover:-translate-y-1.5"
+                  className="group flex h-full flex-col gap-3 rounded-2xl border border-border-muted bg-surface p-2 transition-colors duration-300 hover:border-cyan"
                 >
                   <div className="relative aspect-square overflow-hidden rounded-xl bg-page">
                     <RemoteImage

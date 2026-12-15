@@ -40,7 +40,7 @@ const StoreSlider = ({ stores }: { stores: StoreSlide[] }) => {
                 target={store.external ? "_blank" : undefined}
                 rel={store.external ? "noopener noreferrer" : undefined}
                 tabIndex={isCopy ? -1 : undefined}
-                className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-[#06263c] text-center text-white transition-[translate,box-shadow] duration-300 hover:shadow-[0_16px_32px_rgba(2,22,42,0.2)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan motion-safe:hover:-translate-y-1.5"
+                className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-[#06263c] text-center text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan"
               >
                 <div className="relative aspect-square overflow-hidden mask-b-from-70%">
                   <RemoteImage

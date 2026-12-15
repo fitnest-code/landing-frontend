@@ -121,6 +121,7 @@ export type Messages = {
     bmiDescription: string;
     heightLabel: string;
     weightLabel: string;
+    bmiHealthyWeight: string;
     bmiLow: string;
     bmiNormal: string;
     bmiOver: string;
@@ -717,6 +718,7 @@ const az: Messages = {
       "Boy və çəki məlumatlarını daxil et, BMI-ni hesabla və nəticən haqqında məlumat al.",
     heightLabel: "Boy",
     weightLabel: "Çəki",
+    bmiHealthyWeight: "Boyuna uyğun normal çəki",
     bmiLow: "Aşağı",
     bmiNormal: "Normal",
     bmiOver: "Artıq çəki",
@@ -1643,6 +1645,7 @@ const en: Messages = {
       "Enter your height and weight, calculate BMI, and get context on your result.",
     heightLabel: "Height",
     weightLabel: "Weight",
+    bmiHealthyWeight: "Healthy weight for your height",
     bmiLow: "Underweight",
     bmiNormal: "Normal",
     bmiOver: "Overweight",
@@ -2578,6 +2581,7 @@ const ru: Messages = {
       "Введите рост и вес, рассчитайте ИМТ и получите пояснение к результату.",
     heightLabel: "Рост",
     weightLabel: "Вес",
+    bmiHealthyWeight: "Нормальный вес для вашего роста",
     bmiLow: "Недостаток",
     bmiNormal: "Норма",
     bmiOver: "Избыточный вес",
