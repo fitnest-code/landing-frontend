@@ -18,14 +18,14 @@ const HowItWorks = async () => {
           {t.howItems.map((item, index) => (
             <article
               key={item.title}
-              className="relative flex h-full flex-col items-start rounded-3xl bg-black/[0.04] p-6 dark:bg-white/5"
+              className="relative flex h-full flex-col items-center rounded-3xl bg-black/[0.04] p-6 text-center dark:bg-white/5"
             >
               <p className="text-sm text-title">{item.step}</p>
               <h3 className="mt-1 text-xl text-heading">{item.title}</h3>
               <div className="w-full flex-1">
                 <StepArt step={index} chips={t.howQrChips} />
               </div>
-              <p className="rounded-xl bg-surface px-4 py-2 text-sm text-heading">{item.tag}</p>
+              <p className="text-sm text-title">{item.tag}</p>
               {/* Belongs to the right-hand card: the next card would paint over the previous one's. */}
               {index > 0 && (
                 <span
