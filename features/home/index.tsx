@@ -47,13 +47,13 @@ export default function HomePage() {
         <AppSection />
       </ScrollSection>
       <ScrollSection>
+        <PartnerBanner />
+      </ScrollSection>
+      <ScrollSection>
         <FitStoreSection />
       </ScrollSection>
       <ScrollSection>
         <BmiPreviewSection />
-      </ScrollSection>
-      <ScrollSection>
-        <PartnerBanner />
       </ScrollSection>
     </div>
   );
