@@ -4,10 +4,10 @@ import PlanPicker from "@/features/offers/components/PlanPicker";
 import { useI18n } from "@/lib/i18n/provider";
 import Container from "@/components/common/Container";
 import SectionHeading from "../components/SectionHeading";
-import type { SubscriptionPackage } from "@/features/offers/api/types";
+import type { LandingPackage } from "@/lib/api/landing";
 
 type SubscriptionSectionProps = {
-  packages: SubscriptionPackage[];
+  packages: LandingPackage[];
 };
 
 const SubscriptionSection = ({ packages }: SubscriptionSectionProps) => {

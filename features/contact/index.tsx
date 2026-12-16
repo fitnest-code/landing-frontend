@@ -1,12 +1,12 @@
 import { ClockIcon, EnvelopeSimpleIcon, MapPinIcon, PhoneIcon, WhatsappLogoIcon } from "@phosphor-icons/react/ssr";
 import Container from "@/components/common/Container";
 import SectionHeading from "@/features/home/components/SectionHeading";
-import { getLandingContactServer } from "@/lib/api/landing";
+import { getLandingContact } from "@/lib/api/landing-server";
 import { CONTACT_EMAIL, CONTACT_PHONE, toMailtoHref, toTelHref, WHATSAPP_CONTACT_HREF } from "@/lib/constants/app-links";
 import type { Locale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/server";
 import { cn } from "@/lib/utils";
-import ContactForms from "./ContactForms";
+import ContactForms, { type ContactTopic } from "./ContactForms";
 
 const CARD = "rounded-3xl border border-border-muted bg-surface";
 const BUTTON =
@@ -14,12 +14,12 @@ const BUTTON =
 
 type ContactPageProps = {
   locale: Locale;
-  /** Opens the gym application instead of the question form. */
-  forPartner: boolean;
+  /** The form that is open at first. */
+  topic: ContactTopic;
 };
 
-const ContactPage = async ({ locale, forPartner }: ContactPageProps) => {
-  const [{ messages }, contact] = await Promise.all([getMessages(locale), getLandingContactServer()]);
+const ContactPage = async ({ locale, topic }: ContactPageProps) => {
+  const [{ messages }, contact] = await Promise.all([getMessages(locale), getLandingContact()]);
   const t = messages.contact;
   const email = contact.email || CONTACT_EMAIL;
   const phone = contact.phone || CONTACT_PHONE;
@@ -58,7 +58,7 @@ const ContactPage = async ({ locale, forPartner }: ContactPageProps) => {
 
           <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
             {/* The key opens the right form also when only the address changes. */}
-            <ContactForms key={String(forPartner)} forPartner={forPartner} />
+            <ContactForms key={topic} initialTopic={topic} />
             <div className={cn(CARD, "flex flex-col gap-8 p-5 sm:p-8")}>
               <h2 className="font-manrope text-2xl font-extrabold text-heading md:text-3xl">{t.talkTitle}</h2>
               <div className="flex items-center gap-3">

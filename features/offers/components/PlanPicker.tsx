@@ -14,7 +14,7 @@ import {
   TIER_SURFACE_HOVER,
   type MembershipTier,
 } from "@/features/home/components/MembershipBadge";
-import type { SubscriptionPackage } from "@/features/offers/api/types";
+import type { LandingPackage } from "@/lib/api/landing";
 import { planFeatures } from "@/features/offers/lib/plan-feature";
 import { PACKAGE_ID, TIER_ORDER } from "@/features/offers/lib/tiers";
 import { formatManat } from "@/features/offers/lib/price";
@@ -25,20 +25,6 @@ export const PLAN_DURATIONS = [1, 3, 6, 12] as const;
 export type PlanDuration = (typeof PLAN_DURATIONS)[number];
 
 const POPULAR_TIER: MembershipTier = "platinum";
-
-const featuresFromOption = (
-  option: SubscriptionPackage["options"][number] | undefined,
-  fallback: string[],
-): string[] => {
-  const fromServices = (option?.services ?? [])
-    .map((service) => service.service_name?.trim())
-    .filter((name): name is string => Boolean(name));
-  const fromBenefits = (option?.benefits ?? [])
-    .map((benefit) => benefit.description?.trim())
-    .filter((description): description is string => Boolean(description));
-  const unique = [...new Set([...fromServices, ...fromBenefits])];
-  return unique.length > 0 ? unique : fallback;
-};
 
 /** A small white label for the most chosen plan and the best-value period. */
 const Tag = ({ icon, className, children }: { icon: IconSvgElement; className?: string; children: string }) => (
@@ -86,7 +72,7 @@ const PlanFeatures = ({ features }: { features: ReturnType<typeof planFeatures> 
 };
 
 type PlanPickerProps = {
-  packages: SubscriptionPackage[];
+  packages: LandingPackage[];
   initialDuration?: PlanDuration;
 };
 
@@ -99,21 +85,19 @@ const PlanPicker = ({
 
   const plans = useMemo(() => {
     return TIER_ORDER.flatMap((tier) => {
-      const match = packages.find((pkg) => String(pkg.package_id) === PACKAGE_ID[tier]);
+      const match = packages.find((pkg) => pkg.packageId === PACKAGE_ID[tier]);
       // Not on sale. With no packages at all the API is down: still show the plans, without prices.
-      if (packages.length > 0 && !match?.is_active) return [];
-      const option = match?.options.find((item) => item.duration_months === duration);
+      if (packages.length > 0 && !match) return [];
+      const option = match?.options.find((item) => item.durationMonths === duration);
 
       return {
         tier,
         // The full total for the chosen period, not per month.
-        price: option?.price.effective,
-        original: option?.price.base ?? 0,
-        savings: option ? Math.max(0, option.price.base - option.price.effective) : 0,
-        visits: option?.visit_limit,
-        features: planFeatures(
-          featuresFromOption(option, t.home.planFeatures[tier] ?? t.home.planFeatures.bronze),
-        ),
+        price: option?.price,
+        original: option?.basePrice ?? 0,
+        savings: option ? Math.max(0, option.basePrice - option.price) : 0,
+        visits: option?.visitLimit,
+        features: planFeatures(match?.benefits.length ? [...new Set(match.benefits)] : t.home.planFeatures[tier]),
       };
     });
   }, [packages, duration, t.home.planFeatures]);

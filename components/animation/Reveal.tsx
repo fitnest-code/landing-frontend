@@ -15,11 +15,13 @@ export type RevealVariant =
   | "right"
   | "fade"
   | "tilt"
-  | "up";
+  | "up"
+  | "drop";
 
 const hiddenFor: Record<RevealVariant, Record<string, number | string>> = {
   rise: { opacity: 0, y: 40 },
   up: { opacity: 0, y: 40 },
+  drop: { opacity: 0, y: -56 },
   blur: { opacity: 0, y: 32, filter: "blur(8px)" },
   scale: { opacity: 0, scale: 0.95, y: 32 },
   left: { opacity: 0, x: -40, filter: "blur(6px)" },

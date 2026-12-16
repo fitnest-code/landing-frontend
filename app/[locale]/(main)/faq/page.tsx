@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import FaqPage from "@/features/faq";
-import { getLandingContactServer, getLandingFaqsServer } from "@/lib/api/landing";
+import { getLandingContact, getLandingFaqs } from "@/lib/api/landing-server";
 import { parseRouteLocale } from "@/lib/i18n/route-locale";
-import { createPageMetadata } from "@/lib/seo";
+import { createPageMetadata, toJsonLd } from "@/lib/seo";
 import { getSeoContent } from "@/lib/seo-content";
 
 type PageProps = {
@@ -27,8 +27,8 @@ export default async function LocaleFaqPage({ params }: PageProps) {
   const { locale: localeParam } = await params;
   const locale = parseRouteLocale(localeParam);
   const [faqs, contact] = await Promise.all([
-    getLandingFaqsServer(locale),
-    getLandingContactServer(),
+    getLandingFaqs(locale),
+    getLandingContact(),
   ]);
   const faqSchema = {
     "@context": "https://schema.org",
@@ -48,7 +48,7 @@ export default async function LocaleFaqPage({ params }: PageProps) {
       {faqs.items.length ? (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+          dangerouslySetInnerHTML={{ __html: toJsonLd(faqSchema) }}
         />
       ) : null}
       <FaqPage locale={locale} faqs={faqs} email={contact.email} />

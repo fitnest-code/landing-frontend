@@ -367,6 +367,22 @@ export type Messages = {
     error: string;
   };
   corporate: {
+    gymsText: string;
+    whyTitle: string;
+    whyText: string;
+    citiesText: string;
+    otherCities: string;
+    gymsLink: string;
+    storesTitle: string;
+    storesText: string;
+    appTitle: string;
+    appText: string;
+    plansTitle: string;
+    plansText: string;
+    networkText: string;
+    networkLabel: string;
+    ctaTitle: string;
+    ctaText: string;
     title: string;
     description: string;
     formTitle: string;
@@ -504,6 +520,15 @@ export type Messages = {
     >;
     infoItems: { id: string; title: string; description: string }[];
   };
+  status: {
+    notFoundTitle: string;
+    notFoundText: string;
+    home: string;
+    gyms: string;
+    errorTitle: string;
+    errorText: string;
+    retry: string;
+  };
   payment: {
     success: string;
     failed: string;
@@ -520,7 +545,7 @@ const az: Messages = {
     payment: "Ödəniş",
     allPayments: "Bütün ödəniş imkanları",
     hallsHint: "Sənə yaxın zalı tap",
-    fitStoreHint: "Tərəfdaş mağazalarda endirim",
+    fitStoreHint: "Partnyor mağazalarda endirim",
     aboutHint: "FitNest nədir, məqsədimiz nədir",
     corporateHint: "Komandan üçün fitness abunəliyi",
     contactHint: "Sualını yaz, cavab verək",
@@ -611,7 +636,7 @@ const az: Messages = {
     ],
     howTitle: "Dörd sadə addım. Məşqə hazırsan.",
     howEyebrow: "Necə işləyir",
-    trustedBy: "{n} tərəfdaş bizə güvənir",
+    trustedBy: "{n} partnyor bizə güvənir",
     howHeading: "Dörd sadə addım.\nMəşqə hazırsan.",
     howItems: [
       { step: "Birinci addım", title: "Tətbiqi endir", tag: "App Store və Google Play" },
@@ -1126,7 +1151,7 @@ const az: Messages = {
     talkTitle: "Danışmaq istəyirsən?",
     callNow: "Zəng et",
     questionTab: "Sualım var",
-    partnerTab: "Zalımı qoşmaq istəyirəm",
+    partnerTab: "Partnyor olmaq istəyirəm",
     formTitle: "Bizə yaz",
     formSubtitle: "Formanı doldur. Ən qısa zamanda cavablandıraq",
     name: "Ad",
@@ -1147,9 +1172,24 @@ const az: Messages = {
     error: "Xahiş edirik yenidən cəhd edəsiniz",
   },
   corporate: {
+    gymsText: "fitness mərkəzi",
+    whyTitle: "Bir abunəlik, bütün komanda",
+    whyText: "Əməkdaşınız evinə və ya işinə yaxın zalı seçir və məşqə gedir.",
+    citiesText: "Partnyor zallarımız olan şəhərlər",
+    otherCities: "Digər şəhərlər",
+    gymsLink: "Zallara bax",
+    storesTitle: "{n} FitStore partnyoru",
+    storesText: "İdman geyimi, qida, klinika və səyahətə endirim.",
+    appTitle: "Hamısı bir tətbiqdə",
+    appText: "Zallar, FitStore, QR giriş və Coin-lər.",
+    plansTitle: "Dörd abunəlik səviyyəsi",
+    plansText: "Hər əməkdaş üçün büdcənizə uyğun olanı seçin.",
+    networkText: "Partnyor şəbəkəmizdə trenajor zalları, yoga və pilates studiyaları, hovuzlar və idman mağazaları var.",
+    networkLabel: "partnyor zal və mağaza",
+    ctaTitle: "Komandanız üçün təklif alın",
+    ctaText: "Şirkətiniz və əməkdaş sayı haqqında yazın. Komandamız sizə uyğun təklif hazırlayıb əlaqə saxlayacaq.",
     title: "Sağlam komanda,\ngüclü şirkət",
-    description:
-      "Əməkdaşlarınıza {n} fitness mərkəzinə girişi olan wellness benefiti təqdim edin. Motivasiya, sağlamlıq və komanda ruhu, bir paketdə.",
+    description: "Əməkdaşlarınıza idman üçün bir abunəlik verin.",
     formTitle: "Korporativ təklif alın",
     formSubtitle: "1 iş günü ərzində sizinlə əlaqə saxlayacağıq.",
     name: "Ad",
@@ -1180,6 +1220,14 @@ const az: Messages = {
         title: "Cəlbedici benefit",
         text: "İstedadları cəlb edin və saxlayın, fitness benefiti ən çox istənilən bonuslardandır.",
       },
+      {
+        title: "Seçim azadlığı",
+        text: "Hər kəs öz qrafikinə və maraqlarına uyğun zalı və məşqi seçir.",
+      },
+      {
+        title: "Sadə təşkilat",
+        text: "Zallarla ayrı-ayrı müqavilə bağlamırsınız, hər sualı bir komanda ilə həll edirsiniz.",
+      },
     ],
     howTitle: "Necə işləyir?",
     steps: [
@@ -1198,9 +1246,9 @@ const az: Messages = {
     ],
   },
   partner: {
-    title: "Zalınızı FitNest-ə qoşun, gəlirinizi artırın",
+    title: "Zalınızı və ya mağazanızı FitNest-ə qoşun",
     description:
-      "Boş saatlarınızı yeni müştərilərlə doldurun. FitNest istifadəçiləri zalınızı kəşf etsin, siz yalnız gələn ziyarətlərə görə qazanın.",
+      "FitNest istifadəçiləri yaxınlıqdakı fitness mərkəzlərini və FitStore mağazalarını tətbiqdə tapır. Zalınızın boş saatlarını doldurun, mağazanıza yeni alıcılar gətirin.",
     heroCta: "Partnyor ol",
     calculatorTitle: "Qazancınızı hesablayın",
     visitsLabel: "Aylıq FitNest ziyarəti",
@@ -1211,24 +1259,24 @@ const az: Messages = {
     gold: "Gold",
     platinum: "Platinum",
     revenueLabel: "Təxmini aylıq əlavə gəlir",
-    whyTitle: "Niyə FitNest tərəfdaşı?",
+    whyTitle: "Niyə FitNest partnyoru?",
     reasons: [
       {
         title: "Yeni müştəri axını",
-        text: "Minlərlə aktiv istifadəçi zalınızı tətbiqdə görür və kəşf edir, reklam xərci olmadan.",
+        text: "Minlərlə aktiv istifadəçi zalınızı və ya mağazanızı tətbiqdə görür, reklam xərci olmadan.",
       },
       {
         title: "Risk yoxdur",
-        text: "Abunə haqqı, gizli ödəniş yoxdur. Yalnız real gələn ziyarətlərə görə gəlir əldə edirsiniz.",
+        text: "Abunə haqqı və gizli ödəniş yoxdur. Zallar real ziyarətlərə görə qazanır, mağazalar isə FitNest istifadəçilərinə endirim təklif edir.",
       },
       {
         title: "Şəffaf hesabat",
-        text: "Tərəfdaş panelində hər ziyarət, hər ödəniş real vaxtda görünür.",
+        text: "Partnyor panelində zalınızın hər ziyarəti və hər ödənişi real vaxtda görünür.",
       },
     ],
-    formTitle: "Zalınızı qoşmaq üçün müraciət edin",
+    formTitle: "Zalınızı və ya mağazanızı qoşmaq üçün müraciət edin",
     formSubtitle: "Komandamız 1 iş günü ərzində əlaqə saxlayacaq.",
-    gymName: "Zalın adı",
+    gymName: "Zalın və ya mağazanın adı",
     contactName: "Əlaqədar şəxs",
     phone: "+994-xx xxx xx xx",
     email: "E-poçt",
@@ -1240,6 +1288,7 @@ const az: Messages = {
       { value: "yoga", label: "Yoga / pilates" },
       { value: "pool", label: "Hovuz" },
       { value: "martial", label: "Döyüş sənətləri" },
+      { value: "store", label: "İdman mağazası" },
       { value: "other", label: "Digər" },
     ],
     submit: "Müraciət göndər",
@@ -1425,6 +1474,15 @@ const az: Messages = {
         description: "Zülal, karbohidrat və yağı balansda saxla, tərəvəzi artır, şəkəri azalt. Kəskin pəhrizdən sonra çəki çox vaxt geri qayıdır.",
       },
     ],
+  },
+  status: {
+    notFoundTitle: "Səhifə tapılmadı",
+    notFoundText: "Link köhnə ola bilər və ya ünvan səhv yazılıb.",
+    home: "Ana səhifə",
+    gyms: "İdman zalları",
+    errorTitle: "Səhifə açılmadı",
+    errorText: "Bir az sonra yenidən yoxlayın.",
+    retry: "Yenidən yoxla",
   },
   payment: {
     success: "Ödənişiniz uğurla tamamlandı",
@@ -2059,7 +2117,7 @@ const en: Messages = {
     talkTitle: "Prefer to talk?",
     callNow: "Call now",
     questionTab: "I have a question",
-    partnerTab: "I want to add my gym",
+    partnerTab: "I want to become a partner",
     formTitle: "Write to us",
     formSubtitle: "Fill in the form. We'll reply as soon as we can",
     name: "Name",
@@ -2080,9 +2138,24 @@ const en: Messages = {
     error: "Please try again",
   },
   corporate: {
+    gymsText: "fitness centers",
+    whyTitle: "One subscription, the whole team",
+    whyText: "Your employee picks a gym close to home or work and goes to train.",
+    citiesText: "Cities with our partner gyms",
+    otherCities: "Other cities",
+    gymsLink: "See the gyms",
+    storesTitle: "{n} FitStore partners",
+    storesText: "Discounts on sportswear, nutrition, clinics and travel.",
+    appTitle: "All in one app",
+    appText: "Gyms, FitStore, QR entry and Coins.",
+    plansTitle: "Four plan levels",
+    plansText: "Choose the one that fits your budget for each employee.",
+    networkText: "Our partner network has gyms, yoga and pilates studios, pools and sports shops.",
+    networkLabel: "partner gyms and stores",
+    ctaTitle: "Get an offer for your team",
+    ctaText: "Tell us about your company and how many people you have. Our team will prepare an offer and contact you.",
     title: "A healthy team,\na stronger company",
-    description:
-      "Give your employees a wellness benefit with access to {n} fitness centers. Motivation, health, and team spirit, in one package.",
+    description: "Give your team one subscription for sport.",
     formTitle: "Get a corporate offer",
     formSubtitle: "We'll get in touch within 1 business day.",
     name: "Name",
@@ -2113,6 +2186,14 @@ const en: Messages = {
         title: "A compelling benefit",
         text: "Attract and keep talent, a fitness benefit is one of the most wanted perks.",
       },
+      {
+        title: "Freedom to choose",
+        text: "Everyone picks the gym and the workout that suit their schedule and interests.",
+      },
+      {
+        title: "Simple to run",
+        text: "You don't sign a contract with each gym, one team handles every question.",
+      },
     ],
     howTitle: "How it works",
     steps: [
@@ -2131,9 +2212,9 @@ const en: Messages = {
     ],
   },
   partner: {
-    title: "Connect your gym to FitNest and grow your revenue",
+    title: "Connect your gym or store to FitNest",
     description:
-      "Fill empty hours with new customers. FitNest users discover your gym, you earn only from visits that actually happen.",
+      "FitNest users find nearby fitness centers and FitStore shops in the app. Fill the empty hours of your gym, bring new buyers to your store.",
     heroCta: "Become a partner",
     calculatorTitle: "Calculate your earnings",
     visitsLabel: "Monthly FitNest visits",
@@ -2148,20 +2229,20 @@ const en: Messages = {
     reasons: [
       {
         title: "New customer flow",
-        text: "Thousands of active users see and discover your gym in the app, with no ad spend.",
+        text: "Thousands of active users see your gym or store in the app, with no ad spend.",
       },
       {
         title: "No risk",
-        text: "No membership fee, no hidden charges. You earn only from real visits.",
+        text: "No membership fee, no hidden charges. Gyms earn from real visits, stores offer a discount to FitNest users.",
       },
       {
         title: "Transparent reporting",
-        text: "Every visit and every payment is visible in real time on the partner panel.",
+        text: "Every visit and payment of your gym is visible in real time on the partner panel.",
       },
     ],
-    formTitle: "Apply to connect your gym",
+    formTitle: "Apply to connect your gym or store",
     formSubtitle: "Our team will get in touch within 1 business day.",
-    gymName: "Gym name",
+    gymName: "Gym or store name",
     contactName: "Contact person",
     phone: "+994-xx xxx xx xx",
     email: "Email",
@@ -2173,6 +2254,7 @@ const en: Messages = {
       { value: "yoga", label: "Yoga / pilates" },
       { value: "pool", label: "Pool" },
       { value: "martial", label: "Martial arts" },
+      { value: "store", label: "Sports store" },
       { value: "other", label: "Other" },
     ],
     submit: "Send application",
@@ -2359,6 +2441,15 @@ const en: Messages = {
         description: "Balance protein, carbs and fats, eat more vegetables and less sugar. After a crash diet, the weight often comes back.",
       },
     ],
+  },
+  status: {
+    notFoundTitle: "Page not found",
+    notFoundText: "The link may be old, or the address has a typo.",
+    home: "Home page",
+    gyms: "Gyms",
+    errorTitle: "This page did not load",
+    errorText: "Wait a moment and try again.",
+    retry: "Try again",
   },
   payment: {
     success: "Your payment was completed successfully",
@@ -2978,7 +3069,7 @@ const ru: Messages = {
     talkTitle: "Удобнее поговорить?",
     callNow: "Позвонить",
     questionTab: "У меня вопрос",
-    partnerTab: "Хочу подключить зал",
+    partnerTab: "Хочу стать партнёром",
     formTitle: "Напишите нам",
     formSubtitle: "Заполните форму. Ответим как можно скорее",
     name: "Имя",
@@ -2999,9 +3090,24 @@ const ru: Messages = {
     error: "Пожалуйста, попробуйте ещё раз",
   },
   corporate: {
+    gymsText: "фитнес-центры",
+    whyTitle: "Одна подписка на всю команду",
+    whyText: "Сотрудник выбирает зал рядом с домом или работой и идёт на тренировку.",
+    citiesText: "Города с нашими залами-партнёрами",
+    otherCities: "Другие города",
+    gymsLink: "Смотреть залы",
+    storesTitle: "Партнёры FitStore: {n}",
+    storesText: "Скидки на спортивную одежду, питание, клиники и путешествия.",
+    appTitle: "Всё в одном приложении",
+    appText: "Залы, FitStore, вход по QR и Coin.",
+    plansTitle: "Четыре уровня подписки",
+    plansText: "Выберите подходящий бюджету для каждого сотрудника.",
+    networkText: "В нашей партнёрской сети есть тренажёрные залы, студии йоги и пилатеса, бассейны и спортивные магазины.",
+    networkLabel: "залы и магазины-партнёры",
+    ctaTitle: "Получите предложение для команды",
+    ctaText: "Расскажите о компании и числе сотрудников. Мы подготовим подходящее предложение и свяжемся с вами.",
     title: "Здоровая команда,\nсильная компания",
-    description:
-      "Дайте сотрудникам wellness-benefit с доступом к {n} фитнес-центрам. Мотивация, здоровье и командный дух, в одном пакете.",
+    description: "Дайте команде одну подписку на спорт.",
     formTitle: "Получить корпоративное предложение",
     formSubtitle: "Свяжемся с вами в течение 1 рабочего дня.",
     name: "Имя",
@@ -3032,6 +3138,14 @@ const ru: Messages = {
         title: "Привлекательный benefit",
         text: "Привлекайте и удерживайте таланты, фитнес-benefit один из самых желанных бонусов.",
       },
+      {
+        title: "Свобода выбора",
+        text: "Каждый выбирает зал и тренировку под свой график и интересы.",
+      },
+      {
+        title: "Простая организация",
+        text: "Не нужно заключать договор с каждым залом, все вопросы решает одна команда.",
+      },
     ],
     howTitle: "Как это работает?",
     steps: [
@@ -3050,9 +3164,9 @@ const ru: Messages = {
     ],
   },
   partner: {
-    title: "Подключите зал к FitNest и увеличьте доход",
+    title: "Подключите зал или магазин к FitNest",
     description:
-      "Заполните пустые часы новыми клиентами. Пользователи FitNest найдут ваш зал, вы зарабатываете только с реальных визитов.",
+      "Пользователи FitNest находят в приложении ближайшие фитнес-центры и магазины FitStore. Заполните пустые часы зала, приведите в магазин новых покупателей.",
     heroCta: "Стать партнёром",
     calculatorTitle: "Рассчитайте доход",
     visitsLabel: "Визиты FitNest в месяц",
@@ -3067,20 +3181,20 @@ const ru: Messages = {
     reasons: [
       {
         title: "Новый поток клиентов",
-        text: "Тысячи активных пользователей видят и находят ваш зал в приложении, без затрат на рекламу.",
+        text: "Тысячи активных пользователей видят ваш зал или магазин в приложении, без затрат на рекламу.",
       },
       {
         title: "Без риска",
-        text: "Нет абонентской платы и скрытых платежей. Доход только с реальных визитов.",
+        text: "Нет абонентской платы и скрытых платежей. Залы зарабатывают на реальных визитах, магазины предлагают скидку пользователям FitNest.",
       },
       {
         title: "Прозрачная отчётность",
-        text: "Каждый визит и каждый платёж видны в реальном времени в партнёрской панели.",
+        text: "Каждый визит и платёж вашего зала видны в реальном времени в партнёрской панели.",
       },
     ],
-    formTitle: "Оставьте заявку, чтобы подключить зал",
+    formTitle: "Оставьте заявку, чтобы подключить зал или магазин",
     formSubtitle: "Команда свяжется с вами в течение 1 рабочего дня.",
-    gymName: "Название зала",
+    gymName: "Название зала или магазина",
     contactName: "Контактное лицо",
     phone: "+994-xx xxx xx xx",
     email: "Эл. почта",
@@ -3092,6 +3206,7 @@ const ru: Messages = {
       { value: "yoga", label: "Йога / пилатес" },
       { value: "pool", label: "Бассейн" },
       { value: "martial", label: "Единоборства" },
+      { value: "store", label: "Спортивный магазин" },
       { value: "other", label: "Другое" },
     ],
     submit: "Отправить заявку",
@@ -3278,6 +3393,15 @@ const ru: Messages = {
         description: "Соблюдайте баланс белков, углеводов и жиров, ешьте больше овощей и меньше сахара. После жёсткой диеты вес часто возвращается.",
       },
     ],
+  },
+  status: {
+    notFoundTitle: "Страница не найдена",
+    notFoundText: "Ссылка могла устареть, или в адресе опечатка.",
+    home: "Главная",
+    gyms: "Спортзалы",
+    errorTitle: "Страница не загрузилась",
+    errorText: "Подождите немного и попробуйте снова.",
+    retry: "Попробовать снова",
   },
   payment: {
     success: "Оплата прошла успешно",

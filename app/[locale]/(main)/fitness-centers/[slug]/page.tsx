@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import FitnessCenterDetails from "@/features/fitness-centers/components/FitnessCenterDetails";
-import { getLandingGymServer } from "@/lib/api/landing";
+import { getLandingGym } from "@/lib/api/landing-server";
+import { notFound } from "next/navigation";
 import { parseRouteLocale } from "@/lib/i18n/route-locale";
 import type { Locale } from "@/lib/i18n/config";
 import { createPageMetadata } from "@/lib/seo";
@@ -21,22 +22,18 @@ const truncate = (text: string, max = 160) => {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale: localeParam, slug } = await params;
   const locale = parseRouteLocale(localeParam);
-  const gym = await getLandingGymServer(locale, slug);
-  const name =
-    gym?.name ??
-    slug
-      .split("-")
-      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-      .join(" ");
-  const city = gym?.city?.trim() || fallbackCity(locale);
-  const categories = (gym?.categories ?? []).map((item) => item.trim()).filter(Boolean);
+  const gym = await getLandingGym(locale, slug);
+  if (!gym) notFound();
+  const { name } = gym;
+  const city = gym.city?.trim() || fallbackCity(locale);
+  const categories = gym.categories.map((category) => category.name);
   const title =
     locale === "en"
       ? `${name}, gym in ${city}`
       : locale === "ru"
         ? `${name}, спортзал в городе ${city}`
         : `${name}, ${city} idman zalı`;
-  const fromApi = gym?.description?.trim();
+  const fromApi = gym.description?.trim();
   const generated =
     locale === "en"
       ? `${name} in ${city}: address, hours, and services on FitNest.${categories.length ? ` ${categories.join(", ")}.` : ""}`
@@ -50,7 +47,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     pathname: `/fitness-centers/${slug}`,
     locale,
     keywords: [name, city, "gym", "idman zalı", "FitNest", ...categories],
-    image: gym?.coverImageUrl,
+    image: gym.coverImageUrl,
   });
 }
 

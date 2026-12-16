@@ -12,7 +12,7 @@ import {
   TIER_SURFACE,
   type MembershipTier,
 } from "@/features/home/components/MembershipBadge";
-import type { SubscriptionPackage } from "@/features/offers/api/types";
+import type { LandingPackage } from "@/lib/api/landing";
 import { formatManat } from "@/features/offers/lib/price";
 import { PACKAGE_ID, TIER_ORDER } from "@/features/offers/lib/tiers";
 import { useI18n } from "@/lib/i18n/provider";
@@ -27,7 +27,7 @@ type InstallmentCalculatorProps = {
   months: readonly number[];
   /** The bank's colour, for the payments. */
   accent: string;
-  packages: SubscriptionPackage[];
+  packages: LandingPackage[];
 };
 
 /** Splits a real plan price into equal monthly payments. */
@@ -46,13 +46,13 @@ const InstallmentCalculator = ({
   const reduceMotion = useReducedMotion();
   const [term, setTerm] = useState(months[months.length - 1]);
   const tiers = TIER_ORDER.filter((tier) =>
-    packages.some((item) => String(item.package_id) === PACKAGE_ID[tier] && item.is_active),
+    packages.some((item) => item.packageId === PACKAGE_ID[tier]),
   );
   const [tier, setTier] = useState<MembershipTier>(tiers.includes("gold") ? "gold" : tiers[0]);
 
   const total = packages
-    .find((item) => String(item.package_id) === PACKAGE_ID[tier])
-    ?.options.find((option) => option.duration_months === term)?.price.effective;
+    .find((item) => item.packageId === PACKAGE_ID[tier])
+    ?.options.find((option) => option.durationMonths === term)?.price;
 
   return (
     <div className="flex flex-col gap-8 rounded-3xl border border-border-muted bg-surface p-6 md:p-10">

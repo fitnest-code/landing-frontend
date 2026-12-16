@@ -1,7 +1,7 @@
 import { getMessages } from "@/lib/i18n/server";
 import Container from "@/components/common/Container";
 import { APP_STORE_URL, GOOGLE_PLAY_URL } from "@/lib/constants/app-links";
-import { getLandingStatsServer } from "@/lib/api/landing";
+import { getLandingStats } from "@/lib/api/landing-server";
 import { withGymCount } from "@/lib/i18n/with-gym-count";
 import { AppFeatures, AppPhone } from "../components/AppShowcase";
 import SectionHeading from "../components/SectionHeading";
@@ -9,9 +9,9 @@ import SectionHeading from "../components/SectionHeading";
 const ASSETS = "/images/home/fitnest-app";
 
 const AppSection = async () => {
-  const { messages, locale } = await getMessages();
+  const { messages } = await getMessages();
   const t = messages.home;
-  const stats = await getLandingStatsServer(locale);
+  const stats = await getLandingStats();
   const appFeatures = t.appFeatures.map((feature) => ({
     ...feature,
     desc: withGymCount(feature.desc, stats?.gymCount),

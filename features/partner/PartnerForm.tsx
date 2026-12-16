@@ -5,8 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { partnerFormSchema } from "@/schemas/schemas";
-import { submitLandingPartnerApplication } from "@/lib/api/landing";
-import { apiClient } from "@/lib/api";
+import { fetchGymFilters, sendForm } from "@/lib/api/landing-client";
 import { FormError, FormSuccess, withPhone } from "@/components/common/FormFeedback";
 import { useI18n } from "@/lib/i18n/provider";
 import {
@@ -23,7 +22,7 @@ const fieldClass =
   "w-full rounded-xl border border-border-muted bg-surface px-4 py-4 text-base leading-6 text-ink outline-none placeholder:text-[#94979C] dark:placeholder:text-[#A6A6A6]";
 
 const PartnerForm = () => {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const copy = t.partner;
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const [activityOpen, setActivityOpen] = useState(false);
@@ -46,16 +45,15 @@ const PartnerForm = () => {
 
   useEffect(() => {
     let cancelled = false;
-    apiClient
-      .get<{ categories?: string[] }>("/public/landing/gyms/filters")
-      .then(({ data }) => {
-        if (!cancelled) setApiCategories(data.categories ?? []);
+    fetchGymFilters(locale)
+      .then(({ categories }) => {
+        if (!cancelled) setApiCategories(categories);
       })
       .catch(() => undefined);
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [locale]);
 
   useEffect(() => {
     if (!activityOpen) return;
@@ -101,7 +99,7 @@ const PartnerForm = () => {
     const activityLabel =
       activityOptions.find((option) => option.value === values.activity)?.label ??
       values.activity;
-    const ok = await submitLandingPartnerApplication({
+    const ok = await sendForm("partner-applications", {
       gymName: values.gymName,
       contactName: values.contactName,
       phone: formatFullPhone(localPhone),

@@ -1,14 +1,13 @@
 "use client";
 
 import { GymLogo } from "@/features/home/components/LogoRotator";
-import type { LandingGymLogo } from "@/lib/api/landing-v2";
 import { cn } from "@/lib/utils";
 
 const SECONDS_PER_LOGO = 3;
 /** Enough logos to fill the widest screen once. */
 const MIN_LOGOS = 14;
 
-const PartnerLogoSlider = ({ logos }: { logos: LandingGymLogo[] }) => {
+const PartnerLogoSlider = ({ logos }: { logos: { name: string; logoUrl: string }[] }) => {
   const set = Array.from({ length: Math.ceil(MIN_LOGOS / logos.length) }, () => logos).flat();
 
   return (

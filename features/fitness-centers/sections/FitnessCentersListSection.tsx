@@ -4,8 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { usePathname, useSearchParams } from "next/navigation";
 import AnimatedCardList from "@/components/common/AnimatedCardList";
-import type { LandingGymFilters } from "@/lib/api/landing";
-import { getAllLandingGymsV2, type LandingGymV2 } from "@/lib/api/landing-v2";
+import type { LandingGym, LandingGymFilters } from "@/lib/api/landing";
+import { fetchGyms } from "@/lib/api/landing-client";
 import { BAKI_RAYONS, isBakiCity } from "@/lib/constants/az-cities";
 import { addLocaleToPathname } from "@/lib/i18n/config";
 import { useI18n } from "@/lib/i18n/provider";
@@ -17,10 +17,10 @@ import MembershipTabs from "../components/MembershipTabs";
 import { toMembership } from "../lib/membership";
 import FiltersSection, { type GymsFiltersValue } from "./FiltersSection";
 
-const NO_GYMS: LandingGymV2[] = [];
+const NO_GYMS: LandingGym[] = [];
 
 type FitnessCentersListSectionProps = {
-  gyms: LandingGymV2[];
+  gyms: LandingGym[];
   filters: LandingGymFilters;
 };
 
@@ -36,7 +36,7 @@ const FitnessCentersListSection = ({ gyms: initialGyms, filters: options }: Fitn
   const [firstKey] = useState(() => queryKey.join());
   const { data: gyms = NO_GYMS, isFetching: loading } = useQuery({
     queryKey,
-    queryFn: () => getAllLandingGymsV2(locale, { q: query, city, rayon, category, membership }),
+    queryFn: () => fetchGyms(locale, { q: query, city, rayon, category, membership }),
     initialData: queryKey.join() === firstKey ? initialGyms : undefined,
     placeholderData: keepPreviousData,
   });

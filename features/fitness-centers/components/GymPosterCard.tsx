@@ -1,14 +1,13 @@
 import Link from "next/link";
 import RemoteImage from "@/components/common/RemoteImage";
 import MembershipBadge from "@/features/home/components/MembershipBadge";
-import { gymImageSrc } from "@/lib/api/landing";
-import type { LandingGymWithPhoto } from "@/lib/api/landing-v2";
+import { gymCategory, type LandingGym } from "@/lib/api/landing";
 
-type GymPosterCardProps = { gym: LandingGymWithPhoto; href: string; tabIndex?: number };
+type GymPosterCardProps = { gym: LandingGym; href: string; tabIndex?: number };
 
 /** The gym itself fills the card; its logo is a small tile beside the name. */
 const GymPosterCard = ({ gym, href, tabIndex }: GymPosterCardProps) => {
-  const logo = gymImageSrc(gym.coverImageUrl);
+  const logo = gym.coverImageUrl;
 
   return (
     <Link
@@ -36,7 +35,7 @@ const GymPosterCard = ({ gym, href, tabIndex }: GymPosterCardProps) => {
         <div className="min-w-0">
           <p className="line-clamp-2 text-lg leading-snug font-medium">{gym.name}</p>
           <p className="truncate text-sm text-white/80">
-            {[gym.rayon, gym.city].filter(Boolean).join(", ") || gym.category}
+            {[gym.rayon, gym.city].filter(Boolean).join(", ") || gymCategory(gym)}
           </p>
         </div>
       </div>

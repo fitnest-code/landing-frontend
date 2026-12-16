@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { contactFormSchema } from "@/schemas/schemas";
-import { submitLandingContactMessage } from "@/lib/api/landing";
+import { sendForm } from "@/lib/api/landing-client";
 import { FormError, FormSuccess, withPhone } from "@/components/common/FormFeedback";
 import { useI18n } from "@/lib/i18n/provider";
 import ContactThemeIcon from "./ContactThemeIcon";
@@ -47,7 +47,7 @@ const ContactForm = () => {
 
   async function onSubmit(values: ContactFormValues) {
     setStatus("idle");
-    const ok = await submitLandingContactMessage(values);
+    const ok = await sendForm("contact-messages", values);
     if (ok) {
       form.reset();
       setStatus("success");

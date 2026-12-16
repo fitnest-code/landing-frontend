@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useI18n } from "@/lib/i18n/provider";
 import { cn } from "@/lib/utils";
-import type { GoalItem } from "../api/types";
+import type { LandingGoal } from "@/lib/api/landing";
 import { AGE, HEIGHT, isWithin, normalizeAgeInput, restingCalories, WEIGHT, type Gender } from "../lib/bmi-utils";
 import BmiField, { bmiTileClass } from "./BmiField";
 import BmiLeadForm from "./BmiLeadForm";
@@ -16,7 +16,7 @@ const HEIGHT_INPUT_ID = "bmi-height";
 type Props = {
   /** Sections between the calculator and the form. */
   children?: React.ReactNode;
-  initialGoals?: GoalItem[];
+  initialGoals?: LandingGoal[];
   initialLocale?: string;
 };
 

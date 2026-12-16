@@ -15,8 +15,8 @@ const Navbar = () => {
   const navRef = useRef<HTMLDivElement>(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const { scrollYProgress } = useScroll();
-  // The home page and the gym pages open on a photo for the header to sit on.
-  const hasHero = /^\/(fitness-centers\/[^/]+\/?)?$/.test(stripLocaleFromPathname(usePathname() || "/"));
+  // These pages open on a photo or a dark panel for the header to sit on.
+  const hasHero = /^\/((fitness-centers\/[^/]+|partner)\/?)?$/.test(stripLocaleFromPathname(usePathname() || "/"));
   const overHero = hasHero && !isScrolled;
 
   useEffect(() => {

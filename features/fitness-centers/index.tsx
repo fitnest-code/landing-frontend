@@ -1,7 +1,6 @@
 import Container from "@/components/common/Container";
 import { getMessages } from "@/lib/i18n/server";
-import { getLandingStatsServer } from "@/lib/api/landing";
-import { getAllLandingGymsV2Server, getLandingGymFiltersV2Server } from "@/lib/api/landing-v2";
+import { getFilteredGyms, getLandingGymFilters, getLandingStats } from "@/lib/api/landing-server";
 import FitnessCentersListSection from "./sections/FitnessCentersListSection";
 import { toMembership } from "./lib/membership";
 
@@ -9,9 +8,9 @@ const FitnessCentersPage = async ({ membership }: { membership?: string | null }
   const { locale, messages } = await getMessages();
 
   const [stats, gyms, filters] = await Promise.all([
-    getLandingStatsServer(locale),
-    getAllLandingGymsV2Server(locale, { membership: toMembership(membership) }),
-    getLandingGymFiltersV2Server(locale),
+    getLandingStats(),
+    getFilteredGyms(locale, { membership: toMembership(membership) }),
+    getLandingGymFilters(locale),
   ]);
 
   return (

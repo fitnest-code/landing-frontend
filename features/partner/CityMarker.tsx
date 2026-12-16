@@ -73,6 +73,7 @@ const CityMarker = ({ city }: { city: MapCity }) => {
                   className="size-14 rounded-full border border-border-muted bg-white object-cover"
                 />
                 <span className="line-clamp-2 text-xs leading-4">{partner.name}</span>
+                {partner.isStore && <span className="text-[11px] leading-3 font-semibold text-turquoise">FitStore</span>}
               </Link>
             </li>
           ))}

@@ -1,5 +1,5 @@
 import Container from "@/components/common/Container";
-import { getSubscriptionPackagesServerCached } from "@/features/offers/api/subscription-packages";
+import { getLandingPackages } from "@/lib/api/landing-server";
 import SectionHeading from "@/features/home/components/SectionHeading";
 import { getMessages } from "@/lib/i18n/server";
 import InstallmentCalculator from "./InstallmentCalculator";
@@ -15,10 +15,7 @@ type PaymentCardSectionProps = {
 const PaymentCardSection = async ({ title, description, steps, calculator }: PaymentCardSectionProps) => {
   const { locale } = await getMessages();
   // Without prices the calculator still shows the terms.
-  const packages = await getSubscriptionPackagesServerCached(locale).then(
-    (response) => response.items,
-    () => [],
-  );
+  const packages = await getLandingPackages(locale);
 
   return (
     <section className="pt-section">

@@ -8,11 +8,10 @@ import {
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import RemoteImage from "@/components/common/RemoteImage";
-import type { MembershipTier } from "@/features/home/components/MembershipBadge";
 import { addLocaleToPathname } from "@/lib/i18n/config";
-import { getLandingGymServer, type LandingGymDetail } from "@/lib/api/landing";
+import { getLandingGym } from "@/lib/api/landing-server";
 import { getMessages } from "@/lib/i18n/server";
-import { createAbsoluteUrl, getLocalizedUrl } from "@/lib/seo";
+import { createAbsoluteUrl, getLocalizedUrl, toJsonLd } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -29,46 +28,18 @@ interface FitnessCenterDetailsProps {
 
 const rowClass = "flex flex-col gap-2.5 py-6";
 
-const TIERS: MembershipTier[] = ["bronze", "silver", "gold", "platinum"];
-
-const toTier = (value: string | null | undefined): MembershipTier => {
-  if (value === "silver" || value === "gold" || value === "platinum") {
-    return value;
-  }
-  return "bronze";
-};
-
-const accessTiers = (gym: LandingGymDetail): MembershipTier[] => {
-  const fromApi = (gym.accessMemberships ?? []).map(toTier);
-  if (fromApi.length > 0) {
-    return [...new Set(fromApi)].sort(
-      (left, right) => TIERS.indexOf(left) - TIERS.indexOf(right),
-    );
-  }
-  const min = TIERS.indexOf(toTier(gym.membership));
-  return TIERS.slice(min);
-};
-
 const FitnessCenterDetails = async ({ slug }: FitnessCenterDetailsProps) => {
   const { messages, locale } = await getMessages();
-  const gym = await getLandingGymServer(locale, slug);
+  const gym = await getLandingGym(locale, slug);
   if (!gym) notFound();
 
   const name = gym.name;
   const t = messages.centers;
   const address = [gym.location, gym.rayon, gym.city].filter(Boolean).join(", ");
   const hours = gym.workHours;
-  const categoryItems = gym.categoryItems?.filter((item) => item.name) ?? [];
-  const categoryLabel =
-    categoryItems.length > 0
-      ? categoryItems.map((item) => item.name).join(" · ")
-      : gym.categories.length > 0
-        ? gym.categories.join(" · ")
-        : gym.category?.trim() || "";
+  const categoryLabel = gym.categories.map((category) => category.name).join(" · ");
   const description = gym.description?.trim() || "";
   const note = gym.note?.trim() || "";
-  const tiers = accessTiers(gym);
-  const entryTier = tiers[0] ?? toTier(gym.membership);
   const hasCoords =
     gym.latitude != null &&
     gym.longitude != null &&
@@ -115,7 +86,7 @@ const FitnessCenterDetails = async ({ slug }: FitnessCenterDetailsProps) => {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(gymSchema) }}
+        dangerouslySetInnerHTML={{ __html: toJsonLd(gymSchema) }}
       />
       <GymHero
         images={photos}
@@ -152,7 +123,7 @@ const FitnessCenterDetails = async ({ slug }: FitnessCenterDetailsProps) => {
       {/* Same edges as the photo above. */}
       <div className={gymGridClass}>
         <PlanStack
-          tiers={tiers}
+          tiers={gym.accessMemberships}
           href={addLocaleToPathname("/offers", locale)}
           labels={{ title: t.gymAccess, link: t.viewSubscriptions }}
         />

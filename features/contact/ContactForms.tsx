@@ -2,35 +2,40 @@
 
 import { useState } from "react";
 import { motion, MotionConfig } from "framer-motion";
+import CorporateForm from "@/features/corporate/CorporateForm";
 import PartnerForm from "@/features/partner/PartnerForm";
 import { useI18n } from "@/lib/i18n/provider";
 import { cn } from "@/lib/utils";
 import ContactForm from "./ContactForm";
 
-/** A question and a gym application go to different lists in the admin panel, so each has its own form. */
-const ContactForms = ({ forPartner }: { forPartner: boolean }) => {
+export type ContactTopic = "question" | "partner" | "corporate";
+
+/** Each topic asks for other details, so each has its own form. */
+const ContactForms = ({ initialTopic }: { initialTopic: ContactTopic }) => {
   const { t } = useI18n();
-  const [partner, setPartner] = useState(forPartner);
+  const [topic, setTopic] = useState(initialTopic);
+  const tabs: { label: string; value: ContactTopic }[] = [
+    { label: t.contact.questionTab, value: "question" },
+    { label: t.contact.partnerTab, value: "partner" },
+    { label: t.footer.corporate, value: "corporate" },
+  ];
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="flex flex-col gap-7 rounded-3xl border border-border-muted bg-surface p-5 sm:p-8">
-        <div className="grid gap-1 rounded-2xl bg-ink/5 p-1 sm:grid-cols-2">
-          {[
-            { label: t.contact.questionTab, value: false },
-            { label: t.contact.partnerTab, value: true },
-          ].map(({ label, value }) => (
+        <div className="grid gap-1 rounded-2xl bg-ink/5 p-1 sm:grid-cols-3">
+          {tabs.map(({ label, value }) => (
             <button
               key={label}
               type="button"
-              aria-pressed={partner === value}
-              onClick={() => setPartner(value)}
+              aria-pressed={topic === value}
+              onClick={() => setTopic(value)}
               className={cn(
                 "relative cursor-pointer rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-cyan",
-                partner === value ? "text-brand" : "text-title hover:text-ink",
+                topic === value ? "text-brand" : "text-title hover:text-ink",
               )}
             >
-              {partner === value && (
+              {topic === value && (
                 <motion.span
                   layoutId="contact-tab"
                   className="absolute inset-0 bg-cyan"
@@ -43,12 +48,15 @@ const ContactForms = ({ forPartner }: { forPartner: boolean }) => {
           ))}
         </div>
         <motion.div
-          key={String(partner)}
-          initial={{ opacity: 0, x: partner ? 24 : -24 }}
-          animate={{ opacity: 1, x: 0 }}
+          key={topic}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, ease: "easeOut" }}
         >
-          {partner ? <PartnerForm /> : <ContactForm />}
+          {topic === "question" && <ContactForm />}
+          {topic === "partner" && <PartnerForm />}
+          {/* The card around the tabs is already its frame. */}
+          {topic === "corporate" && <CorporateForm className="rounded-none border-0 bg-transparent p-0 sm:p-0" />}
         </motion.div>
       </div>
     </MotionConfig>

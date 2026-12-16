@@ -51,7 +51,7 @@ const PillGroup = <T extends string | number>({ label, options, value, onChange,
               // A lighter twin of the chosen pill grows under the cursor.
               <span
                 aria-hidden
-                className="absolute inset-0 scale-90 rounded-full bg-white opacity-0 shadow-[0_2px_8px_rgba(2,22,42,0.1)] transition-[scale,opacity] duration-300 ease-out group-hover/pill:scale-100 group-hover/pill:opacity-100 group-active/pill:scale-95 motion-reduce:transition-none dark:bg-white/15 dark:shadow-none"
+                className="absolute inset-0 scale-90 rounded-full bg-white opacity-0 shadow-[0_2px_8px_rgba(2,22,42,0.1)] transition-[scale,opacity] duration-300 ease-out group-hover/pill:scale-100 group-hover/pill:opacity-100 motion-reduce:transition-none dark:bg-white/15 dark:shadow-none"
               />
             )}
             <span className="relative">{option.label}</span>

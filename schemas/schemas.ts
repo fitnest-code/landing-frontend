@@ -28,8 +28,8 @@ export const corporateFormSchema = z.object({
 export const partnerFormSchema = z.object({
   gymName: z
     .string()
-    .min(2, { message: "Zalın adı ən azı 2 simvol olmalıdır" })
-    .max(120, { message: "Zalın adı ən çox 120 simvol olmalıdır" }),
+    .min(2, { message: "Zalın və ya mağazanın adı ən azı 2 simvol olmalıdır" })
+    .max(120, { message: "Zalın və ya mağazanın adı ən çox 120 simvol olmalıdır" }),
   contactName: z
     .string()
     .min(2, { message: "Ad ən azı 2 simvol olmalıdır" })

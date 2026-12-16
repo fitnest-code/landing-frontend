@@ -1,10 +1,7 @@
 import { getMessages } from "@/lib/i18n/server";
 import { addLocaleToPathname } from "@/lib/i18n/config";
 import Container from "@/components/common/Container";
-import {
-  getHomeStoresServer,
-  storeImageSrc,
-} from "@/lib/api/landing";
+import { getLandingStores } from "@/lib/api/landing-server";
 import CtaLink from "../components/CtaLink";
 import SectionHeading from "../components/SectionHeading";
 import StoreSlider, { type StoreSlide } from "../components/StoreSlider";
@@ -18,7 +15,7 @@ const FALLBACK_IMAGES = [
 const FitStoreSection = async () => {
   const { messages, locale } = await getMessages();
   const t = messages.home;
-  const apiItems = await getHomeStoresServer(locale);
+  const apiItems = await getLandingStores(3);
   const items: StoreSlide[] =
     apiItems.length > 0
       ? apiItems.map((item) => ({
@@ -26,9 +23,9 @@ const FitStoreSection = async () => {
           name: item.name,
           subtitle: item.city ?? item.addressText ?? "",
           badge: item.discounts[0]?.replace(/^(?=\d+%$)/, "-"),
-          image: storeImageSrc(item.coverImageUrl),
-          href: item.socialUrl?.trim() || addLocaleToPathname("/fit-market", locale),
-          external: Boolean(item.socialUrl?.trim()),
+          image: item.coverImageUrl,
+          href: item.socialUrl || addLocaleToPathname("/fit-market", locale),
+          external: Boolean(item.socialUrl),
         }))
       : t.storeItems.map((item, index) => ({
           key: item.title,

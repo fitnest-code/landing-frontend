@@ -5,9 +5,10 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { corporateFormSchema } from "@/schemas/schemas";
-import { submitLandingContactMessage } from "@/lib/api/landing";
+import { sendForm } from "@/lib/api/landing-client";
 import { FormError, FormSuccess, withPhone } from "@/components/common/FormFeedback";
 import { useI18n } from "@/lib/i18n/provider";
+import { cn } from "@/lib/utils";
 import ContactThemeIcon from "@/features/contact/ContactThemeIcon";
 import HomeArrow from "@/features/home/components/HomeArrow";
 
@@ -16,7 +17,7 @@ type CorporateFormValues = z.infer<typeof corporateFormSchema>;
 const fieldClass =
   "w-full rounded-xl border border-border-muted bg-surface px-4 py-4 text-base leading-6 text-ink outline-none placeholder:text-[#94979C] dark:placeholder:text-[#A6A6A6]";
 
-const CorporateForm = () => {
+const CorporateForm = ({ className }: { className?: string }) => {
   const { t } = useI18n();
   const copy = t.corporate;
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
@@ -63,7 +64,7 @@ const CorporateForm = () => {
       .filter(Boolean)
       .join("\n");
 
-    const ok = await submitLandingContactMessage({
+    const ok = await sendForm("contact-messages", {
       name: values.name,
       email: values.email,
       topic: "partnership",
@@ -81,7 +82,7 @@ const CorporateForm = () => {
     return (
       <div
         id="corporate-offer"
-        className="w-full max-w-[684px] rounded-2xl border border-border-muted bg-page"
+        className={cn("w-full rounded-3xl border border-border-muted bg-page p-5 sm:p-8", className)}
       >
         <FormSuccess title={copy.successTitle} body={withPhone(copy.success)} />
       </div>
@@ -92,7 +93,7 @@ const CorporateForm = () => {
     <form
       id="corporate-offer"
       onSubmit={form.handleSubmit(onSubmit)}
-      className="flex w-full max-w-[684px] flex-col gap-7 rounded-2xl border border-border-muted bg-page p-7"
+      className={cn("flex w-full flex-col gap-7 rounded-3xl border border-border-muted bg-page p-5 sm:p-8", className)}
     >
       <div className="flex flex-col gap-1">
         <h2 className="font-manrope text-xl font-extrabold leading-[30px] text-ink">
@@ -219,7 +220,7 @@ const CorporateForm = () => {
       <button
         type="submit"
         disabled={form.formState.isSubmitting}
-        className="group inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-button px-4 text-base font-semibold leading-6 text-white transition-colors duration-300 hover:bg-[#FF6A42] disabled:pointer-events-none disabled:opacity-60"
+        className="group inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-button px-4 text-base font-semibold leading-6 text-white transition-colors duration-300 hover:bg-[#FF6A42] dark:text-brand dark:hover:bg-[#5cebeb] disabled:pointer-events-none disabled:opacity-60"
       >
         {form.formState.isSubmitting ? copy.sending : copy.submit}
         <HomeArrow className="size-6 transition-transform duration-300 group-hover:translate-x-1" />

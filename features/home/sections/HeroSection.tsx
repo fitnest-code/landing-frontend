@@ -2,14 +2,14 @@ import Link from "next/link";
 import { ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
 import { getMessages } from "@/lib/i18n/server";
 import { addLocaleToPathname } from "@/lib/i18n/config";
-import { getLandingStatsServer } from "@/lib/api/landing";
+import { getLandingStats } from "@/lib/api/landing-server";
 import { resolveGymCount, withGymCount } from "@/lib/i18n/with-gym-count";
 import HeroVideo from "../components/HeroVideo";
 
 const HeroSection = async () => {
   const { messages, locale } = await getMessages();
   const t = messages.home;
-  const stats = await getLandingStatsServer(locale);
+  const stats = await getLandingStats();
   // Fallbacks are the static figures the page copy uses. Trainers has none, so it shows a dash.
   const counts = [
     { value: stats?.trainerCount ?? "-", label: t.heroTrainers },

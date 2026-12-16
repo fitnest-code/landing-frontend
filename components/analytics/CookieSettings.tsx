@@ -1,8 +1,9 @@
 "use client";
 
 import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { CookieIcon, XIcon } from "@phosphor-icons/react";
+import { XIcon } from "@phosphor-icons/react";
 import { addLocaleToPathname } from "@/lib/i18n/config";
 import { useI18n } from "@/lib/i18n/provider";
 import { lockBodyScroll, unlockBodyScroll } from "@/lib/lock-body-scroll";
@@ -11,9 +12,9 @@ import { saveConsent, useConsent, type CookieConsent } from "./consent";
 
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan";
 const BUTTON = cn("min-h-11 cursor-pointer rounded-full px-6 text-sm font-medium whitespace-nowrap transition-colors", FOCUS);
-const FILLED = cn(BUTTON, "bg-brand text-white hover:bg-brand/85 dark:bg-cyan dark:text-brand dark:hover:bg-cyan/85");
-const OUTLINED = cn(BUTTON, "border border-brand/25 text-heading hover:bg-brand/5 dark:border-white/30 dark:hover:bg-white/10");
-const TEXT_LINK = cn("cursor-pointer rounded font-medium text-heading underline decoration-current/40 underline-offset-4 hover:decoration-current", FOCUS);
+const FILLED = cn(BUTTON, "bg-brand text-white hover:bg-cyan hover:text-brand dark:bg-cyan dark:text-brand dark:hover:bg-[#5cebeb]");
+const OUTLINED = cn(BUTTON, "border border-brand/25 text-heading hover:border-cyan hover:bg-cyan/15 dark:border-white/30 dark:hover:border-cyan");
+const TEXT_LINK = cn("cursor-pointer rounded font-medium text-heading underline decoration-current/40 underline-offset-4 transition-colors hover:decoration-cyan hover:decoration-2", FOCUS);
 
 /** One line at the bottom of the page, until the visitor answers. */
 const CookieBar = ({ onManage }: { onManage: () => void }) => {
@@ -25,7 +26,7 @@ const CookieBar = ({ onManage }: { onManage: () => void }) => {
       className="fixed inset-x-4 bottom-4 z-40 mx-auto flex max-w-5xl flex-col gap-4 rounded-3xl border border-border-muted bg-surface p-4 text-ink shadow-[0_12px_40px_rgb(2_22_42/0.22)] transition-[opacity,translate] duration-500 ease-out motion-reduce:transition-none md:flex-row md:items-center md:rounded-full md:py-3 md:pr-3 md:pl-5 starting:translate-y-6 starting:opacity-0"
     >
       <div className="flex flex-1 items-center gap-3">
-        <CookieIcon aria-hidden weight="fill" className="size-7 shrink-0 text-[#c98a3d]" />
+        <Image src="/images/fitnest-3d.webp" alt="" width={36} height={36} className="shrink-0" />
         <p className="text-sm leading-5">
           {t.text}{" "}
           <button type="button" onClick={onManage} className={TEXT_LINK}>
@@ -103,7 +104,7 @@ const CookieDialog = ({ consent, onClose }: { consent?: CookieConsent | null; on
             type="button"
             onClick={onClose}
             aria-label={t.close}
-            className={cn("-mr-2 flex size-11 cursor-pointer items-center justify-center rounded-full text-heading transition-colors hover:bg-black/5 dark:hover:bg-white/10", FOCUS)}
+            className={cn("-mr-2 flex size-11 cursor-pointer items-center justify-center rounded-full text-heading transition-colors hover:bg-cyan/15", FOCUS)}
           >
             <XIcon aria-hidden weight="bold" className="size-5" />
           </button>
@@ -111,7 +112,7 @@ const CookieDialog = ({ consent, onClose }: { consent?: CookieConsent | null; on
 
         <ul className="divide-y divide-border-muted">
           <Category title={t.necessary} text={t.necessaryText}>
-            <span className="shrink-0 text-sm text-desc-2 dark:text-title">{t.alwaysOn}</span>
+            <span className="shrink-0 rounded-full bg-cyan/15 px-3 py-1 text-xs font-medium text-heading">{t.alwaysOn}</span>
           </Category>
           <Category title={t.statistics} text={t.statisticsText} textId={statisticsTextId}>
             <input
@@ -122,7 +123,7 @@ const CookieDialog = ({ consent, onClose }: { consent?: CookieConsent | null; on
               checked={statistics}
               onChange={(event) => setStatistics(event.target.checked)}
               className={cn(
-                "relative h-7 w-12 shrink-0 cursor-pointer appearance-none rounded-full bg-[#7c8798] transition-colors before:absolute before:top-1 before:left-1 before:size-5 before:rounded-full before:bg-white before:transition-transform checked:bg-[#008c93] checked:before:translate-x-5",
+                "relative h-7 w-12 shrink-0 cursor-pointer appearance-none rounded-full bg-[#7c8798] transition-[background-color,box-shadow] before:absolute before:top-1 before:left-1 before:size-5 before:rounded-full before:bg-white before:transition-[translate,background-color] hover:ring-4 hover:ring-cyan/25 checked:bg-cyan checked:before:translate-x-5 checked:before:bg-brand",
                 FOCUS,
               )}
             />

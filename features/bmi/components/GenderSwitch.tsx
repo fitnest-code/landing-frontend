@@ -36,7 +36,7 @@ const GenderSwitch = ({ label, options, value, onChange }: Props) => (
             // A light twin of the pill grows under the cursor.
             <span
               aria-hidden
-              className="absolute inset-0 scale-75 rounded-full bg-white/15 opacity-0 transition-[scale,opacity] duration-300 ease-out group-hover:scale-100 group-hover:opacity-100 group-active:scale-95 motion-reduce:transition-none"
+              className="absolute inset-0 scale-75 rounded-full bg-white/15 opacity-0 transition-[scale,opacity] duration-300 ease-out group-hover:scale-100 group-hover:opacity-100 motion-reduce:transition-none"
             />
           )}
           <span className="relative">{option.label}</span>

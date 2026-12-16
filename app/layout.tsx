@@ -5,7 +5,7 @@ import icon from "@/public/Logo.png";
 import { QueryProvider } from "@/lib/providers/query-provider";
 import PressEffect from "@/components/common/PressEffect";
 import { ThemeProvider } from "@/lib/providers/theme-provider";
-import { createAbsoluteUrl, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { createAbsoluteUrl, SITE_NAME, SITE_URL, toJsonLd } from "@/lib/seo";
 import { defaultLocale, normalizeLocale } from "@/lib/i18n/config";
 import { headers } from "next/headers";
 import { SiteAnalytics } from "@/components/analytics/site-analytics";
@@ -100,13 +100,13 @@ export default async function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationSchema),
+            __html: toJsonLd(organizationSchema),
           }}
         />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(websiteSchema),
+            __html: toJsonLd(websiteSchema),
           }}
         />
         <ThemeProvider>

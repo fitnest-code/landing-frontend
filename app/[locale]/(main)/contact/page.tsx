@@ -26,5 +26,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function LocaleContactPage({ params, searchParams }: PageProps) {
   const [{ locale: localeParam }, query] = await Promise.all([params, searchParams]);
   const locale = parseRouteLocale(localeParam);
-  return <ContactPage locale={locale} forPartner={query.for === "partner"} />;
+  const topic = query.for === "partner" || query.for === "corporate" ? query.for : "question";
+  return <ContactPage locale={locale} topic={topic} />;
 }

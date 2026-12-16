@@ -15,6 +15,7 @@ type Place = { latitude: number; longitude: number };
 export type MapPartner = {
   id: string;
   name: string;
+  isStore?: boolean;
   city: string | null;
   imageUrl: string;
   href: string;
@@ -51,7 +52,7 @@ export function groupByCity(partners: MapPartner[]): MapCity[] {
     cities.set(key, [...(cities.get(key) ?? []), located]);
   }
 
-  return [...cities].map(([key, here]) => {
+  const groups = [...cities].map(([key, here]) => {
     const center =
       typeof key === "string"
         ? { latitude: average(here.map((p) => p.latitude)), longitude: average(here.map((p) => p.longitude)) }
@@ -61,7 +62,12 @@ export function groupByCity(partners: MapPartner[]): MapCity[] {
       x: ((center.longitude - AREA.west) / (AREA.east - AREA.west)) * 100,
       y: ((AREA.north - center.latitude) / (AREA.north - AREA.south)) * 100,
       nameAbove: key === SUMGAIT,
-      partners: here,
+      partners: here as MapPartner[],
     };
   });
+  // A partner without a pin on the map still counts in its city.
+  for (const partner of partners) {
+    if (!partner.latitude || !partner.longitude) groups.find((group) => group.name === partner.city)?.partners.push(partner);
+  }
+  return groups;
 }

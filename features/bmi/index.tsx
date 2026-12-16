@@ -1,13 +1,13 @@
 import Container from "@/components/common/Container";
 import QuestionList from "@/components/common/QuestionList";
 import { getMessages } from "@/lib/i18n/server";
-import type { GoalItem } from "./api/types";
+import type { LandingGoal } from "@/lib/api/landing";
 import BmiCalculator from "./components/BmiCalculator";
 import BmiLimits from "./components/BmiLimits";
 import BmiMeaning from "./components/BmiMeaning";
 
 interface BmiPageProps {
-  initialGoals?: GoalItem[];
+  initialGoals?: LandingGoal[];
   initialLocale?: string;
 }
 

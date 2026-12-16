@@ -5,8 +5,8 @@ import Link from "next/link";
 import { FormError, FormSuccess, withPhone } from "@/components/common/FormFeedback";
 import { addLocaleToPathname } from "@/lib/i18n/config";
 import { useI18n } from "@/lib/i18n/provider";
-import { submitBmiLead } from "../api/bmi-request";
-import type { GoalItem } from "../api/types";
+import { sendForm } from "@/lib/api/landing-client";
+import type { LandingGoal } from "@/lib/api/landing";
 import { useGoals } from "../hooks/use-goals";
 import {
   AGE,
@@ -28,7 +28,7 @@ type Props = {
   age: string;
   gender: Gender | null;
   onMissingMetrics: () => void;
-  initialGoals?: GoalItem[];
+  initialGoals?: LandingGoal[];
   initialLocale?: string;
 };
 
@@ -73,7 +73,7 @@ const BmiLeadForm = ({ height, weight, age, gender, onMissingMetrics, initialGoa
 
     const selected = goals.filter((goal) => goalIds.includes(goal.id));
     setStatus("sending");
-    const ok = await submitBmiLead({
+    const ok = await sendForm("bmi-requests", {
       phone: formatFullPhone(phone),
       email,
       goalCode: selected.map((goal) => goal.id).join(","),

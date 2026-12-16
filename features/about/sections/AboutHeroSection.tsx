@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Container from "@/components/common/Container";
 import { NumberTicker } from "@/components/animation";
-import { getLandingStatsServer } from "@/lib/api/landing";
+import { getLandingStats } from "@/lib/api/landing-server";
 import { getMessages } from "@/lib/i18n/server";
 import { cn } from "@/lib/utils";
 
@@ -12,9 +12,9 @@ const COLUMNS = [
 ];
 
 const AboutHeroSection = async () => {
-  const { messages, locale } = await getMessages();
+  const { messages } = await getMessages();
   const t = messages.about;
-  const landingStats = await getLandingStatsServer(locale);
+  const landingStats = await getLandingStats();
   const stats = [
     { value: landingStats?.gymCount, label: t.gymsLabel },
     { value: landingStats?.packageCount, label: t.packagesLabel },

@@ -1,14 +1,14 @@
 "use client";
 
 import TitleReveal from "@/components/animation/TitleReveal";
-import type { LandingGymWithPhoto } from "@/lib/api/landing-v2";
+import type { LandingGym } from "@/lib/api/landing";
 import { addLocaleToPathname } from "@/lib/i18n/config";
 import { useI18n } from "@/lib/i18n/provider";
 import { cn } from "@/lib/utils";
 import GymPosterCard from "./GymPosterCard";
 
 type GymSliderProps = {
-  gyms: LandingGymWithPhoto[];
+  gyms: LandingGym[];
   eyebrow?: string;
   title: string;
   description?: string;

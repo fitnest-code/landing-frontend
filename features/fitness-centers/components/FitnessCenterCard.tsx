@@ -2,11 +2,11 @@ import Link from "next/link";
 import { ArrowUpRightIcon, MapPinIcon } from "@phosphor-icons/react/ssr";
 import CardPicture from "@/components/common/CardPicture";
 import MembershipBadge from "@/features/home/components/MembershipBadge";
-import type { LandingGymV2 } from "@/lib/api/landing-v2";
+import { gymCategory, type LandingGym } from "@/lib/api/landing";
 import { cn } from "@/lib/utils";
 
 type FitnessCenterCardProps = {
-  gym: LandingGymV2;
+  gym: LandingGym;
   href: string;
   className?: string;
 };
@@ -21,7 +21,7 @@ const FitnessCenterCard = ({ gym, href, className }: FitnessCenterCardProps) => 
     )}
   >
     <div className="flex min-w-0 flex-1 flex-col items-start gap-1 py-2.5">
-      <p className="max-w-full truncate text-sm text-turquoise">{gym.category || " "}</p>
+      <p className="max-w-full truncate text-sm text-turquoise">{gymCategory(gym) || " "}</p>
       <h3 className="line-clamp-2 text-xl leading-snug text-heading">
         {gym.name}
       </h3>

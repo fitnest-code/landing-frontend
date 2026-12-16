@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import type { LandingGymLogo } from "@/lib/api/landing-v2";
+import type { LandingLogo } from "@/lib/api/landing";
 import { cn } from "@/lib/utils";
 import { useLogoPictures } from "./monochrome-logo";
 
@@ -55,7 +55,7 @@ const swapOne = ({ shown, lastSlot }: Cards, count: number): Cards => {
   return { shown: shown.map((logo, i) => (i === slot ? next : logo)), lastSlot: slot };
 };
 
-const LogoRotator = ({ logos }: { logos: LandingGymLogo[] }) => {
+const LogoRotator = ({ logos }: { logos: LandingLogo[] }) => {
   const [cards, setCards] = useState(() => initialCards(logos.length));
   const reduceMotion = useReducedMotion();
   const [hovered, setHovered] = useState(false);

@@ -1,6 +1,6 @@
 import Container from "@/components/common/Container";
 import { getMessages } from "@/lib/i18n/server";
-import { getSubscriptionPackagesServerCached } from "@/features/offers/api/subscription-packages";
+import { getLandingPackages } from "@/lib/api/landing-server";
 import OffersHero from "@/features/offers/components/OffersHero";
 import PlanFaq from "@/features/offers/components/PlanFaq";
 import PlanPicker, {
@@ -28,14 +28,7 @@ const OffersPage = async ({ searchParams }: OffersPageProps) => {
     : search.month;
   const { locale } = await getMessages();
 
-  let packages: Awaited<
-    ReturnType<typeof getSubscriptionPackagesServerCached>
-  >["items"] = [];
-  try {
-    packages = (await getSubscriptionPackagesServerCached(locale)).items;
-  } catch {
-    packages = [];
-  }
+  const packages = await getLandingPackages(locale);
 
   return (
     <div className="relative isolate text-ink">

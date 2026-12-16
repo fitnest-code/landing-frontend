@@ -7,8 +7,7 @@ import {
 import Container from "@/components/common/Container";
 import { Reveal } from "@/components/animation";
 import SectionHeading from "@/features/home/components/SectionHeading";
-import { gymImageSrc, getAllLandingStoresServer, getLandingStatsServer, storeImageSrc } from "@/lib/api/landing";
-import { getAllLandingGymsV2Server, getLandingGymLogosServer } from "@/lib/api/landing-v2";
+import { getLandingGyms, getLandingLogos, getLandingStats, getLandingStores } from "@/lib/api/landing-server";
 import { addLocaleToPathname, type Locale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/server";
 import { withGymCount } from "@/lib/i18n/with-gym-count";
@@ -16,6 +15,7 @@ import { cn } from "@/lib/utils";
 import PartnerLogoSlider from "./PartnerLogoSlider";
 import PartnerMap from "./PartnerMap";
 import type { MapPartner } from "./map-cities";
+import { storeLogos } from "./store-logos";
 
 /** Picture of each reason, in the order of the texts. */
 const REASON_IMAGES = ["/images/coach-banner.jpg", "/images/home/why-scan-partner.webp", "/images/coach-about-hero.webp"];
@@ -27,10 +27,10 @@ const PartnerPage = async ({ locale }: { locale: Locale }) => {
   const { messages } = await getMessages(locale);
   const t = messages.partner;
   const [gyms, stores, logos, stats] = await Promise.all([
-    getAllLandingGymsV2Server(locale),
-    getAllLandingStoresServer(locale),
-    getLandingGymLogosServer(48),
-    getLandingStatsServer(locale),
+    getLandingGyms(locale),
+    getLandingStores(),
+    getLandingLogos(),
+    getLandingStats(),
   ]);
   const applyHref = `${addLocaleToPathname("/contact", locale)}?for=partner`;
   const gymsHref = addLocaleToPathname("/fitness-centers", locale);
@@ -39,31 +39,43 @@ const PartnerPage = async ({ locale }: { locale: Locale }) => {
       id: `gym-${gym.gymId}`,
       name: gym.name,
       city: gym.city,
-      imageUrl: gymImageSrc(gym.coverImageUrl),
+      imageUrl: gym.coverImageUrl,
       href: `${gymsHref}/${gym.gymId}`,
       latitude: gym.latitude,
       longitude: gym.longitude,
     })),
     ...stores.map((store) => ({
       id: `store-${store.storeId}`,
+      isStore: true,
       name: store.name,
       city: store.city,
-      imageUrl: storeImageSrc(store.coverImageUrl),
+      imageUrl: store.coverImageUrl,
       href: addLocaleToPathname("/fit-market", locale),
       latitude: store.latitude,
       longitude: store.longitude,
     })),
   ];
   const uniqueLogos = [...new Map(logos.map((logo) => [logo.logoUrl, logo])).values()];
+  const shops = storeLogos(stores);
+  // Stores are few: spread them evenly between the gyms.
+  const step = Math.max(1, Math.ceil(uniqueLogos.length / (shops.length || 1)));
+  const partnerLogos = [
+    ...uniqueLogos.flatMap((logo, index) => [
+      logo,
+      ...(index % step === step - 1 ? shops.slice((index + 1) / step - 1, (index + 1) / step) : []),
+    ]),
+    ...shops.slice(Math.floor(uniqueLogos.length / step)),
+  ];
+  const gymCount = stats?.gymCount || gyms.length;
 
   return (
     <div className="overflow-x-clip bg-page text-ink">
-      <section className="relative">
+      <section className="relative -mt-[var(--fn-navbar-height,5.5rem)]">
         <div
           aria-hidden
           className="absolute inset-0 bg-[linear-gradient(160deg,#011729_0%,#0a2a47_55%,#14527a_100%)] [clip-path:polygon(0_0,100%_0,100%_100%,0_calc(100%-5vw))]"
         />
-        <Container className="relative flex flex-col items-center pt-14 pb-24 md:pt-20 md:pb-28">
+        <Container className="relative flex flex-col items-center pt-[calc(var(--fn-navbar-height,5.5rem)+3.5rem)] pb-24 md:pt-[calc(var(--fn-navbar-height,5.5rem)+5rem)] md:pb-28">
           <SectionHeading
             centered
             titleAs="h1"
@@ -85,13 +97,13 @@ const PartnerPage = async ({ locale }: { locale: Locale }) => {
         </a>
       </section>
 
-      {uniqueLogos.length > 0 && (
+      {partnerLogos.length > 0 && (
         <section className="flex flex-col items-center gap-10 pt-section">
           <Container>
-            <SectionHeading centered title={withGymCount(messages.home.trustedBy, stats?.gymCount)} />
+            <SectionHeading centered title={withGymCount(messages.home.trustedBy, gymCount + stores.length)} />
           </Container>
           <div className="w-full">
-            <PartnerLogoSlider logos={uniqueLogos} />
+            <PartnerLogoSlider logos={partnerLogos} />
           </div>
           <Link href={applyHref} className={cn(BUTTON, "border border-ink/15 text-ink hover:border-cyan hover:bg-cyan/10")}>
             {t.heroCta}

@@ -139,19 +139,19 @@ const seoContent: Record<SeoPageKey, Record<Locale, LocalizedSeoContent>> = {
     az: {
       title: "Partnyor ol",
       description:
-        "Zalınızı FitNest-ə qoşun, boş saatları yeni müştərilərlə doldurun və yalnız gələn ziyarətlərə görə qazanın.",
+        "Fitness zalınızı və ya idman mağazanızı FitNest-ə qoşun və yeni müştərilər qazanın.",
       keywords: ["tərəfdaş", "fitness zalı", "FitNest partner", "zal qoşulması"],
     },
     en: {
       title: "Become a partner",
       description:
-        "Connect your gym to FitNest, fill empty hours with new customers, and earn only from visits that actually happen.",
+        "Connect your gym or sports store to FitNest and reach new customers.",
       keywords: ["partner", "gym partnership", "FitNest partner", "connect gym"],
     },
     ru: {
       title: "Стать партнёром",
       description:
-        "Подключите зал к FitNest, заполните пустые часы новыми клиентами и зарабатывайте только с реальных визитов.",
+        "Подключите фитнес-зал или спортивный магазин к FitNest и получайте новых клиентов.",
       keywords: ["партнёр", "фитнес-зал", "партнёр FitNest", "подключить зал"],
     },
   },
