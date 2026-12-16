@@ -61,6 +61,7 @@ export type Messages = {
     heroPlay: string;
     downloadTitle: string;
     downloadDescription: string;
+    downloadClose: string;
     qrDownloadTitle: string;
     qrDownloadSubtitle: string;
     packageTiers: string;
@@ -576,6 +577,7 @@ const az: Messages = {
     heroPlay: "Videonu oynat",
     downloadTitle: "FitNest‑i telefonuna yüklə",
     downloadDescription: "Planını seç, ödə və zala QR kodla daxil ol.",
+    downloadClose: "Bağla",
     qrDownloadTitle: "QR-kodu oxut",
     qrDownloadSubtitle: "Kamerayla skan et, tətbiqə keç",
     packageTiers: "Bronze · Silver · Gold · Platinum",
@@ -1506,6 +1508,7 @@ const en: Messages = {
     heroPlay: "Play video",
     downloadTitle: "Get FitNest on your phone",
     downloadDescription: "Choose a plan, pay and enter the gym with a QR code.",
+    downloadClose: "Close",
     qrDownloadTitle: "Scan the QR code",
     qrDownloadSubtitle: "Scan with your camera, open the app",
     packageTiers: "Bronze · Silver · Gold · Platinum",
@@ -2446,6 +2449,7 @@ const ru: Messages = {
     heroPlay: "Включить видео",
     downloadTitle: "Установите FitNest на телефон",
     downloadDescription: "Выберите тариф, оплатите и входите в зал по QR-коду.",
+    downloadClose: "Закрыть",
     qrDownloadTitle: "Считайте QR-код",
     qrDownloadSubtitle: "Отсканируйте камерой и откройте приложение",
     packageTiers: "Bronze · Silver · Gold · Platinum",
