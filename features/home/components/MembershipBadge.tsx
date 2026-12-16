@@ -34,7 +34,7 @@ export const MEMBERSHIP_LABELS: Record<MembershipTier, string> = {
 const FIGURE = "absolute inset-0 [mask:url(/icons/home/figure.svg)_center/contain_no-repeat]";
 
 /** Each metal's deep shade for the name, and the tone the figure is pressed in. */
-const TIER_FACE: Record<MembershipTier, { name: string; figure: string }> = {
+export const TIER_FACE: Record<MembershipTier, { name: string; figure: string }> = {
   bronze: { name: "text-[#5f3110]", figure: "bg-[linear-gradient(160deg,#e3b98c,#cf9a64)]" },
   silver: { name: "text-[#35425a]", figure: "bg-[linear-gradient(160deg,#d5dce8,#b3bfd3)]" },
   gold: { name: "text-[#634400]", figure: "bg-[linear-gradient(160deg,#f5d98f,#e5bb5c)]" },
@@ -61,15 +61,12 @@ type MembershipBadgeProps = {
   tier: MembershipTier;
   size?: "sm" | "lg";
   className?: string;
-  /** Shown after the plan name, such as "20%". */
-  discount?: string;
 };
 
 const MembershipBadge = ({
   tier,
   size = "sm",
   className,
-  discount,
 }: MembershipBadgeProps) => {
   const { icon, color } = TIER_ICON[tier];
 
@@ -86,7 +83,7 @@ const MembershipBadge = ({
       )}
     >
       <HugeiconsIcon aria-hidden icon={icon} size={size === "lg" ? 20 : 16} strokeWidth={2} className={color} />
-      {MEMBERSHIP_LABELS[tier]} {discount}
+      {MEMBERSHIP_LABELS[tier]}
     </span>
   );
 };

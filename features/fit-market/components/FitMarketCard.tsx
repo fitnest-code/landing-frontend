@@ -2,11 +2,11 @@
 
 import { ClockIcon, InstagramLogoIcon, MapPinIcon, PhoneIcon } from "@phosphor-icons/react";
 import RemoteImage from "@/components/common/RemoteImage";
-import MembershipBadge from "@/features/home/components/MembershipBadge";
 import type { LandingStore, MembershipTier } from "@/lib/api/landing";
 import { useI18n } from "@/lib/i18n/provider";
 import { cn } from "@/lib/utils";
 import { planDiscounts } from "../lib/stores";
+import DiscountStack from "./DiscountStack";
 
 const actionClass =
   "grid size-11 place-items-center rounded-full bg-black/[0.05] text-heading transition-colors duration-300 hover:bg-cyan hover:text-brand focus-visible:outline-2 focus-visible:outline-cyan dark:bg-white/[0.08] dark:hover:bg-cyan dark:hover:text-brand";
@@ -25,19 +25,18 @@ const FitMarketCard = ({ store, membership = "", className }: FitMarketCardProps
   const percents = picked
     ? [picked.percent]
     : [...new Set(store.discounts.map((discount) => parseInt(discount, 10)))].filter(Boolean).sort((a, b) => a - b);
-  const samePercent = new Set(plans.map(({ percent }) => percent)).size === 1;
   const address = [store.addressText, store.rayon, store.city].filter(Boolean).join(", ");
 
   return (
     <article
       className={cn(
         // Same frame as the gym cards.
-        "group relative flex h-full gap-4 rounded-3xl border border-border-muted bg-surface p-2.5 pl-5 shadow-[0_12px_32px_rgba(2,22,42,0.06)] transition-shadow duration-500 hover:shadow-[0_28px_56px_rgba(2,22,42,0.14)] dark:bg-page dark:hover:bg-surface",
+        "group relative flex h-full gap-4 sm:h-64 rounded-3xl border border-border-muted bg-surface p-2.5 pl-5 shadow-[0_12px_32px_rgba(2,22,42,0.06)] transition-shadow duration-500 hover:shadow-[0_28px_56px_rgba(2,22,42,0.14)] dark:bg-page dark:hover:bg-surface",
         className,
       )}
     >
       <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5 py-2.5 max-sm:min-h-44">
-        <h3 className="line-clamp-2 text-xl leading-snug text-heading">{store.name}</h3>
+        <h3 title={store.name} className="line-clamp-2 text-xl leading-snug text-heading sm:line-clamp-1">{store.name}</h3>
         {address && (
           <p className="flex max-w-full items-start gap-1.5 text-sm text-title">
             <MapPinIcon size={16} className="mt-0.5 shrink-0" />
@@ -86,16 +85,9 @@ const FitMarketCard = ({ store, membership = "", className }: FitMarketCardProps
             )}
           </div>
         </div>
-        {plans.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 pt-1">
-            {plans.map(({ tier, percent }) => (
-              // The percent is repeated only when plans differ.
-              <MembershipBadge key={tier} tier={tier} discount={samePercent ? undefined : `${percent}%`} />
-            ))}
-          </div>
-        )}
+        {plans.length > 0 && <DiscountStack plans={plans} picked={membership} />}
       </div>
-      <div className="relative w-28 shrink-0 overflow-hidden rounded-[1.125rem] bg-page max-sm:aspect-square max-sm:self-start sm:min-h-44 sm:w-48">
+      <div className="relative w-28 shrink-0 overflow-hidden rounded-[1.125rem] bg-page max-sm:aspect-square max-sm:self-start sm:w-48">
         <RemoteImage
           src={store.coverImageUrl || ""}
           alt=""
