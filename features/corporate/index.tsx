@@ -174,9 +174,11 @@ const CorporatePage = async ({ locale }: { locale: Locale }) => {
 
       <section id="corporate-how" className="scroll-mt-20 pt-section">
         <Container className="flex flex-col gap-5">
+          <div className="mb-5 md:mb-9">
+            <SectionHeading centered title={t.howTitle} description={t.howText} />
+          </div>
           <Stagger variant="drop" delay={0.15} className="grid gap-5 lg:grid-cols-2" itemClassName="grid max-lg:last:order-first">
-            <div className={cn(PANEL, NAVY, "flex flex-col gap-10 p-7 md:p-10 lg:p-12")}>
-              <h2 className="text-3xl leading-tight font-medium md:text-5xl">{t.howTitle}</h2>
+            <div className={cn(PANEL, NAVY, "flex flex-col justify-center p-7 md:p-10 lg:p-12")}>
               <ol className="flex flex-col gap-8">
                 {t.steps.map((step, index) => (
                   <li key={step.title} className="flex gap-5">

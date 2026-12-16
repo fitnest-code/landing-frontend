@@ -403,6 +403,7 @@ export type Messages = {
     benefitsTitle: string;
     benefits: { title: string; text: string }[];
     howTitle: string;
+    howText: string;
     steps: { title: string; text: string }[];
   };
   partner: {
@@ -1230,6 +1231,7 @@ const az: Messages = {
       },
     ],
     howTitle: "Necə işləyir?",
+    howText: "Müraciətdən ilk məşqə qədər üç addım.",
     steps: [
       {
         title: "Müraciət edin",
@@ -2196,6 +2198,7 @@ const en: Messages = {
       },
     ],
     howTitle: "How it works",
+    howText: "Three steps from the form to the first workout.",
     steps: [
       {
         title: "Apply",
@@ -3148,6 +3151,7 @@ const ru: Messages = {
       },
     ],
     howTitle: "Как это работает?",
+    howText: "Три шага от заявки до первой тренировки.",
     steps: [
       {
         title: "Оставьте заявку",
