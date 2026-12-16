@@ -38,7 +38,6 @@ const FitnessCentersListSection = ({ gyms: initialGyms, filters: options }: Fitn
     queryFn: () => getAllLandingGymsV2(locale, { q: query, city, rayon, category, membership }),
     initialData: queryKey.join() === firstKey ? initialGyms : undefined,
     placeholderData: keepPreviousData,
-    staleTime: 5 * 60_000,
   });
 
   const places = useMemo(() => gyms.map((gym) => ({ ...gym, id: gym.gymId })), [gyms]);

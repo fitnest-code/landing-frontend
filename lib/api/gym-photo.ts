@@ -17,7 +17,7 @@ const getGymPhoto = unstable_cache(
     return (data.galleryImageUrls ?? []).find((url) => url && url !== data.coverImageUrl) ?? null;
   },
   ["gym-photo"],
-  { revalidate: 300 },
+  { revalidate: 60 },
 );
 
 /** The first page of gyms with a real photo each; the list itself only has their logos. */
