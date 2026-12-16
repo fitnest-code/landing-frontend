@@ -6,12 +6,7 @@ import { addLocaleToPathname, type Locale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/server";
 import { cn } from "@/lib/utils";
 import LegalContents from "./LegalContents";
-import {
-  formatLegalUpdatedAt,
-  looksLikeHtml,
-  sanitizeLegalHtml,
-  stripLeadingHtmlTitle,
-} from "./legal-content";
+import { formatLegalUpdatedAt } from "./legal-content";
 import { parseLegalText, type LegalBlock } from "./parse-legal-text";
 
 type LegalDocumentViewProps = {
@@ -26,15 +21,6 @@ type LegalDocumentViewProps = {
 };
 
 const TEXT = "text-base leading-7 text-ink/85 md:text-[1.0625rem] md:leading-8";
-
-const htmlClassName = cn(
-  TEXT,
-  "[&_h1]:mt-12 [&_h1]:text-2xl [&_h1]:font-medium [&_h1]:text-heading",
-  "[&_h2]:mt-12 [&_h2]:text-2xl [&_h2]:font-medium [&_h2]:text-heading",
-  "[&_h3]:mt-8 [&_h3]:text-xl [&_h3]:font-medium [&_h3]:text-heading",
-  "[&_p]:mt-4 [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:mt-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:mt-2",
-  "[&_a]:text-heading [&_a]:underline [&_:first-child]:mt-0",
-);
 
 const INDENT = ["", "pl-6 md:pl-14", "pl-10 md:pl-24"];
 
@@ -62,9 +48,7 @@ const LegalDocumentView = async ({
 }: LegalDocumentViewProps) => {
   const { messages } = await getMessages(locale);
   const formattedDate = formatLegalUpdatedAt(document?.updatedAt, locale);
-  const content = document?.content?.trim() ?? "";
-  const isHtml = looksLikeHtml(content);
-  const sections = isHtml ? [] : parseLegalText(content);
+  const sections = parseLegalText(document?.content?.trim() ?? "");
   const titled = sections.flatMap(({ id, number, title: sectionTitle }) =>
     sectionTitle ? [{ id, number, title: sectionTitle }] : [],
   );
@@ -112,12 +96,7 @@ const LegalDocumentView = async ({
             </aside>
           )}
           <div className="max-w-3xl">
-            {isHtml ? (
-              <div
-                className={htmlClassName}
-                dangerouslySetInnerHTML={{ __html: stripLeadingHtmlTitle(sanitizeLegalHtml(content)) }}
-              />
-            ) : sections.length > 0 ? (
+            {sections.length > 0 ? (
               sections.map((section) => (
                 <section
                   key={section.id}
