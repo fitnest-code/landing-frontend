@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRightIcon, MapPinIcon } from "@phosphor-icons/react/ssr";
-import RemoteImage from "@/components/common/RemoteImage";
+import CardPicture from "@/components/common/CardPicture";
 import MembershipBadge from "@/features/home/components/MembershipBadge";
 import type { LandingGymV2 } from "@/lib/api/landing-v2";
 import { cn } from "@/lib/utils";
@@ -32,13 +32,7 @@ const FitnessCenterCard = ({ gym, href, className }: FitnessCenterCardProps) => 
       <MembershipBadge tier={gym.minEntryMembership} className="mt-auto" />
     </div>
     <div className="relative min-h-40 w-32 shrink-0 max-[359px]:w-24 overflow-hidden rounded-[1.125rem] bg-page sm:w-48">
-      <RemoteImage
-        src={gym.coverImageUrl || ""}
-        alt=""
-        fill
-        className="object-cover transition-[scale] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-105"
-        sizes="192px"
-      />
+      <CardPicture src={gym.coverImageUrl} />
       <span className="absolute right-2.5 bottom-2.5 flex size-10 translate-y-2 items-center justify-center rounded-full bg-cyan text-brand opacity-0 transition-[translate,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
         <ArrowUpRightIcon size={18} weight="bold" aria-hidden />
       </span>

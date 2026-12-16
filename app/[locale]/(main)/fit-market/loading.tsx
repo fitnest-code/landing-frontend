@@ -1,1 +1,5 @@
-export { default } from "@/features/fitness-centers/components/GymsPageSkeleton";
+import GymsPageSkeleton from "@/features/fitness-centers/components/GymsPageSkeleton";
+
+export default function Loading() {
+  return <GymsPageSkeleton stores />;
+}

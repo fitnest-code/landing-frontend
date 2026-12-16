@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import AnimatedCardList from "@/components/common/AnimatedCardList";
 import LazyGymMap from "@/features/fitness-centers/components/LazyGymMap";
 import MembershipTabs from "@/features/fitness-centers/components/MembershipTabs";
 import FiltersSection, { type GymsFiltersValue } from "@/features/fitness-centers/sections/FiltersSection";
@@ -50,15 +51,11 @@ const FitMarketListSection = ({ stores }: { stores: LandingStore[] }) => {
       </div>
 
       {shown.length === 0 ? (
-        <p className="py-16 text-center text-base text-title">{t.fitMarket.listEmpty}</p>
+        <p className="motion-safe:animate-in motion-safe:fade-in motion-safe:duration-500 py-16 text-center text-base text-title">{t.fitMarket.listEmpty}</p>
       ) : (
-        <ul className="grid gap-5 lg:grid-cols-2">
-          {shown.map((store) => (
-            <li key={store.storeId} className="min-w-0">
-              <FitMarketCard store={store} membership={membership} />
-            </li>
-          ))}
-        </ul>
+        <AnimatedCardList items={shown} getKey={(store) => store.storeId}>
+          {(store) => <FitMarketCard store={store} membership={membership} />}
+        </AnimatedCardList>
       )}
     </div>
   );

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { usePathname, useSearchParams } from "next/navigation";
+import AnimatedCardList from "@/components/common/AnimatedCardList";
 import type { LandingGymFilters } from "@/lib/api/landing";
 import { getAllLandingGymsV2, type LandingGymV2 } from "@/lib/api/landing-v2";
 import { BAKI_RAYONS, isBakiCity } from "@/lib/constants/az-cities";
@@ -91,15 +92,15 @@ const FitnessCentersListSection = ({ gyms: initialGyms, filters: options }: Fitn
       {loading && gyms.length === 0 ? (
         <GymListSkeleton />
       ) : gyms.length === 0 ? (
-        <p className="py-16 text-center text-base text-title">{t.centers.listEmpty}</p>
+        <p className="motion-safe:animate-in motion-safe:fade-in motion-safe:duration-500 py-16 text-center text-base text-title">{t.centers.listEmpty}</p>
       ) : (
-        <ul className={cn("grid gap-5 transition-opacity lg:grid-cols-2", loading && "opacity-50")}>
-          {gyms.map((gym) => (
-            <li key={gym.gymId} className="min-w-0">
-              <FitnessCenterCard gym={gym} href={addLocaleToPathname(`/fitness-centers/${gym.gymId}`, locale)} />
-            </li>
-          ))}
-        </ul>
+        <AnimatedCardList
+          items={gyms}
+          getKey={(gym) => gym.gymId}
+          className={cn("transition-opacity duration-300", loading && "opacity-50")}
+        >
+          {(gym) => <FitnessCenterCard gym={gym} href={addLocaleToPathname(`/fitness-centers/${gym.gymId}`, locale)} />}
+        </AnimatedCardList>
       )}
     </div>
   );

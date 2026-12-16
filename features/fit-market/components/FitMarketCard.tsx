@@ -1,7 +1,7 @@
 "use client";
 
 import { ClockIcon, InstagramLogoIcon, MapPinIcon, PhoneIcon } from "@phosphor-icons/react";
-import RemoteImage from "@/components/common/RemoteImage";
+import CardPicture from "@/components/common/CardPicture";
 import type { LandingStore, MembershipTier } from "@/lib/api/landing";
 import { useI18n } from "@/lib/i18n/provider";
 import { cn } from "@/lib/utils";
@@ -88,13 +88,7 @@ const FitMarketCard = ({ store, membership = "", className }: FitMarketCardProps
         {plans.length > 0 && <DiscountStack plans={plans} picked={membership} />}
       </div>
       <div className="relative w-28 shrink-0 overflow-hidden rounded-[1.125rem] bg-page max-sm:aspect-square max-sm:self-start sm:w-48">
-        <RemoteImage
-          src={store.coverImageUrl || ""}
-          alt=""
-          fill
-          className="object-cover transition-[scale] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-105"
-          sizes="192px"
-        />
+        <CardPicture src={store.coverImageUrl} />
         {store.isNew && (
           <span className="absolute top-2.5 right-2.5 rounded-full bg-cyan px-2.5 py-1 text-sm leading-none font-medium text-brand">
             {t.fitMarket.newBadge}
