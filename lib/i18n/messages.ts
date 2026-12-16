@@ -14,7 +14,7 @@ export type Messages = {
     business: string;
     downloadApp: string;
     corporate: string;
-    becomePartner: string;
+    partners: string;
     toggleTheme: string;
   };
   footer: {
@@ -327,7 +327,6 @@ export type Messages = {
     ctaButton: string;
   };
   contact: {
-    eyebrow: string;
     title: string;
     description: string;
     emailLabel: string;
@@ -335,6 +334,11 @@ export type Messages = {
     address: string;
     hoursLabel: string;
     hours: string;
+    phoneLabel: string;
+    talkTitle: string;
+    callNow: string;
+    questionTab: string;
+    partnerTab: string;
     formTitle: string;
     formSubtitle: string;
     name: string;
@@ -384,7 +388,6 @@ export type Messages = {
     ctaButton: string;
   };
   partner: {
-    eyebrow: string;
     title: string;
     description: string;
     heroCta: string;
@@ -528,7 +531,7 @@ const az: Messages = {
     business: "Biznes",
     downloadApp: "Tətbiqi yüklə",
     corporate: "Korporativ",
-    becomePartner: "Tərəfdaş olun",
+    partners: "Tərəfdaşlar",
     toggleTheme: "İşıqlı / qaranlıq rejim",
   },
   footer: {
@@ -1105,7 +1108,6 @@ const az: Messages = {
     ctaButton: "Tətbiqi endir",
   },
   contact: {
-    eyebrow: "Əlaqə",
     title: "Sualın var? Buradayıq.",
     description:
       "Dəstək komandamız hər gün 09:00-21:00 arası cavab verir. Adətən 1 iş günü ərzində geri dönürük.",
@@ -1114,7 +1116,12 @@ const az: Messages = {
     address: "Bakı, Azərbaycan",
     hoursLabel: "İş saatları",
     hours: "Hər gün, 09:00-21:00",
-    formTitle: "Sualın var? Buradayıq.",
+    phoneLabel: "Telefon",
+    talkTitle: "Danışmaq istəyirsən?",
+    callNow: "Zəng et",
+    questionTab: "Sualım var",
+    partnerTab: "Zalımı qoşmaq istəyirəm",
+    formTitle: "Bizə yaz",
     formSubtitle: "Formanı doldur. Ən qısa zamanda cavablandıraq",
     name: "Ad",
     email: "E-poçt",
@@ -1204,7 +1211,6 @@ const az: Messages = {
     ctaButton: "Təklif alın",
   },
   partner: {
-    eyebrow: "Zallar üçün",
     title: "Zalınızı FitNest-ə qoşun, gəlirinizi artırın",
     description:
       "Boş saatlarınızı yeni müştərilərlə doldurun. FitNest istifadəçiləri zalınızı kəşf etsin, siz yalnız gələn ziyarətlərə görə qazanın.",
@@ -1463,7 +1469,7 @@ const en: Messages = {
     business: "Business",
     downloadApp: "Download app",
     corporate: "Corporate",
-    becomePartner: "Become a partner",
+    partners: "Partners",
     toggleTheme: "Toggle light/dark mode",
   },
   footer: {
@@ -2051,7 +2057,6 @@ const en: Messages = {
     ctaButton: "Download the app",
   },
   contact: {
-    eyebrow: "Contact",
     title: "Have a question? We're here.",
     description:
       "Our support team replies every day from 09:00 to 21:00. We usually get back within 1 business day.",
@@ -2060,7 +2065,12 @@ const en: Messages = {
     address: "Baku, Azerbaijan",
     hoursLabel: "Working hours",
     hours: "Every day, 09:00–21:00",
-    formTitle: "Have a question? We're here.",
+    phoneLabel: "Phone",
+    talkTitle: "Prefer to talk?",
+    callNow: "Call now",
+    questionTab: "I have a question",
+    partnerTab: "I want to add my gym",
+    formTitle: "Write to us",
     formSubtitle: "Fill in the form. We'll reply as soon as we can",
     name: "Name",
     email: "Email",
@@ -2150,7 +2160,6 @@ const en: Messages = {
     ctaButton: "Get an offer",
   },
   partner: {
-    eyebrow: "For gyms",
     title: "Connect your gym to FitNest and grow your revenue",
     description:
       "Fill empty hours with new customers. FitNest users discover your gym, you earn only from visits that actually happen.",
@@ -2410,7 +2419,7 @@ const ru: Messages = {
     business: "Бизнес",
     downloadApp: "Скачать приложение",
     corporate: "Корпоративным",
-    becomePartner: "Стать партнёром",
+    partners: "Партнёрам",
     toggleTheme: "Светлая / тёмная тема",
   },
   footer: {
@@ -2982,7 +2991,6 @@ const ru: Messages = {
     ctaButton: "Скачать приложение",
   },
   contact: {
-    eyebrow: "Контакты",
     title: "Есть вопрос? Мы на связи.",
     description:
       "Команда поддержки отвечает каждый день с 09:00 до 21:00. Обычно отвечаем в течение 1 рабочего дня.",
@@ -2991,7 +2999,12 @@ const ru: Messages = {
     address: "Баку, Азербайджан",
     hoursLabel: "Часы работы",
     hours: "Ежедневно, 09:00–21:00",
-    formTitle: "Есть вопрос? Мы на связи.",
+    phoneLabel: "Телефон",
+    talkTitle: "Удобнее поговорить?",
+    callNow: "Позвонить",
+    questionTab: "У меня вопрос",
+    partnerTab: "Хочу подключить зал",
+    formTitle: "Напишите нам",
     formSubtitle: "Заполните форму. Ответим как можно скорее",
     name: "Имя",
     email: "Эл. почта",
@@ -3081,7 +3094,6 @@ const ru: Messages = {
     ctaButton: "Получить предложение",
   },
   partner: {
-    eyebrow: "Для залов",
     title: "Подключите зал к FitNest и увеличьте доход",
     description:
       "Заполните пустые часы новыми клиентами. Пользователи FitNest найдут ваш зал, вы зарабатываете только с реальных визитов.",

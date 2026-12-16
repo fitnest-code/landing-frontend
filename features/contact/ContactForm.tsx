@@ -57,20 +57,13 @@ const ContactForm = () => {
   }
 
   if (status === "success") {
-    return (
-      <div className="w-full max-w-[684px] rounded-2xl border border-border-muted bg-page">
-        <FormSuccess
-          title={t.contact.successTitle}
-          body={withPhone(t.contact.success)}
-        />
-      </div>
-    );
+    return <FormSuccess title={t.contact.successTitle} body={withPhone(t.contact.success)} />;
   }
 
   return (
     <form
       onSubmit={form.handleSubmit(onSubmit)}
-      className="flex w-full max-w-[684px] flex-col gap-7 rounded-2xl border border-border-muted bg-page p-7"
+      className="flex flex-col gap-7"
     >
       <div className="flex flex-col gap-1">
         <h2 className="font-manrope text-xl font-extrabold leading-[30px] text-ink">
@@ -161,14 +154,7 @@ const ContactForm = () => {
             {...form.register("message")}
             rows={3}
             placeholder={t.contact.message}
-            className={`${fieldClass} min-h-[72px] resize-y pr-10`}
-          />
-          <img
-            src="/icons/contact/drag-handle.svg"
-            alt=""
-            width={18}
-            height={18}
-            className="pointer-events-none absolute bottom-3 right-3 size-[18px]"
+            className={`${fieldClass} min-h-[72px] resize-y`}
           />
           {form.formState.errors.message ? (
             <span className="text-sm text-energy">{form.formState.errors.message.message}</span>

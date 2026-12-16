@@ -129,23 +129,15 @@ const PartnerForm = () => {
   }
 
   if (status === "success") {
-    return (
-      <div
-        id="partner-apply"
-        className="w-full max-w-[684px] overflow-visible rounded-2xl border border-border-muted bg-page"
-      >
-        <FormSuccess title={copy.successTitle} body={withPhone(copy.success)} />
-      </div>
-    );
+    return <FormSuccess title={copy.successTitle} body={withPhone(copy.success)} />;
   }
 
   return (
     <form
-      id="partner-apply"
       onSubmit={form.handleSubmit(onSubmit)}
-      className="flex w-full max-w-[684px] flex-col gap-7 overflow-visible rounded-2xl border border-border-muted bg-page p-7"
+      className="flex flex-col gap-7"
     >
-      <div className="flex flex-col items-center gap-1 text-center">
+      <div className="flex flex-col gap-1">
         <h2 className="font-manrope text-xl font-extrabold leading-[30px] text-ink">
           {copy.formTitle}
         </h2>

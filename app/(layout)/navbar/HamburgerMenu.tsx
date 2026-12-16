@@ -21,7 +21,8 @@ const HamburgerMenu = () => {
     { name: t.footer.fitStore, href: addLocaleToPathname("/fit-market", locale) },
     { name: t.nav.plans, href: addLocaleToPathname("/offers", locale) },
     { name: t.nav.bmi, href: addLocaleToPathname("/bmi", locale) },
-    { name: t.nav.becomePartner, href: addLocaleToPathname("/partner", locale) },
+    { name: t.nav.partners, href: addLocaleToPathname("/partner", locale) },
+    { name: t.footer.contact, href: addLocaleToPathname("/contact", locale) },
   ];
 
   useEffect(() => {

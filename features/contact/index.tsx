@@ -1,86 +1,89 @@
+import { ClockIcon, EnvelopeSimpleIcon, MapPinIcon, PhoneIcon, WhatsappLogoIcon } from "@phosphor-icons/react/ssr";
 import Container from "@/components/common/Container";
+import SectionHeading from "@/features/home/components/SectionHeading";
 import { getLandingContactServer } from "@/lib/api/landing";
+import { CONTACT_EMAIL, CONTACT_PHONE, toMailtoHref, toTelHref, WHATSAPP_CONTACT_HREF } from "@/lib/constants/app-links";
 import type { Locale } from "@/lib/i18n/config";
-import { CONTACT_EMAIL, toMailtoHref } from "@/lib/constants/app-links";
 import { getMessages } from "@/lib/i18n/server";
-import { Reveal, Stagger } from "@/components/animation";
-import ContactForm from "./ContactForm";
-import ContactThemeIcon from "./ContactThemeIcon";
+import { cn } from "@/lib/utils";
+import ContactForms from "./ContactForms";
+
+const CARD = "rounded-3xl border border-border-muted bg-surface";
+const BUTTON =
+  "flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-base font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan";
 
 type ContactPageProps = {
   locale: Locale;
+  /** Opens the gym application instead of the question form. */
+  forPartner: boolean;
 };
 
-const ContactPage = async ({ locale }: ContactPageProps) => {
-  const [{ messages }, contact] = await Promise.all([
-    getMessages(locale),
-    getLandingContactServer(),
-  ]);
+const ContactPage = async ({ locale, forPartner }: ContactPageProps) => {
+  const [{ messages }, contact] = await Promise.all([getMessages(locale), getLandingContactServer()]);
   const t = messages.contact;
-  const email = contact.email?.trim() || CONTACT_EMAIL;
+  const email = contact.email || CONTACT_EMAIL;
+  const phone = contact.phone || CONTACT_PHONE;
 
   const details = [
-    {
-      icon: "sms",
-      label: t.emailLabel,
-      value: email,
-      href: toMailtoHref(email),
-    },
-    {
-      icon: "location",
-      label: t.addressLabel,
-      value: t.address,
-    },
-    {
-      icon: "clock",
-      label: t.hoursLabel,
-      value: t.hours,
-    },
+    { Icon: EnvelopeSimpleIcon, label: t.emailLabel, value: email, href: toMailtoHref(email) },
+    { Icon: PhoneIcon, label: t.phoneLabel, value: phone, href: toTelHref(phone) },
+    { Icon: MapPinIcon, label: t.addressLabel, value: t.address },
   ];
 
   return (
     <div className="overflow-x-clip bg-page text-ink">
-      <section className="relative overflow-hidden bg-surface">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -left-[137px] -top-[401px] h-[523px] w-[668px] rounded-full bg-[linear-gradient(180deg,rgba(4,34,86,0.61)_0%,rgba(0,106,133,0.38)_55%,rgba(0,163,179,0.01)_100%)] blur-[150px]"
-        />
-        <Container className="relative py-16 md:py-20">
-          <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
-            <Reveal variant="blur" duration={0.8} className="flex max-w-[488px] flex-col gap-10">
-              <div className="flex flex-col gap-4">
-                <p className="text-lg font-bold leading-7 text-turquoise">{t.eyebrow}</p>
-                <h1 className="font-manrope text-[32px] font-extrabold leading-[1.3] text-heading md:text-[40px] md:leading-[60px]">
-                  {t.title}
-                </h1>
-                <p className="text-base leading-6 text-title">{t.description}</p>
+      <section className="bg-[radial-gradient(60%_420px_at_50%_0,rgb(0_219_219/0.16),transparent)] pt-14 pb-section md:pt-20">
+        <Container className="flex flex-col gap-5">
+          <SectionHeading centered titleAs="h1" title={t.title} description={t.description} />
+
+          <ul className="mt-7 grid gap-5 md:grid-cols-3">
+            {details.map(({ Icon, label, value, href }) => (
+              <li key={label} className={cn(CARD, "flex items-center gap-4 p-5 md:flex-col md:items-start md:p-6")}>
+                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-turquoise/15 text-turquoise">
+                  <Icon aria-hidden size={24} />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-sm leading-6 text-title">{label}</p>
+                  {href ? (
+                    <a href={href} className="text-base font-semibold break-words text-ink transition-colors hover:text-turquoise md:text-lg">
+                      {value}
+                    </a>
+                  ) : (
+                    <p className="text-base font-semibold text-ink md:text-lg">{value}</p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
+            {/* The key opens the right form also when only the address changes. */}
+            <ContactForms key={String(forPartner)} forPartner={forPartner} />
+            <div className={cn(CARD, "flex flex-col gap-8 p-5 sm:p-8")}>
+              <h2 className="font-manrope text-2xl font-extrabold text-heading md:text-3xl">{t.talkTitle}</h2>
+              <div className="flex items-center gap-3">
+                <ClockIcon aria-hidden size={24} className="text-turquoise" />
+                <div>
+                  <p className="text-sm text-title">{t.hoursLabel}</p>
+                  <p className="font-semibold">{t.hours}</p>
+                </div>
               </div>
-              <Stagger variant="rise" className="flex max-w-[251px] flex-col gap-5">
-                {details.map((item) => (
-                  <li key={item.label} className="flex list-none items-center gap-3">
-                    <span className="flex size-12 shrink-0 items-center justify-center rounded-[13px] bg-turquoise/15">
-                      <ContactThemeIcon name={item.icon} className="size-6" />
-                    </span>
-                    <div className="flex min-w-0 flex-col">
-                      <span className="text-base font-medium leading-6 text-title">{item.label}</span>
-                      {item.href ? (
-                        <a
-                          href={item.href}
-                          className="truncate text-lg font-bold leading-7 text-ink transition-colors hover:text-cyan"
-                        >
-                          {item.value}
-                        </a>
-                      ) : (
-                        <span className="text-lg font-bold leading-7 text-ink">{item.value}</span>
-                      )}
-                    </div>
-                  </li>
-                ))}
-              </Stagger>
-            </Reveal>
-            <Reveal variant="right" duration={0.8} delay={0.15} className="w-full max-w-[540px]">
-              <ContactForm />
-            </Reveal>
+              <div className="mt-auto flex flex-col gap-3">
+                <a href={toTelHref(phone)} className={cn(BUTTON, "bg-cyan text-brand hover:bg-[#5cebeb]")}>
+                  <PhoneIcon aria-hidden size={20} />
+                  {t.callNow}
+                </a>
+                <a
+                  href={WHATSAPP_CONTACT_HREF}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(BUTTON, "border border-ink/15 text-ink hover:border-cyan hover:bg-cyan/10")}
+                >
+                  <WhatsappLogoIcon aria-hidden size={20} />
+                  WhatsApp
+                </a>
+              </div>
+            </div>
           </div>
         </Container>
       </section>

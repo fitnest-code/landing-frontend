@@ -9,7 +9,7 @@ import { useLogoPictures } from "./monochrome-logo";
 const SLOTS = 12;
 const SWAP_MS = 2000;
 
-const GymLogo = ({ url, name }: { url: string; name: string }) => {
+export const GymLogo = ({ url, name }: { url: string; name: string }) => {
   const pictures = useLogoPictures(url);
 
   if (!pictures) return null;

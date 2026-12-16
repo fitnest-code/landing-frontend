@@ -210,13 +210,6 @@ const CorporateForm = () => {
             placeholder={copy.notes}
             className={`${fieldClass} min-h-[72px] resize-y pr-10 text-sm leading-5`}
           />
-          <img
-            src="/icons/contact/drag-handle.svg"
-            alt=""
-            width={18}
-            height={18}
-            className="pointer-events-none absolute bottom-3 right-3 size-[18px]"
-          />
           {form.formState.errors.notes ? (
             <span className="text-sm text-energy">{form.formState.errors.notes.message}</span>
           ) : null}
