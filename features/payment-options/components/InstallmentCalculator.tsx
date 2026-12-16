@@ -1,14 +1,22 @@
 "use client";
 
 import { useState } from "react";
+import { HugeiconsIcon } from "@hugeicons/react";
 import { motion, useReducedMotion } from "framer-motion";
 import RollingNumber from "@/components/animation/RollingNumber";
 import PillGroup from "@/components/common/PillGroup";
-import { MEMBERSHIP_LABELS, type MembershipTier } from "@/features/home/components/MembershipBadge";
+import {
+  MEMBERSHIP_LABELS,
+  TIER_FACE,
+  TIER_ICON,
+  TIER_SURFACE,
+  type MembershipTier,
+} from "@/features/home/components/MembershipBadge";
 import type { SubscriptionPackage } from "@/features/offers/api/types";
 import { formatManat } from "@/features/offers/lib/price";
 import { PACKAGE_ID, TIER_ORDER } from "@/features/offers/lib/tiers";
 import { useI18n } from "@/lib/i18n/provider";
+import { cn } from "@/lib/utils";
 
 type InstallmentCalculatorProps = {
   title: string;
@@ -59,7 +67,23 @@ const InstallmentCalculator = ({
             label={t.plan}
             value={tier}
             onChange={setTier}
-            options={tiers.map((value) => ({ value, label: MEMBERSHIP_LABELS[value] }))}
+            options={tiers.map((value) => ({
+              value,
+              highlight: TIER_SURFACE[value],
+              label: (
+                <span className={cn("flex items-center justify-center gap-2", value === tier && TIER_FACE[value].name)}>
+                  <HugeiconsIcon
+                    aria-hidden
+                    icon={TIER_ICON[value].icon}
+                    size={20}
+                    strokeWidth={2}
+                    // On a phone the four names only fit without icons.
+                    className={cn("max-sm:hidden", value === tier && TIER_ICON[value].color)}
+                  />
+                  {MEMBERSHIP_LABELS[value]}
+                </span>
+              ),
+            }))}
           />
         )}
         <PillGroup

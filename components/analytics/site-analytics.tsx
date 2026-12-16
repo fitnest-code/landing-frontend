@@ -1,4 +1,7 @@
+"use client";
+
 import Script from "next/script";
+import { useConsent } from "./consent";
 import { GTM_ID, YANDEX_METRIKA_ID } from "./constants";
 
 const gtmSnippet = `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -15,47 +18,22 @@ const yandexSnippet = `(function(m,e,t,r,i,k,a){
 })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=${YANDEX_METRIKA_ID}', 'ym');
 ym(${YANDEX_METRIKA_ID}, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});`;
 
+/** Loads the statistics tools, only after the visitor allows them. */
 export function SiteAnalytics() {
+  if (useConsent() !== "all") return null;
+
   return (
     <>
       <Script
         id="google-tag-manager"
-        strategy="beforeInteractive"
+        strategy="afterInteractive"
         dangerouslySetInnerHTML={{ __html: gtmSnippet }}
       />
       <Script
         id="yandex-metrika"
-        strategy="beforeInteractive"
+        strategy="afterInteractive"
         dangerouslySetInnerHTML={{ __html: yandexSnippet }}
       />
     </>
-  );
-}
-
-export function GoogleTagManagerNoscript() {
-  return (
-    <noscript>
-      <iframe
-        src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-        height="0"
-        width="0"
-        style={{ display: "none", visibility: "hidden" }}
-        title="Google Tag Manager"
-      />
-    </noscript>
-  );
-}
-
-export function YandexMetrikaNoscript() {
-  return (
-    <noscript>
-      <div>
-        <img
-          src={`https://mc.yandex.ru/watch/${YANDEX_METRIKA_ID}`}
-          style={{ position: "absolute", left: "-9999px" }}
-          alt=""
-        />
-      </div>
-    </noscript>
   );
 }

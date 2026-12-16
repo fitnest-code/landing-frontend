@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import facebookIcon from "@/public/icons/facebook.svg";
 import instagramIcon from "@/public/icons/instagram.svg";
@@ -8,6 +9,7 @@ import tiktokIcon from "@/public/icons/tiktok.svg";
 import yticon from "@/public/icons/youtube.svg";
 import Link from "next/link";
 import { Reveal } from "@/components/animation/Reveal";
+import CookieSettings from "@/components/analytics/CookieSettings";
 import Container from "@/components/common/Container";
 import { useI18n } from "@/lib/i18n/provider";
 import { addLocaleToPathname, stripLocaleFromPathname } from "@/lib/i18n/config";
@@ -28,6 +30,7 @@ type FooterProps = {
 const Footer = ({ email, phone }: FooterProps) => {
   const { t, locale } = useI18n();
   const pathname = usePathname();
+  const [cookiesOpen, setCookiesOpen] = useState(false);
   const currentPath = stripLocaleFromPathname(pathname);
   const homePath = addLocaleToPathname("/", locale);
   const contactEmail = email?.trim() || CONTACT_EMAIL;
@@ -50,6 +53,7 @@ const Footer = ({ email, phone }: FooterProps) => {
 
   const companyLinks = [
     { label: t.footer.about, href: addLocaleToPathname("/about", locale) },
+    { label: t.footer.corporate, href: addLocaleToPathname("/corporate", locale) },
     { label: t.footer.privacy, href: addLocaleToPathname("/privacy", locale) },
     { label: t.footer.terms, href: addLocaleToPathname("/terms", locale) },
     { label: t.footer.news, href: addLocaleToPathname("/news", locale) },
@@ -137,6 +141,17 @@ const Footer = ({ email, phone }: FooterProps) => {
                     </Link>
                   </li>
                 ))}
+                {column.links === companyLinks && (
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => setCookiesOpen(true)}
+                      className="cursor-pointer text-left transition-colors hover:text-turquoise"
+                    >
+                      {t.cookies.title}
+                    </button>
+                  </li>
+                )}
               </ul>
             </nav>
           ))}
@@ -185,6 +200,7 @@ const Footer = ({ email, phone }: FooterProps) => {
           </svg>
         </Reveal>
       </Container>
+      <CookieSettings open={cookiesOpen} onOpen={() => setCookiesOpen(true)} onClose={() => setCookiesOpen(false)} />
     </footer>
   );
 };

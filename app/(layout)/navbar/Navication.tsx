@@ -20,7 +20,7 @@ const linkClass = (active: boolean) =>
 const Navication = () => {
   const pathname = stripLocaleFromPathname(usePathname() || "/");
   const { t } = useI18n();
-  const { centers, plans, bmi, payment, company } = useNavLinks();
+  const { centers, plans, bmi, payment, company, becomePartner } = useNavLinks();
 
   const isActive = (href: string) => {
     const path = stripLocaleFromPathname(href);
@@ -30,7 +30,10 @@ const Navication = () => {
 
   return (
     <nav className="hidden min-w-0 items-center justify-center self-stretch gap-6 xl:flex 2xl:gap-8">
-      <NavMenu label={t.nav.halls} active={anyActive(centers)} linkClass={linkClass}>
+      <NavMenu label={t.footer.company} active={anyActive(company)} linkClass={linkClass}>
+        <NavMenuList links={company} isActive={isActive} />
+      </NavMenu>
+      <NavMenu label={t.nav.partners} active={anyActive(centers)} linkClass={linkClass}>
         <NavMenuList links={centers} isActive={isActive} />
       </NavMenu>
       <Link href={plans.href} className={linkClass(isActive(plans.href))}>
@@ -42,9 +45,9 @@ const Navication = () => {
       <Link href={bmi.href} className={linkClass(isActive(bmi.href))}>
         {bmi.label}
       </Link>
-      <NavMenu label={t.footer.company} active={anyActive(company)} linkClass={linkClass}>
-        <NavMenuList links={company} isActive={isActive} />
-      </NavMenu>
+      <Link href={becomePartner.href} className={linkClass(isActive(becomePartner.href))}>
+        {becomePartner.label}
+      </Link>
     </nav>
   );
 };

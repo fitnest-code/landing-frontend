@@ -15,11 +15,9 @@ const TermsPage = async ({ locale }: TermsPageProps) => {
   return (
     <LegalDocumentView
       locale={locale}
-      current="terms"
       title={t.title}
       subtitle={t.subtitle}
       updatedLabel={t.updatedLabel}
-      contentsLabel={t.contents}
       empty={t.empty}
       document={document}
     />

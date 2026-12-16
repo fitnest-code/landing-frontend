@@ -6,7 +6,8 @@ import { cn } from "@/lib/utils";
 
 type PillGroupProps<T extends string | number> = {
   label: string;
-  options: { value: T; label: ReactNode; tag?: ReactNode }[];
+  /** `highlight`: the chosen pill's own colours, in place of the brand's. */
+  options: { value: T; label: ReactNode; tag?: ReactNode; highlight?: string }[];
   value: T;
   onChange: (value: T) => void;
   className?: string;
@@ -33,7 +34,7 @@ const PillGroup = <T extends string | number>({ label, options, value, onChange,
             onClick={() => onChange(option.value)}
             className={cn(
               "group/pill relative h-11 cursor-pointer rounded-full text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan sm:text-base",
-              selected ? "text-white dark:text-brand" : "text-heading",
+              selected ? (option.highlight ? "text-brand" : "text-white dark:text-brand") : "text-heading",
             )}
           >
             {selected ? (
@@ -44,7 +45,7 @@ const PillGroup = <T extends string | number>({ label, options, value, onChange,
                 transition={
                   reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 32 }
                 }
-                className="absolute inset-0 rounded-full bg-brand shadow-md dark:bg-cyan"
+                className={cn("absolute inset-0 rounded-full shadow-md", option.highlight ?? "bg-brand dark:bg-cyan")}
               />
             ) : (
               // A lighter twin of the chosen pill grows under the cursor.

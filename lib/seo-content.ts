@@ -117,19 +117,19 @@ const seoContent: Record<SeoPageKey, Record<Locale, LocalizedSeoContent>> = {
   },
   corporate: {
     az: {
-      title: "Korporativ",
+      title: "Korporativ əməkdaşlıq",
       description:
         "Əməkdaşlarınıza fitness mərkəzlərinə giriş verən korporativ wellness benefiti. Motivasiya, sağlamlıq və komanda ruhu. Bir paketdə.",
       keywords: ["korporativ", "FitNest biznes", "komanda fitness", "wellness benefit"],
     },
     en: {
-      title: "Corporate",
+      title: "Corporate partnership",
       description:
         "Give your employees a corporate wellness benefit with access to fitness centers. Motivation, health, and team spirit in one package.",
       keywords: ["corporate", "FitNest business", "team fitness", "wellness benefit"],
     },
     ru: {
-      title: "Корпоративным",
+      title: "Корпоративное сотрудничество",
       description:
         "Корпоративный wellness-benefit с доступом в фитнес-центры для сотрудников. Мотивация, здоровье и командный дух в одном пакете.",
       keywords: ["корпоративный", "FitNest бизнес", "фитнес для команды", "wellness"],
@@ -137,7 +137,7 @@ const seoContent: Record<SeoPageKey, Record<Locale, LocalizedSeoContent>> = {
   },
   partner: {
     az: {
-      title: "Tərəfdaş olun",
+      title: "Partnyor ol",
       description:
         "Zalınızı FitNest-ə qoşun, boş saatları yeni müştərilərlə doldurun və yalnız gələn ziyarətlərə görə qazanın.",
       keywords: ["tərəfdaş", "fitness zalı", "FitNest partner", "zal qoşulması"],

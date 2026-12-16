@@ -19,8 +19,9 @@ const HamburgerMenu = () => {
   const { t } = useI18n();
   const links = useNavLinks();
   const groups = [
-    { links: [...links.centers, links.plans, links.bmi, { ...links.payment, label: t.nav.allPayments }] },
     { title: t.footer.company, links: links.company },
+    { title: t.nav.partners, links: links.centers },
+    { links: [links.plans, { ...links.payment, label: t.nav.allPayments }, links.bmi, links.becomePartner] },
   ];
 
   useEffect(() => {

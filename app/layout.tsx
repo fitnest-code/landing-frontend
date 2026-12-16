@@ -8,11 +8,7 @@ import { ThemeProvider } from "@/lib/providers/theme-provider";
 import { createAbsoluteUrl, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { defaultLocale, normalizeLocale } from "@/lib/i18n/config";
 import { headers } from "next/headers";
-import {
-  GoogleTagManagerNoscript,
-  SiteAnalytics,
-  YandexMetrikaNoscript,
-} from "@/components/analytics/site-analytics";
+import { SiteAnalytics } from "@/components/analytics/site-analytics";
 import { YandexPageHits } from "@/components/analytics/yandex-page-hits";
 import {
   GOOGLE_SITE_VERIFICATION,
@@ -98,8 +94,6 @@ export default async function RootLayout({
       <body
         className={`${onest.className} antialiased`}
       >
-        <GoogleTagManagerNoscript />
-        <YandexMetrikaNoscript />
         <SiteAnalytics />
         <YandexPageHits />
         <PressEffect />

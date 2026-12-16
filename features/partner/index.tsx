@@ -3,15 +3,6 @@ import Link from "next/link";
 import {
   ArrowDownIcon,
   ArrowUpRightIcon,
-  BarbellIcon,
-  ChartLineUpIcon,
-  CheckCircleIcon,
-  DeviceMobileIcon,
-  MapPinIcon,
-  QrCodeIcon,
-  ReceiptIcon,
-  ShieldCheckIcon,
-  UsersThreeIcon,
 } from "@phosphor-icons/react/ssr";
 import Container from "@/components/common/Container";
 import { Reveal } from "@/components/animation";
@@ -26,12 +17,8 @@ import PartnerLogoSlider from "./PartnerLogoSlider";
 import PartnerMap from "./PartnerMap";
 import type { MapPartner } from "./map-cities";
 
-/** Picture and icons of each reason, in the order of the texts. */
-const REASON_VISUALS = [
-  { image: "/images/coach-banner.jpg", icons: [DeviceMobileIcon, MapPinIcon, UsersThreeIcon] },
-  { image: "/images/home/why-scan-to-enter.webp", icons: [QrCodeIcon, CheckCircleIcon, ShieldCheckIcon] },
-  { image: "/images/coach-about-hero.webp", icons: [BarbellIcon, ReceiptIcon, ChartLineUpIcon] },
-];
+/** Picture of each reason, in the order of the texts. */
+const REASON_IMAGES = ["/images/coach-banner.jpg", "/images/home/why-scan-partner.webp", "/images/coach-about-hero.webp"];
 
 const BUTTON =
   "inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan";
@@ -117,7 +104,6 @@ const PartnerPage = async ({ locale }: { locale: Locale }) => {
         <Container className="flex flex-col gap-14 md:gap-20">
           <SectionHeading centered title={t.whyTitle} />
           {t.reasons.map((reason, index) => {
-            const { image, icons } = REASON_VISUALS[index % REASON_VISUALS.length];
             const flipped = index % 2 === 1;
             return (
               <div key={reason.title} className="grid items-center gap-7 md:grid-cols-2 md:gap-16 lg:gap-24">
@@ -128,20 +114,7 @@ const PartnerPage = async ({ locale }: { locale: Locale }) => {
                   <p className="max-w-md text-base leading-7 text-title md:text-lg">{reason.text}</p>
                 </div>
                 <Reveal variant="scale" className="relative aspect-[3/2] overflow-hidden rounded-3xl">
-                  <Image src={image} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
-                  <div aria-hidden className="absolute inset-y-0 left-5 flex flex-col justify-center gap-4 md:left-7">
-                    {icons.map((Icon, step) => (
-                      <span
-                        key={step}
-                        className={cn(
-                          "grid size-11 place-items-center rounded-xl text-brand-navy shadow-lg shadow-black/25 md:size-12",
-                          ["bg-white", "translate-x-5 bg-[#a5f3f3]", "translate-x-10 bg-cyan"][step],
-                        )}
-                      >
-                        <Icon size={24} />
-                      </span>
-                    ))}
-                  </div>
+                  <Image src={REASON_IMAGES[index % REASON_IMAGES.length]} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
                 </Reveal>
               </div>
             );

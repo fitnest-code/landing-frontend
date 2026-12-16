@@ -7,7 +7,7 @@ export type Messages = {
     hallsHint: string;
     fitStoreHint: string;
     aboutHint: string;
-    partnersHint: string;
+    corporateHint: string;
     contactHint: string;
     halls: string;
     plans: string;
@@ -19,9 +19,23 @@ export type Messages = {
     howItWorks: string;
     business: string;
     downloadApp: string;
-    corporate: string;
     partners: string;
     toggleTheme: string;
+  };
+  cookies: {
+    title: string;
+    text: string;
+    allow: string;
+    decline: string;
+    manage: string;
+    close: string;
+    alwaysOn: string;
+    necessary: string;
+    necessaryText: string;
+    statistics: string;
+    statisticsText: string;
+    confirm: string;
+    allowAll: string;
   };
   footer: {
     privacy: string;
@@ -353,14 +367,8 @@ export type Messages = {
     error: string;
   };
   corporate: {
-    eyebrow: string;
     title: string;
     description: string;
-    gymsLabel: string;
-    contractValue: string;
-    contractLabel: string;
-    supportValue: string;
-    supportLabel: string;
     formTitle: string;
     formSubtitle: string;
     name: string;
@@ -377,14 +385,9 @@ export type Messages = {
     errorTitle: string;
     error: string;
     benefitsTitle: string;
-    benefitsSubtitle: string;
     benefits: { title: string; text: string }[];
     howTitle: string;
     steps: { title: string; text: string }[];
-    ctaTitle: string;
-    ctaBefore: string;
-    ctaEmail: string;
-    ctaButton: string;
   };
   partner: {
     title: string;
@@ -445,14 +448,12 @@ export type Messages = {
     send: string;
   };
   privacy: {
-    contents: string;
     title: string;
     subtitle: string;
     updatedLabel: string;
     empty: string;
   };
   terms: {
-    contents: string;
     title: string;
     subtitle: string;
     updatedLabel: string;
@@ -521,7 +522,7 @@ const az: Messages = {
     hallsHint: "Sənə yaxın zalı tap",
     fitStoreHint: "Tərəfdaş mağazalarda endirim",
     aboutHint: "FitNest nədir, məqsədimiz nədir",
-    partnersHint: "Zalını və ya mağazanı qoş",
+    corporateHint: "Komandan üçün fitness abunəliyi",
     contactHint: "Sualını yaz, cavab verək",
     halls: "Fitness mərkəzləri",
     plans: "Abunəlik",
@@ -533,9 +534,23 @@ const az: Messages = {
     howItWorks: "Necə işləyir",
     business: "Biznes",
     downloadApp: "Tətbiqi yüklə",
-    corporate: "Korporativ",
-    partners: "Tərəfdaşlar",
+    partners: "Partnyorlarımız",
     toggleTheme: "İşıqlı / qaranlıq rejim",
+  },
+  cookies: {
+    title: "Kuki ayarları",
+    text: "Saytı yaxşılaşdırmaq üçün statistika kukilərindən istifadə etmək istəyirik.",
+    allow: "İcazə ver",
+    decline: "İmtina et",
+    manage: "Ayarlar",
+    close: "Bağla",
+    alwaysOn: "Həmişə aktiv",
+    necessary: "Zəruri kukilər",
+    necessaryText: "Dili, açıq və ya tünd rejimi və kuki seçiminizi yadda saxlayır. Onlarsız sayt düzgün işləmir.",
+    statistics: "Statistika kukiləri",
+    statisticsText: "Google Analytics və Yandex Metrika açılan səhifələri, klikləri və səhifədəki hərəkətləri qeyd edir.",
+    confirm: "Seçimi saxla",
+    allowAll: "Hamısına icazə ver",
   },
   footer: {
     privacy: "Məxfilik siyasəti",
@@ -545,17 +560,17 @@ const az: Messages = {
     tagline:
       "Bir abunə ilə yüzlərlə fitness mərkəzinə çıxış. Azərbaycanın fitness və sağlam həyat ekosistemi.",
     platform: "Platforma",
-    company: "Şirkət",
+    company: "Haqqımızda",
     partnership: "Əməkdaşlıq",
     howItWorks: "Necə işləyir",
     halls: "Fitness mərkəzləri",
     plans: "Abunəlik",
     fitStore: "FitStore",
     bmi: "BMİ",
-    about: "Haqqımızda",
+    about: "Biz kimik",
     news: "Xəbərlər",
-    corporate: "Korporativ",
-    becomePartner: "Tərəfdaş olun",
+    corporate: "Korporativ əməkdaşlıq",
+    becomePartner: "Partnyor ol",
     specialOffers: "Xüsusi təkliflər",
     faq: "FAQ",
     copyright: "© 2026 FitNest",
@@ -1132,15 +1147,9 @@ const az: Messages = {
     error: "Xahiş edirik yenidən cəhd edəsiniz",
   },
   corporate: {
-    eyebrow: "Korporativ",
     title: "Sağlam komanda,\ngüclü şirkət",
     description:
-      "Əməkdaşlarınıza {count} fitness mərkəzinə girişi olan wellness benefiti təqdim edin. Motivasiya, sağlamlıq və komanda ruhu, bir paketdə.",
-    gymsLabel: "fitness mərkəzi",
-    contractValue: "1",
-    contractLabel: "abunə, bir müqavilə",
-    supportValue: "24/7",
-    supportLabel: "dəstək komandası",
+      "Əməkdaşlarınıza {n} fitness mərkəzinə girişi olan wellness benefiti təqdim edin. Motivasiya, sağlamlıq və komanda ruhu, bir paketdə.",
     formTitle: "Korporativ təklif alın",
     formSubtitle: "1 iş günü ərzində sizinlə əlaqə saxlayacağıq.",
     name: "Ad",
@@ -1162,7 +1171,6 @@ const az: Messages = {
     errorTitle: "Müraciət qeydə alınmadı.",
     error: "Xahiş edirik yenidən cəhd edəsiniz",
     benefitsTitle: "Şirkətinizə nə qazandırır?",
-    benefitsSubtitle: "Auditoriyası olan hər kəs - platformadan asılı olmayaraq",
     benefits: [
       {
         title: "Enerjili komanda",
@@ -1171,10 +1179,6 @@ const az: Messages = {
       {
         title: "Cəlbedici benefit",
         text: "İstedadları cəlb edin və saxlayın, fitness benefiti ən çox istənilən bonuslardandır.",
-      },
-      {
-        title: "Sadə idarəetmə",
-        text: "Admin paneldən istifadəni izləyin, lisenziyaları bir kliklə əlavə edin və ya dayandırın.",
       },
     ],
     howTitle: "Necə işləyir?",
@@ -1189,23 +1193,15 @@ const az: Messages = {
       },
       {
         title: "Aktivləşdirin",
-        text: "Əməkdaşlar tətbiqi endirib koda qoşulur.",
-      },
-      {
-        title: "İzləyin",
-        text: "Admin paneldən istifadəni izləyin, lisenziyaları əlavə edin və ya dayandırın.",
+        text: "Əməkdaşlar tətbiqi endirir və zala QR kodla daxil olur.",
       },
     ],
-    ctaTitle: "Komandanız üçün ilk addımı atın",
-    ctaBefore: "Suallarınız üçün: ",
-    ctaEmail: "support@fitnest.az",
-    ctaButton: "Təklif alın",
   },
   partner: {
     title: "Zalınızı FitNest-ə qoşun, gəlirinizi artırın",
     description:
       "Boş saatlarınızı yeni müştərilərlə doldurun. FitNest istifadəçiləri zalınızı kəşf etsin, siz yalnız gələn ziyarətlərə görə qazanın.",
-    heroCta: "Tərəfdaş olun",
+    heroCta: "Partnyor ol",
     calculatorTitle: "Qazancınızı hesablayın",
     visitsLabel: "Aylıq FitNest ziyarəti",
     levelLabel: "Zalın səviyyəsi",
@@ -1300,7 +1296,6 @@ const az: Messages = {
     send: "Göndər",
   },
   privacy: {
-    contents: "Mündəricat",
     title: "Məxfilik siyasəti",
     subtitle:
       "FitNest platformasında şəxsi məlumatların toplanması,\nistifadəsi və qorunması siyasəti.",
@@ -1308,7 +1303,6 @@ const az: Messages = {
     empty: "Məxfilik siyasəti hazırda əlçatan deyil.",
   },
   terms: {
-    contents: "Mündəricat",
     title: "İstifadə şərtləri",
     subtitle:
       "FitNest xidmətlərindən istifadə zamanı qüvvədə olan şərtlər və hüquqi müddəalar. Vebsaytdan və FitNest mobil tətbiqindən istifadə etməklə siz bu şərtləri qəbul etmiş sayılırsınız.",
@@ -1451,7 +1445,7 @@ const en: Messages = {
     hallsHint: "Find a gym near you",
     fitStoreHint: "Discounts at partner stores",
     aboutHint: "What FitNest is and what we aim for",
-    partnersHint: "Add your gym or store",
+    corporateHint: "A fitness plan for your team",
     contactHint: "Send us your question",
     halls: "Fitness centers",
     plans: "Plans",
@@ -1463,9 +1457,23 @@ const en: Messages = {
     howItWorks: "How it works",
     business: "Business",
     downloadApp: "Download app",
-    corporate: "Corporate",
-    partners: "Partners",
+    partners: "Our partners",
     toggleTheme: "Toggle light/dark mode",
+  },
+  cookies: {
+    title: "Cookie settings",
+    text: "We would like to use statistics cookies to improve the site.",
+    allow: "Allow",
+    decline: "Decline",
+    manage: "Settings",
+    close: "Close",
+    alwaysOn: "Always on",
+    necessary: "Necessary cookies",
+    necessaryText: "They remember your language, light or dark mode, and your cookie choice. The site does not work properly without them.",
+    statistics: "Statistics cookies",
+    statisticsText: "Google Analytics and Yandex Metrica record the pages opened, clicks, and movements on the page.",
+    confirm: "Save my choice",
+    allowAll: "Allow all",
   },
   footer: {
     privacy: "Privacy policy",
@@ -1475,16 +1483,16 @@ const en: Messages = {
     tagline:
       "One subscription. Access to hundreds of fitness centers. Azerbaijan's fitness and healthy living ecosystem.",
     platform: "Platform",
-    company: "Company",
+    company: "About us",
     partnership: "Partnership",
     howItWorks: "How it works",
     halls: "Fitness centers",
     plans: "Plans",
     fitStore: "FitStore",
     bmi: "BMI",
-    about: "About us",
+    about: "Who we are",
     news: "News",
-    corporate: "Corporate",
+    corporate: "Corporate partnership",
     becomePartner: "Become a partner",
     specialOffers: "Special offers",
     faq: "FAQ",
@@ -2072,15 +2080,9 @@ const en: Messages = {
     error: "Please try again",
   },
   corporate: {
-    eyebrow: "Corporate",
     title: "A healthy team,\na stronger company",
     description:
-      "Give your employees a wellness benefit with access to {count} fitness centers. Motivation, health, and team spirit, in one package.",
-    gymsLabel: "fitness centers",
-    contractValue: "1",
-    contractLabel: "subscription, one contract",
-    supportValue: "24/7",
-    supportLabel: "support team",
+      "Give your employees a wellness benefit with access to {n} fitness centers. Motivation, health, and team spirit, in one package.",
     formTitle: "Get a corporate offer",
     formSubtitle: "We'll get in touch within 1 business day.",
     name: "Name",
@@ -2102,7 +2104,6 @@ const en: Messages = {
     errorTitle: "The request was not saved.",
     error: "Please try again",
     benefitsTitle: "What does your company gain?",
-    benefitsSubtitle: "Anyone with an audience. Regardless of platform",
     benefits: [
       {
         title: "An energized team",
@@ -2111,10 +2112,6 @@ const en: Messages = {
       {
         title: "A compelling benefit",
         text: "Attract and keep talent, a fitness benefit is one of the most wanted perks.",
-      },
-      {
-        title: "Simple management",
-        text: "Track usage from the admin panel and add or pause licenses in one click.",
       },
     ],
     howTitle: "How it works",
@@ -2129,17 +2126,9 @@ const en: Messages = {
       },
       {
         title: "Activate",
-        text: "Employees download the app and join with a code.",
-      },
-      {
-        title: "Track",
-        text: "Track usage from the admin panel and add or pause licenses.",
+        text: "Employees download the app and enter the gym with a QR code.",
       },
     ],
-    ctaTitle: "Take the first step for your team",
-    ctaBefore: "For questions: ",
-    ctaEmail: "support@fitnest.az",
-    ctaButton: "Get an offer",
   },
   partner: {
     title: "Connect your gym to FitNest and grow your revenue",
@@ -2240,7 +2229,6 @@ const en: Messages = {
     send: "Send",
   },
   privacy: {
-    contents: "Contents",
     title: "Privacy policy",
     subtitle:
       "The policy for collecting, using, and protecting\npersonal data on the FitNest platform.",
@@ -2248,7 +2236,6 @@ const en: Messages = {
     empty: "The privacy policy is not available right now.",
   },
   terms: {
-    contents: "Contents",
     title: "Terms of use",
     subtitle:
       "Terms and legal provisions that apply when using FitNest services. By using the website and the FitNest mobile app, you are deemed to have accepted these terms.",
@@ -2392,7 +2379,7 @@ const ru: Messages = {
     hallsHint: "Найдите зал рядом",
     fitStoreHint: "Скидки в магазинах партнёров",
     aboutHint: "Что такое FitNest и наша цель",
-    partnersHint: "Подключите свой зал или магазин",
+    corporateHint: "Фитнес-абонемент для вашей команды",
     contactHint: "Напишите нам свой вопрос",
     halls: "Фитнес-центры",
     plans: "Подписка",
@@ -2404,9 +2391,23 @@ const ru: Messages = {
     howItWorks: "Как это работает",
     business: "Бизнес",
     downloadApp: "Скачать приложение",
-    corporate: "Корпоративным",
-    partners: "Партнёрам",
+    partners: "Наши партнёры",
     toggleTheme: "Светлая / тёмная тема",
+  },
+  cookies: {
+    title: "Настройки cookie",
+    text: "Мы хотим использовать статистические cookie, чтобы улучшать сайт.",
+    allow: "Разрешить",
+    decline: "Отклонить",
+    manage: "Настройки",
+    close: "Закрыть",
+    alwaysOn: "Всегда включены",
+    necessary: "Необходимые cookie",
+    necessaryText: "Запоминают язык, светлую или тёмную тему и ваш выбор cookie. Без них сайт не работает правильно.",
+    statistics: "Статистические cookie",
+    statisticsText: "Google Analytics и Яндекс Метрика записывают открытые страницы, клики и движения на странице.",
+    confirm: "Сохранить выбор",
+    allowAll: "Разрешить все",
   },
   footer: {
     privacy: "Политика конфиденциальности",
@@ -2416,16 +2417,16 @@ const ru: Messages = {
     tagline:
       "Одна подписка: доступ к сотням фитнес-центров. Экосистема фитнеса и здоровой жизни в Азербайджане.",
     platform: "Платформа",
-    company: "Компания",
+    company: "О нас",
     partnership: "Сотрудничество",
     howItWorks: "Как это работает",
     halls: "Фитнес-центры",
     plans: "Подписка",
     fitStore: "FitStore",
     bmi: "ИМТ",
-    about: "О нас",
+    about: "Кто мы",
     news: "Новости",
-    corporate: "Корпоративным",
+    corporate: "Корпоративное сотрудничество",
     becomePartner: "Стать партнёром",
     specialOffers: "Спецпредложения",
     faq: "FAQ",
@@ -2998,15 +2999,9 @@ const ru: Messages = {
     error: "Пожалуйста, попробуйте ещё раз",
   },
   corporate: {
-    eyebrow: "Корпоративным",
     title: "Здоровая команда,\nсильная компания",
     description:
-      "Дайте сотрудникам wellness-benefit с доступом к {count} фитнес-центрам. Мотивация, здоровье и командный дух, в одном пакете.",
-    gymsLabel: "фитнес-центров",
-    contractValue: "1",
-    contractLabel: "подписка, один договор",
-    supportValue: "24/7",
-    supportLabel: "команда поддержки",
+      "Дайте сотрудникам wellness-benefit с доступом к {n} фитнес-центрам. Мотивация, здоровье и командный дух, в одном пакете.",
     formTitle: "Получить корпоративное предложение",
     formSubtitle: "Свяжемся с вами в течение 1 рабочего дня.",
     name: "Имя",
@@ -3028,7 +3023,6 @@ const ru: Messages = {
     errorTitle: "Заявка не была сохранена.",
     error: "Пожалуйста, попробуйте ещё раз",
     benefitsTitle: "Что это даёт вашей компании?",
-    benefitsSubtitle: "Для любой аудитории, независимо от платформы",
     benefits: [
       {
         title: "Энергичная команда",
@@ -3037,10 +3031,6 @@ const ru: Messages = {
       {
         title: "Привлекательный benefit",
         text: "Привлекайте и удерживайте таланты, фитнес-benefit один из самых желанных бонусов.",
-      },
-      {
-        title: "Простое управление",
-        text: "Следите за использованием в админ-панели и добавляйте или приостанавливайте лицензии в один клик.",
       },
     ],
     howTitle: "Как это работает?",
@@ -3055,17 +3045,9 @@ const ru: Messages = {
       },
       {
         title: "Активируйте",
-        text: "Сотрудники скачивают приложение и подключаются по коду.",
-      },
-      {
-        title: "Следите",
-        text: "Следите за использованием в админ-панели и добавляйте или приостанавливайте лицензии.",
+        text: "Сотрудники скачивают приложение и входят в зал по QR-коду.",
       },
     ],
-    ctaTitle: "Сделайте первый шаг для команды",
-    ctaBefore: "По вопросам: ",
-    ctaEmail: "support@fitnest.az",
-    ctaButton: "Получить предложение",
   },
   partner: {
     title: "Подключите зал к FitNest и увеличьте доход",
@@ -3166,7 +3148,6 @@ const ru: Messages = {
     send: "Отправить",
   },
   privacy: {
-    contents: "Содержание",
     title: "Политика конфиденциальности",
     subtitle:
       "Политика сбора, использования и защиты\nперсональных данных на платформе FitNest.",
@@ -3174,7 +3155,6 @@ const ru: Messages = {
     empty: "Политика конфиденциальности сейчас недоступна.",
   },
   terms: {
-    contents: "Содержание",
     title: "Условия использования",
     subtitle:
       "Условия и правовые положения, действующие при использовании сервисов FitNest. Пользуясь сайтом и мобильным приложением FitNest, вы считаетесь принявшими эти условия.",

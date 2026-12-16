@@ -22,6 +22,7 @@ const staticRoutes = [
   "/elaqe",
   "/partner",
   "/about",
+  "/corporate",
   "/feedback",
   "/privacy",
   "/terms",
