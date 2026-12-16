@@ -1,19 +1,12 @@
+import {
+  BodyPartMuscleIcon,
+  Dumbbell01Icon,
+  HeartCheckIcon,
+  WeightScaleIcon,
+  WorkoutRunIcon,
+} from "@hugeicons/core-free-icons";
+import type { IconSvgElement } from "@hugeicons/react";
 import type { GoalItem } from "../api/types";
-
-const GOAL_ICONS: Record<string, string> = {
-  muscle: "goal-muscle",
-  "gain-muscle": "goal-muscle",
-  "build-muscle": "goal-muscle",
-  endurance: "goal-endurance",
-  "improve-endurance": "goal-endurance",
-  lifestyle: "goal-lifestyle",
-  "healthy-lifestyle": "goal-lifestyle",
-  shape: "goal-shape",
-  "stay-in-shape": "goal-shape",
-  "keep-fit": "goal-shape",
-  "weight-loss": "weight",
-  "lose-weight": "weight",
-};
 
 const GOALS_IMAGE_PATH =
   /\/(?:api\/v1\/)?(?:public\/landing\/)?goals\/images\/([^/?#]+)/i;
@@ -24,10 +17,8 @@ const RAW_FILE_ID = /^[A-Za-z0-9._-]{1,128}$/;
 export type DisplayGoal = {
   id: string;
   title: string;
-  description: string;
   imageSrc: string | null;
-  iconName: string;
-  fromApi: boolean;
+  icon: IconSvgElement;
 };
 
 function pathnameFrom(url: string): string {
@@ -77,30 +68,21 @@ export function resolveGoalImageUrl(
   return null;
 }
 
-export function goalIconName(code: string): string {
-  const key = code.toLowerCase().replace(/_/g, "-");
-  if (GOAL_ICONS[key]) return GOAL_ICONS[key];
-  if (key.includes("muscle") || key.includes("mass")) return "goal-muscle";
-  if (key.includes("endur") || key.includes("stamina") || key.includes("cardio")) {
-    return "goal-endurance";
-  }
-  if (key.includes("life") || key.includes("health")) return "goal-lifestyle";
-  if (key.includes("shape") || key.includes("maintain") || key.includes("keep")) {
-    return "goal-shape";
-  }
-  if (key.includes("weight") || key.includes("lose") || key.includes("fat")) {
-    return "weight";
-  }
-  return "weight";
+/** Shown when the goal has no picture, or its picture fails to load. */
+export function goalIcon(code: string): IconSvgElement {
+  const key = code.toLowerCase();
+  if (key.includes("muscle")) return BodyPartMuscleIcon;
+  if (key.includes("endur")) return WorkoutRunIcon;
+  if (key.includes("life") || key.includes("health")) return HeartCheckIcon;
+  if (key.includes("shape")) return Dumbbell01Icon;
+  return WeightScaleIcon;
 }
 
 export function mapApiGoal(goal: GoalItem): DisplayGoal {
   return {
     id: goal.code,
     title: goal.title,
-    description: goal.subtitle ?? "",
     imageSrc: resolveGoalImageUrl(goal.imageUrl),
-    iconName: goalIconName(goal.code),
-    fromApi: true,
+    icon: goalIcon(goal.code),
   };
 }

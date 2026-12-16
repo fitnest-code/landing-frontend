@@ -1,6 +1,8 @@
 import { localeHeaders, serverApiClientV2, apiClient } from "@/lib/api";
 import {
+  allPages,
   gymImageSrc,
+  LANDING_MAX_PAGE_SIZE,
   type LandingCategoryItem,
   type LandingGymFilters,
   type LandingListFilters,
@@ -43,7 +45,6 @@ export type LandingPageV2<T> = {
 };
 
 export const LANDING_GYMS_V2_PAGE_SIZE = 12;
-const LANDING_MAX_PAGE_SIZE = 50;
 
 function clampPageSize(pageSize: number) {
   return Math.min(Math.max(pageSize, 1), LANDING_MAX_PAGE_SIZE);
@@ -161,18 +162,6 @@ export async function getLandingGymsV2Page(
   } catch {
     return emptyPage(page, pageSize);
   }
-}
-
-/** Every gym for the filters: the map shows all of them, and the API returns at most 50 at a time. */
-async function allPages(
-  getPage: (page: number) => Promise<LandingPageV2<LandingGymV2>>,
-): Promise<LandingGymV2[]> {
-  const first = await getPage(1);
-  const pages = Math.ceil(first.total / LANDING_MAX_PAGE_SIZE);
-  const rest = await Promise.all(
-    Array.from({ length: Math.max(pages - 1, 0) }, (_, index) => getPage(index + 2)),
-  );
-  return [first, ...rest].flatMap((page) => page.items);
 }
 
 export const getAllLandingGymsV2Server = (locale: string, filters?: LandingListFilters) =>

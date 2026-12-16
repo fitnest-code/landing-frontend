@@ -15,10 +15,10 @@ const DownloadAppButton = () => {
       <Button
         type="button"
         onClick={() => setOpen(true)}
-        className="hidden h-11 cursor-pointer group rounded-xl bg-cyan px-5 text-base font-semibold text-brand transition-all duration-300 hover:bg-cyan hover:shadow-[0_8px_24px_rgba(0,219,219,0.45)] motion-safe:hover:-translate-y-0.5 md:inline-flex"
+        className="hidden h-11 cursor-pointer group rounded-xl bg-cyan px-5 text-base font-semibold text-brand transition-colors duration-300 hover:bg-[#5ce9e9] md:inline-flex"
       >
         {t.nav.downloadApp}
-        <ArrowUpRightIcon weight="bold" className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        <ArrowUpRightIcon weight="bold" className="size-4 transition-transform duration-300 motion-safe:group-hover:rotate-45" />
       </Button>
       <DownloadAppModal isOpen={open} onClose={() => setOpen(false)} />
     </>

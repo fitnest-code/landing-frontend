@@ -139,12 +139,14 @@ const FiltersSection = ({ value, cities, rayons, categories, onChange }: Filters
             </motion.div>
           )}
         </AnimatePresence>
-        <FilterSelect
-          label={t.centers.trainingTypes}
-          value={value.category}
-          options={categories}
-          onChange={(category) => onChange({ ...value, category })}
-        />
+        {categories.length > 0 && (
+          <FilterSelect
+            label={t.centers.trainingTypes}
+            value={value.category}
+            options={categories}
+            onChange={(category) => onChange({ ...value, category })}
+          />
+        )}
       </div>
       <label className={cn(fieldClass, "focus-within:outline-2 focus-within:outline-cyan")}>
         <MagnifyingGlassIcon size={20} className="shrink-0 text-title" />

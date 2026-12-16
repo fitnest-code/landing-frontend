@@ -48,13 +48,6 @@ export type LandingGymFilters = {
   memberships: MembershipTier[];
 };
 
-export type LandingStoreFilters = {
-  cities: string[];
-  rayonsByCity?: Record<string, string[]>;
-  categories: string[];
-  memberships: string[];
-};
-
 export type LandingListFilters = {
   q?: string;
   city?: string;
@@ -72,6 +65,10 @@ export type LandingStore = {
   addressText: string | null;
   category: string | null;
   discounts: string[];
+  /** Which package gives which discount. */
+  packageDiscounts: { packageId: number; percent: number }[];
+  latitude?: number | null;
+  longitude?: number | null;
   isNew: boolean;
   phone: string | null;
   workHoursText: string | null;
@@ -223,7 +220,17 @@ export async function getHomeGymsServer(
 // Larger chunks so scroll-load feels denser (grid is 3-col → 4 rows per fetch).
 export const LANDING_GYMS_PAGE_SIZE = 12;
 export const LANDING_STORES_PAGE_SIZE = 12;
-const LANDING_MAX_PAGE_SIZE = 50;
+export const LANDING_MAX_PAGE_SIZE = 50;
+
+/** Everything in a list: the API returns at most 50 at a time. */
+export async function allPages<T>(getPage: (page: number) => Promise<LandingPage<T>>): Promise<T[]> {
+  const first = await getPage(1);
+  const pages = Math.ceil(first.total / LANDING_MAX_PAGE_SIZE);
+  const rest = await Promise.all(
+    Array.from({ length: Math.max(pages - 1, 0) }, (_, index) => getPage(index + 2)),
+  );
+  return [first, ...rest].flatMap((page) => page.items);
+}
 
 function clampPageSize(pageSize: number) {
   return Math.min(Math.max(pageSize, 1), LANDING_MAX_PAGE_SIZE);
@@ -403,6 +410,7 @@ function mapLandingStore(store: LandingStore): LandingStore {
     ...store,
     coverImageUrl: storeImageSrc(store.coverImageUrl),
     discounts: store.discounts ?? [],
+    packageDiscounts: store.packageDiscounts ?? [],
   };
 }
 
@@ -445,31 +453,6 @@ export async function getLandingStoresPageServer(
   }
 }
 
-export async function getLandingStoresPage(
-  locale: string,
-  page = 1,
-  pageSize = LANDING_STORES_PAGE_SIZE,
-  filters?: LandingListFilters,
-): Promise<LandingPage<LandingStore>> {
-  try {
-    const { data } = await apiClient.get<LandingPage<LandingStore>>(
-      `${LANDING}/stores`,
-      {
-        headers: localeHeaders(locale),
-        params: landingListParams(page, pageSize, filters),
-      },
-    );
-    return {
-      items: (data.items ?? []).map(mapLandingStore),
-      total: data.total ?? data.items?.length ?? 0,
-      page: data.page ?? page,
-      pageSize: data.pageSize ?? pageSize,
-    };
-  } catch {
-    return emptyStoresPage(page, pageSize);
-  }
-}
-
 export async function getLandingStoresServer(
   locale: string,
   page = 1,
@@ -478,40 +461,8 @@ export async function getLandingStoresServer(
   return (await getLandingStoresPageServer(locale, page, pageSize)).items;
 }
 
-export async function getLandingStoreFiltersServer(
-  locale: string,
-): Promise<LandingStoreFilters> {
-  try {
-    const { data } = await serverApiClient.get<LandingStoreFilters>(
-      `${LANDING}/stores/filters`,
-      withLocale(locale),
-    );
-    return {
-      cities: data.cities ?? [],
-      rayonsByCity: data.rayonsByCity ?? {},
-      categories: data.categories ?? [],
-      memberships: data.memberships ?? [],
-    };
-  } catch {
-    return { cities: [], rayonsByCity: {}, categories: [], memberships: [] };
-  }
-}
-
-export async function getLandingStoreServer(
-  locale: string,
-  storeId: string,
-): Promise<LandingStore | null> {
-  if (!/^[1-9][0-9]{0,17}$/.test(storeId)) return null;
-  try {
-    const { data } = await serverApiClient.get<LandingStore>(
-      `${LANDING}/stores/${storeId}`,
-      withLocale(locale),
-    );
-    return mapLandingStore(data);
-  } catch {
-    return null;
-  }
-}
+export const getAllLandingStoresServer = (locale: string) =>
+  allPages((page) => getLandingStoresPageServer(locale, page, LANDING_MAX_PAGE_SIZE));
 
 type ContactDetailsPayload = {
   email?: string | null;

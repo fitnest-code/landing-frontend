@@ -94,7 +94,7 @@ const DownloadAppModal = ({ isOpen, onClose }: DownloadAppModalProps) => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Google Play"
-              className="inline-flex w-full max-w-[220px] justify-center transition-transform hover:scale-105 active:scale-95 sm:w-auto"
+              className="inline-flex w-full max-w-[220px] justify-center sm:w-auto"
             >
               <img
                 src="/icons/home/google-play.svg"
@@ -110,7 +110,7 @@ const DownloadAppModal = ({ isOpen, onClose }: DownloadAppModalProps) => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="App Store"
-              className="inline-flex w-full max-w-[220px] justify-center transition-transform hover:scale-105 active:scale-95 sm:w-auto"
+              className="inline-flex w-full max-w-[220px] justify-center sm:w-auto"
             >
               <img
                 src="/icons/home/app-store.svg"

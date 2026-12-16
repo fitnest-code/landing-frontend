@@ -2,7 +2,6 @@ import Container from "@/components/common/Container";
 import { getMessages } from "@/lib/i18n/server";
 import { getSubscriptionPackagesServerCached } from "@/features/offers/api/subscription-packages";
 import OffersHero from "@/features/offers/components/OffersHero";
-import OffersActivateBanner from "@/features/offers/components/OffersActivateBanner";
 import PlanFaq from "@/features/offers/components/PlanFaq";
 import PlanPicker, {
   type PlanDuration,
@@ -47,7 +46,7 @@ const OffersPage = async ({ searchParams }: OffersPageProps) => {
       />
       <Reveal variant="scale">
       <section className="pt-12 md:pt-20">
-        <Container className="flex flex-col gap-12 md:gap-16">
+        <Container className="flex flex-col gap-16 md:gap-24">
           <OffersHero />
           <PlanPicker
             packages={packages}
@@ -56,9 +55,8 @@ const OffersPage = async ({ searchParams }: OffersPageProps) => {
         </Container>
       </section>
       </Reveal>
-      <Container className="flex flex-col gap-[68px] py-16 md:py-20">
+      <Container className="py-section">
         <PlanFaq />
-        <OffersActivateBanner />
       </Container>
     </div>
   );

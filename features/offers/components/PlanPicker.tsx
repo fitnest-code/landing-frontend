@@ -147,7 +147,7 @@ const PlanPicker = ({
   const hasSavings = plans.some((plan) => plan.savings > 0);
 
   return (
-    <div className="flex flex-col items-center gap-12">
+    <div className="flex flex-col items-center gap-14 md:gap-16">
       <div
         role="group"
         aria-label={t.home.plansEyebrow}

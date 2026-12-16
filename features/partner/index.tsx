@@ -34,7 +34,7 @@ const PartnerPage = async ({ locale }: PartnerPageProps) => {
               </div>
               <a
                 href="#partner-apply"
-                className="inline-flex h-11 w-fit items-center justify-center rounded-lg bg-cyan px-5 text-base font-semibold leading-6 text-white transition-all duration-300 hover:scale-[1.03] hover:bg-[#FF6A42] hover:shadow-[0_8px_20px_rgba(0,219,219,0.35)] active:scale-[0.98] dark:text-[#011729]"
+                className="inline-flex h-11 w-fit items-center justify-center rounded-lg bg-cyan px-5 text-base font-semibold leading-6 text-white transition-colors duration-300 hover:bg-[#FF6A42] dark:text-[#011729]"
               >
                 {t.heroCta}
               </a>

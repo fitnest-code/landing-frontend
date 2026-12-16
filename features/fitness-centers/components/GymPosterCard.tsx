@@ -27,7 +27,7 @@ const GymPosterCard = ({ gym, href, tabIndex }: GymPosterCardProps) => {
           It reaches past the card: cut exactly at the edge, it leaves a line of sharp photo there. */}
       <span aria-hidden className="absolute -inset-x-4 -bottom-4 -z-10 h-[54%] bg-brand-navy/65 mask-[linear-gradient(to_top,black_45%,rgb(0_0_0/0.75)_60%,rgb(0_0_0/0.25)_80%,transparent)] backdrop-blur-xl" />
 
-      <MembershipBadge tier={gym.minEntryMembership} showDiscount={false} />
+      <MembershipBadge tier={gym.minEntryMembership} />
 
       <div className="flex items-center gap-3">
         <span className="relative size-14 shrink-0 overflow-hidden rounded-xl bg-white">

@@ -208,7 +208,7 @@ const FitnessCenterDetails = async ({ slug }: FitnessCenterDetailsProps) => {
             </section>
           )}
         </div>
-        {hasCoords && <LazyGymMap gyms={[{ ...gym, minEntryMembership: entryTier }]} single />}
+        {hasCoords && <LazyGymMap places={[{ ...gym, id: gym.gymId }]} />}
       </div>
     </>
   );

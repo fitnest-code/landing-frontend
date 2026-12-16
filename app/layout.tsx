@@ -3,6 +3,7 @@ import "./globals.css";
 import { Onest } from "next/font/google";
 import icon from "@/public/Logo.png";
 import { QueryProvider } from "@/lib/providers/query-provider";
+import PressEffect from "@/components/common/PressEffect";
 import { ThemeProvider } from "@/lib/providers/theme-provider";
 import { createAbsoluteUrl, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { defaultLocale, normalizeLocale } from "@/lib/i18n/config";
@@ -101,6 +102,7 @@ export default async function RootLayout({
         <YandexMetrikaNoscript />
         <SiteAnalytics />
         <YandexPageHits />
+        <PressEffect />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

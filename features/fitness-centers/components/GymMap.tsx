@@ -1,31 +1,36 @@
 "use client";
 
 import "maplibre-gl/dist/maplibre-gl.css";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTheme } from "next-themes";
 import { Cancel01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { LngLatBounds, Map as MapView, NavigationControl, type ExpressionSpecification, type GeoJSONSource, setWorkerUrl } from "maplibre-gl";
-import type { LandingGymV2 } from "@/lib/api/landing-v2";
-import { addLocaleToPathname } from "@/lib/i18n/config";
 import { useI18n } from "@/lib/i18n/provider";
 import { cn } from "@/lib/utils";
-import FitnessCenterCard from "./FitnessCenterCard";
 
 setWorkerUrl(new URL("maplibre-gl/dist/maplibre-gl-worker.mjs", import.meta.url).toString());
+
+/** A gym or a store. */
+export type MapPlace = {
+  id: string;
+  coverImageUrl: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
+};
 
 const BAKU: [number, number] = [49.86, 40.42];
 const FALLBACK_IMAGE = "/images/main-page.webp";
 
-const toGeoJson = (gyms: LandingGymV2[]): GeoJSON.FeatureCollection<GeoJSON.Point> => ({
+const toGeoJson = (places: MapPlace[]): GeoJSON.FeatureCollection<GeoJSON.Point> => ({
   type: "FeatureCollection",
-  features: gyms.flatMap((gym) =>
-    gym.latitude && gym.longitude
+  features: places.flatMap((place) =>
+    place.latitude && place.longitude
       ? [
           {
             type: "Feature" as const,
-            properties: { id: gym.gymId },
-            geometry: { type: "Point" as const, coordinates: [gym.longitude, gym.latitude] },
+            properties: { id: place.id },
+            geometry: { type: "Point" as const, coordinates: [place.longitude, place.latitude] },
           },
         ]
       : [],
@@ -40,9 +45,9 @@ const loadImage = (src: string) =>
     image.src = src;
   });
 
-/** A round pin with the gym's own logo in it, drawn at twice the size for sharp screens. */
-const drawPin = async (gym: LandingGymV2) => {
-  const src = encodeURIComponent(gym.coverImageUrl || FALLBACK_IMAGE);
+/** A round pin with the place's own logo in it, drawn at twice the size for sharp screens. */
+const drawPin = async (place: MapPlace) => {
+  const src = encodeURIComponent(place.coverImageUrl || FALLBACK_IMAGE);
   const logo = await loadImage(`/_next/image?url=${src}&w=128&q=75`);
   const canvas = document.createElement("canvas");
   canvas.width = 104;
@@ -76,30 +81,31 @@ const pinSize = (selectedId: string | null): ExpressionSpecification => [
   1,
 ];
 
-type GymMapProps = {
-  gyms: LandingGymV2[];
-  /** On a gym's own page: start at its pin, which then opens nothing. */
-  single?: boolean;
+export type GymMapProps = {
+  places: MapPlace[];
+  /** The card a pin opens. Without it (a place's own page) the map starts at the one pin, which opens nothing. */
+  renderCard?: (id: string) => ReactNode;
 };
 
-const GymMap = ({ gyms, single = false }: GymMapProps) => {
+const GymMap = ({ places, renderCard }: GymMapProps) => {
+  const single = !renderCard;
   const { t, locale } = useI18n();
   const { resolvedTheme } = useTheme();
   const dark = resolvedTheme === "dark";
   const boxRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapView | null>(null);
-  const gymsRef = useRef(gyms);
+  const placesRef = useRef(places);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  // Without WebGL there is no map, but the list below still has every gym.
+  // Without WebGL there is no map, but the list below still has every place.
   const [supported] = useState(() => Boolean(document.createElement("canvas").getContext("webgl2")));
-  const selected = gyms.find((gym) => gym.gymId === selectedId);
+  const card = selectedId && renderCard?.(selectedId);
 
   useEffect(() => {
     if (!boxRef.current) return;
     const map = new MapView({
       container: boxRef.current,
       style: `https://tiles.openfreemap.org/styles/${dark ? "dark" : "positron"}`,
-      center: single ? [gymsRef.current[0].longitude!, gymsRef.current[0].latitude!] : BAKU,
+      center: single ? [placesRef.current[0].longitude!, placesRef.current[0].latitude!] : BAKU,
       zoom: single ? 14.5 : 9.6,
       dragRotate: false,
       // The page keeps scrolling when the pointer or finger passes over the map.
@@ -139,7 +145,7 @@ const GymMap = ({ gyms, single = false }: GymMapProps) => {
 
       map.addSource("gyms", {
         type: "geojson",
-        data: toGeoJson(gymsRef.current),
+        data: toGeoJson(placesRef.current),
         cluster: true,
         clusterMaxZoom: 13,
         clusterRadius: 44,
@@ -173,13 +179,13 @@ const GymMap = ({ gyms, single = false }: GymMapProps) => {
       });
     });
 
-    // Asked for once per gym, when its pin first comes into view.
+    // Asked for once per place, when its pin first comes into view.
     const requested = new Set<string>();
     map.on("styleimagemissing", async ({ id }) => {
-      const gym = gymsRef.current.find((item) => item.gymId === id);
-      if (!gym || requested.has(id)) return;
+      const place = placesRef.current.find((item) => item.id === id);
+      if (!place || requested.has(id)) return;
       requested.add(id);
-      const pin = await drawPin(gym).catch(() => drawPin({ ...gym, coverImageUrl: null }));
+      const pin = await drawPin(place).catch(() => drawPin({ ...place, coverImageUrl: null }));
       if (mapRef.current === map && !map.hasImage(id)) map.addImage(id, pin, { pixelRatio: 2 });
     });
 
@@ -208,15 +214,15 @@ const GymMap = ({ gyms, single = false }: GymMapProps) => {
 
   useEffect(() => {
     const map = mapRef.current;
-    if (gymsRef.current === gyms) return;
-    gymsRef.current = gyms;
-    const data = toGeoJson(gyms);
+    if (placesRef.current === places) return;
+    placesRef.current = places;
+    const data = toGeoJson(places);
     map?.getSource<GeoJSONSource>("gyms")?.setData(data);
     if (!data.features.length) return;
     const bounds = new LngLatBounds();
     data.features.forEach((feature) => bounds.extend(feature.geometry.coordinates as [number, number]));
     map?.fitBounds(bounds, { padding: 70, maxZoom: 14 });
-  }, [gyms]);
+  }, [places]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -228,13 +234,9 @@ const GymMap = ({ gyms, single = false }: GymMapProps) => {
   return (
     <div className={cn("relative h-[420px] overflow-hidden rounded-3xl md:h-[480px]", single && "md:h-full md:min-h-[260px] lg:min-h-[340px]")}>
       <div ref={boxRef} role="region" aria-label={t.centers.map} className="size-full" />
-      {selected && (
+      {card && (
         <div className="absolute inset-x-3 bottom-3 sm:right-auto sm:w-[400px]">
-          <FitnessCenterCard
-            gym={selected}
-            href={addLocaleToPathname(`/fitness-centers/${selected.gymId}`, locale)}
-            className="motion-safe:hover:translate-y-0 dark:bg-surface"
-          />
+          {card}
           <button
             type="button"
             onClick={() => setSelectedId(null)}

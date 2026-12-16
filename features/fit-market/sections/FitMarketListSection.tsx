@@ -1,212 +1,65 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
+import LazyGymMap from "@/features/fitness-centers/components/LazyGymMap";
+import MembershipTabs from "@/features/fitness-centers/components/MembershipTabs";
+import FiltersSection, { type GymsFiltersValue } from "@/features/fitness-centers/sections/FiltersSection";
+import type { LandingStore, MembershipTier } from "@/lib/api/landing";
 import { useI18n } from "@/lib/i18n/provider";
-import {
-  LANDING_STORES_PAGE_SIZE,
-  getLandingStoresPage,
-  type LandingListFilters,
-  type LandingStore,
-} from "@/lib/api/landing";
-import { useInfiniteScroll } from "@/lib/hooks/useInfiniteScroll";
-import { BAKI_RAYONS, isBakiCity } from "@/lib/constants/az-cities";
 import FitMarketCard from "../components/FitMarketCard";
-import FiltersSection, { type StoresFiltersValue } from "./FiltersSection";
-import { Stagger } from "@/components/animation";
+import { filterStores, planDiscounts } from "../lib/stores";
 
-const emptyFilters: StoresFiltersValue = {
-  query: "",
-  city: "",
-  rayon: "",
-  category: "",
-  membership: "",
-};
+const namesOf = (values: (string | null)[]) =>
+  [...new Set(values)].filter((value): value is string => Boolean(value)).sort((a, b) => a.localeCompare(b, "az"));
 
-const uniqueSorted = (values: Array<string | null | undefined>) =>
-  [...new Set(values.map((value) => value?.trim()).filter(Boolean) as string[])].sort(
-    (a, b) => a.localeCompare(b, "az"),
-  );
-
-const toApiFilters = (filters: StoresFiltersValue): LandingListFilters => ({
-  q: filters.query.trim() || undefined,
-  city: filters.city || undefined,
-  rayon: filters.rayon || undefined,
-  category: filters.category || undefined,
-  membership: filters.membership || undefined,
-});
-
-const mergeById = (current: LandingStore[], incoming: LandingStore[]) => {
-  const seen = new Set(current.map((store) => store.storeId));
-  const next = [...current];
-  for (const store of incoming) {
-    if (seen.has(store.storeId)) continue;
-    seen.add(store.storeId);
-    next.push(store);
-  }
-  return next;
-};
-
-type FitMarketListSectionProps = {
-  stores: LandingStore[];
-  total: number;
-  page: number;
-  pageSize?: number;
-  cities?: string[];
-  rayonsByCity?: Record<string, string[]>;
-  categories?: string[];
-  memberships?: string[];
-};
-
-const FitMarketListSection = ({
-  stores: initialStores,
-  total: initialTotal,
-  page: initialPage,
-  pageSize = LANDING_STORES_PAGE_SIZE,
-  cities: citiesFromApi,
-  rayonsByCity: rayonsByCityFromApi,
-  categories: categoriesFromApi,
-  memberships: membershipsFromApi,
-}: FitMarketListSectionProps) => {
-  const { t, locale } = useI18n();
-  const [filters, setFilters] = useState<StoresFiltersValue>(emptyFilters);
-  const [debouncedQuery, setDebouncedQuery] = useState(filters.query);
-  const [items, setItems] = useState(initialStores);
-  const [page, setPage] = useState(initialPage);
-  const [total, setTotal] = useState(initialTotal);
-  const [loading, setLoading] = useState(false);
-  const skipFirstFetch = useRef(true);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setDebouncedQuery(filters.query), 350);
-    return () => window.clearTimeout(timer);
-  }, [filters.query]);
-
-  useEffect(() => {
-    const apiFilters = toApiFilters({ ...filters, query: debouncedQuery });
-    if (skipFirstFetch.current) {
-      skipFirstFetch.current = false;
-      if (!apiFilters.q && !apiFilters.city && !apiFilters.rayon && !apiFilters.category && !apiFilters.membership) {
-        return;
-      }
-    }
-
-    let cancelled = false;
-    setLoading(true);
-    getLandingStoresPage(locale, 1, pageSize, apiFilters)
-      .then((data) => {
-        if (cancelled) return;
-        setItems(data.items);
-        setPage(data.page);
-        setTotal(data.total);
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [debouncedQuery, filters.city, filters.rayon, filters.category, filters.membership, locale, pageSize]);
-
-  const cities = useMemo(
-    () =>
-      citiesFromApi && citiesFromApi.length > 0
-        ? citiesFromApi
-        : uniqueSorted(items.map((store) => store.city)),
-    [citiesFromApi, items],
-  );
-  const rayons = useMemo(() => {
-    if (!isBakiCity(filters.city)) return [];
-    const fromApi = rayonsByCityFromApi?.["Bakı"] || rayonsByCityFromApi?.[filters.city];
-    if (fromApi && fromApi.length > 0) return fromApi;
-    return [...BAKI_RAYONS];
-  }, [filters.city, rayonsByCityFromApi]);
-  const categories = useMemo(
-    () =>
-      categoriesFromApi && categoriesFromApi.length > 0
-        ? categoriesFromApi
-        : uniqueSorted(items.map((store) => store.category)),
-    [categoriesFromApi, items],
-  );
-  const memberships = useMemo(
-    () =>
-      membershipsFromApi && membershipsFromApi.length > 0
-        ? membershipsFromApi
-        : uniqueSorted(items.flatMap((store) => store.discounts ?? [])),
-    [items, membershipsFromApi],
-  );
-
-  const hasMore = items.length < total;
-  const loadingRef = useRef(loading);
-  loadingRef.current = loading;
-
-  const loadMore = useCallback(async () => {
-    if (loadingRef.current || items.length >= total) return;
-    setLoading(true);
-    try {
-      const data = await getLandingStoresPage(
-        locale,
-        page + 1,
-        pageSize,
-        toApiFilters({ ...filters, query: debouncedQuery }),
-      );
-      setItems((current) => mergeById(current, data.items));
-      setPage(data.page);
-      setTotal(data.total);
-    } finally {
-      setLoading(false);
-    }
-  }, [
-    debouncedQuery,
-    filters,
-    items.length,
-    locale,
-    page,
-    pageSize,
-    total,
-  ]);
-
-  const sentinelRef = useInfiniteScroll(loadMore, hasMore && !loading);
+/** All stores are already on the page, so filters and tabs work without asking the server again. */
+const FitMarketListSection = ({ stores }: { stores: LandingStore[] }) => {
+  const { t } = useI18n();
+  const [filters, setFilters] = useState<GymsFiltersValue>({ query: "", city: "", rayon: "", category: "" });
+  const [membership, setMembership] = useState<MembershipTier | "">("");
+  const shown = useMemo(() => filterStores(stores, filters, membership), [stores, filters, membership]);
+  const places = useMemo(() => shown.map((store) => ({ ...store, id: String(store.storeId) })), [shown]);
 
   return (
-    <div className="flex flex-col items-center gap-10">
-      <div className="flex w-full flex-col gap-5">
-        <FiltersSection
-          value={filters}
-          cities={cities}
-          rayons={rayons}
-          categories={categories}
-          memberships={memberships}
-          onChange={setFilters}
-          onReset={() => setFilters(emptyFilters)}
-        />
+    <div className="flex flex-col gap-6">
+      <FiltersSection
+        value={filters}
+        cities={namesOf(stores.map((store) => store.city))}
+        rayons={filters.city ? namesOf(stores.filter((store) => store.city === filters.city).map((store) => store.rayon)) : []}
+        categories={namesOf(stores.map((store) => store.category))}
+        onChange={setFilters}
+      />
 
-        <Stagger
-          key={`${filters.city}-${filters.rayon}-${filters.category}-${filters.membership}-${debouncedQuery}`}
-          className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3"
-          variant="rise"
-          delay={0.06}
-          whenInView={false}
-        >
-          {items.map((store) => (
-            <FitMarketCard key={store.storeId} store={store} />
-          ))}
-        </Stagger>
+      {stores.some((store) => store.latitude && store.longitude) && (
+        <LazyGymMap
+          places={places}
+          renderCard={(id) => {
+            const store = shown.find((item) => String(item.storeId) === id);
+            return store && <FitMarketCard store={store} membership={membership} className="dark:bg-surface" />;
+          }}
+        />
+      )}
+
+      <div className="flex flex-col gap-4 md:min-h-14 md:flex-row md:items-center md:justify-between">
+        <p aria-live="polite" className="text-base text-title">
+          {t.centers.found.replace("{n}", String(shown.length))}
+        </p>
+        {stores.some((store) => planDiscounts(store).length > 0) && (
+          <MembershipTabs value={membership} onChange={setMembership} />
+        )}
       </div>
 
-      {hasMore ? (
-        <div
-          ref={sentinelRef}
-          className="flex min-h-12 w-full items-center justify-center py-2"
-          aria-hidden={!loading}
-        >
-          {loading ? (
-            <span className="text-sm font-medium text-ink/60">
-              {t.centers.loadMore}…
-            </span>
-          ) : null}
-        </div>
-      ) : null}
+      {shown.length === 0 ? (
+        <p className="py-16 text-center text-base text-title">{t.fitMarket.listEmpty}</p>
+      ) : (
+        <ul className="grid gap-5 lg:grid-cols-2">
+          {shown.map((store) => (
+            <li key={store.storeId} className="min-w-0">
+              <FitMarketCard store={store} membership={membership} />
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 };

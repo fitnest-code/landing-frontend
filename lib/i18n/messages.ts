@@ -253,20 +253,11 @@ export type Messages = {
     };
   };
   fitMarket: {
-    eyebrow: string;
     heroTitle: string;
     heroDescription: string;
-    searchPlace: string;
     newBadge: string;
-    cardDetailsAria: string;
-    detailsDescription: string;
-    contact: string;
-    address: string;
-    workHours: string;
-    map: string;
-    visit: string;
-    visitShort: string;
-    discountHint: string;
+    discount: string;
+    listEmpty: string;
   };
   centers: {
     eyebrow: string;
@@ -470,31 +461,29 @@ export type Messages = {
   bmi: {
     heroTitle: string;
     heroDescription: string;
-    params: string;
-    weight: string;
-    height: string;
+    panelTitle: string;
+    meaningTitle: string;
+    meaningDescription: string;
+    ranges: Record<"underweight" | "normal" | "overweight" | "obesity", string>;
+    limitsTitle: string;
+    limitsDescription: string;
+    limits: { id: "muscle" | "gender" | "age" | "pregnancy"; title: string; description: string }[];
     age: string;
-    weightPlaceholder: string;
-    heightPlaceholder: string;
-    agePlaceholder: string;
     gender: string;
     male: string;
     female: string;
-    calculate: string;
-    resultLabel: string;
-    underweight: string;
-    normal: string;
-    overweight: string;
-    obesity: string;
     noResult: string;
     facts: string;
+    goalLabel: string;
+    restingCalories: string;
+    kcal: string;
+    childNote: string;
     goalsTitle: string;
     goalsDescription: string;
-    goals: { id: string; title: string; description: string }[];
+    goals: { id: string; title: string }[];
     phone: string;
     phonePlaceholder: string;
     email: string;
-    emailPlaceholder: string;
     consent: string;
     contactCta: string;
     contactSuccess: string;
@@ -508,7 +497,6 @@ export type Messages = {
     metricsError: string;
     goalError: string;
     consentError: string;
-    formError: string;
     metaMessages: Record<
       "underweight" | "normal" | "overweight" | "obesity",
       string
@@ -1039,21 +1027,11 @@ const az: Messages = {
     },
   },
   fitMarket: {
-    eyebrow: "FitStore",
-    heroTitle: "Abunəliyin sənə daha çox qazandırsın!",
-    heroDescription:
-      "Tərəfdaş mağazalarda idman geyimi, qida əlavələri, avadanlıq və digər məhsulları FitNest abunəliyinə uyğun xüsusi endirimlə əldə et. Mağazada aktiv abunəliyini göstər və uyğun endirimdən yararlan.",
-    searchPlace: "Axtar.....",
+    heroTitle: "{n} tərəfdaşda endirim",
+    heroDescription: "İdman malları, klinikalar, səyahət. Aktiv FitNest abunəliyini göstər və endirimini al.",
     newBadge: "Yeni",
-    cardDetailsAria: "detalına keç",
-    detailsDescription: "Multivitamin, D vitamini, Omega 3 və ümumi sağlamlıq əlavələri.",
-    contact: "Əlaqə",
-    address: "Ünvan",
-    workHours: "İş saatları",
-    map: "Xəritə",
-    visit: "Keçid et",
-    visitShort: "Keçid",
-    discountHint: "{tier} abunəlik ilə {n}% endirim qazan",
+    discount: "endirim",
+    listEmpty: "Uyğun tərəfdaş tapılmadı.",
   },
   centers: {
     eyebrow: "Fitness mərkəzləri",
@@ -1344,62 +1322,78 @@ const az: Messages = {
   },
   bmi: {
     heroTitle: "Bədən kütlə indeksi",
-    heroDescription:
-      "Boy və çəkinizə əsasən bədən kütlə indeksinizi hesablayın və sağlam həyat tərzinə ilk addımı atın.",
-    params: "Parametrlər",
-    weight: "Çəki (kq)",
-    height: "Boy (sm)",
+    heroDescription: "Çəkinin boyuna uyğun olub-olmadığını yoxla.",
+    panelTitle: "Boyunu və çəkini yaz, nəticəni dərhal gör.",
+    meaningTitle: "Nəticən nə deməkdir?",
+    meaningDescription:
+      "Aralıqlar 18 yaşdan yuxarı şəxslər üçündür. Nəticən normadan kənardadırsa, hərəkət və qidalanmadan başla, çəkini tədricən dəyiş.",
+    ranges: {
+      underweight: "18,5-dən aşağı",
+      normal: "18,5–24,9",
+      overweight: "25–29,9",
+      obesity: "30 və yuxarı",
+    },
+    limitsTitle: "BMİ nəyi göstərmir?",
+    limitsDescription: "BMİ faydalı göstəricidir, amma hər bədəni eyni dəqiqliklə qiymətləndirmir.",
+    limits: [
+      {
+        id: "muscle",
+        title: "Əzələ",
+        description: "BMİ əzələni yağdan ayırmır. Əzələli insanda nəticə yüksək çıxa bilər.",
+      },
+      {
+        id: "gender",
+        title: "Cinsiyyət",
+        description: "Eyni BMİ-də qadınların bədənində yağ faizi adətən kişilərdən yüksək olur.",
+      },
+      {
+        id: "age",
+        title: "Yaş",
+        description: "Yaş artdıqca əzələ azalır, yağ artır. BMİ bunu göstərməyə bilər.",
+      },
+      {
+        id: "pregnancy",
+        title: "Hamiləlik",
+        description: "Hamiləlikdə çəki təbii olaraq artır. Hamiləlikdən əvvəlki çəkiyə görə hesabla.",
+      },
+    ],
     age: "Yaş",
-    weightPlaceholder: "Məs: 64",
-    heightPlaceholder: "Məs: 175",
-    agePlaceholder: "36",
     gender: "Cinsiyyət",
     male: "Kişi",
     female: "Qadın",
-    calculate: "Hesabla",
-    resultLabel: "Sizin BKİ göstəriciniz:",
-    underweight: "Az Çəki",
-    normal: "Normal Çəki",
-    overweight: "Artıq Çəki",
-    obesity: "Piylənmə",
-    noResult:
-      'Nəticəni görmək üçün parametrləri daxil edib "Hesabla" düyməsini sıxın.',
+    noResult: "Nəticəni görmək üçün boyunu və çəkini yaz.",
     facts: "Faktlar və tövsiyələr",
+    goalLabel: "Hədəfin (bir neçəsini seçə bilərsən)",
+    restingCalories: "Sakit halda gündəlik kalori sərfi",
+    kcal: "kkal",
+    childNote: "Bu cədvəl böyüklər üçündür. 18 yaşa qədər nəticəni həkim qiymətləndirməlidir.",
     goalsTitle: "Hədəfinə uyğun ilk addımı at",
-    goalsDescription:
-      "Hədəfini seç, nömrəni qeyd et. Fərdi məşq və qidalanma proqramları, eləcə də FitNest imkanları barədə səninlə əlaqə saxlayaq.",
+    goalsDescription: "Hədəfini seç, nömrəni yaz. Məşq, qidalanma və FitNest imkanları barədə sənə zəng edək.",
     goals: [
       {
         id: "muscle",
         title: "Əzələ qazanmaq",
-        description: "Güc və əzələ kütləsini artırmaq.",
       },
       {
         id: "endurance",
         title: "Dözümlülüyü artırmaq",
-        description: "Enerji və davamlılığı yüksəltmək",
       },
       {
         id: "lifestyle",
         title: "Sağlam həyat tərzi",
-        description:
-          "Ümumi sağlamlığınızı yaxşılaşdırmaq , enerji və davamlılığı yüksəltmək.",
       },
       {
         id: "shape",
         title: "Formada qalmaq",
-        description: "Mövcud fiziki formanı qorumaq.",
       },
       {
         id: "weight-loss",
         title: "Çəki itirmək",
-        description: "Daha fit bədən quruluşuna çatmaq.",
       },
     ],
     phone: "Mobil nömrə",
     phonePlaceholder: "xxxxxxxxx",
     email: "E-poçt (istəyə bağlı)",
-    emailPlaceholder: "E-poçt",
     consent:
       "Məlumatlarımın müraciətim üzrə istifadə edilməsinə və FitNest komandasının mənimlə əlaqə saxlamasına razıyam.",
     contactCta: "Mənimlə əlaqə saxlayın",
@@ -1411,40 +1405,35 @@ const az: Messages = {
     privacy: "Məxfilik siyasəti",
     phoneError: "Düzgün mobil nömrə daxil edin",
     emailError: "Düzgün email ünvanı daxil edin",
-    metricsError: "Əvvəlcə soldakı formada boy, çəki və yaşı daxil edib BMİ-ni hesabla.",
-    goalError: "Hədəf seçin.",
-    consentError: "Razılığı təsdiqləyin.",
-    formError: "Boy və çəkini daxil edib BMİ-ni hesabla, hədəf seç, nömrəni yaz və razılıq ver.",
+    metricsError: "Əvvəlcə yuxarıda boyunu və çəkini yaz.",
+    goalError: "Hədəf seç.",
+    consentError: "Razılığı təsdiqlə.",
     metaMessages: {
-      underweight: "Tövsiyə: qidalanma və məşq planını balanslaşdırın.",
-      normal: "Təbriklər! Çəkiniz idealdır. Bu formanı qoruyub saxlayın.",
-      overweight: "Tövsiyə: gündəlik hərəkəti artırın və qidalanmanı izləyin.",
-      obesity: "Mütəxəssis məsləhəti ilə fərdi plan qurmağınız tövsiyə edilir.",
+      underweight: "Çəkin boyuna görə azdır. Güc məşqi və kifayət qədər qida kömək edə bilər.",
+      normal: "Çəkin normadadır. Müntəzəm məşqlə bu formanı qoru.",
+      overweight: "Hər gün bir az çox hərəkət və ölçülü qidalanma yaxşı başlanğıcdır.",
+      obesity: "Məşqə başlamazdan əvvəl həkimlə məsləhətləş.",
     },
     infoItems: [
       {
+        id: "formula",
+        title: "BMİ necə hesablanır?",
+        description: "Çəki (kq) boyun kvadratına (m²) bölünür. Məsələn, 70 kq və 175 sm üçün: 70 / (1,75 × 1,75) = 22,9.",
+      },
+      {
         id: "risks",
-        title: "Risklər",
-        description:
-          "Yüksək BKİ ürək xəstəlikləri, diabet və digər sağlamlıq problemləri riskini artıra bilər.",
+        title: "Yüksək BMİ nə üçün risklidir?",
+        description: "Ürək-damar xəstəlikləri, 2-ci tip diabet və yüksək təzyiq riski artır. BMİ diaqnoz deyil: narahatsansa, həkimə müraciət et.",
       },
       {
-        id: "what",
-        title: "BKİ nədir?",
-        description:
-          "BKİ boyunuza görə çəkinizin uyğun olub-olmadığını qiymətləndirən sadə bir ölçüdür.",
-      },
-      {
-        id: "range",
-        title: "Sağlam aralıq",
-        description:
-          "18.5 - 24.9 arası BKİ normal hesab olunur. Bu aralıqda qalmaq uzunömürlülüyü artırır.",
+        id: "activity",
+        title: "Həftədə nə qədər hərəkət etməliyəm?",
+        description: "Böyüklərə həftədə ən azı 150 dəqiqə orta templi hərəkət və 2 gün güc məşqi tövsiyə olunur.",
       },
       {
         id: "nutrition",
-        title: "Balanslı qidalanma",
-        description:
-          "Gündəlik rasionunuzda zülal, karbohidrat və yağların balansını qorumaq çəkinizi nəzarətdə saxlamaq üçün vacibdir.",
+        title: "Qidalanmada nəyə diqqət edim?",
+        description: "Zülal, karbohidrat və yağı balansda saxla, tərəvəzi artır, şəkəri azalt. Kəskin pəhrizdən sonra çəki çox vaxt geri qayıdır.",
       },
     ],
   },
@@ -1982,23 +1971,11 @@ const en: Messages = {
     },
   },
   fitMarket: {
-    ...az.fitMarket,
-    eyebrow: "FitStore",
-    heroTitle: "Make your subscription earn you more!",
-    heroDescription:
-      "Get sportswear, supplements, equipment, and more at partner stores with special discounts based on your FitNest subscription. Show your active subscription in-store and enjoy the matching discount.",
-    searchPlace: "Search.....",
+    heroTitle: "Discounts at {n} partners",
+    heroDescription: "Sports shops, clinics, travel. Show your active FitNest subscription and get your discount.",
     newBadge: "New",
-    cardDetailsAria: "open details",
-    detailsDescription:
-      "Multivitamins, vitamin D, omega-3, and general wellness supplements.",
-    contact: "Contact",
-    address: "Address",
-    workHours: "Working hours",
-    map: "Map",
-    visit: "Visit",
-    visitShort: "Go",
-    discountHint: "Get {n}% off with {tier} membership",
+    discount: "discount",
+    listEmpty: "No matching partner found.",
   },
   centers: {
     ...az.centers,
@@ -2292,60 +2269,78 @@ const en: Messages = {
   bmi: {
     ...az.bmi,
     heroTitle: "Body mass index",
-    heroDescription:
-      "Calculate your body mass index from your height and weight, and take the first step toward a healthier lifestyle.",
-    params: "Parameters",
-    weight: "Weight (kg)",
-    height: "Height (cm)",
+    heroDescription: "Check whether your weight suits your height.",
+    panelTitle: "Enter your height and weight to see your result right away.",
+    meaningTitle: "What does your result mean?",
+    meaningDescription:
+      "These ranges are for adults over 18. If your result is outside the normal range, start with movement and nutrition, and change your weight gradually.",
+    ranges: {
+      underweight: "Below 18.5",
+      normal: "18.5–24.9",
+      overweight: "25–29.9",
+      obesity: "30 and above",
+    },
+    limitsTitle: "What doesn’t BMI show?",
+    limitsDescription: "BMI is a useful guide, but it does not fit every body equally well.",
+    limits: [
+      {
+        id: "muscle",
+        title: "Muscle",
+        description: "BMI cannot tell muscle from fat, so a muscular person may get a high result.",
+      },
+      {
+        id: "gender",
+        title: "Gender",
+        description: "At the same BMI, women usually have a higher share of body fat than men.",
+      },
+      {
+        id: "age",
+        title: "Age",
+        description: "With age, muscle goes down and fat goes up. BMI may not show this.",
+      },
+      {
+        id: "pregnancy",
+        title: "Pregnancy",
+        description: "Weight naturally goes up during pregnancy. Use your weight from before it.",
+      },
+    ],
     age: "Age",
-    weightPlaceholder: "E.g. 64",
-    heightPlaceholder: "E.g. 175",
-    agePlaceholder: "36",
     gender: "Gender",
     male: "Male",
     female: "Female",
-    calculate: "Calculate",
-    resultLabel: "Your BMI result:",
-    underweight: "Underweight",
-    normal: "Normal weight",
-    overweight: "Overweight",
-    obesity: "Obesity",
-    noResult: 'Enter your parameters and press "Calculate" to see the result.',
+    noResult: "Enter your height and weight to see the result.",
     facts: "Facts and recommendations",
+    goalLabel: "Your goal (you can choose several)",
+    restingCalories: "Calories burned at rest per day",
+    kcal: "kcal",
+    childNote: "These ranges are for adults. Under 18, a doctor should assess the result.",
     goalsTitle: "Take the first step toward your goal",
-    goalsDescription:
-      "Choose your goal and leave your number. We will contact you about personal training, nutrition programs, and FitNest options.",
+    goalsDescription: "Choose your goal and leave your number. We will call you about training, nutrition and FitNest options.",
     goals: [
       {
         id: "muscle",
         title: "Build muscle",
-        description: "Increase strength and muscle mass.",
       },
       {
         id: "endurance",
         title: "Improve endurance",
-        description: "Boost energy and stamina",
       },
       {
         id: "lifestyle",
         title: "Healthy lifestyle",
-        description: "Improve overall health, energy, and stamina.",
       },
       {
         id: "shape",
         title: "Stay in shape",
-        description: "Maintain your current physical form.",
       },
       {
         id: "weight-loss",
         title: "Lose weight",
-        description: "Reach a fitter body composition.",
       },
     ],
     phone: "Mobile number",
     phonePlaceholder: "xxxxxxxxx",
     email: "Email (optional)",
-    emailPlaceholder: "Email",
     consent:
       "I agree that my data may be used for this request and that the FitNest team may contact me.",
     contactCta: "Contact me",
@@ -2357,41 +2352,35 @@ const en: Messages = {
     privacy: "Privacy policy",
     phoneError: "Enter a valid mobile number",
     emailError: "Enter a valid email address",
-    metricsError: "First enter your height, weight, and age on the left and calculate BMI.",
+    metricsError: "First enter your height and weight above.",
     goalError: "Choose a goal.",
     consentError: "Please accept the consent.",
-    formError: "Calculate BMI, choose a goal, enter your number, and accept the consent.",
     metaMessages: {
-      underweight: "Tip: balance your nutrition and workout routine.",
-      normal: "Great job! Your weight is ideal. Keep this form.",
-      overweight: "Tip: increase daily movement and track your nutrition.",
-      obesity:
-        "Consider creating a personal plan with specialist guidance.",
+      underweight: "Your weight is low for your height. Strength training and enough food can help.",
+      normal: "Your weight is in the normal range. Keep it up with regular training.",
+      overweight: "A little more movement each day and balanced portions are a good start.",
+      obesity: "Talk to a doctor before you start training.",
     },
     infoItems: [
       {
+        id: "formula",
+        title: "How is BMI calculated?",
+        description: "Your weight (kg) is divided by your height squared (m²). For example, for 70 kg and 175 cm: 70 / (1.75 × 1.75) = 22.9.",
+      },
+      {
         id: "risks",
-        title: "Risks",
-        description:
-          "A high BMI can increase the risk of heart disease, diabetes, and other health problems.",
+        title: "Why is a high BMI a risk?",
+        description: "The risk of heart disease, type 2 diabetes and high blood pressure goes up. BMI is not a diagnosis: if you are worried, see a doctor.",
       },
       {
-        id: "what",
-        title: "What is BMI?",
-        description:
-          "BMI is a simple measure of whether your weight is appropriate for your height.",
-      },
-      {
-        id: "range",
-        title: "Healthy range",
-        description:
-          "A BMI between 18.5 and 24.9 is considered normal. Staying in this range supports longevity.",
+        id: "activity",
+        title: "How much should I move each week?",
+        description: "Adults are advised to get at least 150 minutes of moderate activity and 2 days of strength training a week.",
       },
       {
         id: "nutrition",
-        title: "Balanced nutrition",
-        description:
-          "Keeping protein, carbs, and fats in balance in your daily diet is key to managing your weight.",
+        title: "What should I watch in my diet?",
+        description: "Balance protein, carbs and fats, eat more vegetables and less sugar. After a crash diet, the weight often comes back.",
       },
     ],
   },
@@ -2914,23 +2903,11 @@ const ru: Messages = {
     },
   },
   fitMarket: {
-    ...en.fitMarket,
-    eyebrow: "FitStore",
-    heroTitle: "Пусть подписка приносит тебе больше!",
-    heroDescription:
-      "В магазинах-партнёрах покупай спортивную одежду, добавки, оборудование и другие товары со специальными скидками по подписке FitNest. Покажи активную подписку в магазине и получи подходящую скидку.",
-    searchPlace: "Поиск.....",
+    heroTitle: "Скидки у {n} партнёров",
+    heroDescription: "Спорттовары, клиники, путешествия. Покажи активную подписку FitNest и получи скидку.",
     newBadge: "Новое",
-    cardDetailsAria: "к деталям",
-    detailsDescription:
-      "Мультивитамины, витамин D, омега-3 и добавки для общего здоровья.",
-    contact: "Контакт",
-    address: "Адрес",
-    workHours: "Часы работы",
-    map: "Карта",
-    visit: "Перейти",
-    visitShort: "Перейти",
-    discountHint: "Скидка {n}% с подпиской {tier}",
+    discount: "скидка",
+    listEmpty: "Подходящих партнёров не найдено.",
   },
   centers: {
     ...en.centers,
@@ -3223,61 +3200,78 @@ const ru: Messages = {
   bmi: {
     ...en.bmi,
     heroTitle: "Индекс массы тела",
-    heroDescription:
-      "Рассчитайте индекс массы тела по росту и весу и сделайте первый шаг к здоровому образу жизни.",
-    params: "Параметры",
-    weight: "Вес (кг)",
-    height: "Рост (см)",
+    heroDescription: "Проверьте, соответствует ли вес вашему росту.",
+    panelTitle: "Введите рост и вес и сразу увидите результат.",
+    meaningTitle: "Что означает ваш результат?",
+    meaningDescription:
+      "Диапазоны указаны для людей старше 18 лет. Если результат вне нормы, начните с движения и питания и меняйте вес постепенно.",
+    ranges: {
+      underweight: "Ниже 18,5",
+      normal: "18,5–24,9",
+      overweight: "25–29,9",
+      obesity: "30 и выше",
+    },
+    limitsTitle: "Чего не показывает ИМТ?",
+    limitsDescription: "ИМТ полезен как ориентир, но подходит не всем одинаково.",
+    limits: [
+      {
+        id: "muscle",
+        title: "Мышцы",
+        description: "ИМТ не отличает мышцы от жира. У мускулистого человека он может быть высоким.",
+      },
+      {
+        id: "gender",
+        title: "Пол",
+        description: "При одинаковом ИМТ у женщин доля жира обычно выше, чем у мужчин.",
+      },
+      {
+        id: "age",
+        title: "Возраст",
+        description: "С возрастом мышц становится меньше, а жира больше. ИМТ может этого не показать.",
+      },
+      {
+        id: "pregnancy",
+        title: "Беременность",
+        description: "Во время беременности вес естественно растёт. Считайте по весу до неё.",
+      },
+    ],
     age: "Возраст",
-    weightPlaceholder: "Напр. 64",
-    heightPlaceholder: "Напр. 175",
-    agePlaceholder: "36",
     gender: "Пол",
     male: "Мужской",
     female: "Женский",
-    calculate: "Рассчитать",
-    resultLabel: "Ваш результат ИМТ:",
-    underweight: "Недостаточный вес",
-    normal: "Нормальный вес",
-    overweight: "Избыточный вес",
-    obesity: "Ожирение",
-    noResult:
-      'Введите параметры и нажмите "Рассчитать", чтобы увидеть результат.',
+    noResult: "Введите рост и вес, чтобы увидеть результат.",
     facts: "Факты и рекомендации",
+    goalLabel: "Ваша цель (можно выбрать несколько)",
+    restingCalories: "Расход калорий в покое за день",
+    kcal: "ккал",
+    childNote: "Эта шкала для взрослых. До 18 лет результат должен оценить врач.",
     goalsTitle: "Сделайте первый шаг к своей цели",
-    goalsDescription:
-      "Выберите цель и оставьте номер. Мы свяжемся с вами по персональным тренировкам, питанию и возможностям FitNest.",
+    goalsDescription: "Выберите цель и оставьте номер. Мы позвоним и расскажем о тренировках, питании и возможностях FitNest.",
     goals: [
       {
         id: "muscle",
         title: "Набрать мышцы",
-        description: "Увеличить силу и мышечную массу.",
       },
       {
         id: "endurance",
         title: "Повысить выносливость",
-        description: "Поднять энергию и выносливость",
       },
       {
         id: "lifestyle",
         title: "Здоровый образ жизни",
-        description: "Улучшить общее здоровье, энергию и выносливость.",
       },
       {
         id: "shape",
         title: "Оставаться в форме",
-        description: "Сохранить текущую физическую форму.",
       },
       {
         id: "weight-loss",
         title: "Снизить вес",
-        description: "Достичь более подтянутого телосложения.",
       },
     ],
     phone: "Мобильный номер",
     phonePlaceholder: "xxxxxxxxx",
     email: "Эл. почта (необязательно)",
-    emailPlaceholder: "Эл. почта",
     consent:
       "Я согласен(на), что мои данные будут использованы по этой заявке и команда FitNest может со мной связаться.",
     contactCta: "Свяжитесь со мной",
@@ -3289,40 +3283,35 @@ const ru: Messages = {
     privacy: "Политика конфиденциальности",
     phoneError: "Введите корректный мобильный номер",
     emailError: "Введите корректный email",
-    metricsError: "Сначала укажите рост, вес и возраст слева и рассчитайте ИМТ.",
+    metricsError: "Сначала укажите рост и вес выше.",
     goalError: "Выберите цель.",
     consentError: "Подтвердите согласие.",
-    formError: "Рассчитайте ИМТ, выберите цель, укажите номер и подтвердите согласие.",
     metaMessages: {
-      underweight: "Совет: сбалансируйте питание и тренировки.",
-      normal: "Отлично! Ваш вес идеален. Сохраняйте эту форму.",
-      overweight: "Совет: увеличьте активность и следите за рационом.",
-      obesity: "Рекомендуется персональный план со специалистом.",
+      underweight: "Вес маловат для вашего роста. Помогут силовые тренировки и достаточное питание.",
+      normal: "Вес в норме. Поддерживайте форму регулярными тренировками.",
+      overweight: "Чуть больше движения каждый день и умеренные порции станут хорошим началом.",
+      obesity: "Перед началом тренировок проконсультируйтесь с врачом.",
     },
     infoItems: [
       {
+        id: "formula",
+        title: "Как рассчитывается ИМТ?",
+        description: "Вес (кг) делится на рост в квадрате (м²). Например, для 70 кг и 175 см: 70 / (1,75 × 1,75) = 22,9.",
+      },
+      {
         id: "risks",
-        title: "Риски",
-        description:
-          "Высокий ИМТ может повысить риск болезней сердца, диабета и других проблем со здоровьем.",
+        title: "Чем опасен высокий ИМТ?",
+        description: "Растёт риск болезней сердца, диабета 2 типа и высокого давления. ИМТ не диагноз: если вас что-то беспокоит, обратитесь к врачу.",
       },
       {
-        id: "what",
-        title: "Что такое ИМТ?",
-        description:
-          "ИМТ это простой показатель того, соответствует ли вес вашему росту.",
-      },
-      {
-        id: "range",
-        title: "Здоровый диапазон",
-        description:
-          "ИМТ 18.5–24.9 считается нормой. Этот диапазон связан с большей продолжительностью жизни.",
+        id: "activity",
+        title: "Сколько нужно двигаться в неделю?",
+        description: "Взрослым рекомендуют минимум 150 минут умеренной активности и 2 дня силовых тренировок в неделю.",
       },
       {
         id: "nutrition",
-        title: "Сбалансированное питание",
-        description:
-          "Баланс белков, углеводов и жиров в ежедневном рационе важен для контроля веса.",
+        title: "На что обратить внимание в питании?",
+        description: "Соблюдайте баланс белков, углеводов и жиров, ешьте больше овощей и меньше сахара. После жёсткой диеты вес часто возвращается.",
       },
     ],
   },

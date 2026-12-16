@@ -29,7 +29,7 @@ const FitnessCenterCard = ({ gym, href, className }: FitnessCenterCardProps) => 
         <MapPinIcon size={16} className="shrink-0" />
         <span className="truncate">{[gym.rayon, gym.city].filter(Boolean).join(", ") || gym.location || "-"}</span>
       </p>
-      <MembershipBadge tier={gym.minEntryMembership} showDiscount={false} className="mt-auto" />
+      <MembershipBadge tier={gym.minEntryMembership} className="mt-auto" />
     </div>
     <div className="relative min-h-40 w-32 shrink-0 max-[359px]:w-24 overflow-hidden rounded-[1.125rem] bg-page sm:w-48">
       <RemoteImage

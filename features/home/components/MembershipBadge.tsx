@@ -31,13 +31,6 @@ export const MEMBERSHIP_LABELS: Record<MembershipTier, string> = {
   platinum: "Platinum",
 };
 
-export const MEMBERSHIP_DISCOUNTS: Record<MembershipTier, string> = {
-  bronze: "5 %",
-  silver: "5 %",
-  gold: "10 %",
-  platinum: "15 %",
-};
-
 const FIGURE = "absolute inset-0 [mask:url(/icons/home/figure.svg)_center/contain_no-repeat]";
 
 /** Each metal's deep shade for the name, and the tone the figure is pressed in. */
@@ -68,27 +61,22 @@ type MembershipBadgeProps = {
   tier: MembershipTier;
   size?: "sm" | "lg";
   className?: string;
-  showDiscount?: boolean;
-  discountLabel?: string;
+  /** Shown after the plan name, such as "20%". */
+  discount?: string;
 };
 
 const MembershipBadge = ({
   tier,
   size = "sm",
   className,
-  showDiscount = true,
-  discountLabel,
+  discount,
 }: MembershipBadgeProps) => {
-  const label = showDiscount
-    ? `${MEMBERSHIP_LABELS[tier]} ${discountLabel ?? MEMBERSHIP_DISCOUNTS[tier]}`
-    : MEMBERSHIP_LABELS[tier];
-
   const { icon, color } = TIER_ICON[tier];
 
   return (
     <span
       className={cn(
-        "inline-flex w-fit shrink-0 items-center justify-center rounded-full font-medium",
+        "inline-flex w-fit shrink-0 items-center justify-center rounded-full font-medium whitespace-nowrap",
         size === "lg"
           ? "h-10 gap-2 px-5 text-base"
           : "h-7 gap-1.5 pr-3 pl-2 text-sm",
@@ -98,7 +86,7 @@ const MembershipBadge = ({
       )}
     >
       <HugeiconsIcon aria-hidden icon={icon} size={size === "lg" ? 20 : 16} strokeWidth={2} className={color} />
-      {label}
+      {MEMBERSHIP_LABELS[tier]} {discount}
     </span>
   );
 };
