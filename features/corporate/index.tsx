@@ -269,16 +269,17 @@ const CorporatePage = async ({ locale }: { locale: Locale }) => {
                   );
                 })}
               </ul>
-              <div className="grid items-end gap-6 md:grid-cols-[1.2fr_1fr] md:pl-3">
-                <p className="max-w-[40ch] text-base leading-7 text-title">{t.networkText}</p>
+              {/* Same columns as the rows above, so the texts line up. */}
+              <div className="grid gap-x-6 gap-y-3 rounded-2xl bg-cyan p-6 text-brand md:grid-cols-[1fr_1.2fr] md:items-center md:px-3">
                 {gymCount > 0 && (
-                  <div className="rounded-2xl bg-cyan p-6 text-brand">
-                    <p className="text-5xl font-medium">
+                  <div className="flex items-center gap-4 md:pl-3">
+                    <p className="text-5xl leading-none font-medium">
                       <NumberTicker value={gymCount + stores.length} className="proportional-nums" />
                     </p>
-                    <p className="mt-5 text-base leading-6 font-medium">{t.networkLabel}</p>
+                    <p className="text-base md:max-w-[12ch] leading-6 font-medium">{t.networkLabel}</p>
                   </div>
                 )}
+                <p className={cn("text-base leading-7", gymCount === 0 && "md:col-span-2 md:px-3")}>{t.networkText}</p>
               </div>
             </div>
           </div>

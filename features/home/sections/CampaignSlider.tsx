@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { animate, motion, useMotionValue, useReducedMotion } from "framer-motion";
+import { animate, motion, useInView, useMotionValue, useReducedMotion } from "framer-motion";
 import { ArrowUpRightIcon } from "@phosphor-icons/react";
 import { useI18n } from "@/lib/i18n/provider";
 import { addLocaleToPathname } from "@/lib/i18n/config";
@@ -104,8 +104,12 @@ const CampaignSlider = ({ showHemreylik }: { showHemreylik: boolean }) => {
     else fill.current?.play();
   };
 
+  const section = useRef<HTMLElement>(null);
+  const onScreen = useInView(section);
+  useEffect(() => setPaused(!onScreen), [onScreen]);
+
   return (
-    <section className="flex flex-col gap-3 px-3 md:px-5">
+    <section ref={section} className="flex flex-col gap-3 px-3 md:px-5">
       <div
         className="grid overflow-hidden rounded-3xl"
         onPointerEnter={(event) => event.pointerType === "mouse" && setPaused(true)}
@@ -129,7 +133,8 @@ const CampaignSlider = ({ showHemreylik }: { showHemreylik: boolean }) => {
               alt=""
               width={1920}
               height={799}
-              sizes="(min-width: 1024px) 100vw, 200vw"
+              // Below 1024px the height is fixed (300px or 220px) and the width follows from it.
+              sizes="(min-width: 1024px) 100vw, (min-width: 640px) max(100vw, 721px), max(100vw, 529px)"
               className={cn(
                 "h-[220px] w-full object-cover object-right transition-transform duration-[6500ms] ease-out sm:h-[300px] lg:absolute lg:inset-0 lg:h-full lg:object-center",
                 index === active && "motion-safe:scale-[1.03]",

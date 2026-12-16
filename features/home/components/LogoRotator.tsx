@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import type { LandingLogo } from "@/lib/api/landing";
 import { cn } from "@/lib/utils";
 import { useLogoPictures } from "./monochrome-logo";
@@ -59,8 +59,12 @@ const LogoRotator = ({ logos }: { logos: LandingLogo[] }) => {
   const [cards, setCards] = useState(() => initialCards(logos.length));
   const reduceMotion = useReducedMotion();
   const [hovered, setHovered] = useState(false);
+  const ref = useRef<HTMLUListElement>(null);
+  const onScreen = useInView(ref);
+  // Recolouring the logos is heavy, so it waits until the visitor scrolls near them.
+  const near = useInView(ref, { once: true, margin: "300px" });
   // A logo must not change under the pointer.
-  const canRotate = !reduceMotion && !hovered && logos.length > 1;
+  const canRotate = onScreen && !reduceMotion && !hovered && logos.length > 1;
 
   useEffect(() => {
     if (!canRotate) return;
@@ -70,6 +74,7 @@ const LogoRotator = ({ logos }: { logos: LandingLogo[] }) => {
 
   return (
     <ul
+      ref={ref}
       className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"
       onPointerEnter={(event) => event.pointerType === "mouse" && setHovered(true)}
       onPointerLeave={() => setHovered(false)}
@@ -91,7 +96,7 @@ const LogoRotator = ({ logos }: { logos: LandingLogo[] }) => {
                 transition={{ duration: 0.45, ease: "easeInOut" }}
                 className="absolute inset-0"
               >
-                <GymLogo url={logo.logoUrl} name={logo.name} />
+                {near && <GymLogo url={logo.logoUrl} name={logo.name} />}
               </motion.div>
             </AnimatePresence>
           </li>

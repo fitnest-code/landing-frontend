@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { I18nProvider } from "@/lib/i18n/provider";
 import { locales, type Locale } from "@/lib/i18n/config";
+import { messages } from "@/lib/i18n/messages";
 
 type LocaleLayoutProps = {
   children: ReactNode;
@@ -22,5 +23,9 @@ export default async function LocaleLayout({
     notFound();
   }
 
-  return <I18nProvider initialLocale={locale as Locale}>{children}</I18nProvider>;
+  return (
+    <I18nProvider locale={locale as Locale} messages={messages[locale as Locale]}>
+      {children}
+    </I18nProvider>
+  );
 }

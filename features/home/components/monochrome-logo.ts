@@ -98,14 +98,16 @@ export function toMonochromeLogo(image: HTMLImageElement): LogoPictures {
 const converted = new Map<string, Promise<LogoPictures>>();
 
 const convert = async (url: string): Promise<LogoPictures> => {
-  try {
-    const image = new window.Image();
-    image.src = url;
-    await image.decode();
-    return toMonochromeLogo(image);
-  } catch {
-    return { colored: url };
+  // The resized file is much smaller. SVG logos have none, so those use the original.
+  for (const src of [`/_next/image?url=${encodeURIComponent(url)}&w=640&q=75`, url]) {
+    try {
+      const image = new window.Image();
+      image.src = src;
+      await image.decode();
+      return toMonochromeLogo(image);
+    } catch {}
   }
+  return { colored: url };
 };
 
 /** Each logo is converted once per page visit, however many cards show it. */

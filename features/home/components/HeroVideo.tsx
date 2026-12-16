@@ -5,6 +5,17 @@ import { PauseIcon, PlayIcon } from "@phosphor-icons/react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useTheme } from "next-themes";
 
+/** Phones show only the middle of the wide picture, so they get a narrow file. */
+const PHONE = "(max-width: 639px)";
+
+/** First frame of the clip. It is in the page itself, so it shows before any script runs. */
+const Poster = ({ name, className, ...img }: { name: string } & React.ComponentProps<"img">) => (
+  <picture className={className}>
+    <source media={PHONE} srcSet={`/videos/${name}-phone.webp`} />
+    <img {...img} src={`/videos/${name}.webp`} alt="" className="absolute inset-0 size-full object-cover" />
+  </picture>
+);
+
 const HeroVideo = ({
   pauseLabel,
   playLabel,
@@ -15,10 +26,10 @@ const HeroVideo = ({
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const { resolvedTheme } = useTheme();
-  // The theme is unknown on the server, so wait for it and download only one clip.
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  const suffix = resolvedTheme === "dark" ? "" : "-light";
+  // The clip waits until the page has loaded, so it never competes with it. Undefined = not yet.
+  const [size, setSize] = useState<"" | "-phone">();
+  const theme = resolvedTheme === "dark" ? "" : "-light";
+  const src = size === undefined ? undefined : `/videos/hero-loop${theme}${size}.mp4`;
   const reduceMotion = useReducedMotion();
   const { scrollY } = useScroll();
   // Parallax: the video drifts and zooms slightly while the hero scrolls away.
@@ -26,32 +37,48 @@ const HeroVideo = ({
   const scale = useTransform(scrollY, [0, 800], [1, 1.12]);
 
   useEffect(() => {
+    const start = () => setSize(window.matchMedia(PHONE).matches ? "-phone" : "");
+    if (document.readyState === "complete") {
+      start();
+      return;
+    }
+    window.addEventListener("load", start, { once: true });
+    return () => window.removeEventListener("load", start);
+  }, []);
+
+  useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     // Autoplay can be refused (e.g. low power mode); the poster and play button remain.
     ref.current?.play().catch(() => {});
-  }, [mounted, suffix]);
+  }, [src]);
 
   const Icon = playing ? PauseIcon : PlayIcon;
 
   return (
     <>
-      {mounted && (
-        <motion.video
-          style={reduceMotion ? undefined : { y, scale }}
-          key={suffix}
-          ref={ref}
-          src={`/videos/hero-loop${suffix}.mp4`}
-          poster={`/videos/hero-poster${suffix}.jpg`}
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-hidden
-          onPlay={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
-          className="absolute inset-0 -z-20 size-full object-cover"
-        />
-      )}
+      <motion.div
+        aria-hidden
+        style={reduceMotion ? undefined : { y, scale }}
+        className="absolute inset-0 -z-20"
+      >
+        <Poster name="hero-poster-light" fetchPriority="high" className="dark:hidden" />
+        {/* Hidden and lazy: downloaded only in the dark theme. */}
+        <Poster name="hero-poster" loading="lazy" className="hidden dark:block" />
+        {src && (
+          <video
+            key={src}
+            ref={ref}
+            src={src}
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            onPlay={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
+            className="absolute inset-0 size-full object-cover"
+          />
+        )}
+      </motion.div>
       <button
         type="button"
         aria-label={playing ? pauseLabel : playLabel}

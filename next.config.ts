@@ -26,7 +26,7 @@ const nextConfig: NextConfig = {
       ],
     },
     {
-      source: "/:dir(images|icons)/:path*",
+      source: "/:dir(images|icons|videos)/:path*",
       headers: [
         {
           key: "Cache-Control",

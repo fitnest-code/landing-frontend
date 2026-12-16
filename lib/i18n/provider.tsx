@@ -4,9 +4,7 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
-  useState,
   type ReactNode,
 } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -15,7 +13,7 @@ import {
   localeCookieName,
   type Locale,
 } from "./config";
-import { messages, type Messages } from "./messages";
+import type { Messages } from "./messages";
 
 type I18nContextValue = {
   locale: Locale;
@@ -26,26 +24,22 @@ type I18nContextValue = {
 const I18nContext = createContext<I18nContextValue | null>(null);
 
 interface I18nProviderProps {
-  initialLocale: Locale;
+  locale: Locale;
+  /** Only the texts of this language: the browser does not need the others. */
+  messages: Messages;
   children: ReactNode;
 }
 
-export const I18nProvider = ({ initialLocale, children }: I18nProviderProps) => {
-  const [locale, setLocaleState] = useState<Locale>(initialLocale);
+export const I18nProvider = ({ locale, messages, children }: I18nProviderProps) => {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-
-  useEffect(() => {
-    setLocaleState(initialLocale);
-  }, [initialLocale]);
 
   const setLocale = useCallback(
     (nextLocale: Locale) => {
       if (nextLocale === locale) return;
 
       const scrollY = window.scrollY;
-      setLocaleState(nextLocale);
       document.cookie = `${localeCookieName}=${nextLocale}; path=/; max-age=31536000; samesite=lax`;
 
       const localizedPath = addLocaleToPathname(pathname || "/", nextLocale);
@@ -67,10 +61,10 @@ export const I18nProvider = ({ initialLocale, children }: I18nProviderProps) => 
   const value = useMemo(
     () => ({
       locale,
-      t: messages[locale],
+      t: messages,
       setLocale,
     }),
-    [locale, setLocale],
+    [locale, messages, setLocale],
   );
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;

@@ -11,9 +11,9 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** Any address that no page has. It is outside the language folder, so it brings the menu and footer itself. */
 export default async function NotFound() {
-  const { locale } = await getMessages();
+  const { locale, messages } = await getMessages();
   return (
-    <I18nProvider initialLocale={locale}>
+    <I18nProvider locale={locale} messages={messages}>
       <LocaleMainLayout>
         <NotFoundScreen />
       </LocaleMainLayout>

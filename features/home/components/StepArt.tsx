@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { MotionConfig, motion, useReducedMotion, type Variants } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { MotionConfig, motion, useInView, useReducedMotion, type Variants } from "framer-motion";
 import {
   BarbellIcon,
   CheckIcon,
@@ -29,16 +29,16 @@ export const Part = ({ order = 0, className, children }: { order?: number; class
   </motion.div>
 );
 
-/** Loops 0..length-1. Reduced motion stays on `still`. */
-export const useCycle = (length: number, ms: number, still = 0) => {
+/** Loops 0..length-1 while `running`. Reduced motion stays on `still`. */
+const useCycle = (running: boolean, length: number, ms: number, still = 0) => {
   const reduceMotion = useReducedMotion();
   const [step, setStep] = useState(0);
 
   useEffect(() => {
-    if (reduceMotion) return;
+    if (reduceMotion || !running) return;
     const timer = setInterval(() => setStep((s) => (s + 1) % length), ms);
     return () => clearInterval(timer);
-  }, [reduceMotion, length, ms]);
+  }, [reduceMotion, running, length, ms]);
 
   return reduceMotion ? still : step;
 };
@@ -51,13 +51,13 @@ const PLANS = [
 ];
 
 /** App icon that fills its progress bar, then shows it is installed. */
-const DownloadArt = () => {
-  const done = useCycle(2, 2200, 1) === 1;
+const DownloadArt = ({ running }: { running: boolean }) => {
+  const done = useCycle(running, 2, 2200, 1) === 1;
 
   return (
     <Part className="flex flex-col items-center gap-7">
       <div className="relative">
-        <img src="/Logo.png" alt="" className="size-24 rounded-3xl bg-brand-navy object-contain p-4" />
+        <img src="/images/home/logo-mark.webp" alt="" className="size-24 rounded-3xl bg-brand-navy object-contain p-4" />
         <span className="absolute -right-2 -bottom-2 flex size-8 items-center justify-center rounded-full bg-cyan text-brand">
           {done ? <CheckIcon size={16} weight="bold" /> : <DownloadSimpleIcon size={16} weight="bold" />}
         </span>
@@ -75,8 +75,8 @@ const DownloadArt = () => {
 };
 
 /** The four real tiers, with the selection walking down them. */
-const PlansArt = () => {
-  const selected = useCycle(PLANS.length, 1400, PLANS.length - 1);
+const PlansArt = ({ running }: { running: boolean }) => {
+  const selected = useCycle(running, PLANS.length, 1400, PLANS.length - 1);
 
   return (
     <div className="flex w-40 flex-col divide-y divide-black/10 dark:divide-white/10">
@@ -106,8 +106,8 @@ const PlansArt = () => {
 };
 
 /** A QR code in a camera frame: the line runs over it, then the entry is confirmed. */
-const QrArt = ({ chips }: { chips: string[] }) => {
-  const confirmed = useCycle(2, 2200, 1) === 1;
+const QrArt = ({ running, chips }: { running: boolean; chips: string[] }) => {
+  const confirmed = useCycle(running, 2, 2200, 1) === 1;
 
   return (
     <Part className="flex flex-col items-center gap-4">
@@ -174,18 +174,23 @@ const MapArt = () => (
 );
 
 const arts = [
-  () => <DownloadArt />,
-  () => <PlansArt />,
+  (running: boolean) => <DownloadArt running={running} />,
+  (running: boolean) => <PlansArt running={running} />,
   () => <MapArt />,
-  (chips: string[]) => <QrArt chips={chips} />,
+  (running: boolean, chips: string[]) => <QrArt running={running} chips={chips} />,
 ];
 
-const StepArt = ({ step, chips }: { step: number; chips: string[] }) => (
-  <MotionConfig reducedMotion="user">
-    <div aria-hidden className="flex h-60 items-center justify-center">
-      {arts[step]?.(chips)}
-    </div>
-  </MotionConfig>
-);
+const StepArt = ({ step, chips }: { step: number; chips: string[] }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const onScreen = useInView(ref);
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <div ref={ref} aria-hidden className="flex h-60 items-center justify-center">
+        {arts[step]?.(onScreen, chips)}
+      </div>
+    </MotionConfig>
+  );
+};
 
 export default StepArt;
