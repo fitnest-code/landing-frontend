@@ -2,8 +2,14 @@ import type { Locale } from "./config";
 
 export type Messages = {
   nav: {
+    payment: string;
+    allPayments: string;
+    hallsHint: string;
+    fitStoreHint: string;
+    aboutHint: string;
+    partnersHint: string;
+    contactHint: string;
     halls: string;
-    hallsDropdown: string;
     plans: string;
     market: string;
     faq: string;
@@ -53,6 +59,8 @@ export type Messages = {
     heroPlans: string;
     heroPause: string;
     heroPlay: string;
+    downloadTitle: string;
+    downloadDescription: string;
     qrDownloadTitle: string;
     qrDownloadSubtitle: string;
     packageTiers: string;
@@ -174,6 +182,9 @@ export type Messages = {
   };
   paymentOptions: {
     eyebrow: string;
+    listDescription: string;
+    otherTitle: string;
+    calculator: { plan: string; payments: string; total: string; basis: string };
     birbankTitle: string;
     birbankDescription: string;
     abbTitle: string;
@@ -187,14 +198,9 @@ export type Messages = {
     commission: string;
     upTo12Months: string;
     installment: string;
-    fast: string;
-    easyPayment: string;
     learnMore: string;
     abbDetail: {
       back: string;
-      heroTitle: string;
-      cardsValue: string;
-      cardsLabel: string;
       howTitle: string;
       howDescription: string;
       steps: { title: string; description: string }[];
@@ -202,7 +208,6 @@ export type Messages = {
       termsDescription: string;
       periodColumn: string;
       commissionColumn: string;
-      rows: { period: string; fee: string }[];
       planTitle: string;
       planDescription: string;
       planFacts: { label: string; value: string }[];
@@ -212,11 +217,6 @@ export type Messages = {
     };
     birbankDetail: {
       back: string;
-      heroTitle: string;
-      cardsValue: string;
-      cardsLabel: string;
-      flashValue: string;
-      flashLabel: string;
       howTitle: string;
       howDescription: string;
       steps: { title: string; description: string }[];
@@ -224,7 +224,6 @@ export type Messages = {
       termsDescription: string;
       periodColumn: string;
       commissionColumn: string;
-      rows: { period: string; fee: string }[];
       planTitle: string;
       planDescription: string;
       planFacts: { label: string; value: string }[];
@@ -234,9 +233,6 @@ export type Messages = {
     };
     bobDetail: {
       back: string;
-      heroTitle: string;
-      cardsValue: string;
-      cardsLabel: string;
       howTitle: string;
       howDescription: string;
       steps: { title: string; description: string }[];
@@ -244,11 +240,13 @@ export type Messages = {
       termsDescription: string;
       periodColumn: string;
       commissionColumn: string;
-      rows: { period: string; fee: string }[];
     };
     coinDetail: {
       back: string;
-      heroTitle: string;
+      calcTitle: string;
+      calcDescription: string;
+      facts: { value: string; label: string }[];
+      rulesTitle: string;
       sections: { title: string; body: string }[];
     };
   };
@@ -420,7 +418,6 @@ export type Messages = {
     error: string;
   };
   about: {
-    eyebrow: string;
     title: string;
     description: string;
     gymsLabel: string;
@@ -431,7 +428,6 @@ export type Messages = {
     missionText: string;
     goalsTitle: string;
     goalsText: string;
-    valuesEyebrow: string;
     valuesTitle: string;
     values: { title: string; text: string }[];
   };
@@ -448,14 +444,14 @@ export type Messages = {
     send: string;
   };
   privacy: {
-    eyebrow: string;
+    contents: string;
     title: string;
     subtitle: string;
     updatedLabel: string;
     empty: string;
   };
   terms: {
-    eyebrow: string;
+    contents: string;
     title: string;
     subtitle: string;
     updatedLabel: string;
@@ -519,8 +515,14 @@ export type Messages = {
 
 const az: Messages = {
   nav: {
+    payment: "Ödəniş",
+    allPayments: "Bütün ödəniş imkanları",
+    hallsHint: "Sənə yaxın zalı tap",
+    fitStoreHint: "Tərəfdaş mağazalarda endirim",
+    aboutHint: "FitNest nədir, məqsədimiz nədir",
+    partnersHint: "Zalını və ya mağazanı qoş",
+    contactHint: "Sualını yaz, cavab verək",
     halls: "Fitness mərkəzləri",
-    hallsDropdown: "Zallar",
     plans: "Abunəlik",
     market: "Fit market",
     faq: "FAQ",
@@ -572,6 +574,8 @@ const az: Messages = {
     heroPlans: "Paket səviyyəsi",
     heroPause: "Videonu dayandır",
     heroPlay: "Videonu oynat",
+    downloadTitle: "FitNest‑i telefonuna yüklə",
+    downloadDescription: "Planını seç, ödə və zala QR kodla daxil ol.",
     qrDownloadTitle: "QR-kodu oxut",
     qrDownloadSubtitle: "Kamerayla skan et, tətbiqə keç",
     packageTiers: "Bronze · Silver · Gold · Platinum",
@@ -826,6 +830,14 @@ const az: Messages = {
   },
   paymentOptions: {
     eyebrow: "Xüsusi ödəniş imkanları",
+    listDescription: "Abunəliyi birdəfəlik, taksitlə və ya Coin ilə ödə.",
+    otherTitle: "Digər ödəniş imkanları",
+    calculator: {
+      plan: "Abunəlik planı",
+      payments: "{n} bərabər ödəniş",
+      total: "Cəmi",
+      basis: "{n} aylıq abunəliyin qiymətinə görə",
+    },
     birbankTitle: "Birbank kartı ilə ödə",
     birbankDescription:
       "FitNest abunəliyini Birbank debet və taksit kartları, həmçinin “Böl ödə” imkanı ilə əldə et.",
@@ -843,16 +855,10 @@ const az: Messages = {
     commission: "komissiya",
     upTo12Months: "12 ayadək",
     installment: "taksit imkanı",
-    fast: "Sürətli",
-    easyPayment: "və daha rahat ödəniş",
     learnMore: "Ətraflı bax",
     abbDetail: {
       back: "Xüsusi təkliflər",
-      heroTitle:
-        "FitNest abunəliyini\n**ABB debet və taksit kartları,**\nhəmçinin **“indi al, sonra ödə”**\nimkanı ilə əldə et.",
-      cardsValue: "ABB kartları",
-      cardsLabel: "Debet və taksit kartları",
-      howTitle: "1. Kartlar",
+      howTitle: "Kartlar",
       howDescription:
         "ABB kart sahibləri FitNest abunəliyini taksit imkanından istifadə edərək əldə edə bilərlər. Abunəlik ödənişini daha rahat şəkildə hissələrə böl və məşqlərinə davam et.",
       steps: [
@@ -861,7 +867,7 @@ const az: Messages = {
           description: "Sənə uyğun FitNest abunəliyini seç.",
         },
         {
-          title: "Abb kartını seç",
+          title: "ABB kartını seç",
           description: "Ödəniş zamanı ABB kartından\nistifadə et.",
         },
         {
@@ -874,12 +880,7 @@ const az: Messages = {
         "FitNest abunəliyini aşağıdakı taksit müddətləri ilə komissiyasız əldə edə bilərsiz.",
       periodColumn: "Taksit müddəti",
       commissionColumn: "Komissiya",
-      rows: [
-        { period: "3 ay", fee: "0 %" },
-        { period: "6 ay", fee: "0 %" },
-        { period: "12 ay", fee: "0 %" },
-      ],
-      planTitle: "2. İndi al, sonra ödə",
+      planTitle: "İndi al, sonra ödə",
       planDescription: "Konkret limit və müddət müraciətin nəticəsinə görə müəyyən olunur.",
       planFacts: [
         { label: "Məbləğ", value: "100–5000 ₼" },
@@ -896,12 +897,7 @@ const az: Messages = {
     },
     birbankDetail: {
       back: "Xüsusi təkliflər",
-      heroTitle: "FitNest abunəliyini\n**Birbank debet və taksit kartları,**\nhəmçinin **“Böl ödə”** imkanı ilə əldə et.",
-      cardsValue: "Birbank kartları",
-      cardsLabel: "Debet və taksit kartları",
-      flashValue: "Böl-Ödə",
-      flashLabel: "Sürətli və rahat ödəniş",
-      howTitle: "1. Kartlar",
+      howTitle: "Kartlar",
       howDescription:
         "Birkart sahibləri FitNest abunəliyini taksit imkanından istifadə edərək əldə edə bilərlər. Abunəlik ödənişini daha rahat şəkildə hissələrə böl və məşqlərinə davam et.",
       steps: [
@@ -923,12 +919,7 @@ const az: Messages = {
         "FitNest abunəliyini aşağıdakı taksit müddətləri ilə komissiyasız əldə edə bilərsiz.",
       periodColumn: "Taksit müddəti",
       commissionColumn: "Komissiya",
-      rows: [
-        { period: "3 ay", fee: "0 %" },
-        { period: "6 ay", fee: "0 %" },
-        { period: "12 ay", fee: "0 %" },
-      ],
-      planTitle: "2. Böl-Ödə",
+      planTitle: "Böl-Ödə",
       planDescription: "Abunəliyi dərhal əldə et, məbləği 2 ay ərzində 4 bərabər hissədə ödə.",
       planFacts: [
         { label: "Limit", value: "50-400 ₼" },
@@ -950,9 +941,6 @@ const az: Messages = {
     },
     bobDetail: {
       back: "Xüsusi təkliflər",
-      heroTitle: "Bank of Baku kartı ilə FitNest abunəliyini taksitlə əldə et",
-      cardsValue: "BOB kartları",
-      cardsLabel: "Debet və taksit kartları",
       howTitle: "Necə istifadə etməli?",
       howDescription:
         "Bank of Baku kart sahibləri FitNest abunəliyini taksit imkanından istifadə edərək əldə edə bilərlər. Abunəlik ödənişini daha rahat şəkildə hissələrə böl və məşqlərinə davam et.",
@@ -975,35 +963,36 @@ const az: Messages = {
         "FitNest abunəliyini aşağıdakı taksit müddətləri ilə komissiyasız əldə edə bilərsiz.",
       periodColumn: "Taksit müddəti",
       commissionColumn: "Komissiya",
-      rows: [
-        { period: "1 ay", fee: "0 %" },
-        { period: "3 ay", fee: "0 %" },
-        { period: "6 ay", fee: "0 %" },
-        { period: "12 ay", fee: "0 %" },
-      ],
     },
     coinDetail: {
       back: "Xüsusi təkliflər",
-      heroTitle: "Coin qazan və daha çox\nfaydalan",
+      calcTitle: "Coin-lərin neçə manatdır?",
+      calcDescription: "Coin sayını seç, abunəlik alanda nə qədər az ödəyəcəyini gör.",
+      facts: [
+        { value: "50 Coin", label: "qeydiyyatdan keçəndə hədiyyə" },
+        { value: "1 ₼ = 1 Coin", label: "faktiki ödədiyin hər manat üçün" },
+        { value: "12 ay", label: "ilk Coin-dən sonra etibarlıdır" },
+      ],
+      rulesTitle: "Coin qaydaları",
       sections: [
         {
-          title: "1. Ümumi müddəalar",
+          title: "Ümumi müddəalar",
           body: "FitNest Coin istifadəçilərə platformada aktivliklərinə görə Coin qazanmaq və əldə etdikləri Coin-lərdən abunəlik alışında istifadə etmək imkanı yaradır. Coin sistemi istifadəçilərin FitNest-də daha aktiv olmasını və platformanın imkanlarından faydalanmasını dəstəkləyir.",
         },
         {
-          title: "2. Coin hesablanması",
+          title: "Coin hesablanması",
           body: "Yeni qeydiyyatdan keçən istifadəçiyə 50 Coin hədiyyə edilir. Endirimlər tətbiq edildikdən sonra faktiki ödənilən hər 1 AZN üçün 1 Coin qazanılır.",
         },
         {
-          title: "3. Coin-lərin dəyəri",
+          title: "Coin-lərin dəyəri",
           body: "20 Coin = 1 AZN. Topladığınız Coin-lərdən FitNest abunəliyi zamanı istifadə edə bilərsiniz.",
         },
         {
-          title: "4. Coin-lərin istifadəsi",
+          title: "Coin-lərin istifadəsi",
           body: "Coin-lər yalnız FitNest abunəliyinin alınması zamanı istifadə olunur. Coin-lər nağdlaşdırılmır və başqa istifadəçi hesabına köçürülmür.",
         },
         {
-          title: "5. Coin-lərin etibarlılıq müddəti",
+          title: "Coin-lərin etibarlılıq müddəti",
           body: "Coin-lərin etibarlılıq müddəti ilk Coin-in qazanıldığı tarixdən etibarən 12 ay hesablanır. Müddəti bitmiş Coin-lər istifadə edilə bilməz.",
         },
         {
@@ -1263,7 +1252,6 @@ const az: Messages = {
     error: "Xahiş edirik yenidən cəhd edəsiniz",
   },
   about: {
-    eyebrow: "Haqqımızda",
     title: "Azərbaycanın fitness və sağlam\nhəyat ekosistemini qururuq.",
     description:
       "FitNest bir abunə ilə yüzlərlə fitness mərkəzinə çıxış verən mobil platformadır. Məqsədimiz sadədir: idmanı hər kəs üçün əlçatan, çevik və zövqlü etmək.",
@@ -1277,7 +1265,6 @@ const az: Messages = {
     goalsTitle: "Hədəflərimiz",
     goalsText:
       "Azərbaycanda sağlam həyat axtaran hər kəsin 1 nömrəli platforması olmaq, idman, wellness, məzmun və alış-verişin bir araya gəldiyi ekosistem kimi regionda nümunə göstərilmək.",
-    valuesEyebrow: "Dəyərlərimiz",
     valuesTitle: "Bizi irəli aparan prinsiplər",
     values: [
       {
@@ -1311,19 +1298,19 @@ const az: Messages = {
     send: "Göndər",
   },
   privacy: {
-    eyebrow: "Hüquqi sənəd",
+    contents: "Mündəricat",
     title: "Məxfilik siyasəti",
     subtitle:
       "FitNest platformasında şəxsi məlumatların toplanması,\nistifadəsi və qorunması siyasəti.",
-    updatedLabel: "Son yenilənmə :",
+    updatedLabel: "Son yenilənmə:",
     empty: "Məxfilik siyasəti hazırda əlçatan deyil.",
   },
   terms: {
-    eyebrow: "Hüquqi sənəd",
+    contents: "Mündəricat",
     title: "İstifadə şərtləri",
     subtitle:
       "FitNest xidmətlərindən istifadə zamanı qüvvədə olan şərtlər və hüquqi müddəalar. Vebsaytdan və FitNest mobil tətbiqindən istifadə etməklə siz bu şərtləri qəbul etmiş sayılırsınız.",
-    updatedLabel: "Son yenilənmə :",
+    updatedLabel: "Son yenilənmə:",
     empty: "İstifadə şərtləri hazırda əlçatan deyil.",
   },
   bmi: {
@@ -1457,8 +1444,14 @@ const az: Messages = {
 const en: Messages = {
   ...az,
   nav: {
+    payment: "Payment",
+    allPayments: "All payment options",
+    hallsHint: "Find a gym near you",
+    fitStoreHint: "Discounts at partner stores",
+    aboutHint: "What FitNest is and what we aim for",
+    partnersHint: "Add your gym or store",
+    contactHint: "Send us your question",
     halls: "Fitness centers",
-    hallsDropdown: "Gyms",
     plans: "Plans",
     market: "Fit Market",
     faq: "FAQ",
@@ -1511,6 +1504,8 @@ const en: Messages = {
     heroPlans: "Plan levels",
     heroPause: "Pause video",
     heroPlay: "Play video",
+    downloadTitle: "Get FitNest on your phone",
+    downloadDescription: "Choose a plan, pay and enter the gym with a QR code.",
     qrDownloadTitle: "Scan the QR code",
     qrDownloadSubtitle: "Scan with your camera, open the app",
     packageTiers: "Bronze · Silver · Gold · Platinum",
@@ -1769,6 +1764,14 @@ const en: Messages = {
   paymentOptions: {
     ...az.paymentOptions,
     eyebrow: "Special payment options",
+    listDescription: "Pay for your subscription at once, in installments or with Coin.",
+    otherTitle: "Other ways to pay",
+    calculator: {
+      plan: "Subscription plan",
+      payments: "{n} equal payments",
+      total: "Total",
+      basis: "Based on the {n}-month subscription price",
+    },
     birbankTitle: "Pay with a Birbank card",
     birbankDescription:
       "Get your FitNest subscription with Birbank debit and installment cards, or with “Böl ödə”.",
@@ -1786,17 +1789,11 @@ const en: Messages = {
     commission: "commission",
     upTo12Months: "Up to 12 months",
     installment: "installment option",
-    fast: "Fast",
-    easyPayment: "and easier payment",
     learnMore: "Learn more",
     abbDetail: {
       ...az.paymentOptions.abbDetail,
       back: "Special offers",
-      heroTitle:
-        "Get your FitNest subscription with\n**ABB debit and installment cards,**\nor with **“Buy now, pay later”**.",
-      cardsValue: "ABB cards",
-      cardsLabel: "Debit and installment cards",
-      howTitle: "1. Cards",
+      howTitle: "Cards",
       howDescription:
         "ABB cardholders can get a FitNest subscription with installment payments. Split the payment more easily and keep training.",
       steps: [
@@ -1818,12 +1815,7 @@ const en: Messages = {
         "You can get a FitNest subscription with the installment terms below, commission-free.",
       periodColumn: "Installment term",
       commissionColumn: "Commission",
-      rows: [
-        { period: "3 months", fee: "0 %" },
-        { period: "6 months", fee: "0 %" },
-        { period: "12 months", fee: "0 %" },
-      ],
-      planTitle: "2. Buy now, pay later",
+      planTitle: "Buy now, pay later",
       planDescription: "Your exact limit and term depend on the result of your application.",
       planFacts: [
         { label: "Amount", value: "100–5000 ₼" },
@@ -1840,12 +1832,7 @@ const en: Messages = {
     },
     birbankDetail: {
       back: "Special offers",
-      heroTitle: "Get your FitNest subscription with\n**Birbank debit and installment cards,**\nor with **“Böl ödə”**.",
-      cardsValue: "Birbank cards",
-      cardsLabel: "Debit and installment cards",
-      flashValue: "Böl-Ödə",
-      flashLabel: "Fast and easy payment",
-      howTitle: "1. Cards",
+      howTitle: "Cards",
       howDescription:
         "Birkart holders can get a FitNest subscription with installment payments. Split the payment more easily and keep training.",
       steps: [
@@ -1867,12 +1854,7 @@ const en: Messages = {
         "You can get a FitNest subscription with the installment terms below, commission-free.",
       periodColumn: "Installment term",
       commissionColumn: "Commission",
-      rows: [
-        { period: "3 months", fee: "0 %" },
-        { period: "6 months", fee: "0 %" },
-        { period: "12 months", fee: "0 %" },
-      ],
-      planTitle: "2. Böl-Ödə",
+      planTitle: "Böl-Ödə",
       planDescription: "Get your subscription right away and pay in 4 equal parts over 2 months.",
       planFacts: [
         { label: "Limit", value: "50-400 ₼" },
@@ -1895,10 +1877,6 @@ const en: Messages = {
     bobDetail: {
       ...az.paymentOptions.bobDetail,
       back: "Special offers",
-      heroTitle:
-        "Get a FitNest subscription in installments with a Bank of Baku card",
-      cardsValue: "BOB cards",
-      cardsLabel: "Debit and installment cards",
       howTitle: "How to use it?",
       howDescription:
         "Bank of Baku cardholders can get a FitNest subscription with installment payments. Split the payment more easily and keep training.",
@@ -1921,36 +1899,37 @@ const en: Messages = {
         "You can get a FitNest subscription with the installment terms below, commission-free.",
       periodColumn: "Installment term",
       commissionColumn: "Commission",
-      rows: [
-        { period: "1 month", fee: "0 %" },
-        { period: "3 months", fee: "0 %" },
-        { period: "6 months", fee: "0 %" },
-        { period: "12 months", fee: "0 %" },
-      ],
     },
     coinDetail: {
       ...az.paymentOptions.coinDetail,
       back: "Special offers",
-      heroTitle: "Earn Coin and get\nmore out of it",
+      calcTitle: "What are your Coins worth?",
+      calcDescription: "Choose how many Coins you have and see how much less you pay for a subscription.",
+      facts: [
+        { value: "50 Coin", label: "as a gift when you sign up" },
+        { value: "1 ₼ = 1 Coin", label: "for every manat you actually pay" },
+        { value: "12 months", label: "valid from your first Coin" },
+      ],
+      rulesTitle: "Coin rules",
       sections: [
         {
-          title: "1. General terms",
+          title: "General terms",
           body: "FitNest Coin lets users earn Coin for activity on the platform and use it when buying a subscription. The Coin system supports staying more active on FitNest and getting more from the platform.",
         },
         {
-          title: "2. How Coin is calculated",
+          title: "How Coin is calculated",
           body: "New users receive 50 Coin as a gift. After discounts are applied, 1 Coin is earned for every 1 AZN actually paid.",
         },
         {
-          title: "3. Coin value",
+          title: "Coin value",
           body: "20 Coin = 1 AZN. You can use the Coin you collect when paying for a FitNest subscription.",
         },
         {
-          title: "4. Using Coin",
+          title: "Using Coin",
           body: "Coin can only be used when buying a FitNest subscription. Coin cannot be cashed out or transferred to another user account.",
         },
         {
-          title: "5. Coin validity period",
+          title: "Coin validity period",
           body: "Coin is valid for 12 months from the date the first Coin is earned. Expired Coin cannot be used.",
         },
         {
@@ -2212,7 +2191,6 @@ const en: Messages = {
     error: "Please try again",
   },
   about: {
-    eyebrow: "About us",
     title: "We're building Azerbaijan's fitness\nand healthy living ecosystem.",
     description:
       "FitNest is a mobile platform that gives access to hundreds of fitness centers with one subscription. Our goal is simple: make sport accessible, flexible, and enjoyable for everyone.",
@@ -2226,7 +2204,6 @@ const en: Messages = {
     goalsTitle: "Our goals",
     goalsText:
       "Become the number-one platform for anyone in Azerbaijan looking for a healthier life, a regional example where sport, wellness, content, and shopping come together as one ecosystem.",
-    valuesEyebrow: "Our values",
     valuesTitle: "The principles that move us forward",
     values: [
       {
@@ -2260,7 +2237,7 @@ const en: Messages = {
     send: "Send",
   },
   privacy: {
-    eyebrow: "Legal document",
+    contents: "Contents",
     title: "Privacy policy",
     subtitle:
       "The policy for collecting, using, and protecting\npersonal data on the FitNest platform.",
@@ -2268,7 +2245,7 @@ const en: Messages = {
     empty: "The privacy policy is not available right now.",
   },
   terms: {
-    eyebrow: "Legal document",
+    contents: "Contents",
     title: "Terms of use",
     subtitle:
       "Terms and legal provisions that apply when using FitNest services. By using the website and the FitNest mobile app, you are deemed to have accepted these terms.",
@@ -2407,8 +2384,14 @@ const en: Messages = {
 const ru: Messages = {
   ...en,
   nav: {
+    payment: "Оплата",
+    allPayments: "Все способы оплаты",
+    hallsHint: "Найдите зал рядом",
+    fitStoreHint: "Скидки в магазинах партнёров",
+    aboutHint: "Что такое FitNest и наша цель",
+    partnersHint: "Подключите свой зал или магазин",
+    contactHint: "Напишите нам свой вопрос",
     halls: "Фитнес-центры",
-    hallsDropdown: "Залы",
     plans: "Подписка",
     market: "Fit market",
     faq: "FAQ",
@@ -2461,6 +2444,8 @@ const ru: Messages = {
     heroPlans: "Уровни пакетов",
     heroPause: "Остановить видео",
     heroPlay: "Включить видео",
+    downloadTitle: "Установите FitNest на телефон",
+    downloadDescription: "Выберите тариф, оплатите и входите в зал по QR-коду.",
     qrDownloadTitle: "Считайте QR-код",
     qrDownloadSubtitle: "Отсканируйте камерой и откройте приложение",
     packageTiers: "Bronze · Silver · Gold · Platinum",
@@ -2705,6 +2690,14 @@ const ru: Messages = {
   paymentOptions: {
     ...en.paymentOptions,
     eyebrow: "Особые способы оплаты",
+    listDescription: "Оплатите подписку сразу, в рассрочку или с помощью Coin.",
+    otherTitle: "Другие способы оплаты",
+    calculator: {
+      plan: "Тариф подписки",
+      payments: "Равных платежей: {n}",
+      total: "Итого",
+      basis: "По цене подписки на {n} мес.",
+    },
     birbankTitle: "Оплачивайте картой Birbank",
     birbankDescription:
       "Оформите подписку FitNest дебетовыми и рассрочными картами Birbank или через «Böl ödə».",
@@ -2722,17 +2715,11 @@ const ru: Messages = {
     commission: "комиссия",
     upTo12Months: "До 12 месяцев",
     installment: "рассрочка",
-    fast: "Быстро",
-    easyPayment: "и удобнее оплата",
     learnMore: "Подробнее",
     abbDetail: {
       ...en.paymentOptions.abbDetail,
       back: "Спецпредложения",
-      heroTitle:
-        "Оформите подписку FitNest\n**дебетовыми и рассрочными картами ABB**\nили по программе\n**«Купи сейчас, плати позже»**.",
-      cardsValue: "Карты ABB",
-      cardsLabel: "Дебетовые и рассрочные карты",
-      howTitle: "1. Карты",
+      howTitle: "Карты",
       howDescription:
         "Держатели карт ABB могут оформить подписку FitNest в рассрочку. Разделите платёж удобнее и продолжайте тренировки.",
       steps: [
@@ -2754,12 +2741,7 @@ const ru: Messages = {
         "Подписку FitNest можно оформить на указанные сроки без комиссии.",
       periodColumn: "Срок рассрочки",
       commissionColumn: "Комиссия",
-      rows: [
-        { period: "3 месяца", fee: "0 %" },
-        { period: "6 месяцев", fee: "0 %" },
-        { period: "12 месяцев", fee: "0 %" },
-      ],
-      planTitle: "2. Купи сейчас, плати позже",
+      planTitle: "Купи сейчас, плати позже",
       planDescription: "Точный лимит и срок определяются по результату заявки.",
       planFacts: [
         { label: "Сумма", value: "100–5000 ₼" },
@@ -2776,12 +2758,7 @@ const ru: Messages = {
     },
     birbankDetail: {
       back: "Спецпредложения",
-      heroTitle: "Оформите подписку FitNest\n**дебетовыми и рассрочными картами Birbank**\nили через **«Böl ödə»**.",
-      cardsValue: "Карты Birbank",
-      cardsLabel: "Дебетовые и рассрочные карты",
-      flashValue: "Böl-Ödə",
-      flashLabel: "Быстрая и удобная оплата",
-      howTitle: "1. Карты",
+      howTitle: "Карты",
       howDescription:
         "Держатели Birkart могут оформить подписку FitNest в рассрочку. Разделите платёж удобнее и продолжайте тренировки.",
       steps: [
@@ -2803,12 +2780,7 @@ const ru: Messages = {
         "Подписку FitNest можно оформить на указанные сроки без комиссии.",
       periodColumn: "Срок рассрочки",
       commissionColumn: "Комиссия",
-      rows: [
-        { period: "3 месяца", fee: "0 %" },
-        { period: "6 месяцев", fee: "0 %" },
-        { period: "12 месяцев", fee: "0 %" },
-      ],
-      planTitle: "2. Böl-Ödə",
+      planTitle: "Böl-Ödə",
       planDescription: "Получите подписку сразу и оплатите 4 равными частями за 2 месяца.",
       planFacts: [
         { label: "Лимит", value: "50-400 ₼" },
@@ -2831,9 +2803,6 @@ const ru: Messages = {
     bobDetail: {
       ...en.paymentOptions.bobDetail,
       back: "Спецпредложения",
-      heroTitle: "Оформите подписку FitNest в рассрочку картой Bank of Baku",
-      cardsValue: "Карты BOB",
-      cardsLabel: "Дебетовые и рассрочные карты",
       howTitle: "Как пользоваться?",
       howDescription:
         "Держатели карт Bank of Baku могут оформить подписку FitNest в рассрочку. Разделите платёж удобнее и продолжайте тренировки.",
@@ -2856,36 +2825,37 @@ const ru: Messages = {
         "Подписку FitNest можно оформить на указанные сроки без комиссии.",
       periodColumn: "Срок рассрочки",
       commissionColumn: "Комиссия",
-      rows: [
-        { period: "1 месяц", fee: "0 %" },
-        { period: "3 месяца", fee: "0 %" },
-        { period: "6 месяцев", fee: "0 %" },
-        { period: "12 месяцев", fee: "0 %" },
-      ],
     },
     coinDetail: {
       ...en.paymentOptions.coinDetail,
       back: "Спецпредложения",
-      heroTitle: "Копите Coin и\nполучайте больше",
+      calcTitle: "Сколько стоят ваши Coin?",
+      calcDescription: "Выберите количество Coin и узнайте, насколько меньше вы заплатите за подписку.",
+      facts: [
+        { value: "50 Coin", label: "в подарок за регистрацию" },
+        { value: "1 ₼ = 1 Coin", label: "за каждый фактически оплаченный манат" },
+        { value: "12 месяцев", label: "действуют с первого Coin" },
+      ],
+      rulesTitle: "Правила Coin",
       sections: [
         {
-          title: "1. Общие положения",
+          title: "Общие положения",
           body: "FitNest Coin позволяет пользователям получать Coin за активность на платформе и использовать их при покупке подписки. Система Coin поддерживает активность в FitNest и помогает пользоваться возможностями платформы.",
         },
         {
-          title: "2. Начисление Coin",
+          title: "Начисление Coin",
           body: "Новым пользователям начисляется 50 Coin в подарок. После применения скидок за каждый фактически оплаченный 1 AZN начисляется 1 Coin.",
         },
         {
-          title: "3. Стоимость Coin",
+          title: "Стоимость Coin",
           body: "20 Coin = 1 AZN. Накопленные Coin можно использовать при оформлении подписки FitNest.",
         },
         {
-          title: "4. Использование Coin",
+          title: "Использование Coin",
           body: "Coin используются только при покупке подписки FitNest. Coin нельзя обналичить или перевести на другой аккаунт.",
         },
         {
-          title: "5. Срок действия Coin",
+          title: "Срок действия Coin",
           body: "Срок действия Coin составляет 12 месяцев с даты получения первого Coin. Просроченные Coin использовать нельзя.",
         },
         {
@@ -3146,7 +3116,6 @@ const ru: Messages = {
     error: "Пожалуйста, попробуйте ещё раз",
   },
   about: {
-    eyebrow: "О нас",
     title: "Строим фитнес-экосистему\nи здоровый образ жизни Азербайджана.",
     description:
       "FitNest это мобильная платформа, которая даёт доступ к сотням фитнес-центров по одной подписке. Наша цель проста: сделать спорт доступным, гибким и приятным для каждого.",
@@ -3160,7 +3129,6 @@ const ru: Messages = {
     goalsTitle: "Наши цели",
     goalsText:
       "Стать платформой №1 для всех в Азербайджане, кто ищет здоровый образ жизни, региональным примером экосистемы, где спорт, wellness, контент и покупки собраны вместе.",
-    valuesEyebrow: "Наши ценности",
     valuesTitle: "Принципы, которые нас ведут",
     values: [
       {
@@ -3194,7 +3162,7 @@ const ru: Messages = {
     send: "Отправить",
   },
   privacy: {
-    eyebrow: "Юридический документ",
+    contents: "Содержание",
     title: "Политика конфиденциальности",
     subtitle:
       "Политика сбора, использования и защиты\nперсональных данных на платформе FitNest.",
@@ -3202,7 +3170,7 @@ const ru: Messages = {
     empty: "Политика конфиденциальности сейчас недоступна.",
   },
   terms: {
-    eyebrow: "Юридический документ",
+    contents: "Содержание",
     title: "Условия использования",
     subtitle:
       "Условия и правовые положения, действующие при использовании сервисов FitNest. Пользуясь сайтом и мобильным приложением FitNest, вы считаетесь принявшими эти условия.",

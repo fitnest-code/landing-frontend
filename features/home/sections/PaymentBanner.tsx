@@ -4,63 +4,47 @@ import { ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
 import { getMessages } from "@/lib/i18n/server";
 import { addLocaleToPathname } from "@/lib/i18n/config";
 import Container from "@/components/common/Container";
+import { methodTexts, PAYMENT_METHODS, type PaymentMethodId } from "@/features/payment-options/methods";
 import { cn } from "@/lib/utils";
 import { Stagger } from "../components/Reveal";
 import SectionHeading from "../components/SectionHeading";
 
-const PaymentBanner = async () => {
+type PaymentBannerProps = {
+  title?: string;
+  /** The method whose own page this is. */
+  exclude?: PaymentMethodId;
+};
+
+const PaymentBanner = async ({ title, exclude }: PaymentBannerProps) => {
   const { messages, locale } = await getMessages();
   const t = messages.paymentOptions;
 
-  // Backgrounds start in the picture's own colour, so its cut corner does not show.
-  const cards = [
-    {
-      id: "birbank",
-      title: t.birbankTitle,
-      description: t.birbankDescription,
-      image: "birbank-hero.webp",
-      background: "bg-[linear-gradient(#d4033f,#7d0027_55%)]",
-    },
-    {
-      id: "abb",
-      title: t.abbTitle,
-      description: t.abbDescription,
-      image: "abb-hero.webp",
-      background: "bg-[linear-gradient(#004dce,#002a8c_55%)]",
-    },
-    {
-      id: "bob",
-      title: t.bobTitle,
-      description: t.bobDescription,
-      image: "bob-hero-ellipse.webp",
-      background: "bg-[linear-gradient(#02a1f5,#004e96_55%)]",
-    },
-    {
-      id: "coin",
-      title: t.coinTitle,
-      description: t.coinDescription,
-      image: "coin-hero-dark.webp",
-      background: "bg-[linear-gradient(#06263c,#0a3a55_70%)]",
-    },
-  ];
+  const cards = PAYMENT_METHODS.filter((method) => method.id !== exclude).map((method) => ({
+    ...method,
+    ...methodTexts(t, method.id),
+  }));
 
   return (
     <section className="bg-page py-section">
       <Container className="flex flex-col gap-12">
-        <SectionHeading title={messages.home.paymentEyebrow} centered />
-        <Stagger className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4" variant="rise" delay={0.1}>
+        <SectionHeading title={title ?? messages.home.paymentEyebrow} centered />
+        <Stagger className={cn(
+            "grid grid-cols-1 gap-5",
+            exclude ? "md:grid-cols-3" : "sm:grid-cols-2 xl:grid-cols-4",
+          )}
+          variant="rise" delay={0.1}>
           {cards.map((card) => (
             <Link
               key={card.id}
               href={addLocaleToPathname(`/payment-options/${card.id}`, locale)}
               className={cn(
                 "group relative flex h-full flex-col overflow-hidden rounded-3xl text-white transition-[translate,box-shadow] duration-300 hover:shadow-[0_24px_48px_rgba(2,22,42,0.25)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan motion-safe:hover:-translate-y-1.5",
-                card.background,
+                card.cardBackground,
               )}
             >
               <div className="relative aspect-[3/2] w-full overflow-hidden mask-b-from-75%">
                 <Image
-                  src={`/images/payment-options/${card.image}`}
+                  src={card.picture}
                   alt=""
                   fill
                   sizes="(min-width: 1280px) 420px, (min-width: 640px) 50vw, 100vw"

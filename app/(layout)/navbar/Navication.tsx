@@ -2,9 +2,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useI18n } from "@/lib/i18n/provider";
-import { addLocaleToPathname, stripLocaleFromPathname } from "@/lib/i18n/config";
+import { stripLocaleFromPathname } from "@/lib/i18n/config";
 import { cn } from "@/lib/utils";
-import NavMenu from "./NavMenu";
+import { useNavLinks, type NavLink } from "./nav-links";
+import NavMenu, { NavMenuList } from "./NavMenu";
+import NavPaymentPanel from "./NavPaymentPanel";
 
 const linkClass = (active: boolean) =>
   cn(
@@ -15,43 +17,34 @@ const linkClass = (active: boolean) =>
       : "after:w-0 after:opacity-0 hover:after:w-5 hover:after:opacity-100",
   );
 
-const Navication = ({ glass }: { glass: string }) => {
-  const pathname = usePathname();
-  const normalizedPathname = stripLocaleFromPathname(pathname || "/");
-  const { t, locale } = useI18n();
-  const plansPath = addLocaleToPathname("/offers", locale);
-  const bmiPath = addLocaleToPathname("/bmi", locale);
+const Navication = () => {
+  const pathname = stripLocaleFromPathname(usePathname() || "/");
+  const { t } = useI18n();
+  const { centers, plans, bmi, payment, company } = useNavLinks();
 
-  const isRouteActive = (href: string) => {
+  const isActive = (href: string) => {
     const path = stripLocaleFromPathname(href);
-    return normalizedPathname === path || normalizedPathname.startsWith(`${path}/`);
+    return pathname === path || pathname.startsWith(`${path}/`);
   };
-  const menuProps = { glass, linkClass, isActive: isRouteActive };
+  const anyActive = (links: NavLink[]) => links.some(({ href }) => isActive(href));
 
   return (
     <nav className="hidden min-w-0 items-center justify-center self-stretch gap-6 xl:flex 2xl:gap-8">
-      <NavMenu
-        {...menuProps}
-        label={t.nav.halls}
-        links={[
-          { href: addLocaleToPathname("/fitness-centers", locale), label: t.nav.hallsDropdown },
-          { href: addLocaleToPathname("/fit-market", locale), label: t.footer.fitStore },
-        ]}
-      />
-      <Link href={plansPath} className={linkClass(isRouteActive(plansPath))}>
-        {t.nav.plans}
+      <NavMenu label={t.nav.halls} active={anyActive(centers)} linkClass={linkClass}>
+        <NavMenuList links={centers} isActive={isActive} />
+      </NavMenu>
+      <Link href={plans.href} className={linkClass(isActive(plans.href))}>
+        {plans.label}
       </Link>
-      <Link href={bmiPath} className={linkClass(isRouteActive(bmiPath))}>
-        {t.nav.bmi}
+      <NavMenu label={payment.label} active={isActive(payment.href)} linkClass={linkClass}>
+        <NavPaymentPanel href={payment.href} />
+      </NavMenu>
+      <Link href={bmi.href} className={linkClass(isActive(bmi.href))}>
+        {bmi.label}
       </Link>
-      <NavMenu
-        {...menuProps}
-        label={t.footer.company}
-        links={[
-          { href: addLocaleToPathname("/partner", locale), label: t.nav.partners },
-          { href: addLocaleToPathname("/contact", locale), label: t.footer.contact },
-        ]}
-      />
+      <NavMenu label={t.footer.company} active={anyActive(company)} linkClass={linkClass}>
+        <NavMenuList links={company} isActive={isActive} />
+      </NavMenu>
     </nav>
   );
 };

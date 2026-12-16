@@ -1,23 +1,18 @@
-import { getLandingStatsServer } from "@/lib/api/landing";
-import { getMessages } from "@/lib/i18n/server";
+import Container from "@/components/common/Container";
+import AppDownload from "@/features/home/components/AppDownload";
 import AboutHeroSection from "./sections/AboutHeroSection";
 import AboutMissionSection from "./sections/AboutMissionSection";
 import AboutValuesSection from "./sections/AboutValuesSection";
 
-const AboutPage = async () => {
-  const { locale } = await getMessages();
-  const stats = await getLandingStatsServer(locale);
-
-  return (
-    <div className="overflow-x-clip bg-page text-ink">
-      <AboutHeroSection
-        gymCount={stats?.gymCount}
-        packageCount={stats?.packageCount}
-      />
-      <AboutMissionSection />
-      <AboutValuesSection />
-    </div>
-  );
-};
+const AboutPage = () => (
+  <div className="overflow-x-clip bg-page pb-section text-ink">
+    <AboutHeroSection />
+    <AboutMissionSection />
+    <AboutValuesSection />
+    <Container>
+      <AppDownload />
+    </Container>
+  </div>
+);
 
 export default AboutPage;

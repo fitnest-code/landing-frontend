@@ -15,10 +15,11 @@ const PrivacyPolicyPage = async ({ locale }: PrivacyPolicyPageProps) => {
   return (
     <LegalDocumentView
       locale={locale}
-      eyebrow={t.eyebrow}
+      current="privacy"
       title={t.title}
       subtitle={t.subtitle}
       updatedLabel={t.updatedLabel}
+      contentsLabel={t.contents}
       empty={t.empty}
       document={document}
     />

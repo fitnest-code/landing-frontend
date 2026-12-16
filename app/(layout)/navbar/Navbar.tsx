@@ -76,7 +76,7 @@ const Navbar = () => {
           <HamburgerMenu />
           <Logo />
         </div>
-        <Navication glass={glass} />
+        <Navication />
         <div className="col-start-3 flex items-center justify-end gap-2 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-4 motion-safe:duration-700 motion-safe:delay-150 motion-safe:fill-mode-backwards">
           <NavbarRight overHero={overHero} />
           <DownloadAppButton />

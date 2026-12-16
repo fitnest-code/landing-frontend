@@ -1,23 +1,23 @@
 "use client";
 import Link from "next/link";
 import { CaretDownIcon } from "@phosphor-icons/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import type { NavLink } from "./nav-links";
 
 type NavMenuProps = {
   label: string;
-  links: { href: string; label: string }[];
-  /** The header's own glass look. */
-  glass: string;
-  isActive: (href: string) => boolean;
+  active: boolean;
   linkClass: (active: boolean) => string;
+  /** The panel's content; a click on any link in it closes the panel. */
+  children: ReactNode;
 };
 
-const NavMenu = ({ label, links, glass, isActive, linkClass }: NavMenuProps) => {
+const NavMenu = ({ label, active, linkClass, children }: NavMenuProps) => {
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const highlighted = open || links.some(({ href }) => isActive(href));
+  const highlighted = open || active;
 
   const clearCloseTimer = () => {
     if (closeTimer.current) {
@@ -26,19 +26,7 @@ const NavMenu = ({ label, links, glass, isActive, linkClass }: NavMenuProps) => 
     }
   };
 
-  const openMenu = () => {
-    clearCloseTimer();
-    setOpen(true);
-  };
-
-  const scheduleClose = () => {
-    clearCloseTimer();
-    closeTimer.current = setTimeout(() => setOpen(false), 200);
-  };
-
-  useEffect(() => {
-    return () => clearCloseTimer();
-  }, []);
+  useEffect(() => clearCloseTimer, []);
 
   useEffect(() => {
     if (!open) return;
@@ -58,55 +46,84 @@ const NavMenu = ({ label, links, glass, isActive, linkClass }: NavMenuProps) => 
 
   return (
     <div
-      // Reaches the header's edge, so the pointer never leaves it on the way to the menu.
-      className="relative -mb-2 flex items-center self-stretch pb-2"
+      className="relative flex items-center self-stretch"
       ref={menuRef}
-      onMouseEnter={openMenu}
-      onMouseLeave={scheduleClose}
-      onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && setOpen(false)}
+      // Only a mouse hovers: a finger would open the panel here and close it again with the click.
+      onPointerEnter={(event) => {
+        if (event.pointerType !== "mouse") return;
+        clearCloseTimer();
+        setOpen(true);
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType !== "mouse") return;
+        clearCloseTimer();
+        closeTimer.current = setTimeout(() => setOpen(false), 200);
+      }}
+      onBlur={(event) => event.relatedTarget && !event.currentTarget.contains(event.relatedTarget) && setOpen(false)}
     >
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        onFocus={openMenu}
         aria-expanded={open}
-        aria-haspopup="menu"
         className={cn(
-          "inline-flex cursor-pointer items-center gap-1.5 transition-colors",
+          "inline-flex cursor-pointer items-center gap-1.5 rounded transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan",
           highlighted ? "text-turquoise" : "text-ink",
         )}
       >
         {/* The line belongs to the text only, not to the arrow. */}
         <span className={linkClass(highlighted)}>{label}</span>
         <CaretDownIcon
+          aria-hidden
           weight="bold"
           className={cn("size-4 transition-transform duration-200", open && "rotate-180")}
         />
       </button>
-      {open ? (
-        // Same glass as the header, hanging from its bottom edge.
-        <div
-          role="menu"
-          className={cn(
-            "absolute top-full -left-4 flex w-max min-w-[calc(100%+2rem)] flex-col items-start gap-2 rounded-b-2xl border-t-0 px-4 py-3 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200",
-            glass,
-          )}
-        >
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              role="menuitem"
-              onClick={() => setOpen(false)}
-              className={linkClass(isActive(link.href))}
-            >
-              {link.label}
-            </Link>
-          ))}
+      {open && (
+        // The padding bridges the gap to the header, so the pointer never leaves the menu on its way.
+        <div className="absolute top-full left-1/2 -translate-x-1/2 pt-5">
+          <div
+            onClick={(event) => (event.target as Element).closest("a") && setOpen(false)}
+            className="w-max origin-top rounded-3xl border border-border-muted bg-surface p-2 shadow-[0_24px_60px_rgba(2,22,42,0.18)] motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95 motion-safe:slide-in-from-top-2 motion-safe:duration-200"
+          >
+            {children}
+          </div>
         </div>
-      ) : null}
+      )}
     </div>
   );
 };
+
+export const NavMenuList = ({ links, isActive }: { links: NavLink[]; isActive: (href: string) => boolean }) => (
+  <ul className="flex min-w-72 flex-col gap-1">
+    {links.map(({ href, label, hint, Icon }) => {
+      const active = isActive(href);
+      return (
+        <li key={href}>
+          <Link
+            href={href}
+            aria-current={active ? "page" : undefined}
+            className={cn(
+              "group/item flex items-center gap-4 rounded-2xl p-3 pr-6 transition-colors duration-200 hover:bg-black/[0.04] focus-visible:outline-2 focus-visible:outline-cyan dark:hover:bg-white/5",
+              active && "bg-black/[0.04] dark:bg-white/5",
+            )}
+          >
+            <span
+              className={cn(
+                "grid size-11 shrink-0 place-items-center rounded-xl transition-colors duration-200 group-hover/item:bg-cyan group-hover/item:text-brand",
+                active ? "bg-cyan text-brand" : "bg-brand/[0.06] text-heading dark:bg-white/10",
+              )}
+            >
+              <Icon aria-hidden size={22} />
+            </span>
+            <span className="flex flex-col">
+              <span className="text-base leading-6 font-medium text-heading">{label}</span>
+              <span className="text-sm leading-5 text-desc-2 dark:text-title">{hint}</span>
+            </span>
+          </Link>
+        </li>
+      );
+    })}
+  </ul>
+);
 
 export default NavMenu;

@@ -154,6 +154,7 @@ html {
   --font-sans: var(--font-onest-family), "Onest", sans-serif;
   --animate-breathe: breathe 3.2s ease-in-out infinite;
   --animate-marquee: marquee 60s linear infinite;
+  --animate-marquee-up: marquee-up 70s linear infinite;
   --animate-loading-line: loading-line 1.2s ease-in-out infinite;
   /* header sizes  */
   --text-h1: 52px;
@@ -233,12 +234,19 @@ html {
   }
 }
 
+@keyframes marquee-up {
+  to {
+    transform: translateY(-50%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
   .animate-marquee,
+  .animate-marquee-up,
   .animate-breathe {
     animation: none;
   }

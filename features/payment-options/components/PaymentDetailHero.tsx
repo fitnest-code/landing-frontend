@@ -1,73 +1,81 @@
+import Image from "next/image";
 import Link from "next/link";
-import Container from "@/components/common/Container";
-import PaymentEllipse from "./PaymentEllipse";
+import { ArrowLeftIcon } from "@phosphor-icons/react/ssr";
 import { cn } from "@/lib/utils";
 
 type PaymentDetailHeroProps = {
-  ellipseSrc: string;
-  /** Wrap text in ** to make it bold; the rest of the title is then regular weight. */
+  image: string;
+  /** Ends in the picture's own colour, so the two blend. */
+  background: string;
   title: string;
-  backLabel: string;
-  backHref: string;
-  arrowSrc?: string;
-  arrowSrcDark?: string;
+  description: string;
+  facts?: { value: string; label: string }[];
+  back?: { href: string; label: string };
+  /** The picture already covers the whole banner instead of its right side. */
+  fullImage?: boolean;
 };
 
 const PaymentDetailHero = ({
-  ellipseSrc,
+  image,
+  background,
   title,
-  backLabel,
-  backHref,
-  arrowSrc = "/icons/abb-detail/arrow-left.svg",
-  arrowSrcDark = "/icons/coin-details/arrow-left-dark.svg",
-}: PaymentDetailHeroProps) => {
-  const titleParts = title.split("**");
-
-  return (
-    <section className="relative overflow-hidden bg-surface">
-      <PaymentEllipse src={ellipseSrc} className="lg:hidden xl:flex" />
-      <Container className="relative z-10 flex min-h-[220px] flex-col gap-8 py-10 md:min-h-[320px] md:gap-16 xl:min-h-[clamp(400px,32vw,720px)] xl:gap-20">
-        <Link
-          href={backHref}
-          className="inline-flex w-fit items-center gap-2 rounded-lg py-3 text-base font-semibold leading-6 text-turquoise dark:text-cyan"
-        >
-          <img
-            src={arrowSrc}
-            alt=""
-            width={24}
-            height={24}
-            className="size-6 dark:hidden"
-          />
-          <img
-            src={arrowSrcDark}
-            alt=""
-            width={24}
-            height={24}
-            className="hidden size-6 dark:block"
-          />
-          {backLabel}
-        </Link>
-        <h1
-          className={cn(
-            "max-w-[608px] whitespace-pre-line font-manrope text-heading",
-            titleParts.length > 1
-              ? "text-2xl font-normal leading-9 md:text-[30px] md:leading-[46px] xl:max-w-[min(608px,40vw)]"
-              : "text-[32px] font-extrabold leading-[1.3] md:text-[40px] md:leading-[60px]",
-          )}
-        >
-          {titleParts.map((part, index) =>
-            index % 2 ? (
-              <strong key={index} className="font-extrabold">
-                {part}
-              </strong>
-            ) : (
-              part
-            ),
-          )}
-        </h1>
-      </Container>
-    </section>
-  );
-};
+  description,
+  facts = [],
+  back,
+  fullImage = false,
+}: PaymentDetailHeroProps) => (
+  <section className="px-3 pt-3 md:px-5">
+    <div
+      className={cn(
+        "relative flex flex-col-reverse overflow-hidden rounded-3xl text-white lg:min-h-[clamp(440px,38vw,680px)] lg:flex-row lg:items-center",
+        background,
+      )}
+    >
+      <div className="relative z-10 flex flex-col items-start gap-8 p-6 md:p-10 lg:max-w-[48%] lg:py-14 xl:pl-16">
+        {back && (
+          <Link
+            href={back.href}
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/15 px-5 text-sm font-medium backdrop-blur-sm transition-colors duration-300 hover:bg-white hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            <ArrowLeftIcon aria-hidden weight="bold" />
+            {back.label}
+          </Link>
+        )}
+        <div className="flex flex-col gap-4">
+          <h1 className="text-[2rem] leading-[1.15] font-medium text-balance whitespace-pre-line md:text-5xl xl:text-6xl">
+            {title}
+          </h1>
+          <p className="max-w-lg text-base leading-7 text-pretty whitespace-pre-line text-white/90 md:text-lg">
+            {description}
+          </p>
+        </div>
+        {facts.length > 0 && (
+          <dl className="flex flex-wrap gap-x-10 gap-y-4">
+            {facts.map((fact) => (
+              <div key={fact.label} className="flex flex-col-reverse">
+                <dt className="text-sm text-white/85">{fact.label}</dt>
+                <dd className="text-2xl font-medium md:text-3xl">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </div>
+      <Image
+        src={image}
+        alt=""
+        width={1616}
+        height={920}
+        priority
+        sizes="(min-width: 1024px) 70vw, 130vw"
+        className={cn(
+          "h-[230px] w-full object-cover object-right sm:h-[340px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-full",
+          fullImage
+            ? "max-lg:mask-b-from-70%"
+            : "max-lg:mask-b-from-75% lg:w-auto lg:max-w-none lg:mask-l-from-55% lg:mask-l-to-95%",
+        )}
+      />
+    </div>
+  </section>
+);
 
 export default PaymentDetailHero;
