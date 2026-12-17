@@ -6,7 +6,7 @@ import { SCROLL_SPRING } from "./FocusZoom";
 
 /**
  * On wide screens the page holds this part still while its cards arrive with the scroll, and goes on when all are in place.
- * How long and how the cards move is in globals.css (.fn-pin, .fn-step, .fn-rise).
+ * How long and how the cards move is in globals.css (.fn-pin, .fn-step).
  */
 const PinnedRow = ({ children }: { children: ReactNode }) => {
   const ref = useRef<HTMLDivElement>(null);

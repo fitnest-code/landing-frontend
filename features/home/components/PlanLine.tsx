@@ -37,9 +37,17 @@ const PlanLine = ({ plans, label }: PlanLineProps) => (
         {label && <span className="@max-3xs:hidden">{label}</span>}
         <ul className="flex flex-wrap gap-x-3 gap-y-1 md:gap-x-4">
           {plans.map(({ tier, percent }) => (
-            <li key={tier} title={MEMBERSHIP_LABELS[tier]} className="flex items-center gap-1">
+            <li key={tier} className="group/plan relative flex items-center gap-1">
               <HugeiconsIcon aria-hidden icon={TIER_ICON[tier].icon} size={label ? 20 : 18} className={cn("shrink-0", TIER_TONE[tier])} />
-              <span className="sr-only">{MEMBERSHIP_LABELS[tier]}</span>
+              {/* Opens towards the middle of the card, whose edge would cut it. */}
+              <span
+                className={cn(
+                  "pointer-events-none absolute bottom-full mb-0.5 rounded-md bg-white px-2 py-0.5 text-xs leading-4 whitespace-nowrap text-brand-navy opacity-0 transition-opacity duration-150 group-hover/plan:opacity-100",
+                  label ? "right-0" : "left-0",
+                )}
+              >
+                {MEMBERSHIP_LABELS[tier]}
+              </span>
               {percent !== undefined && `${percent}%`}
             </li>
           ))}

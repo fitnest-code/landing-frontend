@@ -705,16 +705,6 @@ h3 {
     opacity: calc(var(--next) * 4 - 3);
     scale: clamp(0.5, var(--next) * 2 - 1, 1);
   }
-
-  /* Bank cards: they rise from below the screen one after another and slow down as they land. */
-  .fn-rise {
-    --left: clamp(0, 1 - (var(--fn-progress, 1) - var(--from)) / 0.28, 1);
-    translate: 0 calc(var(--left) * var(--left) * 100svh);
-  }
-  .fn-rise:nth-child(1) { --from: 0.06; }
-  .fn-rise:nth-child(2) { --from: 0.23; }
-  .fn-rise:nth-child(3) { --from: 0.4; }
-  .fn-rise:nth-child(4) { --from: 0.57; }
 }
 
 /* The app cards start as a loose ring in the middle: --fn-spread goes 0 (ring) → 1 (own place). See FocusZoom. */

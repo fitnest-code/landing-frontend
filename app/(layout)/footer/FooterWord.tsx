@@ -52,46 +52,33 @@ const useEndPull = (disabled: boolean) => {
 
 const Letter = ({ index, pull }: { index: number; pull: MotionValue<number> }) => {
   const [letter, x, width] = LETTERS[index];
-  const reduceMotion = useReducedMotion();
   // Each letter is a little softer than the one before it, so the bounce runs through the word.
   const stretch = useSpring(pull, { stiffness: 420 - index * 35, damping: 11 });
   // Not clamped: the swing past both ends is the bounce.
   const scaleY = useTransform(stretch, [0, 1], [1, 1.09], { clamp: false });
 
   return (
-    <motion.g
-      variants={{ hidden: { y: 240 }, shown: { y: 0 } }}
-      transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 170, damping: 15, delay: index * 0.06 }}
+    <motion.text
+      x={x}
+      y="232"
+      textLength={width}
+      lengthAdjust="spacingAndGlyphs"
+      fill="url(#footer-word)"
+      style={{ scaleY, originY: 1 }}
+      className="text-[300px] font-bold"
     >
-      <motion.text
-        x={x}
-        y="232"
-        textLength={width}
-        lengthAdjust="spacingAndGlyphs"
-        fill="url(#footer-word)"
-        style={{ scaleY, originY: 1 }}
-        className="text-[300px] font-bold"
-      >
-        {letter}
-      </motion.text>
-    </motion.g>
+      {letter}
+    </motion.text>
   );
 };
 
-/** The name across the whole width, cut by the bottom edge. Its letters jump up one by one and bounce at the end of the page. */
+/** The name across the whole width, cut by the bottom edge. Its letters bounce at the end of the page. */
 const FooterWord = () => {
   const reduceMotion = useReducedMotion();
   const pull = useEndPull(Boolean(reduceMotion));
 
   return (
-    <motion.svg
-      viewBox="0 0 1000 200"
-      aria-hidden
-      initial="hidden"
-      whileInView="shown"
-      viewport={{ amount: 0.4 }}
-      className="block w-full overflow-visible"
-    >
+    <svg viewBox="0 0 1000 200" aria-hidden className="block w-full overflow-visible">
       <defs>
         {/* Measured on the drawing, not the letters, whose lower part is cut off. */}
         <linearGradient id="footer-word" gradientUnits="userSpaceOnUse" x1="0" y1="200" x2="0" y2="10">
@@ -103,7 +90,7 @@ const FooterWord = () => {
       {LETTERS.map((_, index) => (
         <Letter key={index} index={index} pull={pull} />
       ))}
-    </motion.svg>
+    </svg>
   );
 };
 

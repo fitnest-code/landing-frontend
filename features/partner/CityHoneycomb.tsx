@@ -3,12 +3,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BarbellIcon, StorefrontIcon } from "@phosphor-icons/react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { honeycomb } from "./honeycomb";
 import { MAP_RATIO, type MapCity } from "./map-cities";
 
-const HEXAGON = "[clip-path:polygon(50%_0,100%_25%,100%_75%,50%_100%,0_75%,0_25%)]";
+const HEXAGON = "[clip-path:url(#soft-hexagon)]";
+/** A hexagon with round corners, in shares of the box it cuts. */
+const SOFT_HEXAGON =
+  "M.35 .075Q.5 0 .65 .075L.85 .175Q1 .25 1 .4L1 .6Q1 .75 .85 .825L.65 .925Q.5 1 .35 .925L.15 .825Q0 .75 0 .6L0 .4Q0 .25 .15 .175Z";
+
+/** Seconds between two partners, and the longest a big city may take until its last one. */
+const STEP = 0.05;
+const LONGEST = 1;
 
 type CityHoneycombProps = { city: MapCity; onEnter: () => void; onLeave: () => void };
 
@@ -20,6 +27,8 @@ const CityHoneycomb = ({ city, onEnter, onLeave }: CityHoneycombProps) => {
   const stores = city.partners.filter((partner) => partner.isStore);
   const partners = [...city.partners.filter((partner) => !partner.isStore), ...stores];
   const { cells, cellWidth, cellHeight, radius, x, y } = honeycomb(partners.length + 1, city);
+  const step = Math.min(STEP, LONGEST / partners.length);
+  const reduceMotion = useReducedMotion();
   /** A size in percent of the map as one in percent of this circle. */
   const share = (size: number) => (size / (2 * radius)) * 100;
 
@@ -28,25 +37,27 @@ const CityHoneycomb = ({ city, onEnter, onLeave }: CityHoneycombProps) => {
       aria-hidden
       onPointerEnter={onEnter}
       onPointerLeave={onLeave}
-      initial={{ scale: 0.1, opacity: 0 }}
-      animate={{ scale: 1, opacity: 1 }}
-      exit={{ scale: 0.1, opacity: 0, transition: { duration: 0.2, ease: "easeIn" } }}
-      transition={{ type: "spring", duration: 0.5, bounce: 0.15 }}
+      exit={{ opacity: 0, transition: { duration: 0.2 } }}
       className="absolute z-20 aspect-square rounded-full"
       style={{
         left: `${x - radius}%`,
         top: `${(y - radius) * MAP_RATIO}%`,
         width: `${2 * radius}%`,
-        // It grows out of the city, also when the edge of the map has moved it aside.
-        originX: share(city.x - x) / 100 + 0.5,
-        originY: share(city.y / MAP_RATIO - y) / 100 + 0.5,
       }}
     >
+      <svg width="0" height="0" className="absolute">
+        <clipPath id="soft-hexagon" clipPathUnits="objectBoundingBox">
+          <path d={SOFT_HEXAGON} />
+        </clipPath>
+      </svg>
       {cells.map((cell, index) => {
         const partner = partners[index - 1];
         return (
-          <div
+          <motion.div
             key={partner?.id ?? "city"}
+            initial={reduceMotion ? false : { scale: 0.4, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ type: "spring", duration: 0.35, bounce: 0.2, delay: index * step }}
             className="absolute -translate-1/2 p-px hover:z-10 md:p-0.5"
             style={{
               left: `${50 + share(cell.x)}%`,
@@ -88,7 +99,7 @@ const CityHoneycomb = ({ city, onEnter, onLeave }: CityHoneycombProps) => {
                 )}
               </div>
             )}
-          </div>
+          </motion.div>
         );
       })}
     </motion.div>

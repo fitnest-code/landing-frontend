@@ -6,11 +6,12 @@ registerHooks({ resolve: (name, context, next) => next(name === "./map-cities" ?
 const { covers, honeycomb } = await import("./honeycomb.ts");
 
 test("everyone has a cell, inside the circle, and no two overlap", () => {
-  for (const count of [2, 7, 8, 39, 62, 100]) {
+  for (const count of [2, 7, 8, 39, 62, 91]) {
     const { cells, cellWidth, radius, x, y } = honeycomb(count, { x: 89, y: 43 });
     assert.equal(cells.length, count);
     assert.deepEqual([cells[0].x, cells[0].y], [0, 0]);
     assert.ok(x + radius <= 104.001 && y - radius >= -0.001);
+    assert.ok(cells.every((cell, i) => i === 0 || cell.ring >= cells[i - 1].ring));
     cells.forEach((a, i) => {
       assert.ok(Math.hypot(a.x, a.y) < radius);
       cells.slice(i + 1).forEach((b) => assert.ok(Math.hypot(a.x - b.x, a.y - b.y) > cellWidth - 0.001));

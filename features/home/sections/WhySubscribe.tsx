@@ -8,7 +8,7 @@ import WhyPanels from "../components/WhyPanels";
 /** In the order of the texts. */
 const PHOTOS = [
   { src: "/images/home/why-scan-partner.webp", focus: "object-[22%_50%]" },
-  { src: "/images/startChanging.jpg", focus: "object-[50%_60%]" },
+  { src: "/images/mesqZaliSecHeroImg.jpg", focus: "object-[74%_50%]" },
   { src: "/images/home/why-nearby-gyms.webp", focus: "object-[48%_46%]" },
   { src: "/images/wellness.png", focus: "object-[68%_50%]" },
 ];
