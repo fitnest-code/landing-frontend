@@ -23,7 +23,7 @@ const CookieBar = ({ onManage }: { onManage: () => void }) => {
   return (
     <section
       aria-label={t.title}
-      className="fixed inset-x-4 bottom-4 z-40 mx-auto flex max-w-5xl flex-col gap-4 rounded-3xl border border-border-muted bg-surface p-4 text-ink shadow-[0_12px_40px_rgb(2_22_42/0.22)] transition-[opacity,translate] duration-500 ease-out motion-reduce:transition-none md:flex-row md:items-center md:rounded-full md:py-3 md:pr-3 md:pl-5 starting:translate-y-6 starting:opacity-0"
+      className="fixed inset-x-4 bottom-4 z-40 mx-auto flex max-w-5xl flex-col gap-4 rounded-2xl border border-border-muted bg-surface p-4 text-ink shadow-[0_12px_40px_rgb(2_22_42/0.22)] transition-[opacity,translate] duration-500 ease-out motion-reduce:transition-none md:flex-row md:items-center md:p-3 md:pl-5 starting:translate-y-6 starting:opacity-0"
     >
       <div className="flex flex-1 items-center gap-3">
         <Image src="/images/fitnest-3d.webp" alt="" width={36} height={36} className="shrink-0" />
@@ -93,7 +93,7 @@ const CookieDialog = ({ consent, onClose }: { consent?: CookieConsent | null; on
       }}
       // Only a click outside the card lands on the dialog itself.
       onClick={(event) => event.target === event.currentTarget && onClose()}
-      className="m-auto w-[min(32rem,calc(100vw-2rem))] max-w-none overflow-y-auto rounded-3xl bg-surface p-0 text-left text-ink shadow-2xl transition-[opacity,scale] duration-300 ease-out backdrop:bg-brand/60 backdrop:backdrop-blur-md motion-reduce:transition-none starting:open:scale-95 starting:open:opacity-0"
+      className="m-auto w-[min(32rem,calc(100vw-2rem))] max-w-none overflow-y-auto rounded-2xl bg-surface p-0 text-left text-ink shadow-2xl transition-[opacity,scale] duration-300 ease-out backdrop:bg-brand/60 backdrop:backdrop-blur-md motion-reduce:transition-none starting:open:scale-95 starting:open:opacity-0"
     >
       <div className="p-6 md:p-8">
         <div className="flex items-center justify-between gap-4">

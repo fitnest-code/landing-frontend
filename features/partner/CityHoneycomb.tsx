@@ -1,0 +1,98 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { BarbellIcon, StorefrontIcon } from "@phosphor-icons/react";
+import { motion } from "framer-motion";
+import { cn } from "@/lib/utils";
+import { honeycomb } from "./honeycomb";
+import { MAP_RATIO, type MapCity } from "./map-cities";
+
+const HEXAGON = "[clip-path:polygon(50%_0,100%_25%,100%_75%,50%_100%,0_75%,0_25%)]";
+
+type CityHoneycombProps = { city: MapCity; onEnter: () => void; onLeave: () => void };
+
+/**
+ * The partners of a city around its place on the map. Stores have a cyan edge and a shop sign.
+ * Only for the mouse: touch and keyboard get the list of CityMarker.
+ */
+const CityHoneycomb = ({ city, onEnter, onLeave }: CityHoneycombProps) => {
+  const stores = city.partners.filter((partner) => partner.isStore);
+  const partners = [...city.partners.filter((partner) => !partner.isStore), ...stores];
+  const { cells, cellWidth, cellHeight, radius, x, y } = honeycomb(partners.length + 1, city);
+  /** A size in percent of the map as one in percent of this circle. */
+  const share = (size: number) => (size / (2 * radius)) * 100;
+
+  return (
+    <motion.div
+      aria-hidden
+      onPointerEnter={onEnter}
+      onPointerLeave={onLeave}
+      initial={{ scale: 0.1, opacity: 0 }}
+      animate={{ scale: 1, opacity: 1 }}
+      exit={{ scale: 0.1, opacity: 0, transition: { duration: 0.2, ease: "easeIn" } }}
+      transition={{ type: "spring", duration: 0.5, bounce: 0.15 }}
+      className="absolute z-20 aspect-square rounded-full"
+      style={{
+        left: `${x - radius}%`,
+        top: `${(y - radius) * MAP_RATIO}%`,
+        width: `${2 * radius}%`,
+        // It grows out of the city, also when the edge of the map has moved it aside.
+        originX: share(city.x - x) / 100 + 0.5,
+        originY: share(city.y / MAP_RATIO - y) / 100 + 0.5,
+      }}
+    >
+      {cells.map((cell, index) => {
+        const partner = partners[index - 1];
+        return (
+          <div
+            key={partner?.id ?? "city"}
+            className="absolute -translate-1/2 p-px hover:z-10 md:p-0.5"
+            style={{
+              left: `${50 + share(cell.x)}%`,
+              top: `${50 + share(cell.y)}%`,
+              width: `${share(cellWidth)}%`,
+              height: `${share(cellHeight)}%`,
+            }}
+          >
+            {partner ? (
+              <Link href={partner.href} tabIndex={-1} className="group relative block size-full">
+                <span className={cn("absolute inset-0", HEXAGON, partner.isStore ? "bg-cyan" : "bg-white/25")}>
+                  <span className={cn("absolute bg-white", HEXAGON, partner.isStore ? "inset-[3px]" : "inset-px")}>
+                    <Image src={partner.imageUrl} alt="" fill sizes="6rem" loading="eager" className="object-cover" />
+                  </span>
+                  {partner.isStore && (
+                    <span className="absolute bottom-0 left-1/2 grid h-[32%] w-1/2 -translate-x-1/2 place-items-center rounded-t-md bg-cyan text-brand-navy">
+                      <StorefrontIcon weight="fill" className="size-[65%]" />
+                    </span>
+                  )}
+                </span>
+                <span className="pointer-events-none absolute top-full left-1/2 -translate-x-1/2 rounded-lg bg-white px-2.5 py-1 text-xs font-medium whitespace-nowrap text-brand-navy opacity-0 shadow-lg group-hover:opacity-100">
+                  {partner.name}
+                </span>
+              </Link>
+            ) : (
+              <div className={cn("flex size-full flex-col items-center justify-center gap-0.5 bg-cyan text-brand-navy", HEXAGON)}>
+                <span className="max-w-full truncate text-xs leading-tight font-semibold">{city.name}</span>
+                {[
+                  { Icon: BarbellIcon, count: partners.length - stores.length },
+                  { Icon: StorefrontIcon, count: stores.length },
+                ].map(
+                  ({ Icon, count }, kind) =>
+                    count > 0 && (
+                      <span key={kind} className="flex items-center gap-1 text-[11px] leading-none font-semibold">
+                        <Icon weight="bold" size={12} />
+                        {count}
+                      </span>
+                    ),
+                )}
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </motion.div>
+  );
+};
+
+export default CityHoneycomb;

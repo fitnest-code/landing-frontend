@@ -14,7 +14,7 @@ import { withGymCount } from "@/lib/i18n/with-gym-count";
 import { cn } from "@/lib/utils";
 import PartnerLogoSlider from "./PartnerLogoSlider";
 import PartnerMap from "./PartnerMap";
-import type { MapPartner } from "./map-cities";
+import { groupByCity, type MapPartner } from "./map-cities";
 import { storeLogos } from "./store-logos";
 
 /** Picture of each reason, in the order of the texts. */
@@ -85,7 +85,7 @@ const PartnerPage = async ({ locale }: { locale: Locale }) => {
             descriptionClassName="text-white/75"
           />
           <div className="mt-8 w-[calc(100%+2*var(--fn-edge))] max-w-[1000px] md:w-full">
-            <PartnerMap partners={partners} />
+            <PartnerMap cities={groupByCity(partners)} />
           </div>
         </Container>
         <a
