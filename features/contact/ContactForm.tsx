@@ -163,7 +163,7 @@ const ContactForm = () => {
       <button
         type="submit"
         disabled={form.formState.isSubmitting}
-        className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-button px-4 text-base font-semibold leading-6 text-white transition-shadow dark:text-brand hover:shadow-[0px_4px_4px_rgba(0,0,0,0.25)] disabled:opacity-60"
+        className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-button px-4 text-base font-semibold leading-6 text-white transition-colors hover:bg-cyan hover:text-brand dark:text-brand dark:hover:bg-[#5cebeb] disabled:opacity-60"
       >
         {form.formState.isSubmitting ? t.contact.sending : t.contact.send}
       </button>

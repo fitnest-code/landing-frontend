@@ -275,7 +275,7 @@ const PartnerForm = () => {
       <button
         type="submit"
         disabled={form.formState.isSubmitting}
-        className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-lg bg-button px-4 text-base font-semibold leading-6 text-white transition-colors hover:bg-[#FF6A42] dark:text-brand dark:hover:bg-[#5cebeb] disabled:opacity-60"
+        className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-lg bg-button px-4 text-base font-semibold leading-6 text-white transition-colors hover:bg-cyan hover:text-brand dark:text-brand dark:hover:bg-[#5cebeb] disabled:opacity-60"
       >
         {form.formState.isSubmitting ? copy.sending : copy.submit}
       </button>

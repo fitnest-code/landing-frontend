@@ -219,7 +219,7 @@ const CorporateForm = ({ className }: { className?: string }) => {
       <button
         type="submit"
         disabled={form.formState.isSubmitting}
-        className="group inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-button px-4 text-base font-semibold leading-6 text-white transition-colors duration-300 hover:bg-[#FF6A42] dark:text-brand dark:hover:bg-[#5cebeb] disabled:pointer-events-none disabled:opacity-60"
+        className="group inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-button px-4 text-base font-semibold leading-6 text-white transition-colors duration-300 hover:bg-cyan hover:text-brand dark:text-brand dark:hover:bg-[#5cebeb] disabled:pointer-events-none disabled:opacity-60"
       >
         {form.formState.isSubmitting ? copy.sending : copy.submit}
         <HomeArrow className="size-6 transition-transform duration-300 group-hover:translate-x-1" />
