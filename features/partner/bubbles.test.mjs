@@ -3,27 +3,35 @@ import { registerHooks } from "node:module";
 import test from "node:test";
 
 registerHooks({ resolve: (name, context, next) => next(name === "./map-cities" ? "./map-cities.ts" : name, context) });
-const { bubbles, covers } = await import("./bubbles.ts");
+const { bubbles, covers, pickPartners } = await import("./bubbles.ts");
 
-test("any number of partners: everyone has a place, nobody overlaps, the shape is balanced", () => {
-  for (let count = 1; count <= 100; count++) {
+test("every shape: everyone has a place, nobody overlaps, all fit", () => {
+  for (const count of [1, 2, 3, 4, 5, 6, 18]) {
     const { places, size, radius, x, y } = bubbles(count, { x: 89, y: 43 });
     assert.equal(places.length, count);
     assert.ok(x + radius <= 104.001 && y - radius >= -0.001, `${count} fits`);
     const all = [{ x: 0, y: 0 }, ...places];
-    all.forEach((a, i) =>
-      all.slice(i + 1).forEach((b) => assert.ok(Math.hypot(a.x - b.x, a.y - b.y) > size - 0.001, `${count} overlaps`)),
-    );
-    if (count > 1) {
-      const middle = [places.reduce((sum, p) => sum + p.x, 0), places.reduce((sum, p) => sum + p.y, 0)];
-      assert.ok(Math.hypot(...middle) < 0.001, `${count} is balanced`);
-    }
+    all.forEach((a, i) => {
+      assert.ok(Math.hypot(a.x, a.y) + size / 2 < radius + 0.001, `${count} is inside`);
+      all.slice(i + 1).forEach((b) => assert.ok(Math.hypot(a.x - b.x, a.y - b.y) > size - 0.001, `${count} overlaps`));
+    });
   }
 });
 
 test("a small city opens exactly on its own place", () => {
   const { x, y } = bubbles(6, { x: 50, y: 61.5 });
   assert.deepEqual([x, Math.round(y)], [50, 50]);
+});
+
+test("the shown partners and the plus fill the shape, two of them stores", () => {
+  const pick = (gyms, stores, places) => {
+    const { shown, more } = pickPartners(Array.from({ length: gyms + stores }, (_, i) => ({ isStore: i >= gyms })), places);
+    return [shown.length, shown.filter((partner) => partner.isStore).length, more];
+  };
+  assert.deepEqual(
+    [pick(154, 9), pick(18, 0), pick(12, 0), pick(3, 9), pick(4, 2), pick(1, 0), pick(154, 9, 12)],
+    [[17, 2, 146], [18, 0, 0], [5, 0, 7], [5, 2, 7], [6, 2, 0], [1, 0, 0], [11, 2, 152]],
+  );
 });
 
 test("Baku hides Sumgait but not Ganja", () => {

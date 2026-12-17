@@ -1,41 +1,44 @@
-import { MAP_RATIO, type MapCity } from "./map-cities";
+import { MAP_RATIO, type MapCity, type MapPartner } from "./map-cities";
 
 /** Everything here is in percent of the map's width. */
-// shortcut: above 100 partners in one city the circle is taller than the map, make the bubbles smaller then
 const BUBBLE = 6.8;
 /** How far the circle may reach over the sides of the map. The page has at least this much room there. */
 const OVERHANG = 4;
 /** Half the size of a city's number with its name. */
 const MARKER_REACH = 4;
+/** Places next to a city, and in the whole honeycomb. Only these are filled, so its shape has no holes. */
+const ONE_RING = 6;
+const TWO_RINGS = 18;
+/** Stores among the shown partners, if the city has enough gyms. */
+const STORES = 2;
 
-/** How many of `count` go into each ring around the city: an outer ring gets more, as it is longer. */
-function shareOut(count: number): number[] {
-  // Rings of 6, 12, 18… are exactly full. Take as many rings as come nearest to that.
-  const full = (rings: number) => 3 * rings * (rings + 1);
-  let rings = 1;
-  while (count * count > full(rings) * full(rings + 1)) rings++;
-  // Rounding the running total loses nobody.
-  const upTo = (ring: number) => Math.round((count * full(ring)) / full(rings));
-  return Array.from({ length: rings }, (_, index) => upTo(index + 1) - upTo(index));
+const placesFor = (total: number) => Math.min(total, total < TWO_RINGS ? ONE_RING : TWO_RINGS);
+
+/** The partners that fit into `places`, gyms first. If some are left, the last place is for "+" and `more` counts them. */
+export function pickPartners(partners: MapPartner[], places = placesFor(partners.length)) {
+  const gyms = partners.filter((partner) => !partner.isStore);
+  const stores = partners.filter((partner) => partner.isStore);
+  const room = partners.length > places ? places - 1 : partners.length;
+  const storeCount = Math.min(stores.length, Math.max(STORES, room - gyms.length));
+  const shown = [...gyms.slice(0, room - storeCount), ...stores.slice(0, storeCount)];
+  return { shown, more: partners.length - shown.length, gymCount: gyms.length, storeCount: stores.length };
 }
 
 /**
- * Places for `count` partners in even rings around a city, so every number makes a round shape.
- * Ring after ring, each clockwise. The circle moves aside only where the map ends.
+ * Places for `count` partners around a city: up to six even, the next twelve close the honeycomb. Their order
+ * is a spiral, clockwise and outwards, and each ring ends at the top. The shape moves aside only where the map ends.
  */
 export function bubbles(count: number, city: { x: number; y: number }) {
-  let distance = 0;
-  const places = shareOut(count).flatMap((size, ring) => {
-    // Far enough from the ring before, and long enough for its own bubbles side by side.
-    distance = Math.max(distance + BUBBLE, size > 1 ? BUBBLE / (2 * Math.sin(Math.PI / size)) : 0);
-    return Array.from({ length: size }, (_, index) => {
-      // Every second ring starts half a step later, between two bubbles of the one before.
-      const angle = ((index + (ring % 2) / 2) / size) * 2 * Math.PI;
-      return { x: Math.sin(angle) * distance, y: -Math.cos(angle) * distance, ring };
-    });
+  const inner = Math.min(count, ONE_RING);
+  const places = Array.from({ length: count }, (_, index) => {
+    const isInner = index < ONE_RING;
+    const angle = isInner ? ((index + 1) / inner) * 2 * Math.PI : ((index - ONE_RING + 1) / 12) * 2 * Math.PI;
+    // In the outer ring the corners, every second one, are further away than the sides.
+    const distance = BUBBLE * (isInner ? 1 : index % 2 ? 2 : Math.sqrt(3));
+    return { x: Math.sin(angle) * distance, y: -Math.cos(angle) * distance };
   });
 
-  const radius = distance + BUBBLE / 2;
+  const radius = BUBBLE * (count > ONE_RING ? 2.5 : 1.5);
   const place = (middle: number, from: number, to: number) => Math.min(Math.max(middle, from + radius), to - radius);
   return {
     radius,
@@ -48,6 +51,6 @@ export function bubbles(count: number, city: { x: number; y: number }) {
 
 /** Whether the open circle of one city lies over the number or the name of another. */
 export function covers(open: MapCity, other: MapCity) {
-  const { x, y, radius } = bubbles(open.partners.length, open);
+  const { x, y, radius } = bubbles(placesFor(open.partners.length), open);
   return Math.hypot(other.x - x, other.y / MAP_RATIO - y) < radius + MARKER_REACH;
 }

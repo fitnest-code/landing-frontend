@@ -56,6 +56,7 @@ const CorporatePage = async ({ locale }: { locale: Locale }) => {
     gyms.map(({ gymId, name, city, latitude, longitude }) => ({
       id: gymId, name, city, imageUrl: "", href: "", latitude, longitude,
     })),
+    "",
   ).sort((a, b) => b.partners.length - a.partners.length);
   const shownCities = cities.length > CITY_ROWS ? cities.slice(0, CITY_ROWS - 1) : cities;
   const cityRows = shownCities.map((city) => ({ name: city.name, gyms: city.partners.length }));

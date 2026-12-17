@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { ArrowDownIcon } from "@phosphor-icons/react/ssr";
 import Container from "@/components/common/Container";
 import { Reveal } from "@/components/animation";
 import SectionHeading from "@/features/home/components/SectionHeading";
@@ -79,16 +78,9 @@ const PartnerPage = async ({ locale }: { locale: Locale }) => {
             descriptionClassName="text-white/75"
           />
           <div className="mt-8 w-[calc(100%+2*var(--fn-edge))] max-w-[1000px] md:w-full">
-            <PartnerMap cities={groupByCity(partners)} />
+            <PartnerMap cities={groupByCity(partners, gymsHref)} />
           </div>
         </Container>
-        <a
-          href="#partner-why"
-          aria-label={t.whyTitle}
-          className="absolute bottom-[2.5vw] left-1/2 grid size-14 -translate-x-1/2 translate-y-1/2 place-items-center rounded-xl bg-white text-brand-navy shadow-lg shadow-black/20 transition-colors hover:bg-cyan focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan"
-        >
-          <ArrowDownIcon aria-hidden weight="bold" size={20} />
-        </a>
       </section>
 
       {partnerLogos.length > 0 && (
@@ -117,7 +109,7 @@ const PartnerPage = async ({ locale }: { locale: Locale }) => {
         </Container>
       </section>
 
-      <section id="partner-why" className="scroll-mt-20 py-section">
+      <section className="py-section">
         <Container className="flex flex-col gap-14 md:gap-20">
           <SectionHeading centered title={t.whyTitle} />
           {t.reasons.map((reason, index) => {

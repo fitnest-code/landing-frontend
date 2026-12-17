@@ -30,6 +30,8 @@ export type MapCity = {
   y: number;
   /** Sumgait's name goes above its number, because Baku is right below it. */
   nameAbove: boolean;
+  /** The gyms page with only this city. */
+  href: string;
   partners: MapPartner[];
 };
 
@@ -40,7 +42,7 @@ const mostUsed = (names: string[]) => {
   return names.reduce((a, b) => (uses(b) > uses(a) ? b : a), names[0] ?? "");
 };
 
-export function groupByCity(partners: MapPartner[]): MapCity[] {
+export function groupByCity(partners: MapPartner[], gymsHref: string): MapCity[] {
   const cities = new Map<Place | string, (MapPartner & Place)[]>();
   for (const partner of partners) {
     const { latitude, longitude } = partner;
@@ -57,8 +59,10 @@ export function groupByCity(partners: MapPartner[]): MapCity[] {
       typeof key === "string"
         ? { latitude: average(here.map((p) => p.latitude)), longitude: average(here.map((p) => p.longitude)) }
         : key;
+    const name = mostUsed(here.flatMap((partner) => partner.city ?? []));
     return {
-      name: mostUsed(here.flatMap((partner) => partner.city ?? [])),
+      name,
+      href: `${gymsHref}?city=${encodeURIComponent(name)}`,
       x: ((center.longitude - AREA.west) / (AREA.east - AREA.west)) * 100,
       y: ((AREA.north - center.latitude) / (AREA.north - AREA.south)) * 100,
       nameAbove: key === SUMGAIT,
