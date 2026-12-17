@@ -169,7 +169,7 @@ const PartnerForm = () => {
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <label className="flex flex-col gap-1">
             <div className={`${FIELD_CLASS} flex items-center gap-2`}>
-              <span className="shrink-0 text-ink/50">{PHONE_PREFIX}</span>
+              <span className="shrink-0 text-ink/65">{PHONE_PREFIX}</span>
               <input
                 value={form.watch("phone")}
                 onChange={(event) =>
@@ -211,7 +211,7 @@ const PartnerForm = () => {
             onClick={() => setActivityOpen((open) => !open)}
             className={`${FIELD_CLASS} flex items-center justify-between gap-3 text-left`}
           >
-            <span className={selectedActivity ? "text-ink" : "text-ink/50"}>
+            <span className={selectedActivity ? "text-ink" : "text-ink/65"}>
               {selectedActivity?.label ?? copy.activity}
             </span>
             <PartnerThemeIcon
@@ -250,7 +250,7 @@ const PartnerForm = () => {
                   value={customActivity}
                   onChange={(event) => setCustomActivity(event.target.value)}
                   placeholder={copy.customActivity}
-                  className="h-10 min-w-0 flex-1 rounded-lg border border-ink/10 bg-field px-3 text-sm text-ink outline-none placeholder:text-ink/50 focus:border-cyan"
+                  className="h-10 min-w-0 flex-1 rounded-lg border border-ink/10 bg-field px-3 text-sm text-ink outline-none placeholder:text-ink/65 focus:border-cyan"
                 />
                 <button
                   type="button"

@@ -9,6 +9,7 @@ import PillGroup from "@/components/common/PillGroup";
 import { useI18n } from "@/lib/i18n/provider";
 import { addLocaleToPathname } from "@/lib/i18n/config";
 import {
+  MEMBERSHIP_LABELS,
   MetalFace,
   TIER_SURFACE,
   type MembershipTier,
@@ -175,6 +176,8 @@ const PlanPicker = ({
                 className="group/link flex min-h-12 items-center justify-center rounded-xl bg-brand/[0.06] px-4 py-2 text-center text-base font-medium text-heading transition-colors duration-300 hover:bg-brand hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan dark:bg-white/10 dark:hover:bg-white dark:hover:text-brand"
               >
                 {t.offers.includedGyms}
+                {/* Tells the four equal links apart for screen readers. */}
+                <span className="sr-only">: {MEMBERSHIP_LABELS[plan.tier]}</span>
                 {/* Takes no room until the button is hovered, then slides in after the text. */}
                 <HugeiconsIcon
                   aria-hidden

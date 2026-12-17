@@ -20,7 +20,8 @@ const ScrollSection = ({ children }: { children: ReactNode }) => {
   const enter = useSpring(arriving.scrollYProgress, SPRING);
   const exit = useSpring(leaving.scrollYProgress, SPRING);
 
-  const opacity = useTransform(() => Math.min(0.3 + 1.4 * enter.get(), 1) - 0.6 * exit.get());
+  // Fully visible while still below the screen: nobody sees it there, and pale text counts as unreadable.
+  const opacity = useTransform(() => (enter.get() <= 0 ? 1 : Math.min(0.3 + 1.4 * enter.get(), 1) - 0.6 * exit.get()));
 
   return (
     <div ref={ref}>

@@ -160,7 +160,7 @@ const CorporateForm = ({ className }: { className?: string }) => {
             onClick={() => setEmployeesOpen((open) => !open)}
             className={`${FIELD_CLASS} flex items-center justify-between gap-3 text-left`}
           >
-            <span className={selectedEmployees ? "text-ink" : "text-ink/50"}>
+            <span className={selectedEmployees ? "text-ink" : "text-ink/65"}>
               {selectedEmployees?.label ?? copy.employees}
             </span>
             <ContactThemeIcon

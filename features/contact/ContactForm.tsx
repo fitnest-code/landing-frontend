@@ -104,7 +104,7 @@ const ContactForm = () => {
             onClick={() => setTopicOpen((open) => !open)}
             className={`${FIELD_CLASS} flex items-center justify-between gap-3 text-left`}
           >
-            <span className={selectedTopic ? "text-ink" : "text-ink/50"}>
+            <span className={selectedTopic ? "text-ink" : "text-ink/65"}>
               {selectedTopic?.label ?? t.contact.topic}
             </span>
             <ContactThemeIcon

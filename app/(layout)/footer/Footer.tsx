@@ -40,7 +40,7 @@ const Footer = ({ email, phone }: FooterProps) => {
     const active =
       currentPath === path ||
       (path !== "/" && currentPath.startsWith(`${path}/`));
-    return active ? "text-turquoise" : "transition-colors hover:text-turquoise";
+    return active ? "text-teal-ink" : "transition-colors hover:text-turquoise";
   };
 
   const to = (path: string) => addLocaleToPathname(path, locale);

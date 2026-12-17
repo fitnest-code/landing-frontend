@@ -311,9 +311,9 @@ html {
   --fn-heading: #14234b;
   /* Banners and big panels: light in light mode, navy in dark mode. Teal is the cyan that can be read on them. */
   --fn-panel: linear-gradient(120deg, #dff5f7, #c6edf1 55%, #a5e4ea);
-  --fn-teal-ink: #007f8a;
+  --fn-teal-ink: #007a85;
   --fn-field: #f1f6f9;
-  --fn-title: #557c9f;
+  --fn-title: #4b7192;
   --fn-desc-2: #214a6e;
   --fn-border: #eaeaea;
   --fn-turquoise: #00dbdb;
