@@ -6,6 +6,7 @@ import {
   HandshakeIcon,
   IdentificationCardIcon,
   InfoIcon,
+  QuestionIcon,
   ScalesIcon,
   StorefrontIcon,
   type Icon,
@@ -30,6 +31,7 @@ export const useNavLinks = () => {
     payment: { href: to("/payment-options"), label: t.nav.payment, Icon: CreditCardIcon },
     becomePartner: { href: to("/partner"), label: t.footer.becomePartner, Icon: HandshakeIcon },
     corporate: { href: to("/corporate"), label: t.nav.corporate, Icon: BuildingsIcon },
+    faq: { href: to("/faq"), label: t.nav.faq, Icon: QuestionIcon },
     company: [
       { href: to("/about"), label: t.footer.about, hint: t.nav.aboutHint, Icon: InfoIcon },
       { href: to("/contact"), label: t.footer.contact, hint: t.nav.contactHint, Icon: ChatCircleDotsIcon },

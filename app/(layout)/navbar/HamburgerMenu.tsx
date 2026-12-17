@@ -21,7 +21,7 @@ const HamburgerMenu = () => {
   const groups = [
     { title: t.footer.company, links: links.company },
     { title: t.nav.partners, links: links.centers },
-    { links: [links.plans, { ...links.payment, label: t.nav.allPayments }, links.bmi, links.becomePartner, links.corporate] },
+    { links: [links.plans, { ...links.payment, label: t.nav.allPayments }, links.bmi, links.becomePartner, links.corporate, links.faq] },
   ];
 
   useEffect(() => {

@@ -4,14 +4,16 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
-import CityHoneycomb from "./CityHoneycomb";
+import CityBubbles from "./CityBubbles";
 import CityMarker from "./CityMarker";
-import { covers } from "./honeycomb";
+import { covers } from "./bubbles";
 import { MAP_RATIO, type MapCity } from "./map-cities";
 
 /** Cities with their partners. Pointing at a city opens it there; the cities under it are hidden meanwhile. */
 const PartnerMap = ({ cities }: { cities: MapCity[] }) => {
   const [openCity, setOpenCity] = useState<MapCity | null>(null);
+  /** Still there while its circle closes, so the hidden cities do not show between the leaving logos. */
+  const [coveringCity, setCoveringCity] = useState<MapCity | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => () => clearTimeout(closeTimer.current), []);
@@ -19,8 +21,9 @@ const PartnerMap = ({ cities }: { cities: MapCity[] }) => {
   const open = (city: MapCity) => {
     clearTimeout(closeTimer.current);
     setOpenCity(city);
+    setCoveringCity(city);
   };
-  // The short wait lets the mouse travel from the number to the honeycomb.
+  // The short wait lets the mouse travel from the number to the circle.
   const close = () => {
     clearTimeout(closeTimer.current);
     closeTimer.current = setTimeout(() => setOpenCity(null), 200);
@@ -42,8 +45,8 @@ const PartnerMap = ({ cities }: { cities: MapCity[] }) => {
             key={city.name}
             className={cn(
               "absolute -translate-1/2 transition-opacity duration-300 hover:z-10",
-              openCity && covers(openCity, city) && "opacity-0",
-              openCity && openCity !== city && covers(openCity, city) && "pointer-events-none",
+              coveringCity && covers(coveringCity, city) && "opacity-0",
+              coveringCity && coveringCity !== city && covers(coveringCity, city) && "pointer-events-none",
             )}
             style={{ left: `${city.x}%`, top: `${city.y}%` }}
           >
@@ -51,8 +54,8 @@ const PartnerMap = ({ cities }: { cities: MapCity[] }) => {
           </li>
         ))}
       </ul>
-      <AnimatePresence>
-        {openCity && <CityHoneycomb key={openCity.name} city={openCity} onEnter={() => open(openCity)} onLeave={close} />}
+      <AnimatePresence onExitComplete={() => setCoveringCity(openCity)}>
+        {openCity && <CityBubbles key={openCity.name} city={openCity} onEnter={() => open(openCity)} onLeave={close} />}
       </AnimatePresence>
     </div>
   );

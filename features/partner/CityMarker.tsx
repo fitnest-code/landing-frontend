@@ -8,13 +8,13 @@ import type { MapCity } from "./map-cities";
 
 type CityMarkerProps = { city: MapCity; onEnter: () => void; onLeave: () => void };
 
-/** The number of partners in a city. The mouse opens the honeycomb of PartnerMap; a tap or Enter shows this list. */
+/** The number of partners in a city. The mouse opens the circle of PartnerMap; a tap or Enter shows this list. */
 const CityMarker = ({ city, onEnter, onLeave }: CityMarkerProps) => (
   <Popover>
     <PopoverTrigger
       onPointerEnter={(event) => event.pointerType === "mouse" && onEnter()}
       onPointerLeave={(event) => event.pointerType === "mouse" && onLeave()}
-      // For the mouse the honeycomb is already open.
+      // For the mouse the circle is already open.
       onClick={(event) => (event.nativeEvent as globalThis.PointerEvent).pointerType === "mouse" && event.preventDefault()}
       aria-label={`${city.name}: ${city.partners.length}`}
       className="relative grid size-5 cursor-pointer place-items-center rounded-full bg-cyan text-[9px] font-bold text-brand-navy shadow-lg ring-1 shadow-black/40 ring-white transition-transform duration-200 outline-none hover:scale-110 focus-visible:ring-4 data-[state=open]:scale-110 md:size-11 md:text-base md:ring-2"
