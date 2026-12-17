@@ -37,6 +37,14 @@ const toGeoJson = (places: MapPlace[]): GeoJSON.FeatureCollection<GeoJSON.Point>
   ),
 });
 
+const FIT_OPTIONS = { padding: 70, maxZoom: 14 };
+
+/** The area with all pins in it, or nothing without pins. */
+const boundsOf = ({ features }: ReturnType<typeof toGeoJson>) =>
+  features.length
+    ? features.reduce((bounds, { geometry }) => bounds.extend(geometry.coordinates as [number, number]), new LngLatBounds())
+    : undefined;
+
 const loadImage = (src: string) =>
   new Promise<HTMLImageElement>((resolve, reject) => {
     const image = new Image();
@@ -85,9 +93,11 @@ export type GymMapProps = {
   places: MapPlace[];
   /** The card a pin opens. Without it (a place's own page) the map starts at the one pin, which opens nothing. */
   renderCard?: (id: string) => ReactNode;
+  /** Starts with all places in view, for a filtered list. Otherwise it starts at Baku. */
+  startAtPlaces?: boolean;
 };
 
-const GymMap = ({ places, renderCard }: GymMapProps) => {
+const GymMap = ({ places, renderCard, startAtPlaces = false }: GymMapProps) => {
   const single = !renderCard;
   const { t, locale } = useI18n();
   const { resolvedTheme } = useTheme();
@@ -95,6 +105,7 @@ const GymMap = ({ places, renderCard }: GymMapProps) => {
   const boxRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapView | null>(null);
   const placesRef = useRef(places);
+  const startAtPlacesRef = useRef(startAtPlaces);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   // Without WebGL there is no map, but the list below still has every place.
   const [supported] = useState(() => Boolean(document.createElement("canvas").getContext("webgl2")));
@@ -107,6 +118,8 @@ const GymMap = ({ places, renderCard }: GymMapProps) => {
       style: `https://tiles.openfreemap.org/styles/${dark ? "dark" : "positron"}`,
       center: single ? [placesRef.current[0].longitude!, placesRef.current[0].latitude!] : BAKU,
       zoom: single ? 14.5 : 9.6,
+      bounds: startAtPlacesRef.current ? boundsOf(toGeoJson(placesRef.current)) : undefined,
+      fitBoundsOptions: FIT_OPTIONS,
       dragRotate: false,
       // The page keeps scrolling when the pointer or finger passes over the map.
       cooperativeGestures: true,
@@ -214,15 +227,14 @@ const GymMap = ({ places, renderCard }: GymMapProps) => {
 
   useEffect(() => {
     const map = mapRef.current;
+    startAtPlacesRef.current = startAtPlaces;
     if (placesRef.current === places) return;
     placesRef.current = places;
     const data = toGeoJson(places);
     map?.getSource<GeoJSONSource>("gyms")?.setData(data);
-    if (!data.features.length) return;
-    const bounds = new LngLatBounds();
-    data.features.forEach((feature) => bounds.extend(feature.geometry.coordinates as [number, number]));
-    map?.fitBounds(bounds, { padding: 70, maxZoom: 14 });
-  }, [places]);
+    const bounds = boundsOf(data);
+    if (bounds) map?.fitBounds(bounds, FIT_OPTIONS);
+  }, [places, startAtPlaces]);
 
   useEffect(() => {
     const map = mapRef.current;

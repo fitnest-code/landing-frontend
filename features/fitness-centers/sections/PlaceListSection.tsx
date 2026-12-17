@@ -85,6 +85,7 @@ const PlaceListSection = <T,>({
       {places ? (
         <LazyGymMap
           places={places}
+          startAtPlaces={Object.values(query).some(Boolean)}
           renderCard={(id) =>
             places.some((place) => place.id === id) && (
               <MapCard key={id} queryKey={[kind, locale, id]} load={() => fetchOne(id)}>
