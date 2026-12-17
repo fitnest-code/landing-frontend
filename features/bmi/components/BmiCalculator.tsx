@@ -7,7 +7,7 @@ import type { LandingGoal } from "@/lib/api/landing";
 import { AGE, HEIGHT, isWithin, normalizeAgeInput, restingCalories, WEIGHT, type Gender } from "../lib/bmi-utils";
 import BmiField, { bmiTileClass } from "./BmiField";
 import BmiLeadForm from "./BmiLeadForm";
-import BmiPanel from "./BmiPanel";
+import BmiPanel, { BMI_BACKGROUND } from "./BmiPanel";
 import BmiResult, { BmiResultRow } from "./BmiResult";
 import GenderSwitch from "./GenderSwitch";
 
@@ -33,7 +33,7 @@ const BmiCalculator = ({ children, initialGoals, initialLocale }: Props) => {
 
   return (
     <>
-      <section>
+      <section className={cn("overflow-hidden rounded-3xl", BMI_BACKGROUND)}>
         <BmiPanel
           result={
             <BmiResult height={height} weight={weight} isChild={isChild}>

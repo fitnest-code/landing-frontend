@@ -22,7 +22,7 @@ const PillGroup = <T extends string | number>({ label, options, value, onChange,
     <div
       role="group"
       aria-label={label}
-      className={cn("grid w-full auto-cols-fr grid-flow-col gap-1 rounded-full bg-black/[0.04] p-1.5 dark:bg-white/5", className)}
+      className={cn("grid w-full auto-cols-fr grid-flow-col gap-1 rounded-2xl bg-black/[0.04] p-1.5 dark:bg-white/5", className)}
     >
       {options.map((option) => {
         const selected = option.value === value;
@@ -33,7 +33,7 @@ const PillGroup = <T extends string | number>({ label, options, value, onChange,
             aria-pressed={selected}
             onClick={() => onChange(option.value)}
             className={cn(
-              "group/pill relative h-11 cursor-pointer rounded-full text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan sm:text-base",
+              "group/pill relative h-11 cursor-pointer rounded-xl text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan sm:text-base",
               selected ? (option.highlight ? "text-brand" : "text-white dark:text-brand") : "text-heading",
             )}
           >
@@ -45,13 +45,13 @@ const PillGroup = <T extends string | number>({ label, options, value, onChange,
                 transition={
                   reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 32 }
                 }
-                className={cn("absolute inset-0 rounded-full shadow-md", option.highlight ?? "bg-brand dark:bg-cyan")}
+                className={cn("absolute inset-0 rounded-xl shadow-md", option.highlight ?? "bg-brand dark:bg-cyan")}
               />
             ) : (
               // A lighter twin of the chosen pill grows under the cursor.
               <span
                 aria-hidden
-                className="absolute inset-0 scale-90 rounded-full bg-white opacity-0 shadow-[0_2px_8px_rgba(2,22,42,0.1)] transition-[scale,opacity] duration-300 ease-out group-hover/pill:scale-100 group-hover/pill:opacity-100 motion-reduce:transition-none dark:bg-white/15 dark:shadow-none"
+                className="absolute inset-0 scale-90 rounded-xl bg-white opacity-0 shadow-[0_2px_8px_rgba(2,22,42,0.1)] transition-[scale,opacity] duration-300 ease-out group-hover/pill:scale-100 group-hover/pill:opacity-100 motion-reduce:transition-none dark:bg-white/15 dark:shadow-none"
               />
             )}
             <span className="relative">{option.label}</span>

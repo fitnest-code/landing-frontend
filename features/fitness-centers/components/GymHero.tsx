@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 import { heroBoxClass, heroSectionClass } from "../lib/gym-page";
 
 const roundButton =
-  "flex size-12 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white transition-colors duration-300 hover:bg-cyan hover:text-brand focus-visible:outline-2 focus-visible:outline-cyan";
+  "flex size-12 cursor-pointer items-center justify-center rounded-xl bg-white/10 text-white transition-colors duration-300 hover:bg-cyan hover:text-brand focus-visible:outline-2 focus-visible:outline-cyan";
 
 type FitnessGalleryProps = {
   images: string[];
@@ -92,7 +92,7 @@ const GymHero = ({ images, name, labels, back, title }: GymHeroProps) => {
               <button
                 type="button"
                 onClick={() => setViewing(active)}
-                className="flex h-11 w-fit shrink-0 cursor-pointer items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 text-base backdrop-blur-md transition-colors duration-300 hover:border-cyan hover:bg-cyan hover:text-brand focus-visible:outline-2 focus-visible:outline-white"
+                className="flex h-11 w-fit shrink-0 cursor-pointer items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 text-base backdrop-blur-md transition-colors duration-300 hover:border-cyan hover:bg-cyan hover:text-brand focus-visible:outline-2 focus-visible:outline-white"
               >
                 <HugeiconsIcon aria-hidden icon={Image02Icon} size={20} />
                 {labels.all.replace("{n}", String(images.length))}
@@ -101,7 +101,7 @@ const GymHero = ({ images, name, labels, back, title }: GymHeroProps) => {
                 type="button"
                 onClick={() => setPaused(!paused)}
                 aria-label={paused ? labels.play : labels.pause}
-                className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors duration-300 hover:text-cyan focus-visible:outline-2 focus-visible:outline-white motion-reduce:hidden"
+                className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-xl transition-colors duration-300 hover:text-cyan focus-visible:outline-2 focus-visible:outline-white motion-reduce:hidden"
               >
                 <HugeiconsIcon aria-hidden icon={paused ? PlayIcon : PauseIcon} size={18} />
               </button>

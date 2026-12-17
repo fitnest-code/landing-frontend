@@ -19,7 +19,7 @@ const AbbDetailPage = async () => {
           termLabel: t.periodColumn,
           commissionLabel: t.commissionColumn,
           months: [3, 6, 12],
-          accent: "#0b57e3",
+          background: "bg-[linear-gradient(160deg,#0046c0,#002a8c)]",
         }}
       />
       <PaymentPlanSection

@@ -14,6 +14,8 @@ const BmiGauge = ({ children }: { children: React.ReactNode }) => {
   const [weight, setWeight] = useState("65");
 
   return (
+    // At full screen the panel's own padding and this one end on the site's shared edge.
+    <div className="xl:px-[max(0px,calc(var(--fn-edge)-3.5rem))]">
     <BmiPanel result={<BmiResult height={height} weight={weight} />}>
       {children}
       <div className="grid max-w-xl grid-cols-2 gap-3 sm:gap-4">
@@ -21,6 +23,7 @@ const BmiGauge = ({ children }: { children: React.ReactNode }) => {
         <BmiField label={t.home.weightLabel} value={weight} onChange={setWeight} limits={WEIGHT} />
       </div>
     </BmiPanel>
+    </div>
   );
 };
 

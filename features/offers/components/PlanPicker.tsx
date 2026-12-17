@@ -11,7 +11,6 @@ import { addLocaleToPathname } from "@/lib/i18n/config";
 import {
   MetalFace,
   TIER_SURFACE,
-  TIER_SURFACE_HOVER,
   type MembershipTier,
 } from "@/features/home/components/MembershipBadge";
 import type { LandingPackage } from "@/lib/api/landing";
@@ -30,7 +29,7 @@ const POPULAR_TIER: MembershipTier = "platinum";
 const Tag = ({ icon, className, children }: { icon: IconSvgElement; className?: string; children: string }) => (
   <span
     className={cn(
-      "inline-flex items-center gap-1 rounded-full bg-white font-medium whitespace-nowrap text-brand shadow-[0_2px_8px_rgba(2,22,42,0.16)]",
+      "inline-flex items-center gap-1 rounded-lg bg-white font-medium whitespace-nowrap text-brand shadow-[0_2px_8px_rgba(2,22,42,0.16)]",
       className,
     )}
   >
@@ -134,9 +133,8 @@ const PlanPicker = ({
             >
               <div
                 className={cn(
-                  "relative aspect-[1.586] overflow-hidden rounded-2xl shadow-[0_16px_32px_-12px_rgba(2,22,42,0.35)] transition-[background-position]",
+                  "relative aspect-[1.586] overflow-hidden rounded-2xl shadow-[0_16px_32px_-12px_rgba(2,22,42,0.35)]",
                   TIER_SURFACE[plan.tier],
-                  TIER_SURFACE_HOVER,
                 )}
               >
                 <MetalFace tier={plan.tier} as="h3" />
@@ -161,7 +159,7 @@ const PlanPicker = ({
                     {plan.savings > 0 && (
                       <>
                         <del>{formatManat(plan.original)} ₼</del>
-                        <span className="rounded-full bg-success-600/10 px-2 py-0.5 font-medium text-success-600 dark:bg-white">
+                        <span className="rounded-lg bg-success-600/10 px-2 py-0.5 font-medium text-success-600 dark:bg-white">
                           {formatManat(plan.savings)} ₼ {t.home.savingsLabel}
                         </span>
                       </>
@@ -174,7 +172,7 @@ const PlanPicker = ({
 
               <Link
                 href={addLocaleToPathname(`/fitness-centers?membership=${plan.tier}`, locale)}
-                className="group/link flex min-h-12 items-center justify-center rounded-full bg-brand/[0.06] px-4 py-2 text-center text-base font-medium text-heading transition-colors duration-300 hover:bg-brand hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan dark:bg-white/10 dark:hover:bg-white dark:hover:text-brand"
+                className="group/link flex min-h-12 items-center justify-center rounded-xl bg-brand/[0.06] px-4 py-2 text-center text-base font-medium text-heading transition-colors duration-300 hover:bg-brand hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan dark:bg-white/10 dark:hover:bg-white dark:hover:text-brand"
               >
                 {t.offers.includedGyms}
                 {/* Takes no room until the button is hovered, then slides in after the text. */}

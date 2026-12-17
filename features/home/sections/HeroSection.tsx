@@ -19,7 +19,7 @@ const HeroSection = async () => {
   ];
 
   return (
-    <section className="-mt-[var(--fn-navbar-height,5.5rem)] bg-page p-3 md:p-5">
+    <section className="-mt-[var(--fn-navbar-height,5.5rem)] bg-page px-(--fn-edge) py-3 md:py-5">
       <div className="relative isolate flex min-h-[calc(100svh-2.5rem)] flex-col justify-between gap-12 overflow-hidden rounded-3xl bg-slate-900 px-5 pt-32 pb-10 text-white md:px-10 md:pt-40 md:pb-14 xl:px-16">
         <HeroVideo pauseLabel={t.heroPause} playLabel={t.heroPlay} />
         {/* Shade only where text sits (left, header, counts) so the photo keeps its colours. */}

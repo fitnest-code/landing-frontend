@@ -1,6 +1,12 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @custom-variant dark (&:is(.dark *));
+/* Laptop-height windows. */
+@custom-variant short {
+  @media (max-height: 60rem) {
+    @slot;
+  }
+}
 
 html,
 body {
@@ -295,6 +301,8 @@ html {
 }
 
 :root {
+  /* The space beside everything on the site: header, banners, panels, content. It is tighter just above 1280px, where the full menu needs the room. */
+  --fn-edge: 1rem;
   --fn-page: #f4f8fa;
   --fn-surface: #ffffff;
   --fn-ink: #011729;
@@ -338,6 +346,12 @@ html {
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --fn-edge: clamp(2rem, 30vw - 22rem, 5.56vw);
+  }
 }
 
 .dark {
@@ -538,16 +552,29 @@ body[data-scroll-locked][data-scroll-locked] {
 }
 
 /* Header sitting on the home hero: light foreground; panels it opens keep theme colours. */
+/* Over a photo the header sits a little inside it, by the same space as above it. */
 .fn-over-hero {
+  --fn-header-inset: 0.75rem;
+}
+body:has(.fn-status-screen) .fn-over-hero {
+  --fn-header-inset: 0px;
+}
+
+/* Error and 404 screens have no photo under the header, on any address: there it keeps its normal colours. */
+body:not(:has(.fn-status-screen)) .fn-over-hero {
   --color-ink: #fff;
   --color-heading: #fff;
   --color-border-muted: rgb(255 255 255 / 0.3);
   --color-page: rgb(255 255 255 / 0.15);
 }
-.fn-over-hero a[aria-label="FitNest"] {
+body:not(:has(.fn-status-screen)) .fn-over-hero a[aria-label="FitNest"] {
   color: #fff;
 }
-.fn-over-hero .bg-surface {
+body:has(.fn-status-screen) :is(.fn-over-hero .fn-glass, .fn-over-hero.fn-glass) {
+  border-color: var(--color-border-muted);
+  background-color: color-mix(in oklab, var(--color-surface) 85%, transparent);
+}
+body:not(:has(.fn-status-screen)) .fn-over-hero .bg-surface {
   --color-ink: var(--fn-ink);
   --color-heading: var(--fn-heading);
   --color-turquoise: var(--fn-turquoise);
@@ -578,11 +605,26 @@ body[data-scroll-locked][data-scroll-locked] {
   }
 }
 
-/* Cross-fade between light and dark (see ThemeToggle). */
+/* Light and dark (see ThemeToggle): the dark comes down from the top like night, the light rises from below.
+   The new page is uncovered behind a soft edge; a cross-fade would turn everything grey halfway and hide the texts. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 0.6s;
-  animation-timing-function: ease-in-out;
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  mask: linear-gradient(to top, black 40%, transparent 50%) 0 100% / 100% 250% no-repeat;
+  animation: fn-sunrise 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.dark::view-transition-new(root) {
+  mask: linear-gradient(to bottom, black 40%, transparent 50%) 0 0 / 100% 250% no-repeat;
+  animation-name: fn-nightfall;
+}
+@keyframes fn-sunrise {
+  from { mask-position: 0 0; }
+}
+@keyframes fn-nightfall {
+  from { mask-position: 0 100%; }
 }
 
 /* Headings everywhere use the hero's weight. Unlayered, so it wins over utility classes. */
@@ -591,4 +633,106 @@ h2,
 h3 {
   font-weight: 500;
   letter-spacing: -0.01em;
+}
+
+/* FocusZoom: --fn-zoom goes 0 → 1 → 0 while the panel passes. Short windows are left out, the content would not fit. */
+@media (min-width: 64rem) and (min-height: 42rem) and (prefers-reduced-motion: no-preference) {
+  .fn-focus {
+    height: 180svh;
+    padding-inline: 0;
+  }
+  .fn-focus-stage {
+    --rest: calc(1 - var(--fn-zoom, 0));
+    position: sticky;
+    top: 0;
+    display: grid;
+    align-items: center;
+    height: 100svh;
+    border-radius: 0;
+    clip-path: inset(calc(var(--rest) * 6svh) calc(var(--rest) * var(--fn-edge)) round calc(var(--rest) * 1.5rem));
+  }
+  .fn-focus-content {
+    /* Below the header, which floats over the panel. */
+    padding-top: 4rem;
+    scale: calc(1 - var(--rest) * 0.12);
+  }
+}
+
+/* PinnedRow: --fn-progress goes 0 → 1. The row is held from 0.28; all cards are in place at 0.85, the rest is time to look at them. */
+@media (min-width: 64rem) {
+  /* Each step lies above the next one, with its arrow. */
+  .fn-step:nth-child(1) { z-index: 3; }
+  .fn-step:nth-child(2) { z-index: 2; }
+  .fn-step:nth-child(3) { z-index: 1; }
+}
+/* Short windows are left out, the row would not fit. */
+@media (min-width: 80rem) and (min-height: 43rem) and (prefers-reduced-motion: no-preference) {
+  /* The held screen brings its own space. */
+  section:has(> .fn-pin) {
+    padding-block: 0;
+  }
+  .fn-pin {
+    height: 230svh;
+  }
+  .fn-pin-stage {
+    position: sticky;
+    top: 0;
+    display: grid;
+    align-items: center;
+    height: 100svh;
+    /* Below the header. */
+    padding-top: 4rem;
+    overflow: clip;
+  }
+
+  /* Steps: all lie under the first one and are dealt to the right, one after another. The row stays centred. */
+  .fn-step {
+    --second: clamp(0, (var(--fn-progress, 1) - 0.28) / 0.19, 1);
+    --third: clamp(0, (var(--fn-progress, 1) - 0.47) / 0.19, 1);
+    --fourth: clamp(0, (var(--fn-progress, 1) - 0.66) / 0.19, 1);
+    --missing: calc((3 - var(--second) - var(--third) - var(--fourth)) / 2);
+    translate: calc((var(--in) - var(--place) + var(--missing)) * (100% + 1.25rem));
+    border-radius: 1.5rem;
+    /* Keeps a card apart from the one that is still coming out from under it. */
+    box-shadow: 0 0 1.75rem rgb(2 22 42 / calc((1 - var(--next)) * 0.12));
+  }
+  .fn-step:nth-child(1) { --place: 0; --in: 0; --next: var(--second); }
+  .fn-step:nth-child(2) { --place: 1; --in: var(--second); --next: var(--third); }
+  .fn-step:nth-child(3) { --place: 2; --in: calc(var(--second) + var(--third)); --next: var(--fourth); }
+  .fn-step:nth-child(4) { --place: 3; --in: calc(var(--second) + var(--third) + var(--fourth)); --next: 1; }
+  /* The arrow comes when the next card is almost in place. */
+  .fn-step-arrow {
+    opacity: calc(var(--next) * 4 - 3);
+    scale: clamp(0.5, var(--next) * 2 - 1, 1);
+  }
+
+  /* Bank cards: they rise from below the screen one after another and slow down as they land. */
+  .fn-rise {
+    --left: clamp(0, 1 - (var(--fn-progress, 1) - var(--from)) / 0.28, 1);
+    translate: 0 calc(var(--left) * var(--left) * 100svh);
+  }
+  .fn-rise:nth-child(1) { --from: 0.06; }
+  .fn-rise:nth-child(2) { --from: 0.23; }
+  .fn-rise:nth-child(3) { --from: 0.4; }
+  .fn-rise:nth-child(4) { --from: 0.57; }
+}
+
+/* The app cards start as a loose ring in the middle: --fn-spread goes 0 (ring) → 1 (own place). See FocusZoom. */
+@media (min-width: 80rem) and (min-height: 42rem) and (prefers-reduced-motion: no-preference) {
+  .fn-app-card {
+    --ring: calc(1 - var(--fn-spread, 1));
+    --open: calc(1 - var(--ring));
+    /* The ring turns while it opens. The place is the corner (x, y) at --fn-angle; 1.414 puts the corners on the ellipse.
+       It stays flat and a little high until the cards are beside the headline, so they never cover it. */
+    --angle: calc(var(--fn-angle) - var(--ring) * var(--ring) * 65deg);
+    --wide: calc(1.414 * (1 - var(--ring) * 0.6));
+    --tall: calc(1.414 * (0.4 + 0.6 * var(--open) * var(--open) * var(--open)));
+    translate: calc(var(--fn-x) * (var(--wide) * cos(var(--angle)) - 1.414 * cos(var(--fn-angle))))
+      calc(var(--fn-y) * (var(--tall) * sin(var(--angle)) - 1.414 * sin(var(--fn-angle))) - min(var(--ring) * 2, 1) * 2rem);
+    /* Solid in the ring, so the texts below do not show through. */
+    background-color: color-mix(in srgb, white calc(65% + min(var(--ring) * 3, 1) * 35%), transparent);
+  }
+  .dark .fn-app-card {
+    background-color: color-mix(in srgb, #1b5a6a calc(40% + min(var(--ring) * 3, 1) * 60%), transparent);
+  }
 }

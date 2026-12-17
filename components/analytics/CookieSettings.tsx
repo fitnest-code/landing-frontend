@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 import { saveConsent, useConsent, type CookieConsent } from "./consent";
 
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan";
-const BUTTON = cn("min-h-11 cursor-pointer rounded-full px-6 text-sm font-medium whitespace-nowrap transition-colors", FOCUS);
+const BUTTON = cn("min-h-11 cursor-pointer rounded-xl px-6 text-sm font-medium whitespace-nowrap transition-colors", FOCUS);
 const FILLED = cn(BUTTON, "bg-brand text-white hover:bg-cyan hover:text-brand dark:bg-cyan dark:text-brand dark:hover:bg-[#5cebeb]");
 const OUTLINED = cn(BUTTON, "border border-brand/25 text-heading hover:border-cyan hover:bg-cyan/15 dark:border-white/30 dark:hover:border-cyan");
 const TEXT_LINK = cn("cursor-pointer rounded font-medium text-heading underline decoration-current/40 underline-offset-4 transition-colors hover:decoration-cyan hover:decoration-2", FOCUS);
@@ -104,7 +104,7 @@ const CookieDialog = ({ consent, onClose }: { consent?: CookieConsent | null; on
             type="button"
             onClick={onClose}
             aria-label={t.close}
-            className={cn("-mr-2 flex size-11 cursor-pointer items-center justify-center rounded-full text-heading transition-colors hover:bg-cyan/15", FOCUS)}
+            className={cn("-mr-2 flex size-11 cursor-pointer items-center justify-center rounded-xl text-heading transition-colors hover:bg-cyan/15", FOCUS)}
           >
             <XIcon aria-hidden weight="bold" className="size-5" />
           </button>
@@ -112,7 +112,7 @@ const CookieDialog = ({ consent, onClose }: { consent?: CookieConsent | null; on
 
         <ul className="divide-y divide-border-muted">
           <Category title={t.necessary} text={t.necessaryText}>
-            <span className="shrink-0 rounded-full bg-cyan/15 px-3 py-1 text-xs font-medium text-heading">{t.alwaysOn}</span>
+            <span className="shrink-0 rounded-lg bg-cyan/15 px-3 py-1 text-xs font-medium text-heading">{t.alwaysOn}</span>
           </Category>
           <Category title={t.statistics} text={t.statisticsText} textId={statisticsTextId}>
             <input

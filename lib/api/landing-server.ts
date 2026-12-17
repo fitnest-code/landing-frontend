@@ -5,25 +5,27 @@ import {
   ALL,
   FALLBACK_GYM_IMAGE,
   imageSrc,
+  mapItems,
   toGym,
+  toGymDetail,
   toSearch,
+  toStore,
   type LandingContact,
   type LandingFaqs,
+  type LandingFilters,
   type LandingGoal,
   type LandingGym,
   type LandingGymDetail,
-  type LandingGymFilters,
-  type LandingGymQuery,
   type LandingLegalDocument,
   type LandingLogo,
   type LandingPackage,
   type LandingPage,
+  type LandingPageRequest,
   type LandingStats,
   type LandingStore,
+  type PlaceKind,
 } from "./landing";
 import { LANDING_API } from "./landing-origin";
-
-const FALLBACK_STORE_IMAGE = "/images/first.png";
 
 /** The service answers from memory and knows about every change, so nothing is kept here: edits show at once. */
 async function read<T>(path: string, params: Record<string, string | number | undefined> = {}): Promise<T | null> {
@@ -53,36 +55,39 @@ const empty = { items: [] };
 // React's cache: several parts of one page ask for the same data, the service is asked once.
 export const getLandingStats = cache(() => readOr<LandingStats | null>(null, "stats"));
 
-export const getLandingGyms = cache(async (lang: string) => getFilteredGyms(lang, {}));
-
-export async function getFilteredGyms(lang: string, query: LandingGymQuery): Promise<LandingGym[]> {
-  const { items } = await readOr<Pick<LandingPage<LandingGym>, "items">>(empty, "gyms", { ...query, lang, pageSize: ALL });
-  return items.map(toGym);
+/** Null when it could not be read: the browser then asks again itself. */
+export async function getGymPage(lang: string, request: LandingPageRequest) {
+  const page = await readOr<LandingPage<LandingGym> | null>(null, "gyms", { ...request, lang });
+  return page && mapItems(page, toGym);
 }
 
-export async function getNewestGyms(lang: string, pageSize: number): Promise<LandingGym[]> {
-  const { items } = await readOr<Pick<LandingPage<LandingGym>, "items">>(empty, "gyms", { lang, pageSize });
-  return items.map(toGym);
+export async function getStorePage(request: LandingPageRequest) {
+  const page = await readOr<LandingPage<LandingStore> | null>(null, "stores", request);
+  return page && mapItems(page, toStore);
 }
 
-export const getLandingGymFilters = (lang: string) =>
-  readOr<LandingGymFilters>({ cities: [], rayonsByCity: {}, categories: [] }, "gyms/filters", { lang });
+export const getLandingFilters = (kind: PlaceKind, lang: string) =>
+  readOr<LandingFilters>({ cities: [], rayonsByCity: {}, categories: [] }, `${kind}/filters`, { lang });
+
+/** The newest first; without a number, all of them. */
+export const getLandingGyms = cache(async (lang: string, pageSize = ALL) =>
+  (await readOr<{ items: LandingGym[] }>(empty, "gyms", { lang, pageSize })).items.map(toGym),
+);
+
+export const getLandingStores = cache(async (pageSize = ALL) =>
+  (await readOr<{ items: LandingStore[] }>(empty, "stores", { pageSize })).items.map(toStore),
+);
 
 /** Null when there is no such gym. Any other failure throws: the gym exists, so the page must not say "not found". */
 export const getLandingGym = cache(async (lang: string, gymId: string): Promise<LandingGymDetail | null> => {
   if (!/^[1-9][0-9]{0,17}$/.test(gymId)) return null;
   const gym = await read<LandingGymDetail>(`gyms/${gymId}`, { lang });
-  return gym && { ...toGym(gym), galleryImageUrls: gym.galleryImageUrls.flatMap((url) => imageSrc(url) ?? []) };
+  return gym && toGymDetail(gym);
 });
 
 export async function getLandingLogos(): Promise<LandingLogo[]> {
   const { items } = await readOr<{ items: LandingLogo[] }>(empty, "gyms/logos", { limit: 48 });
   return items.map((logo) => ({ ...logo, logoUrl: imageSrc(logo.logoUrl) ?? FALLBACK_GYM_IMAGE }));
-}
-
-export async function getLandingStores(pageSize = ALL): Promise<LandingStore[]> {
-  const { items } = await readOr<Pick<LandingPage<LandingStore>, "items">>(empty, "stores", { pageSize });
-  return items.map((store) => ({ ...store, coverImageUrl: imageSrc(store.coverImageUrl) ?? FALLBACK_STORE_IMAGE }));
 }
 
 export const getLandingPackages = async (lang: string) =>
@@ -95,7 +100,10 @@ export async function getLandingGoals(lang: string): Promise<LandingGoal[]> {
 
 export const getLandingContact = cache(() => readOr<LandingContact>({ email: null, phone: null }, "contact"));
 
-export const getLandingFaqs = (lang: string) => readOr<LandingFaqs>({ items: [], categories: [] }, "faqs", { lang });
+export async function getLandingFaqs(lang: string): Promise<LandingFaqs> {
+  const { items, categories } = await readOr<LandingFaqs>({ items: [], categories: [] }, "faqs", { lang });
+  return { items, categories: categories.map((category) => ({ ...category, imageUrl: imageSrc(category.imageUrl) })) };
+}
 
 export const getLandingLegal = (lang: string, kind: "privacy-policy" | "terms-of-use") =>
   readOr<LandingLegalDocument | null>(null, `legal/${kind}`, { lang });

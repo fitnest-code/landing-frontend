@@ -197,7 +197,7 @@ const BmiLeadForm = ({ height, weight, age, gender, onMissingMetrics, initialGoa
           <button
             type="submit"
             disabled={status === "sending"}
-            className="flex min-h-14 w-full cursor-pointer items-center justify-center rounded-full bg-brand px-8 text-base font-medium text-white transition-colors duration-300 hover:bg-cyan hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan disabled:pointer-events-none disabled:opacity-60 dark:bg-cyan dark:text-brand dark:hover:bg-white"
+            className="flex min-h-14 w-full cursor-pointer items-center justify-center rounded-xl bg-brand px-8 text-base font-medium text-white transition-colors duration-300 hover:bg-cyan hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan disabled:pointer-events-none disabled:opacity-60 dark:bg-cyan dark:text-brand dark:hover:bg-white"
           >
             {status === "sending" ? t.bmi.contactSending : t.bmi.contactCta}
           </button>

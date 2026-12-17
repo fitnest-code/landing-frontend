@@ -12,10 +12,6 @@ export const TIER_SURFACE: Record<MembershipTier, string> = {
   platinum: "bg-[linear-gradient(135deg,#e2e2e4,#9c9ca1_55%,#c8c8cc)] text-brand",
 };
 
-/** The plan's colours slide across the card, or a panel in a `group`, under the cursor. */
-export const TIER_SURFACE_HOVER =
-  "bg-[length:180%_180%] bg-left-top hover:bg-right-bottom group-hover:bg-right-bottom duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
-
 /** Each plan's icon, in a rich tone of its metal. */
 export const TIER_ICON: Record<MembershipTier, { icon: IconSvgElement; color: string }> = {
   bronze: { icon: Medal06Icon, color: "text-[#94481a]" },
@@ -73,7 +69,7 @@ const MembershipBadge = ({
   return (
     <span
       className={cn(
-        "inline-flex w-fit shrink-0 items-center justify-center rounded-full font-medium whitespace-nowrap",
+        "inline-flex w-fit shrink-0 items-center justify-center rounded-lg font-medium whitespace-nowrap",
         size === "lg"
           ? "h-10 gap-2 px-5 text-base"
           : "h-7 gap-1.5 pr-3 pl-2 text-sm",

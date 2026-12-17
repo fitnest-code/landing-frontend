@@ -1,4 +1,5 @@
 import Container from "@/components/common/Container";
+import SectionHeading from "@/features/home/components/SectionHeading";
 import WhyPanels from "@/features/home/components/WhyPanels";
 import { getMessages } from "@/lib/i18n/server";
 
@@ -8,7 +9,8 @@ const AboutMissionSection = async () => {
 
   return (
     <section className="py-section">
-      <Container>
+      <Container className="flex flex-col gap-10 md:gap-14">
+        <SectionHeading centered title={t.introTitle} description={t.introText} />
         <WhyPanels
           cards={[
             {

@@ -11,7 +11,7 @@ type StatusScreenProps = {
 
 /** A page that says what went wrong and where to go next. */
 const StatusScreen = ({ title, text, code404 = false, children }: StatusScreenProps) => (
-  <section className="flex min-h-[70svh] flex-col items-center justify-center gap-6 bg-page px-5 py-16 text-center text-ink">
+  <section className="fn-status-screen flex min-h-[70svh] flex-col items-center justify-center gap-6 bg-page px-5 py-16 text-center text-ink">
     <div aria-hidden className="flex items-center text-[7.5rem] leading-none font-medium text-heading sm:text-[11rem] md:text-[15rem]">
       {code404 && "4"}
       <Image
@@ -32,8 +32,8 @@ const StatusScreen = ({ title, text, code404 = false, children }: StatusScreenPr
 );
 
 export const statusMainAction =
-  "inline-flex min-h-13 cursor-pointer items-center justify-center rounded-full bg-cyan px-7 text-base font-semibold text-brand transition-colors hover:bg-[#5cebeb] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan";
+  "inline-flex min-h-13 cursor-pointer items-center justify-center rounded-xl bg-cyan px-7 text-base font-semibold text-brand transition-colors hover:bg-[#5cebeb] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan";
 export const statusOtherAction =
-  "inline-flex min-h-13 items-center justify-center rounded-full border border-ink/15 px-7 text-base font-semibold text-ink transition-colors hover:border-cyan hover:bg-cyan/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan";
+  "inline-flex min-h-13 items-center justify-center rounded-xl border border-ink/15 px-7 text-base font-semibold text-ink transition-colors hover:border-cyan hover:bg-cyan/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan";
 
 export default StatusScreen;

@@ -9,6 +9,7 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react";
 import RemoteImage from "@/components/common/RemoteImage";
 import { addLocaleToPathname } from "@/lib/i18n/config";
+import { gymPhotos } from "@/lib/api/landing";
 import { getLandingGym } from "@/lib/api/landing-server";
 import { getMessages } from "@/lib/i18n/server";
 import { createAbsoluteUrl, getLocalizedUrl, toJsonLd } from "@/lib/seo";
@@ -48,9 +49,7 @@ const FitnessCenterDetails = async ({ slug }: FitnessCenterDetailsProps) => {
   const directionsLink = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
     hasCoords ? `${gym.latitude},${gym.longitude}` : `${name}, ${address}`,
   )}`;
-  // The cover is the gym's logo and sits beside the name, so the gallery starts with real photos.
-  const withoutLogo = gym.galleryImageUrls.filter((url) => url !== gym.coverImageUrl);
-  const photos = withoutLogo.length > 0 ? withoutLogo : gym.galleryImageUrls;
+  const photos = gymPhotos(gym);
 
   const gymSchema = {
     "@context": "https://schema.org",

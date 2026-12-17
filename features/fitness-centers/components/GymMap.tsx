@@ -241,7 +241,7 @@ const GymMap = ({ places, renderCard }: GymMapProps) => {
             type="button"
             onClick={() => setSelectedId(null)}
             aria-label={t.centers.closeFilters}
-            className="absolute -top-3 -right-1 flex size-9 items-center justify-center rounded-full bg-cyan text-brand"
+            className="absolute -top-3 -right-1 flex size-9 items-center justify-center rounded-xl bg-cyan text-brand"
           >
             <HugeiconsIcon aria-hidden icon={Cancel01Icon} size={18} />
           </button>

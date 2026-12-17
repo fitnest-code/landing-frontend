@@ -26,7 +26,7 @@ const CoinDetailPage = async () => {
       </section>
       <section className="pt-section">
         <Container>
-          <div className="mx-auto flex w-full max-w-3xl flex-col gap-10">
+          <div className="flex w-full flex-col gap-10">
             <SectionHeading title={t.rulesTitle} centered />
             <QuestionList
               items={t.sections.map((section) => ({ question: section.title, answer: section.body }))}

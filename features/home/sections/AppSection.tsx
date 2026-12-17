@@ -1,4 +1,5 @@
 import { getMessages } from "@/lib/i18n/server";
+import FocusZoom from "@/components/animation/FocusZoom";
 import Container from "@/components/common/Container";
 import { APP_STORE_URL, GOOGLE_PLAY_URL } from "@/lib/constants/app-links";
 import { getLandingStats } from "@/lib/api/landing-server";
@@ -18,20 +19,22 @@ const AppSection = async () => {
   }));
 
   return (
-    <section className="bg-page px-3 md:px-5">
-      <div className="relative isolate overflow-hidden rounded-3xl bg-[linear-gradient(160deg,#e9fbfc_10%,#8ee9ec_60%,#1fcfd3)] dark:bg-[linear-gradient(160deg,#04293d_10%,#04495a_60%,#078a93)]">
-        {/* Soft light falling from the top, like a studio lamp. */}
-        <div
-          aria-hidden
-          className="absolute -inset-x-1/4 -top-1/2 -bottom-1/4 -z-10 rotate-[24deg] bg-[linear-gradient(90deg,transparent_18%,rgb(255_255_255/0.75)_27%,transparent_34%,transparent_42%,rgb(255_255_255/0.9)_52%,transparent_60%,rgb(255_255_255/0.5)_67%,transparent_74%)] blur-2xl dark:opacity-15"
-        />
-        <Container className="flex flex-col items-center gap-7 pb-12 md:pb-16">
+    <section className="bg-page">
+      <FocusZoom
+        background={
+          <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(160deg,#e9fbfc_10%,#8ee9ec_60%,#1fcfd3)] dark:bg-[linear-gradient(160deg,#04293d_10%,#04495a_60%,#078a93)]">
+            {/* Soft light falling from the top, like a studio lamp. */}
+            <div className="absolute -inset-x-1/4 -top-1/2 -bottom-1/4 -z-10 rotate-[24deg] bg-[linear-gradient(90deg,transparent_18%,rgb(255_255_255/0.75)_27%,transparent_34%,transparent_42%,rgb(255_255_255/0.9)_52%,transparent_60%,rgb(255_255_255/0.5)_67%,transparent_74%)] blur-2xl dark:opacity-15" />
+          </div>
+        }
+      >
+        <Container className="flex flex-col relative items-center gap-7 pb-12 md:pb-16 lg:short:pb-8">
           <AppPhone />
 
           <SectionHeading
             centered
             title={t.appHeading}
-            titleClassName="relative text-brand-navy dark:text-white md:text-6xl md:leading-[1.1] xl:text-7xl xl:leading-[1.1]"
+            titleClassName="relative z-10 text-brand-navy dark:text-white md:text-6xl md:leading-[1.1] xl:text-7xl xl:leading-[1.1] lg:short:text-5xl"
           />
 
           <AppFeatures features={appFeatures} />
@@ -57,7 +60,7 @@ const AppSection = async () => {
             </a>
           </div>
         </Container>
-      </div>
+      </FocusZoom>
     </section>
   );
 };

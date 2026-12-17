@@ -1,26 +1,45 @@
 /** What the browser itself asks for, through this website's own address. */
 import {
-  ALL,
   imageSrc,
+  mapItems,
   toGym,
   toSearch,
+  toStore,
+  type LandingFilters,
   type LandingGoal,
   type LandingGym,
-  type LandingGymFilters,
-  type LandingGymQuery,
   type LandingPage,
+  type LandingPageRequest,
+  type LandingPlace,
+  type LandingQuery,
+  type LandingStore,
+  type PlaceKind,
 } from "./landing";
 
-async function get<T>(path: string, params: Record<string, string | number | undefined>): Promise<T> {
+async function get<T>(path: string, params: Record<string, string | number | undefined> = {}): Promise<T> {
   const response = await fetch(`/api/proxy/${path}?${toSearch(params)}`, { signal: AbortSignal.timeout(15_000) });
   if (!response.ok) throw new Error(`${path} answered ${response.status}`);
   return response.json();
 }
 
-export const fetchGyms = async (lang: string, query: LandingGymQuery) =>
-  (await get<LandingPage<LandingGym>>("gyms", { ...query, lang, pageSize: ALL })).items.map(toGym);
+export const fetchGyms = async (lang: string, request: LandingPageRequest) =>
+  mapItems(await get<LandingPage<LandingGym>>("gyms", { ...request, lang }), toGym);
 
-export const fetchGymFilters = (lang: string) => get<LandingGymFilters>("gyms/filters", { lang });
+export const fetchStores = async (request: LandingPageRequest) =>
+  mapItems(await get<LandingPage<LandingStore>>("stores", request), toStore);
+
+export const fetchGym = async (lang: string, gymId: string) => toGym(await get<LandingGym>(`gyms/${gymId}`, { lang }));
+
+export const fetchStore = async (storeId: string) => toStore(await get<LandingStore>(`stores/${storeId}`));
+
+/** Every match at once, not only those on the page. */
+export const fetchPlaces = async (kind: PlaceKind, lang: string, query: LandingQuery) =>
+  (await get<{ items: LandingPlace[] }>(`${kind}/places`, { ...query, lang })).items.map((place) => ({
+    ...place,
+    coverImageUrl: imageSrc(place.coverImageUrl),
+  }));
+
+export const fetchGymFilters = (lang: string) => get<LandingFilters>("gyms/filters", { lang });
 
 export const fetchGoals = async (lang: string) =>
   (await get<{ items: LandingGoal[] }>("goals", { lang })).items.map((goal) => ({

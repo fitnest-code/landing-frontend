@@ -19,7 +19,7 @@ const BirbankDetailPage = async () => {
           termLabel: t.periodColumn,
           commissionLabel: t.commissionColumn,
           months: [3, 6, 12],
-          accent: "#e4002b",
+          background: "bg-[linear-gradient(160deg,#b80235,#7d0027)]",
         }}
       />
       <PaymentPlanSection

@@ -12,7 +12,6 @@ import {
   MetalFace,
   TIER_ICON,
   TIER_SURFACE,
-  TIER_SURFACE_HOVER,
   type MembershipTier,
 } from "@/features/home/components/MembershipBadge";
 import { cn } from "@/lib/utils";
@@ -55,10 +54,9 @@ export const PlanPack = ({ tiers, href, linkLabel, className }: PlanPackProps) =
             // A tap must only open the card, not also reach the link that appears under the finger.
             onPointerEnter={(event) => event.pointerType === "mouse" && setActive(index)}
             className={cn(
-              "absolute overflow-hidden rounded-3xl shadow-[0_8px_24px_rgba(2,22,42,0.16)] transition-[left,width,top,bottom,background-position]",
+              "absolute overflow-hidden rounded-3xl shadow-[0_8px_24px_rgba(2,22,42,0.16)] transition-[left,width,top,bottom] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
               open ? "inset-y-0" : "inset-y-4",
               TIER_SURFACE[tier],
-              TIER_SURFACE_HOVER,
             )}
             style={{
               zIndex: tiers.length - Math.abs(index - active),

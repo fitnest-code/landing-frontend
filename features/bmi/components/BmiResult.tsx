@@ -89,7 +89,7 @@ const BmiResult = ({ height, weight, isChild = false, children }: Props) => {
 
       <span className="mt-4 flex min-h-10 justify-center">
         {active && (
-          <span className="flex h-10 items-center rounded-full bg-cyan px-5 text-base font-medium text-brand">
+          <span className="flex h-10 items-center rounded-xl bg-cyan px-5 text-base font-medium text-brand">
             {labels[active.key]}
           </span>
         )}

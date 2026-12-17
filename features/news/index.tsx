@@ -44,7 +44,7 @@ const NewsPage = async ({ locale }: NewsPageProps) => {
                     <p className="text-center text-sm font-bold leading-5 text-turquoise dark:text-cyan">
                       {item.date[locale]}
                     </p>
-                    <span className="rounded-full bg-cyan/15 px-[11px] py-[5px] text-[11.5px] font-extrabold tracking-[0.46px] text-turquoise dark:text-cyan">
+                    <span className="rounded-lg bg-cyan/15 px-[11px] py-[5px] text-[11.5px] font-extrabold tracking-[0.46px] text-turquoise dark:text-cyan">
                       {item.category[locale]}
                     </span>
                   </div>

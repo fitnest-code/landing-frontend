@@ -21,7 +21,7 @@ import { storeLogos } from "./store-logos";
 const REASON_IMAGES = ["/images/coach-banner.jpg", "/images/home/why-scan-partner.webp", "/images/coach-about-hero.webp"];
 
 const BUTTON =
-  "inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan";
+  "inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan";
 
 const PartnerPage = async ({ locale }: { locale: Locale }) => {
   const { messages } = await getMessages(locale);
@@ -84,14 +84,14 @@ const PartnerPage = async ({ locale }: { locale: Locale }) => {
             titleClassName="text-white"
             descriptionClassName="text-white/75"
           />
-          <div className="mt-8 w-[calc(100%+2.5rem)] max-w-[1000px] md:w-full">
+          <div className="mt-8 w-[calc(100%+2*var(--fn-edge))] max-w-[1000px] md:w-full">
             <PartnerMap partners={partners} />
           </div>
         </Container>
         <a
           href="#partner-why"
           aria-label={t.whyTitle}
-          className="absolute bottom-[2.5vw] left-1/2 grid size-14 -translate-x-1/2 translate-y-1/2 place-items-center rounded-full bg-white text-brand-navy shadow-lg shadow-black/20 transition-colors hover:bg-cyan focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan"
+          className="absolute bottom-[2.5vw] left-1/2 grid size-14 -translate-x-1/2 translate-y-1/2 place-items-center rounded-xl bg-white text-brand-navy shadow-lg shadow-black/20 transition-colors hover:bg-cyan focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan"
         >
           <ArrowDownIcon aria-hidden weight="bold" size={20} />
         </a>

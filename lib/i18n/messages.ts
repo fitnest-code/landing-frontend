@@ -7,7 +7,7 @@ export type Messages = {
     hallsHint: string;
     fitStoreHint: string;
     aboutHint: string;
-    corporateHint: string;
+    corporate: string;
     contactHint: string;
     halls: string;
     plans: string;
@@ -285,6 +285,13 @@ export type Messages = {
     rayon: string;
     trainingTypes: string;
     membership: string;
+    view: string;
+    viewBig: string;
+    viewList: string;
+    viewGrid: string;
+    pages: string;
+    previousPage: string;
+    nextPage: string;
     loadMore: string;
     allOption: string;
     reset: string;
@@ -321,12 +328,14 @@ export type Messages = {
     men: string;
   };
   faq: {
-    eyebrow: string;
     title: string;
     contactBefore: string;
     contactAfter: string;
     searchPlaceholder: string;
-    all: string;
+    search: string;
+    categories: string;
+    count: string;
+    other: string;
     empty: string;
     emptySearch: string;
   };
@@ -373,12 +382,6 @@ export type Messages = {
     citiesText: string;
     otherCities: string;
     gymsLink: string;
-    storesTitle: string;
-    storesText: string;
-    appTitle: string;
-    appText: string;
-    plansTitle: string;
-    plansText: string;
     networkText: string;
     networkLabel: string;
     ctaTitle: string;
@@ -441,10 +444,8 @@ export type Messages = {
   about: {
     title: string;
     description: string;
-    gymsLabel: string;
-    packagesLabel: string;
-    languagesLabel: string;
-    teamLabel: string;
+    introTitle: string;
+    introText: string;
     missionTitle: string;
     missionText: string;
     goalsTitle: string;
@@ -548,7 +549,7 @@ const az: Messages = {
     hallsHint: "Sənə yaxın zalı tap",
     fitStoreHint: "Partnyor mağazalarda endirim",
     aboutHint: "FitNest nədir, məqsədimiz nədir",
-    corporateHint: "Komandan üçün fitness abunəliyi",
+    corporate: "Korporativ əməkdaşlıq",
     contactHint: "Sualını yaz, cavab verək",
     halls: "Fitness mərkəzləri",
     plans: "Abunəlik",
@@ -735,7 +736,7 @@ const az: Messages = {
       "Mərkəzinizi FitNest şəbəkəsinə qoşun. Yeni üzvlər qazanın, doluluq artırın, gəlirinizi böyüdün.",
     partnerCta: "Tərəfdaş ol",
     storeEyebrow: "FitStore",
-    storeHeading: "Məşqdən\nsonrası da bizdə.",
+    storeHeading: "Məşqdən sonrası da bizdə.",
     storeDescription:
       "FitStore: FitNest tətbiqinin daxilində idman və sağlamlıq məhsulları bölməsi. Tərəfdaş mağazaların təkliflərini kəşf et, endirimlə sifariş ver.",
     storeCta: "FitStore tanı",
@@ -1082,6 +1083,13 @@ const az: Messages = {
     rayon: "Rayon",
     trainingTypes: "Kateqoriya",
     membership: "Abunəlik",
+    view: "Görünüş",
+    viewBig: "Böyük şəkillərlə",
+    viewList: "Sırada iki",
+    viewGrid: "Sırada dörd",
+    pages: "Səhifələr",
+    previousPage: "Əvvəlki səhifə",
+    nextPage: "Növbəti səhifə",
     loadMore: "Daha çox",
     allOption: "Hamısı",
     reset: "Sıfırla",
@@ -1120,12 +1128,14 @@ const az: Messages = {
     men: "Kişilər",
   },
   faq: {
-    eyebrow: "FAQ",
     title: "Tez-tez verilən suallar",
     contactBefore: "Cavabını tapmadın?",
     contactAfter: "ünvanına yaz. Komandamız kömək edəcək.",
-    searchPlaceholder: "Axtar....",
-    all: "Hamısı",
+    searchPlaceholder: "Sual axtar",
+    search: "Axtar",
+    categories: "Kateqoriyalar",
+    count: "{n} sual",
+    other: "Digər suallar",
     empty: "Hələ sual əlavə olunmayıb.",
     emptySearch: "Axtarışa uyğun sual tapılmadı.",
   },
@@ -1179,12 +1189,6 @@ const az: Messages = {
     citiesText: "Partnyor zallarımız olan şəhərlər",
     otherCities: "Digər şəhərlər",
     gymsLink: "Zallara bax",
-    storesTitle: "{n} FitStore partnyoru",
-    storesText: "İdman geyimi, qida, klinika və səyahətə endirim.",
-    appTitle: "Hamısı bir tətbiqdə",
-    appText: "Zallar, FitStore, QR giriş və Coin-lər.",
-    plansTitle: "Dörd abunəlik səviyyəsi",
-    plansText: "Hər əməkdaş üçün büdcənizə uyğun olanı seçin.",
     networkText: "Trenajor zalları, yoga və pilates studiyaları, hovuzlar və idman mağazaları.",
     networkLabel: "partnyor zal və mağaza",
     ctaTitle: "Komandanız üçün təklif alın",
@@ -1304,10 +1308,8 @@ const az: Messages = {
     title: "Azərbaycanın fitness və sağlam\nhəyat ekosistemini qururuq.",
     description:
       "FitNest bir abunə ilə yüzlərlə fitness mərkəzinə çıxış verən mobil platformadır. Məqsədimiz sadədir: idmanı hər kəs üçün əlçatan, çevik və zövqlü etmək.",
-    gymsLabel: "Fitness mərkəzi",
-    packagesLabel: "Paket səviyyəsi",
-    languagesLabel: "Dildə",
-    teamLabel: "Nəfərlik komanda",
+    introTitle: "İdmana gedən yolu sadələşdiririk",
+    introText: "Hər zala ayrıca yazılmağa ehtiyac yoxdur. Planını seçirsən, sənə yaxın olan zalda məşq edirsən.",
     missionTitle: "Missiyamız",
     missionText:
       "İnsanlarla fitness mərkəzləri arasındakı bütün maneələri aradan qaldırmaq: bir tətbiq, bir abunə, yüzlərlə məkan. Hər kəsin öz ritminə uyğun idman həyatı qura bilməsi üçün texnologiya ilə dəstək olmaq.",
@@ -1505,7 +1507,7 @@ const en: Messages = {
     hallsHint: "Find a gym near you",
     fitStoreHint: "Discounts at partner stores",
     aboutHint: "What FitNest is and what we aim for",
-    corporateHint: "A fitness plan for your team",
+    corporate: "Corporate partnership",
     contactHint: "Send us your question",
     halls: "Fitness centers",
     plans: "Plans",
@@ -1695,7 +1697,7 @@ const en: Messages = {
       "Join the FitNest network. Gain new members, fill more slots, grow revenue.",
     partnerCta: "Become a partner",
     storeEyebrow: "FitStore",
-    storeHeading: "We're here after\nthe workout too.",
+    storeHeading: "We're here after the workout too.",
     storeDescription:
       "FitStore is the sports and wellness shop inside the FitNest app. Browse partner offers and order at a discount.",
     storeCta: "Explore FitStore",
@@ -2048,6 +2050,13 @@ const en: Messages = {
     rayon: "District",
     trainingTypes: "Category",
     membership: "Membership",
+    view: "View",
+    viewBig: "Large photos",
+    viewList: "Two in a row",
+    viewGrid: "Four in a row",
+    pages: "Pages",
+    previousPage: "Previous page",
+    nextPage: "Next page",
     loadMore: "Load more",
     allOption: "All",
     reset: "Reset",
@@ -2087,12 +2096,14 @@ const en: Messages = {
     men: "Men",
   },
   faq: {
-    eyebrow: "FAQ",
     title: "Frequently asked questions",
     contactBefore: "Didn't find an answer?",
     contactAfter: "write to this address. Our team will help.",
-    searchPlaceholder: "Search....",
-    all: "All",
+    searchPlaceholder: "Search questions",
+    search: "Search",
+    categories: "Categories",
+    count: "Questions: {n}",
+    other: "Other questions",
     empty: "No questions have been added yet.",
     emptySearch: "No questions match your search.",
   },
@@ -2146,12 +2157,6 @@ const en: Messages = {
     citiesText: "Cities with our partner gyms",
     otherCities: "Other cities",
     gymsLink: "See the gyms",
-    storesTitle: "{n} FitStore partners",
-    storesText: "Discounts on sportswear, nutrition, clinics and travel.",
-    appTitle: "All in one app",
-    appText: "Gyms, FitStore, QR entry and Coins.",
-    plansTitle: "Four plan levels",
-    plansText: "Choose the one that fits your budget for each employee.",
     networkText: "Gyms, yoga and pilates studios, pools and sports shops.",
     networkLabel: "partner gyms and stores",
     ctaTitle: "Get an offer for your team",
@@ -2271,10 +2276,8 @@ const en: Messages = {
     title: "We're building Azerbaijan's fitness\nand healthy living ecosystem.",
     description:
       "FitNest is a mobile platform that gives access to hundreds of fitness centers with one subscription. Our goal is simple: make sport accessible, flexible, and enjoyable for everyone.",
-    gymsLabel: "Fitness centers",
-    packagesLabel: "Package tiers",
-    languagesLabel: "Languages",
-    teamLabel: "Team members",
+    introTitle: "We make it easier to train",
+    introText: "You no longer need a separate membership for every gym. Choose a plan and train at the one near you.",
     missionTitle: "Our mission",
     missionText:
       "Remove every barrier between people and fitness centers: one app, one subscription, hundreds of venues. Use technology so everyone can build a training life that matches their own rhythm.",
@@ -2473,7 +2476,7 @@ const ru: Messages = {
     hallsHint: "Найдите зал рядом",
     fitStoreHint: "Скидки в магазинах партнёров",
     aboutHint: "Что такое FitNest и наша цель",
-    corporateHint: "Фитнес-абонемент для вашей команды",
+    corporate: "Для бизнеса",
     contactHint: "Напишите нам свой вопрос",
     halls: "Фитнес-центры",
     plans: "Подписка",
@@ -2662,7 +2665,7 @@ const ru: Messages = {
       "Подключите центр к сети FitNest. Новые гости, выше загрузка, больше доход.",
     partnerCta: "Стать партнёром",
     storeEyebrow: "FitStore",
-    storeHeading: "Мы рядом и после\nтренировки.",
+    storeHeading: "Мы рядом и после тренировки.",
     storeDescription:
       "FitStore: раздел спорта и здоровья внутри приложения FitNest. Смотрите предложения партнёров и заказывайте со скидкой.",
     storeCta: "Узнать FitStore",
@@ -3002,6 +3005,13 @@ const ru: Messages = {
     rayon: "Район",
     trainingTypes: "Категория",
     membership: "Подписка",
+    view: "Вид",
+    viewBig: "С большими фото",
+    viewList: "По два в ряд",
+    viewGrid: "По четыре в ряд",
+    pages: "Страницы",
+    previousPage: "Предыдущая страница",
+    nextPage: "Следующая страница",
     loadMore: "Ещё",
     allOption: "Все",
     reset: "Сброс",
@@ -3040,12 +3050,14 @@ const ru: Messages = {
     men: "Мужчины",
   },
   faq: {
-    eyebrow: "FAQ",
     title: "Часто задаваемые вопросы",
     contactBefore: "Не нашли ответ?",
     contactAfter: "напишите на этот адрес. Наша команда поможет.",
-    searchPlaceholder: "Поиск....",
-    all: "Все",
+    searchPlaceholder: "Найти вопрос",
+    search: "Найти",
+    categories: "Категории",
+    count: "Вопросов: {n}",
+    other: "Другие вопросы",
     empty: "Пока нет добавленных вопросов.",
     emptySearch: "Подходящих вопросов не найдено.",
   },
@@ -3099,12 +3111,6 @@ const ru: Messages = {
     citiesText: "Города с нашими залами-партнёрами",
     otherCities: "Другие города",
     gymsLink: "Смотреть залы",
-    storesTitle: "Партнёры FitStore: {n}",
-    storesText: "Скидки на спортивную одежду, питание, клиники и путешествия.",
-    appTitle: "Всё в одном приложении",
-    appText: "Залы, FitStore, вход по QR и Coin.",
-    plansTitle: "Четыре уровня подписки",
-    plansText: "Выберите подходящий бюджету для каждого сотрудника.",
     networkText: "Тренажёрные залы, студии йоги и пилатеса, бассейны и спортивные магазины.",
     networkLabel: "залы и магазины-партнёры",
     ctaTitle: "Получите предложение для команды",
@@ -3224,10 +3230,8 @@ const ru: Messages = {
     title: "Строим фитнес-экосистему\nи здоровый образ жизни Азербайджана.",
     description:
       "FitNest это мобильная платформа, которая даёт доступ к сотням фитнес-центров по одной подписке. Наша цель проста: сделать спорт доступным, гибким и приятным для каждого.",
-    gymsLabel: "Фитнес-центров",
-    packagesLabel: "Уровня пакетов",
-    languagesLabel: "Языка",
-    teamLabel: "Человек в команде",
+    introTitle: "Мы упрощаем путь к спорту",
+    introText: "Больше не нужен отдельный абонемент в каждый зал. Выберите план и тренируйтесь там, где вам удобно.",
     missionTitle: "Наша миссия",
     missionText:
       "Убрать все барьеры между людьми и фитнес-центрами: одно приложение, одна подписка, сотни площадок. Поддержать каждого технологией, чтобы можно было строить спортивную жизнь в своём ритме.",

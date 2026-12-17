@@ -1,11 +1,12 @@
-import RemoteImage from "@/components/common/RemoteImage";
 import { cn } from "@/lib/utils";
+import type { MembershipTier } from "./MembershipBadge";
+import StorePosterCard from "./StorePosterCard";
 
 export type StoreSlide = {
   key: string;
   name: string;
   subtitle: string;
-  badge?: string;
+  discounts: { tier: MembershipTier; percent: number }[];
   image: string;
   href: string;
   external: boolean;
@@ -15,7 +16,7 @@ export type StoreSlide = {
 const MIN_CARDS = 12;
 const SECONDS_PER_CARD = 6;
 
-/** Same idea as GymSlider, but dark poster cards like the payment ones, moving the other way. */
+/** An endless row of store photos with the name; the discounts open on hover. */
 const StoreSlider = ({ stores }: { stores: StoreSlide[] }) => {
   const set = Array.from({ length: Math.ceil(MIN_CARDS / (stores.length || 1)) }, () => stores).flat();
   const cards = [...set, ...set];
@@ -35,32 +36,7 @@ const StoreSlider = ({ stores }: { stores: StoreSlide[] }) => {
               aria-hidden={isCopy || undefined}
               className={cn("w-72 shrink-0 pr-5 md:w-80", isCopy && "motion-reduce:hidden")}
             >
-              <a
-                href={store.href}
-                target={store.external ? "_blank" : undefined}
-                rel={store.external ? "noopener noreferrer" : undefined}
-                tabIndex={isCopy ? -1 : undefined}
-                className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-[#06263c] text-center text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan"
-              >
-                <div className="relative aspect-square overflow-hidden mask-b-from-70%">
-                  <RemoteImage
-                    src={store.image}
-                    alt=""
-                    fill
-                    className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-105"
-                    sizes="304px"
-                  />
-                </div>
-                {store.badge && (
-                  <span className="absolute top-4 right-4 rounded-full bg-white px-3 py-1 text-sm font-semibold text-brand">
-                    {store.badge}
-                  </span>
-                )}
-                <div className="relative -mt-4 px-6 pb-6">
-                  <p className="truncate text-2xl leading-tight">{store.name}</p>
-                  <p className="mt-1 truncate text-sm text-white/85">{store.subtitle}</p>
-                </div>
-              </a>
+              <StorePosterCard {...store} tabIndex={isCopy ? -1 : undefined} />
             </li>
           );
         })}

@@ -6,7 +6,7 @@ interface ContainerProps {
 
 const Container = ({ children, className }: ContainerProps) => {
   return (
-    <div className={`w-full md:max-w-[88.89%] mx-auto px-5 xl:px-0  ${className}`}>{children}</div>
+    <div className={`w-full px-(--fn-edge) ${className}`}>{children}</div>
   )
 }
 

@@ -67,7 +67,7 @@ const NavbarRight = ({ overHero }: { overHero: boolean }) => {
             sideOffset={14}
             className={cn(
               "z-[60] w-[188px] min-w-[188px] overflow-hidden rounded-[20px] border border-border-muted bg-surface/85 p-2 text-ink shadow-lg backdrop-blur-xl [&_[data-slot=select-item]]:w-full",
-              overHero && "fn-over-hero border-white/15 bg-white/10",
+              overHero && "fn-over-hero fn-glass border-white/15 bg-white/10",
             )}
           >
             <SelectGroup className="flex w-full flex-col gap-1">

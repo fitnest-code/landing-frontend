@@ -1,108 +1,36 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { usePathname, useSearchParams } from "next/navigation";
-import AnimatedCardList from "@/components/common/AnimatedCardList";
-import type { LandingGym, LandingGymFilters } from "@/lib/api/landing";
-import { fetchGyms } from "@/lib/api/landing-client";
-import { BAKI_RAYONS, isBakiCity } from "@/lib/constants/az-cities";
+import type { LandingGym } from "@/lib/api/landing";
+import { fetchGym, fetchGyms } from "@/lib/api/landing-client";
 import { addLocaleToPathname } from "@/lib/i18n/config";
 import { useI18n } from "@/lib/i18n/provider";
-import { cn } from "@/lib/utils";
+import FitnessCenterBigCard from "../components/FitnessCenterBigCard";
 import FitnessCenterCard from "../components/FitnessCenterCard";
-import GymListSkeleton from "../components/GymListSkeleton";
-import LazyGymMap from "../components/LazyGymMap";
-import MembershipTabs from "../components/MembershipTabs";
-import { toMembership } from "../lib/membership";
-import FiltersSection, { type GymsFiltersValue } from "./FiltersSection";
+import GymPosterCard from "../components/GymPosterCard";
+import PlaceListSection, { type PlaceListData } from "./PlaceListSection";
 
-const NO_GYMS: LandingGym[] = [];
+const CARD = { big: FitnessCenterBigCard, list: FitnessCenterCard, grid: GymPosterCard };
 
-type FitnessCentersListSectionProps = {
-  gyms: LandingGym[];
-  filters: LandingGymFilters;
-};
-
-const FitnessCentersListSection = ({ gyms: initialGyms, filters: options }: FitnessCentersListSectionProps) => {
+const FitnessCentersListSection = (data: PlaceListData<LandingGym>) => {
   const { t, locale } = useI18n();
-  const pathname = usePathname();
-  const membership = toMembership(useSearchParams().get("membership"));
-  const [filters, setFilters] = useState<GymsFiltersValue>({ query: "", city: "", rayon: "", category: "" });
-  const [query, setQuery] = useState("");
-  const { city, rayon, category } = filters;
-  const queryKey = ["landing-gyms", locale, query, city, rayon, category, membership];
-  // The server already sent the gyms for the first set of filters.
-  const [firstKey] = useState(() => queryKey.join());
-  const { data: gyms = NO_GYMS, isFetching: loading } = useQuery({
-    queryKey,
-    queryFn: () => fetchGyms(locale, { q: query, city, rayon, category, membership }),
-    initialData: queryKey.join() === firstKey ? initialGyms : undefined,
-    placeholderData: keepPreviousData,
-  });
-
-  const places = useMemo(() => gyms.map((gym) => ({ ...gym, id: gym.gymId })), [gyms]);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setQuery(filters.query.trim()), 350);
-    return () => window.clearTimeout(timer);
-  }, [filters.query]);
-
-  const rayons = isBakiCity(city)
-    ? (options.rayonsByCity?.["Bakı"] ?? options.rayonsByCity?.[city] ?? [...BAKI_RAYONS])
-    : [];
+  const hrefOf = (gym: LandingGym) => addLocaleToPathname(`/fitness-centers/${gym.gymId}`, locale);
 
   return (
-    <div className="flex flex-col gap-6">
-      <FiltersSection
-        value={filters}
-        cities={options.cities}
-        rayons={rayons}
-        categories={options.categories}
-        onChange={setFilters}
-      />
-
-      <LazyGymMap
-        places={places}
-        renderCard={(id) => {
-          const gym = gyms.find((item) => item.gymId === id);
-          return (
-            gym && (
-              <FitnessCenterCard
-                gym={gym}
-                href={addLocaleToPathname(`/fitness-centers/${id}`, locale)}
-                className="motion-safe:hover:translate-y-0 dark:bg-surface"
-              />
-            )
-          );
-        }}
-      />
-
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <p aria-live="polite" className="text-base text-title">
-          {t.centers.found.replace("{n}", String(gyms.length))}
-        </p>
-        <MembershipTabs
-          value={membership}
-          // Only the address changes; the page itself is not requested again.
-          onChange={(tier) => window.history.replaceState(null, "", tier ? `${pathname}?membership=${tier}` : pathname)}
-        />
-      </div>
-
-      {loading && gyms.length === 0 ? (
-        <GymListSkeleton />
-      ) : gyms.length === 0 ? (
-        <p className="motion-safe:animate-in motion-safe:fade-in motion-safe:duration-500 py-16 text-center text-base text-title">{t.centers.listEmpty}</p>
-      ) : (
-        <AnimatedCardList
-          items={gyms}
-          getKey={(gym) => gym.gymId}
-          className={cn("transition-opacity duration-300", loading && "opacity-50")}
-        >
-          {(gym) => <FitnessCenterCard gym={gym} href={addLocaleToPathname(`/fitness-centers/${gym.gymId}`, locale)} />}
-        </AnimatedCardList>
+    <PlaceListSection
+      {...data}
+      kind="gyms"
+      emptyText={t.centers.listEmpty}
+      getKey={(gym) => gym.gymId}
+      fetchPage={(request) => fetchGyms(locale, request)}
+      fetchOne={(id) => fetchGym(locale, id)}
+      renderCard={(gym, view) => {
+        const Card = CARD[view];
+        return <Card gym={gym} href={hrefOf(gym)} />;
+      }}
+      renderMapCard={(gym) => (
+        <FitnessCenterCard gym={gym} href={hrefOf(gym)} className="motion-safe:hover:translate-y-0 dark:bg-surface" />
       )}
-    </div>
+    />
   );
 };
 

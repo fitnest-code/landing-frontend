@@ -109,7 +109,7 @@ const CampaignSlider = ({ showHemreylik }: { showHemreylik: boolean }) => {
   useEffect(() => setPaused(!onScreen), [onScreen]);
 
   return (
-    <section ref={section} className="flex flex-col gap-3 px-3 md:px-5">
+    <section ref={section} className="flex flex-col gap-3 px-(--fn-edge)">
       <div
         className="grid overflow-hidden rounded-3xl"
         onPointerEnter={(event) => event.pointerType === "mouse" && setPaused(true)}
@@ -123,7 +123,7 @@ const CampaignSlider = ({ showHemreylik }: { showHemreylik: boolean }) => {
             href={addLocaleToPathname(slide.href, locale)}
             inert={index !== active}
             className={cn(
-              "relative col-start-1 row-start-1 flex flex-col transition-opacity duration-500 lg:h-[clamp(400px,40vw,780px)] lg:justify-center",
+              "relative col-start-1 row-start-1 flex flex-col transition-opacity duration-500 lg:h-[clamp(400px,37vw,780px)] lg:justify-center",
               slide.background,
               index === active ? "opacity-100" : "opacity-0",
             )}

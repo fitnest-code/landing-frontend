@@ -26,7 +26,7 @@ export const AppPhone = () => {
     <div
       ref={ref}
       // Fades out at the bottom, into the headline.
-      className="-mb-12 flex h-[440px] w-full justify-center overflow-hidden mask-b-from-60% mask-b-to-90% pt-12 perspective-[1200px] md:-mb-20 md:h-[620px] md:pt-16"
+      className="-mb-12 flex h-[440px] w-full justify-center overflow-hidden mask-b-from-60% mask-b-to-90% pt-12 perspective-[1200px] md:-mb-20 md:h-[620px] md:pt-16 lg:short:h-[440px] lg:short:pt-8"
     >
       <motion.div
         style={reduceMotion ? undefined : { rotateX, scale, y }}
@@ -55,10 +55,10 @@ export const AppPhone = () => {
 
 // Icon and place around the phone (wide screens) for each feature, in text order.
 const CARDS = [
-  { icon: MapPinIcon, side: -1, place: "xl:top-24 xl:right-[calc(50%+15rem)]" },
-  { icon: QrCodeIcon, side: -1, place: "xl:top-[22.5rem] xl:right-[calc(50%+17rem)]" },
-  { icon: ShoppingBagIcon, side: 1, place: "xl:top-24 xl:left-[calc(50%+15rem)]" },
-  { icon: ChartLineUpIcon, side: 1, place: "xl:top-[22.5rem] xl:left-[calc(50%+17rem)]" },
+  { icon: MapPinIcon, side: -1, place: "[--fn-x:24rem] [--fn-angle:225deg] xl:top-24 xl:right-[calc(50%+15rem)] xl:short:top-8" },
+  { icon: QrCodeIcon, side: -1, place: "[--fn-x:26rem] [--fn-angle:135deg] xl:top-[22.5rem] xl:right-[calc(50%+17rem)] xl:short:top-[17.5rem]" },
+  { icon: ShoppingBagIcon, side: 1, place: "[--fn-x:24rem] [--fn-angle:315deg] xl:top-24 xl:left-[calc(50%+15rem)] xl:short:top-8" },
+  { icon: ChartLineUpIcon, side: 1, place: "[--fn-x:26rem] [--fn-angle:45deg] xl:top-[22.5rem] xl:left-[calc(50%+17rem)] xl:short:top-[17.5rem]" },
 ];
 
 export const AppFeatures = ({ features }: { features: { title: string; desc: string }[] }) => {
@@ -71,12 +71,12 @@ export const AppFeatures = ({ features }: { features: { title: string; desc: str
         return (
           <motion.li
             key={feature.title}
-            initial={reduceMotion ? false : { opacity: 0, x: side * 60, y: 30, scale: 0.94 }}
+            initial={reduceMotion ? false : { opacity: 0, x: side * -60, y: index < 2 ? 40 : -40, scale: 0.9 }}
             whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.9, delay: (index % 2) * 0.15, ease: APPLE_EASE }}
             className={cn(
-              "flex flex-col gap-3 rounded-3xl border border-white/70 bg-white/65 p-4 shadow-[0_20px_40px_rgb(2_36_58/0.12)] backdrop-blur-xl md:p-5 xl:absolute xl:w-72 dark:border-white/15 dark:bg-white/10",
+              "fn-app-card [--fn-y:8.25rem] xl:short:[--fn-y:7.75rem] flex flex-col gap-3 rounded-3xl border border-white/70 bg-white/65 p-4 shadow-[0_20px_40px_rgb(2_36_58/0.12)] backdrop-blur-xl md:p-5 xl:absolute xl:w-72 dark:border-white/15 dark:bg-white/10",
               place,
             )}
           >

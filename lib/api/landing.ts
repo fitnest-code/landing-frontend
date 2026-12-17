@@ -4,6 +4,7 @@ export type MembershipTier = "bronze" | "silver" | "gold" | "platinum";
 
 export type LandingStats = {
   gymCount: number;
+  storeCount: number;
   trainerCount: number;
   platinumGymCount: number;
   packageCount: number;
@@ -17,6 +18,10 @@ export type LandingGym = {
   coverImageUrl: string;
   /** The first real photo. */
   photoUrl: string | null;
+  /** The first real photos, without the logo. */
+  photoUrls: string[];
+  /** The start of the description. */
+  summary: string | null;
   location: string | null;
   city: string | null;
   rayon: string | null;
@@ -25,30 +30,39 @@ export type LandingGym = {
   categories: { name: string; iconUrl: string | null }[];
   /** Lowest package that unlocks entry. */
   minEntryMembership: MembershipTier;
+  /** Every package that unlocks entry, lowest first. */
+  accessMemberships: MembershipTier[];
 };
 
 export type LandingGymDetail = LandingGym & {
   galleryImageUrls: string[];
   workHours: string[];
-  accessMemberships: MembershipTier[];
   description: string | null;
   amenities: string[];
   note: string | null;
 };
 
-export type LandingGymFilters = {
+/** Both lists of the website have the same filters, pages and map. */
+export type PlaceKind = "gyms" | "stores";
+
+export type LandingFilters = {
   cities: string[];
   rayonsByCity: Record<string, string[]>;
   categories: string[];
 };
 
-export type LandingGymQuery = {
+export type LandingQuery = {
   q?: string;
   city?: string;
   rayon?: string;
   category?: string;
   membership?: string;
 };
+
+export type LandingPageRequest = LandingQuery & { page: number; pageSize: number };
+
+/** A pin on the map. */
+export type LandingPlace = { id: string; coverImageUrl: string | null; latitude: number; longitude: number };
 
 export type LandingLogo = { gymId: string; name: string; logoUrl: string };
 
@@ -91,7 +105,7 @@ export type LandingGoal = { code: string; title: string; subtitle: string | null
 
 export type LandingContact = { email: string | null; phone: string | null };
 
-export type LandingFaqCategory = { id: number; name: string };
+export type LandingFaqCategory = { id: number; name: string; imageUrl: string | null };
 export type LandingFaq = { id: number; question: string; answer: string; category: LandingFaqCategory | null };
 export type LandingFaqs = { items: LandingFaq[]; categories: LandingFaqCategory[] };
 
@@ -101,19 +115,43 @@ export type LandingPage<T> = { items: T[]; total: number; page: number; pageSize
 
 /** One call returns every gym or store. */
 export const ALL = 500;
+const FALLBACK_STORE_IMAGE = "/images/first.png";
 export const FALLBACK_GYM_IMAGE = "/images/main-page.webp";
 
 /** Pictures go through this website, which caches them. The services leave out what a gym or goal does not have. */
 export const imageSrc = (url: string | null | undefined) =>
   url
     ?.replace(/^\/landing\/v1\/goals\/images\//, "/api/goals-image/")
+    .replace(/^\/landing\/v1\/faqs\/images\//, "/api/faq-image/")
     .replace(/^\/landing\/v1\/media\//, "/api/media/") ?? null;
 
 export const toGym = <T extends LandingGym>(gym: T): T => ({
   ...gym,
   coverImageUrl: imageSrc(gym.coverImageUrl) ?? FALLBACK_GYM_IMAGE,
   photoUrl: imageSrc(gym.photoUrl),
+  photoUrls: gym.photoUrls.flatMap((url) => imageSrc(url) ?? []),
 });
+
+export const toStore = (store: LandingStore): LandingStore => ({
+  ...store,
+  coverImageUrl: imageSrc(store.coverImageUrl) ?? FALLBACK_STORE_IMAGE,
+});
+
+export const toGymDetail = (gym: LandingGymDetail): LandingGymDetail => ({
+  ...toGym(gym),
+  galleryImageUrls: gym.galleryImageUrls.flatMap((url) => imageSrc(url) ?? []),
+});
+
+export const mapItems = <T, R>(page: LandingPage<T>, change: (item: T) => R): LandingPage<R> => ({
+  ...page,
+  items: page.items.map(change),
+});
+
+/** The cover is the gym's logo, so the gallery starts with the real photos. */
+export const gymPhotos = ({ galleryImageUrls, coverImageUrl }: LandingGymDetail) => {
+  const withoutLogo = galleryImageUrls.filter((url) => url !== coverImageUrl);
+  return withoutLogo.length > 0 ? withoutLogo : galleryImageUrls;
+};
 
 export const gymCategory = (gym: LandingGym) => gym.categories.map(({ name }) => name).join(" & ");
 

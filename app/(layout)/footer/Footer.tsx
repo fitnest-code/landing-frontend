@@ -8,13 +8,13 @@ import linkedinIcon from "@/public/icons/linkedin.svg";
 import tiktokIcon from "@/public/icons/tiktok.svg";
 import yticon from "@/public/icons/youtube.svg";
 import Link from "next/link";
-import { Reveal } from "@/components/animation/Reveal";
 import CookieSettings from "@/components/analytics/CookieSettings";
 import Container from "@/components/common/Container";
 import { useI18n } from "@/lib/i18n/provider";
 import { addLocaleToPathname, stripLocaleFromPathname } from "@/lib/i18n/config";
 import { usePathname } from "next/navigation";
 import StoreBadges from "@/features/home/components/StoreBadges";
+import FooterWord from "./FooterWord";
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
@@ -175,30 +175,8 @@ const Footer = ({ email, phone }: FooterProps) => {
         </div>
       </Container>
 
-      {/* The name across the whole width, cut by the bottom edge. */}
       <Container className="pt-8">
-        <Reveal variant="rise">
-          <svg viewBox="0 0 1000 200" aria-hidden className="block w-full">
-            <defs>
-              {/* Measured on the drawing, not the letters, whose lower part is cut off. */}
-              <linearGradient id="footer-word" gradientUnits="userSpaceOnUse" x1="0" y1="200" x2="0" y2="10">
-                <stop offset="0" stopColor="#b8f5f3" />
-                <stop offset="0.45" stopColor="#00dbdb" />
-                <stop offset="1" stopColor="#006f80" />
-              </linearGradient>
-            </defs>
-            <text
-              x="-22"
-              y="232"
-              textLength="1026"
-              lengthAdjust="spacingAndGlyphs"
-              fill="url(#footer-word)"
-              className="text-[300px] font-bold"
-            >
-              FitNest
-            </text>
-          </svg>
-        </Reveal>
+        <FooterWord />
       </Container>
       <CookieSettings open={cookiesOpen} onOpen={() => setCookiesOpen(true)} onClose={() => setCookiesOpen(false)} />
     </footer>

@@ -18,7 +18,7 @@ const BobDetailPage = async () => {
           termLabel: t.periodColumn,
           commissionLabel: t.commissionColumn,
           months: [1, 3, 6, 12],
-          accent: "#0398ec",
+          background: "bg-[linear-gradient(160deg,#0270b8,#004e96)]",
         }}
       />
     </PaymentDetailPage>

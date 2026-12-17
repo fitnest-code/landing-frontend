@@ -22,7 +22,7 @@ const ContactForms = ({ initialTopic }: { initialTopic: ContactTopic }) => {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="flex flex-col gap-7 rounded-3xl border border-border-muted bg-surface p-5 sm:p-8">
+      <div className="flex flex-col gap-7 rounded-3xl lg:col-span-2 border border-border-muted bg-surface p-5 sm:p-8">
         <div className="grid gap-1 rounded-2xl bg-ink/5 p-1 sm:grid-cols-3">
           {tabs.map(({ label, value }) => (
             <button

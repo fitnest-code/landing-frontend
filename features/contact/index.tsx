@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ClockIcon, EnvelopeSimpleIcon, MapPinIcon, PhoneIcon, WhatsappLogoIcon } from "@phosphor-icons/react/ssr";
 import Container from "@/components/common/Container";
 import SectionHeading from "@/features/home/components/SectionHeading";
@@ -10,7 +11,7 @@ import ContactForms, { type ContactTopic } from "./ContactForms";
 
 const CARD = "rounded-3xl border border-border-muted bg-surface";
 const BUTTON =
-  "flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-base font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan";
+  "flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-base font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan";
 
 type ContactPageProps = {
   locale: Locale;
@@ -56,19 +57,21 @@ const ContactPage = async ({ locale, topic }: ContactPageProps) => {
             ))}
           </ul>
 
-          <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
+          <div className="grid gap-5 lg:grid-cols-3">
             {/* The key opens the right form also when only the address changes. */}
             <ContactForms key={topic} initialTopic={topic} />
-            <div className={cn(CARD, "flex flex-col gap-8 p-5 sm:p-8")}>
-              <h2 className="font-manrope text-2xl font-extrabold text-heading md:text-3xl">{t.talkTitle}</h2>
-              <div className="flex items-center gap-3">
-                <ClockIcon aria-hidden size={24} className="text-turquoise" />
-                <div>
-                  <p className="text-sm text-title">{t.hoursLabel}</p>
-                  <p className="font-semibold">{t.hours}</p>
-                </div>
+            <div className="relative isolate flex min-h-96 flex-col justify-end gap-6 overflow-hidden rounded-3xl bg-brand-navy p-5 text-white sm:p-8">
+              <Image src="/images/coach-about-hero.webp" alt="" fill sizes="(min-width: 64rem) 33vw, 100vw" className="-z-20 object-cover object-[70%_30%]" />
+              <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-brand-navy via-brand-navy/75 to-brand-navy/10" />
+              <div className="flex flex-col gap-3">
+                <h2 className="text-2xl leading-tight font-medium text-balance md:text-3xl">{t.talkTitle}</h2>
+                <p className="flex items-center gap-2 text-base text-white/85">
+                  <ClockIcon aria-hidden size={20} className="text-cyan" />
+                  <span className="sr-only">{t.hoursLabel}: </span>
+                  {t.hours}
+                </p>
               </div>
-              <div className="mt-auto flex flex-col gap-3">
+              <div className="flex flex-col gap-3">
                 <a href={toTelHref(phone)} className={cn(BUTTON, "bg-cyan text-brand hover:bg-[#5cebeb]")}>
                   <PhoneIcon aria-hidden size={20} />
                   {t.callNow}
@@ -77,7 +80,7 @@ const ContactPage = async ({ locale, topic }: ContactPageProps) => {
                   href={WHATSAPP_CONTACT_HREF}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={cn(BUTTON, "border border-ink/15 text-ink hover:border-cyan hover:bg-cyan/10")}
+                  className={cn(BUTTON, "border border-white/30 bg-white/10 hover:border-cyan hover:bg-white/20")}
                 >
                   <WhatsappLogoIcon aria-hidden size={20} />
                   WhatsApp

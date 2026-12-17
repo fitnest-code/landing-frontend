@@ -33,7 +33,7 @@ const FitnessCenterCard = ({ gym, href, className }: FitnessCenterCardProps) => 
     </div>
     <div className="relative min-h-40 w-32 shrink-0 max-[359px]:w-24 overflow-hidden rounded-[1.125rem] bg-page sm:w-48">
       <CardPicture src={gym.coverImageUrl} />
-      <span className="absolute right-2.5 bottom-2.5 flex size-10 translate-y-2 items-center justify-center rounded-full bg-cyan text-brand opacity-0 transition-[translate,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+      <span className="absolute right-2.5 bottom-2.5 flex size-10 translate-y-2 items-center justify-center rounded-xl bg-cyan text-brand opacity-0 transition-[translate,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
         <ArrowUpRightIcon size={18} weight="bold" aria-hidden />
       </span>
     </div>

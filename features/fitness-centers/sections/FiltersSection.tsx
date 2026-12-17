@@ -6,12 +6,7 @@ import { CaretDownIcon, MagnifyingGlassIcon } from "@phosphor-icons/react";
 import { useI18n } from "@/lib/i18n/provider";
 import { cn } from "@/lib/utils";
 
-export type GymsFiltersValue = {
-  query: string;
-  city: string;
-  rayon: string;
-  category: string;
-};
+type Filters = { city: string; rayon: string; category: string };
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -100,14 +95,16 @@ const FilterSelect = ({ label, value, options, onChange }: FilterSelectProps) =>
 };
 
 type FiltersSectionProps = {
-  value: GymsFiltersValue;
+  value: Filters;
+  text: string;
   cities: string[];
   rayons: string[];
   categories: string[];
-  onChange: (value: GymsFiltersValue) => void;
+  onText: (text: string) => void;
+  onChange: (changes: Partial<Filters>) => void;
 };
 
-const FiltersSection = ({ value, cities, rayons, categories, onChange }: FiltersSectionProps) => {
+const FiltersSection = ({ value, text, cities, rayons, categories, onText, onChange }: FiltersSectionProps) => {
   const { t } = useI18n();
   const reduceMotion = useReducedMotion();
 
@@ -118,7 +115,7 @@ const FiltersSection = ({ value, cities, rayons, categories, onChange }: Filters
           label={t.centers.cityDistrict}
           value={value.city}
           options={cities}
-          onChange={(city) => onChange({ ...value, city, rayon: "" })}
+          onChange={(city) => onChange({ city, rayon: "" })}
         />
         <AnimatePresence initial={false}>
           {rayons.length > 0 && (
@@ -134,7 +131,7 @@ const FiltersSection = ({ value, cities, rayons, categories, onChange }: Filters
                 label={t.centers.rayon}
                 value={value.rayon}
                 options={rayons}
-                onChange={(rayon) => onChange({ ...value, rayon })}
+                onChange={(rayon) => onChange({ rayon })}
               />
             </motion.div>
           )}
@@ -144,7 +141,7 @@ const FiltersSection = ({ value, cities, rayons, categories, onChange }: Filters
             label={t.centers.trainingTypes}
             value={value.category}
             options={categories}
-            onChange={(category) => onChange({ ...value, category })}
+            onChange={(category) => onChange({ category })}
           />
         )}
       </div>
@@ -152,8 +149,9 @@ const FiltersSection = ({ value, cities, rayons, categories, onChange }: Filters
         <MagnifyingGlassIcon size={20} className="shrink-0 text-title" />
         <input
           type="search"
-          value={value.query}
-          onChange={(event) => onChange({ ...value, query: event.target.value })}
+          value={text}
+          maxLength={80}
+          onChange={(event) => onText(event.target.value)}
           placeholder={t.centers.searchPlace}
           aria-label={t.centers.searchPlace}
           className="h-full w-full bg-transparent outline-none placeholder:text-title"

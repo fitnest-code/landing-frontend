@@ -1,7 +1,7 @@
 import { LANDING_API } from "@/lib/api/landing-origin";
 
 /** Exactly what the browser needs. Everything else is read on the server. */
-const READS = new Set(["gyms", "gyms/filters", "goals"]);
+const READS = /^(?:goals|(?:gyms|stores)(?:\/(?:filters|places|[1-9][0-9]{0,17}))?)$/;
 const FORMS = new Set(["contact-messages", "partner-applications", "bmi-requests"]);
 const MAX_BODY_BYTES = 32 * 1024;
 
@@ -32,7 +32,7 @@ async function forward(path: string, init: RequestInit) {
 
 export async function GET(request: Request, { params }: RouteContext) {
   const path = (await params).path.join("/");
-  return READS.has(path) ? forward(path + new URL(request.url).search, {}) : refuse(404);
+  return READS.test(path) ? forward(path + new URL(request.url).search, {}) : refuse(404);
 }
 
 export async function POST(request: Request, { params }: RouteContext) {

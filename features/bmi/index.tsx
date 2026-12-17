@@ -22,8 +22,8 @@ const BmiPage = async ({ initialGoals, initialLocale }: BmiPageProps) => {
           <h1 className="text-[2rem] leading-[1.2] text-heading md:text-5xl">{t.heroTitle}</h1>
           <p className="max-w-xl text-base leading-7 text-balance text-title">{t.heroDescription}</p>
         </div>
-        {/* One width for all parts, so their edges line up. */}
-        <div className="mx-auto w-full max-w-6xl">
+        {/* One column, so the parts line up. */}
+        <div className="w-full">
           <BmiCalculator initialGoals={initialGoals} initialLocale={initialLocale}>
             <BmiMeaning />
             <BmiLimits />

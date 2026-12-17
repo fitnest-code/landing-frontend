@@ -16,7 +16,7 @@ const GymPageSkeleton = () => (
             <div className="h-4 w-28 rounded-full bg-white/15" />
           </div>
         </div>
-        <div className="h-11 w-44 animate-pulse rounded-full bg-white/15 lg:hidden" />
+        <div className="h-11 w-44 animate-pulse rounded-xl bg-white/15 lg:hidden" />
         <div className="absolute inset-x-5 bottom-5 h-1 rounded-full bg-white/20 md:inset-x-10 md:bottom-8" />
       </div>
     </div>

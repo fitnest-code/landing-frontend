@@ -9,16 +9,18 @@ import { planDiscounts } from "../lib/stores";
 import DiscountStack from "./DiscountStack";
 
 const actionClass =
-  "grid size-11 place-items-center rounded-full bg-black/[0.05] text-heading transition-colors duration-300 hover:bg-cyan hover:text-brand focus-visible:outline-2 focus-visible:outline-cyan dark:bg-white/[0.08] dark:hover:bg-cyan dark:hover:text-brand";
+  "grid size-11 place-items-center rounded-xl bg-black/[0.05] text-heading transition-colors duration-300 hover:bg-cyan hover:text-brand focus-visible:outline-2 focus-visible:outline-cyan dark:bg-white/[0.08] dark:hover:bg-cyan dark:hover:text-brand";
 
 type FitMarketCardProps = {
   store: LandingStore;
   /** The plan picked above the list: the card then shows that plan's discount. */
   membership?: MembershipTier | "";
+  /** One card across the whole row, the picture first and large. */
+  big?: boolean;
   className?: string;
 };
 
-const FitMarketCard = ({ store, membership = "", className }: FitMarketCardProps) => {
+const FitMarketCard = ({ store, membership = "", big = false, className }: FitMarketCardProps) => {
   const { t } = useI18n();
   const plans = planDiscounts(store);
   const picked = plans.find(({ tier }) => tier === membership);
@@ -32,11 +34,12 @@ const FitMarketCard = ({ store, membership = "", className }: FitMarketCardProps
       className={cn(
         // Same frame as the gym cards.
         "group relative flex h-full gap-4 sm:h-64 rounded-3xl border border-border-muted bg-surface p-2.5 pl-5 shadow-[0_12px_32px_rgba(2,22,42,0.06)] transition-shadow duration-500 hover:shadow-[0_28px_56px_rgba(2,22,42,0.14)] dark:bg-page dark:hover:bg-surface",
+        big && "max-sm:flex-col-reverse sm:h-96 sm:flex-row-reverse sm:gap-8 sm:pr-8 sm:pl-2.5 max-sm:gap-0 max-sm:p-2.5",
         className,
       )}
     >
-      <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5 py-2.5 max-sm:min-h-44">
-        <h3 title={store.name} className="line-clamp-2 text-xl leading-snug text-heading sm:line-clamp-1">{store.name}</h3>
+      <div className={cn("flex min-w-0 flex-1 flex-col items-start gap-1.5 py-2.5 max-sm:min-h-44", big && "max-sm:p-3 sm:gap-3 sm:py-6")}>
+        <h3 title={store.name} className={cn("line-clamp-2 text-xl leading-snug text-heading sm:line-clamp-1", big && "text-2xl sm:line-clamp-2 md:text-3xl")}>{store.name}</h3>
         {address && (
           <p className="flex max-w-full items-start gap-1.5 text-sm text-title">
             <MapPinIcon size={16} className="mt-0.5 shrink-0" />
@@ -49,18 +52,26 @@ const FitMarketCard = ({ store, membership = "", className }: FitMarketCardProps
             {store.workHoursText}
           </p>
         )}
-        <div className="mt-auto flex w-full flex-wrap items-center justify-between gap-3 pt-3">
-          {percents.length > 0 && (
-            <p className="text-sm text-title">
-              <span className="mr-1.5 text-[1.75rem] leading-none font-medium text-heading">
-                {percents.length > 1 && `${percents[0]}–`}
-                {percents.at(-1)}%
-              </span>
-              {t.fitMarket.discount}
-            </p>
-          )}
-          {/* Phones: under the picture. */}
-          <div className="flex gap-2 max-sm:absolute max-sm:right-2.5 max-sm:bottom-2.5">
+        <div className="mt-auto flex w-full items-end justify-between gap-3 pt-3">
+          <div className="flex min-w-0 flex-1 flex-col items-start gap-2">
+            {percents.length > 0 && (
+              <p className="text-sm text-title">
+                <span className="mr-1.5 text-[1.75rem] leading-none font-medium text-heading">
+                  {percents.length > 1 && `${percents[0]}–`}
+                  {percents.at(-1)}%
+                </span>
+                {t.fitMarket.discount}
+              </p>
+            )}
+            {plans.length > 0 && <DiscountStack plans={plans} picked={membership} />}
+          </div>
+          {/* The last button stands on the same line as the plans. Phones: across the width of the picture above. */}
+          <div
+            className={cn(
+              "flex shrink-0 gap-2",
+              !big && "flex-col max-sm:absolute max-sm:right-2.5 max-sm:bottom-5 max-sm:w-28 max-sm:flex-row max-sm:justify-between",
+            )}
+          >
             {store.phone && (
               <a
                 href={`tel:${store.phone.replace(/[^\d+]/g, "")}`}
@@ -85,12 +96,11 @@ const FitMarketCard = ({ store, membership = "", className }: FitMarketCardProps
             )}
           </div>
         </div>
-        {plans.length > 0 && <DiscountStack plans={plans} picked={membership} />}
       </div>
-      <div className="relative w-28 shrink-0 overflow-hidden rounded-[1.125rem] bg-page max-sm:aspect-square max-sm:self-start sm:w-48">
-        <CardPicture src={store.coverImageUrl} />
+      <div className={cn("relative w-28 shrink-0 overflow-hidden rounded-[1.125rem] bg-page max-sm:aspect-square max-sm:self-start sm:w-48", big && "max-sm:aspect-[4/3] max-sm:w-full sm:w-1/2")}>
+        <CardPicture src={store.coverImageUrl} sizes={big ? "(min-width: 40rem) 50vw, 100vw" : undefined} />
         {store.isNew && (
-          <span className="absolute top-2.5 right-2.5 rounded-full bg-cyan px-2.5 py-1 text-sm leading-none font-medium text-brand">
+          <span className="absolute top-2.5 right-2.5 rounded-md bg-cyan px-2.5 py-1 text-sm leading-none font-medium text-brand">
             {t.fitMarket.newBadge}
           </span>
         )}

@@ -62,7 +62,7 @@ const PaymentMethodCard = ({
       <Link
         href={href}
         className={cn(
-          "inline-flex min-h-12 items-center gap-2 rounded-full px-6 font-medium transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan",
+          "inline-flex min-h-12 items-center gap-2 rounded-xl px-6 font-medium transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan",
           dark ? "bg-cyan text-brand hover:bg-white" : "bg-brand text-white hover:bg-cyan hover:text-brand",
         )}
       >

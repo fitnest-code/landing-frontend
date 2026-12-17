@@ -24,7 +24,7 @@ const PaymentDetailHero = ({
   back,
   fullImage = false,
 }: PaymentDetailHeroProps) => (
-  <section className="px-3 pt-3 md:px-5">
+  <section className="px-(--fn-edge) pt-3">
     <div
       className={cn(
         "relative flex flex-col-reverse overflow-hidden rounded-3xl text-white lg:min-h-[clamp(440px,38vw,680px)] lg:flex-row lg:items-center",
@@ -35,7 +35,7 @@ const PaymentDetailHero = ({
         {back && (
           <Link
             href={back.href}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/15 px-5 text-sm font-medium backdrop-blur-sm transition-colors duration-300 hover:bg-white hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-white/15 px-5 text-sm font-medium backdrop-blur-sm transition-colors duration-300 hover:bg-white hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <ArrowLeftIcon aria-hidden weight="bold" />
             {back.label}

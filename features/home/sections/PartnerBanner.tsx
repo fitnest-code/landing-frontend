@@ -1,27 +1,36 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon, PhoneIcon } from "@phosphor-icons/react/ssr";
+import FocusZoom from "@/components/animation/FocusZoom";
 import Container from "@/components/common/Container";
 import { addLocaleToPathname } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/server";
 import SectionHeading from "../components/SectionHeading";
 
 const BUTTON =
-  "inline-flex items-center gap-2 rounded-full py-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan transition-colors";
+  "inline-flex items-center gap-2 rounded-xl py-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan transition-colors";
 
 const PartnerBanner = async () => {
   const { messages, locale } = await getMessages();
   const t = messages.partner;
 
   return (
-    <section className="bg-page px-3 pt-section md:px-5">
-      <div className="rounded-3xl bg-[linear-gradient(135deg,#011729_0%,#0a2a47_60%,#14426a_100%)] py-14 md:py-16">
-        <Container className="flex flex-col items-center gap-5">
+    <section className="bg-page pt-section">
+      <FocusZoom
+        background={
+          <>
+            <Image src="/images/coach-about-hero.webp" alt="" fill sizes="100vw" className="-z-10 object-cover" />
+            <div className="absolute inset-0 -z-10 bg-brand/70" />
+          </>
+        }
+      >
+        <Container className="flex flex-col items-center gap-5 py-20">
           <SectionHeading
             centered
             title={t.title}
             description={t.description}
-            titleClassName="max-w-none font-medium tracking-tight text-white md:text-[2.65rem]"
-            descriptionClassName="max-w-lg text-[15px] leading-relaxed text-white/75 md:text-[15px]"
+            titleClassName="max-w-none font-medium tracking-tight text-white lg:text-6xl"
+            descriptionClassName="max-w-lg text-white/85"
           />
           <div className="mt-3 flex flex-wrap justify-center gap-3">
             <Link
@@ -40,7 +49,7 @@ const PartnerBanner = async () => {
             </Link>
           </div>
         </Container>
-      </div>
+      </FocusZoom>
     </section>
   );
 };

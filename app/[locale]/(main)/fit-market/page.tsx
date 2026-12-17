@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import FitMarketPage from "@/features/fit-market";
+import { readPageSearch } from "@/features/fitness-centers/lib/list-search";
 import { parseRouteLocale } from "@/lib/i18n/route-locale";
 import { createPageMetadata } from "@/lib/seo";
 import { getSeoContent } from "@/lib/seo-content";
@@ -8,6 +9,7 @@ export const revalidate = 300;
 
 type PageProps = {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -24,6 +26,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   });
 }
 
-export default function LocaleFitMarketPage() {
-  return <FitMarketPage />;
+export default async function LocaleFitMarketPage({ searchParams }: PageProps) {
+  return <FitMarketPage search={readPageSearch(await searchParams)} />;
 }

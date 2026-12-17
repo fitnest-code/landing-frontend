@@ -40,21 +40,13 @@ export default function HomePage() {
           <SubscriptionSectionServer />
         </Suspense>
       </ScrollSection>
-      <ScrollSection>
-        <PartnerBanner />
-      </ScrollSection>
-      <ScrollSection>
-        <PaymentBanner />
-      </ScrollSection>
-      <ScrollSection>
-        <AppSection />
-      </ScrollSection>
+      <PartnerBanner />
+      <PaymentBanner />
+      <AppSection />
       <ScrollSection>
         <FitStoreSection />
       </ScrollSection>
-      <ScrollSection>
-        <BmiPreviewSection />
-      </ScrollSection>
+      <BmiPreviewSection />
     </div>
   );
 }

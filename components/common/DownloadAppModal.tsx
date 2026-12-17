@@ -40,7 +40,7 @@ const Dialog = ({ onClose }: Pick<DownloadAppModalProps, "onClose">) => {
         type="button"
         onClick={onClose}
         aria-label={t.downloadClose}
-        className="absolute top-4 right-4 z-10 flex size-11 cursor-pointer items-center justify-center rounded-full text-white transition-colors duration-200 hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-cyan md:text-heading md:hover:bg-black/5 md:dark:hover:bg-white/10"
+        className="absolute top-4 right-4 z-10 flex size-11 cursor-pointer items-center justify-center rounded-xl text-white transition-colors duration-200 hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-cyan md:text-heading md:hover:bg-black/5 md:dark:hover:bg-white/10"
       >
         <XIcon aria-hidden weight="bold" className="size-5" />
       </button>

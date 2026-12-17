@@ -17,7 +17,7 @@ const DiscountStack = ({ plans, picked }: DiscountStackProps) => {
   const active = Math.max(0, plans.findIndex(({ tier }) => tier === (hovered ?? picked)));
 
   return (
-    <div className="@container w-full pt-1" onPointerLeave={(event) => event.pointerType === "mouse" && setHovered(undefined)}>
+    <div className="@container w-full" onPointerLeave={(event) => event.pointerType === "mouse" && setHovered(undefined)}>
       <div className="flex">
         {plans.map(({ tier, percent }, index) => {
           const open = index === active;
@@ -31,7 +31,7 @@ const DiscountStack = ({ plans, picked }: DiscountStackProps) => {
               onClick={() => setHovered(tier)}
               style={{ zIndex: plans.length - Math.abs(index - active) }}
               className={cn(
-                "relative flex h-10 shrink-0 cursor-pointer items-center rounded-xl text-xs font-medium whitespace-nowrap shadow-[0_2px_8px_rgba(2,22,42,0.18)] transition-[padding] duration-300 not-first:-ml-3 focus-visible:outline-2 focus-visible:outline-cyan motion-reduce:transition-none @2xs:text-sm",
+                "relative flex h-11 shrink-0 cursor-pointer items-center rounded-xl text-xs font-medium whitespace-nowrap shadow-[0_2px_8px_rgba(2,22,42,0.18)] transition-[padding] duration-300 not-first:-ml-3 focus-visible:outline-2 focus-visible:outline-cyan motion-reduce:transition-none @2xs:text-sm",
                 // The padding on the covered side is what lies under the neighbour.
                 open ? "px-2 @2xs:px-3" : index > active ? "pr-1.5 pl-4.5 @2xs:pr-2.5 @2xs:pl-5.5" : "pr-4.5 pl-1.5 @2xs:pr-5.5 @2xs:pl-2.5",
                 TIER_SURFACE[tier],

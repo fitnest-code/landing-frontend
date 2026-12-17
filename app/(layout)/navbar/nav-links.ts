@@ -29,9 +29,9 @@ export const useNavLinks = () => {
     bmi: { href: to("/bmi"), label: t.nav.bmi, Icon: ScalesIcon },
     payment: { href: to("/payment-options"), label: t.nav.payment, Icon: CreditCardIcon },
     becomePartner: { href: to("/partner"), label: t.footer.becomePartner, Icon: HandshakeIcon },
+    corporate: { href: to("/corporate"), label: t.nav.corporate, Icon: BuildingsIcon },
     company: [
       { href: to("/about"), label: t.footer.about, hint: t.nav.aboutHint, Icon: InfoIcon },
-      { href: to("/corporate"), label: t.footer.corporate, hint: t.nav.corporateHint, Icon: BuildingsIcon },
       { href: to("/contact"), label: t.footer.contact, hint: t.nav.contactHint, Icon: ChatCircleDotsIcon },
     ],
   } satisfies Record<string, NavLink | NavLink[]>;

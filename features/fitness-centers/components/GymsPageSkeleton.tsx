@@ -15,7 +15,7 @@ const GymsPageSkeleton = ({ stores }: { stores?: boolean }) => (
       <div className="flex flex-col gap-6">
         <div className={cn(block, "h-[222px] rounded-2xl md:h-[136px]")} />
         <div className={cn(block, "h-[420px] rounded-3xl md:h-[480px]")} />
-        <div className={cn(block, "h-14 w-full rounded-full md:ml-auto md:w-[450px]")} />
+        <div className={cn(block, "h-14 w-full rounded-2xl md:ml-auto md:w-[450px]")} />
         <GymListSkeleton stores={stores} />
       </div>
     </Container>

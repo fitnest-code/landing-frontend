@@ -1,7 +1,7 @@
 "use client";
 
 import { flushSync } from "react-dom";
-import { MoonIcon, SunIcon } from "@phosphor-icons/react";
+import { MoonStarsIcon, SunIcon } from "@phosphor-icons/react";
 import { useTheme } from "next-themes";
 import { useI18n } from "@/lib/i18n/provider";
 import { cn } from "@/lib/utils";
@@ -29,12 +29,12 @@ const ThemeToggle = ({ className }: ThemeToggleProps) => {
       aria-label={t.nav.toggleTheme}
       onClick={toggleTheme}
       className={cn(
-        "group inline-flex size-11 cursor-pointer items-center justify-center rounded-xl border border-border-muted text-ink backdrop-blur-md transition-colors hover:border-cyan hover:bg-cyan/15",
+        "inline-flex size-11 cursor-pointer items-center justify-center rounded-xl border border-border-muted text-ink backdrop-blur-md focus-visible:outline-2 focus-visible:outline-cyan",
         className,
       )}
     >
-      <MoonIcon weight="duotone" className="size-5 transition-transform duration-500 motion-safe:group-hover:-rotate-45 dark:hidden" />
-      <SunIcon weight="duotone" className="hidden size-5 transition-transform duration-500 motion-safe:group-hover:rotate-90 dark:block" />
+      <MoonStarsIcon weight="fill" className="size-[22px] dark:hidden" />
+      <SunIcon weight="fill" className="hidden size-[22px] dark:block" />
     </button>
   );
 };
