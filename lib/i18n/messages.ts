@@ -456,14 +456,10 @@ export type Messages = {
   feedback: {
     title: string;
     subtitle: string;
-    fullName: string;
-    email: string;
     requestType: string;
     complaint: string;
     suggestion: string;
     other: string;
-    message: string;
-    send: string;
   };
   privacy: {
     title: string;
@@ -1347,15 +1343,11 @@ const az: Messages = {
   },
   feedback: {
     title: "Şikayət və təkliflər",
-    subtitle: "Sizin fikirləriniz bizim üçün dəyərlidir - paylaşın, biz qulaq asırıq!",
-    fullName: "Ad, Soyad",
-    email: "E-poçt",
+    subtitle: "Nəyi bəyənmədin, nəyi yaxşılaşdıraq? Bizə yaz.",
     requestType: "Müraciət növü",
     complaint: "Şikayət",
     suggestion: "Təklif",
     other: "Digər",
-    message: "Mesajınızı daxil edin",
-    send: "Göndər",
   },
   privacy: {
     title: "Məxfilik siyasəti",
@@ -2324,15 +2316,11 @@ const en: Messages = {
   },
   feedback: {
     title: "Complaints and suggestions",
-    subtitle: "Your feedback matters to us - share it and we will listen!",
-    fullName: "Full name",
-    email: "Email",
+    subtitle: "What went wrong, or what can we do better? Write to us.",
     requestType: "Request type",
     complaint: "Complaint",
     suggestion: "Suggestion",
     other: "Other",
-    message: "Enter your message",
-    send: "Send",
   },
   privacy: {
     title: "Privacy policy",
@@ -3287,15 +3275,11 @@ const ru: Messages = {
   },
   feedback: {
     title: "Жалобы и предложения",
-    subtitle: "Ваше мнение важно для нас - поделитесь им, и мы вас услышим!",
-    fullName: "Имя, Фамилия",
-    email: "Email",
+    subtitle: "Что не понравилось или что нам улучшить? Напишите нам.",
     requestType: "Тип обращения",
     complaint: "Жалоба",
     suggestion: "Предложение",
     other: "Другое",
-    message: "Введите сообщение",
-    send: "Отправить",
   },
   privacy: {
     title: "Политика конфиденциальности",

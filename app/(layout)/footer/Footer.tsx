@@ -63,6 +63,7 @@ const Footer = ({ email, phone }: FooterProps) => {
         { label: t.footer.news, href: to("/news") },
         { label: t.footer.faq, href: to("/faq") },
         { label: t.footer.contact, href: to("/contact") },
+        { label: t.feedback.title, href: to("/feedback") },
       ],
     },
     {

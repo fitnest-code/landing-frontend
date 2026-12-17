@@ -1,17 +1,16 @@
 import Image from "next/image";
-import { ClockIcon, EnvelopeSimpleIcon, MapPinIcon, PhoneIcon, WhatsappLogoIcon } from "@phosphor-icons/react/ssr";
+import { ClockIcon, EnvelopeSimpleIcon, MapPinIcon, PhoneIcon } from "@phosphor-icons/react/ssr";
 import Container from "@/components/common/Container";
 import SectionHeading from "@/features/home/components/SectionHeading";
 import { getLandingContact } from "@/lib/api/landing-server";
-import { CONTACT_EMAIL, CONTACT_PHONE, toMailtoHref, toTelHref, WHATSAPP_CONTACT_HREF } from "@/lib/constants/app-links";
+import { CONTACT_EMAIL, CONTACT_PHONE, toMailtoHref, toTelHref } from "@/lib/constants/app-links";
 import type { Locale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/server";
 import { cn } from "@/lib/utils";
+import CallButtons from "./CallButtons";
 import ContactForms, { type ContactTopic } from "./ContactForms";
 
 const CARD = "rounded-3xl border border-border-muted bg-surface";
-const BUTTON =
-  "flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-base font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan";
 
 type ContactPageProps = {
   locale: Locale;
@@ -72,21 +71,7 @@ const ContactPage = async ({ locale, topic }: ContactPageProps) => {
                   {t.hours}
                 </p>
               </div>
-              <div className="flex flex-col gap-3">
-                <a href={toTelHref(phone)} className={cn(BUTTON, "bg-cyan text-brand hover:bg-[#5cebeb] dark:hover:bg-white")}>
-                  <PhoneIcon aria-hidden size={20} />
-                  {t.callNow}
-                </a>
-                <a
-                  href={WHATSAPP_CONTACT_HREF}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(BUTTON, "border border-ink/15 bg-white/70 hover:border-cyan hover:bg-white dark:border-white/30 dark:bg-white/10 dark:hover:bg-white/20")}
-                >
-                  <WhatsappLogoIcon aria-hidden size={20} />
-                  WhatsApp
-                </a>
-              </div>
+              <CallButtons phone={phone} t={t} />
             </div>
           </div>
         </Container>

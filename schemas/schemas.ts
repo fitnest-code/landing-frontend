@@ -46,14 +46,6 @@ export const contactFormSchema = (t: Texts) =>
     message: text(t, 2000),
   });
 
-export const feedbackSchema = (t: Texts) =>
-  z.object({
-    fullname: text(t, 50),
-    email: email(t),
-    type: z.string({ message: t.choose }).min(1, { message: t.choose }),
-    message: text(t, 500),
-  });
-
 export const LoginSchema = z.object({
   email: z.email({ message: "Düzgün email ünvanı daxil edin" }),
   password: z.string({ message: "Şifrə tələb olunur" }),

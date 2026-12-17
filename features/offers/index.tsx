@@ -26,7 +26,7 @@ const OffersPage = async ({ searchParams }: OffersPageProps) => {
   const selectedMonth = Array.isArray(search.month)
     ? search.month[0]
     : search.month;
-  const { locale } = await getMessages();
+  const { locale, messages } = await getMessages();
 
   const packages = await getLandingPackages(locale);
 
@@ -41,6 +41,8 @@ const OffersPage = async ({ searchParams }: OffersPageProps) => {
       <section className="pt-12 md:pt-20">
         <Container className="flex flex-col gap-16 md:gap-24">
           <OffersHero />
+          {/* The plan names are h3, as on the home page, so screen readers need a level above them. */}
+          <h2 className="sr-only">{messages.home.plansEyebrow}</h2>
           <PlanPicker
             packages={packages}
             initialDuration={toDuration(selectedMonth)}

@@ -8,12 +8,16 @@ import { contactFormSchema } from "@/schemas/schemas";
 import { sendForm, type SendResult } from "@/lib/api/landing-client";
 import { FIELD_CLASS } from "@/components/common/field";
 import { FormSuccess, SendError, withPhone } from "@/components/common/FormFeedback";
+import PillGroup from "@/components/common/PillGroup";
 import { useI18n } from "@/lib/i18n/provider";
 import ContactThemeIcon from "./ContactThemeIcon";
 
 type ContactFormValues = z.infer<ReturnType<typeof contactFormSchema>>;
 
-const ContactForm = () => {
+const FEEDBACK_KINDS = ["complaint", "suggestion", "other"] as const;
+
+/** `feedback`: the kind is chosen with buttons at the top, and the page itself has the title. */
+const ContactForm = ({ feedback = false }: { feedback?: boolean }) => {
   const { t } = useI18n();
   const [status, setStatus] = useState<"idle" | SendResult>("idle");
   const [topicOpen, setTopicOpen] = useState(false);
@@ -25,7 +29,7 @@ const ContactForm = () => {
     defaultValues: {
       name: "",
       email: "",
-      topic: "",
+      topic: feedback ? FEEDBACK_KINDS[0] : "",
       message: "",
     },
   });
@@ -61,12 +65,21 @@ const ContactForm = () => {
       onSubmit={form.handleSubmit(onSubmit)}
       className="flex flex-col gap-7"
     >
-      <div className="flex flex-col gap-1">
-        <h2 className="font-manrope text-xl font-extrabold leading-[30px] text-ink">
-          {t.contact.formTitle}
-        </h2>
-        <p className="text-sm leading-5 text-title">{t.contact.formSubtitle}</p>
-      </div>
+      {feedback ? (
+        <PillGroup
+          label={t.feedback.requestType}
+          value={form.watch("topic")}
+          onChange={(kind) => form.setValue("topic", kind)}
+          options={FEEDBACK_KINDS.map((kind) => ({ value: kind as string, label: t.feedback[kind] }))}
+        />
+      ) : (
+        <div className="flex flex-col gap-1">
+          <h2 className="font-manrope text-xl font-extrabold leading-[30px] text-ink">
+            {t.contact.formTitle}
+          </h2>
+          <p className="text-sm leading-5 text-title">{t.contact.formSubtitle}</p>
+        </div>
+      )}
 
       <div className="flex flex-col gap-3">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -95,7 +108,7 @@ const ContactForm = () => {
           </label>
         </div>
 
-        <div ref={topicRef} className="relative">
+        {!feedback && <div ref={topicRef} className="relative">
           <button
             type="button"
             aria-haspopup="listbox"
@@ -143,7 +156,7 @@ const ContactForm = () => {
               {form.formState.errors.topic.message}
             </span>
           ) : null}
-        </div>
+        </div>}
 
         <label className="relative flex flex-col gap-1">
           <textarea
