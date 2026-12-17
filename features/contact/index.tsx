@@ -60,13 +60,14 @@ const ContactPage = async ({ locale, topic }: ContactPageProps) => {
           <div className="grid gap-5 lg:grid-cols-3">
             {/* The key opens the right form also when only the address changes. */}
             <ContactForms key={topic} initialTopic={topic} />
-            <div className="relative isolate flex min-h-96 flex-col justify-end gap-6 overflow-hidden rounded-3xl bg-brand-navy p-5 text-white sm:p-8">
-              <Image src="/images/coach-about-hero.webp" alt="" fill sizes="(min-width: 64rem) 33vw, 100vw" className="-z-20 object-cover object-[70%_30%]" />
-              <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-brand-navy via-brand-navy/75 to-brand-navy/10" />
+            <div className="relative isolate flex min-h-96 flex-col justify-end gap-6 overflow-hidden rounded-3xl bg-white p-5 text-heading sm:p-8 dark:bg-brand-navy">
+              <Image src="/images/dark/talk.webp" alt="" fill sizes="(min-width: 64rem) 33vw, 100vw" className="-z-20 hidden object-cover object-[60%_40%] dark:block" />
+              <Image src="/images/light/talk.webp" alt="" fill sizes="(min-width: 64rem) 33vw, 100vw" className="-z-20 object-cover object-[88%_0%] dark:hidden" />
+              <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-white via-white/85 via-45% to-white/0 to-75% dark:from-brand-navy dark:via-brand-navy/75 dark:to-brand-navy/10" />
               <div className="flex flex-col gap-3">
                 <h2 className="text-2xl leading-tight font-medium text-balance md:text-3xl">{t.talkTitle}</h2>
-                <p className="flex items-center gap-2 text-base text-white/85">
-                  <ClockIcon aria-hidden size={20} className="text-cyan" />
+                <p className="flex items-center gap-2 text-base text-ink/80 dark:text-white/85">
+                  <ClockIcon aria-hidden size={20} className="text-teal-ink" />
                   <span className="sr-only">{t.hoursLabel}: </span>
                   {t.hours}
                 </p>
@@ -80,7 +81,7 @@ const ContactPage = async ({ locale, topic }: ContactPageProps) => {
                   href={WHATSAPP_CONTACT_HREF}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={cn(BUTTON, "border border-white/30 bg-white/10 hover:border-cyan hover:bg-white/20")}
+                  className={cn(BUTTON, "border border-ink/15 bg-white/70 hover:border-cyan hover:bg-white dark:border-white/30 dark:bg-white/10 dark:hover:bg-white/20")}
                 >
                   <WhatsappLogoIcon aria-hidden size={20} />
                   WhatsApp

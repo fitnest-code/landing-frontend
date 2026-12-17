@@ -9,14 +9,14 @@ import { useI18n } from "@/lib/i18n/provider";
 import { cn } from "@/lib/utils";
 import { searchFaqs, type FaqGroup } from "./groups";
 
-/** For categories that have no picture of their own yet. */
+/** For categories without a picture of their own, in their order: subscriptions, support, then pictures that suit any topic. */
 const PHOTOS = [
-  "/images/home/why-scan-partner.webp",
-  "/images/corporate/step-choose.webp",
-  "/images/coach-banner.jpg",
-  "/images/home/why-nearby-gyms.webp",
-  "/images/corporate/step-apply.webp",
-  "/images/coach-about-hero.webp",
+  "/images/faq/subscriptions.webp",
+  "/images/faq/support.webp",
+  "/images/faq/dumbbells.webp",
+  "/images/faq/treadmill.webp",
+  "/images/faq/pool.webp",
+  "/images/faq/kettlebell.webp",
 ];
 
 const BELOW_HEADER = "scroll-mt-[calc(var(--fn-navbar-height,5.5rem)+1.5rem)]";
@@ -49,10 +49,10 @@ const FaqExplorer = ({ groups, title, description }: FaqExplorerProps) => {
   return (
     <>
       <section className="px-(--fn-edge) pt-3">
-        <div className="flex flex-col items-center gap-8 overflow-hidden rounded-3xl bg-[linear-gradient(120deg,#011729,#0a2a47_55%,#14426a)] pt-14 text-center text-white md:gap-10 md:pt-20">
+        <div className="flex flex-col items-center gap-8 overflow-hidden rounded-3xl bg-(image:--fn-panel) pt-14 text-center text-heading md:gap-10 md:pt-20">
           <div className="flex flex-col items-center gap-4 px-5">
             <h1 className="max-w-3xl text-[2rem] leading-[1.2] font-medium text-balance md:text-5xl">{title}</h1>
-            <p className="max-w-xl text-base leading-7 text-balance text-white/80 md:text-lg">{description}</p>
+            <p className="max-w-xl text-base leading-7 text-balance text-ink/75 dark:text-white/80 md:text-lg">{description}</p>
           </div>
 
           {groups.length > 0 && (
@@ -64,7 +64,7 @@ const FaqExplorer = ({ groups, title, description }: FaqExplorerProps) => {
               }}
               className="w-full max-w-2xl px-5"
             >
-              <div className="flex h-16 items-center gap-3 rounded-2xl bg-white p-2 pl-5 text-brand focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-cyan">
+              <div className="flex h-16 items-center gap-3 rounded-2xl bg-white p-2 pl-5 text-heading dark:bg-white/10 focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-cyan">
                 <MagnifyingGlassIcon aria-hidden size={22} className="shrink-0" />
                 <input
                   type="search"
@@ -73,9 +73,9 @@ const FaqExplorer = ({ groups, title, description }: FaqExplorerProps) => {
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder={t.faq.searchPlaceholder}
                   aria-label={t.faq.searchPlaceholder}
-                  className="h-full w-full min-w-0 bg-transparent text-base outline-none placeholder:text-brand/60"
+                  className="h-full w-full min-w-0 bg-transparent text-base outline-none placeholder:text-ink/60"
                 />
-                <button type="submit" className="h-full shrink-0 cursor-pointer rounded-xl bg-cyan px-5 text-base font-medium transition-colors hover:bg-[#5cebeb] focus-visible:outline-2 focus-visible:outline-brand sm:px-7">
+                <button type="submit" className="h-full shrink-0 cursor-pointer rounded-xl bg-cyan px-5 text-base font-medium text-brand transition-colors hover:bg-[#5cebeb] focus-visible:outline-2 focus-visible:outline-brand sm:px-7">
                   {t.faq.search}
                 </button>
               </div>
@@ -91,7 +91,7 @@ const FaqExplorer = ({ groups, title, description }: FaqExplorerProps) => {
                       href={`#${group.id}`}
                       // A category can be hidden by the search: show everything again first.
                       onClick={() => setQuery("")}
-                      className="relative isolate flex h-56 flex-col justify-end overflow-hidden rounded-2xl bg-brand-navy p-4 text-left focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-cyan md:h-72 md:p-5"
+                      className="relative isolate flex h-56 flex-col justify-end overflow-hidden rounded-2xl bg-brand-navy p-4 text-left text-white focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-cyan md:h-72 md:p-5"
                     >
                       <RemoteImage
                         src={group.imageUrl ?? PHOTOS[index % PHOTOS.length]}

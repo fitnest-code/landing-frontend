@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { partnerFormSchema } from "@/schemas/schemas";
 import { fetchGymFilters, sendForm } from "@/lib/api/landing-client";
+import { FIELD_CLASS } from "@/components/common/field";
 import { FormError, FormSuccess, withPhone } from "@/components/common/FormFeedback";
 import { useI18n } from "@/lib/i18n/provider";
 import {
@@ -17,9 +18,6 @@ import {
 import PartnerThemeIcon from "./PartnerThemeIcon";
 
 type PartnerFormValues = z.infer<typeof partnerFormSchema>;
-
-const fieldClass =
-  "w-full rounded-xl border border-border-muted bg-surface px-4 py-4 text-base leading-6 text-ink outline-none placeholder:text-[#94979C] dark:placeholder:text-[#A6A6A6]";
 
 const PartnerForm = () => {
   const { t, locale } = useI18n();
@@ -149,7 +147,7 @@ const PartnerForm = () => {
               {...form.register("gymName")}
               autoComplete="organization"
               placeholder={copy.gymName}
-              className={fieldClass}
+              className={FIELD_CLASS}
             />
             {form.formState.errors.gymName ? (
               <span className="text-sm text-energy">{form.formState.errors.gymName.message}</span>
@@ -160,7 +158,7 @@ const PartnerForm = () => {
               {...form.register("contactName")}
               autoComplete="name"
               placeholder={copy.contactName}
-              className={fieldClass}
+              className={FIELD_CLASS}
             />
             {form.formState.errors.contactName ? (
               <span className="text-sm text-energy">
@@ -172,8 +170,8 @@ const PartnerForm = () => {
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <label className="flex flex-col gap-1">
-            <div className={`${fieldClass} flex items-center gap-2`}>
-              <span className="shrink-0 text-[#94979C] dark:text-[#A6A6A6]">{PHONE_PREFIX}</span>
+            <div className={`${FIELD_CLASS} flex items-center gap-2`}>
+              <span className="shrink-0 text-ink/50">{PHONE_PREFIX}</span>
               <input
                 value={form.watch("phone")}
                 onChange={(event) =>
@@ -198,7 +196,7 @@ const PartnerForm = () => {
               type="email"
               autoComplete="email"
               placeholder={copy.email}
-              className={fieldClass}
+              className={FIELD_CLASS}
             />
             {form.formState.errors.email ? (
               <span className="text-sm text-energy">{form.formState.errors.email.message}</span>
@@ -213,9 +211,9 @@ const PartnerForm = () => {
             aria-expanded={activityOpen}
             aria-controls={menuId}
             onClick={() => setActivityOpen((open) => !open)}
-            className={`${fieldClass} flex items-center justify-between gap-3 text-left`}
+            className={`${FIELD_CLASS} flex items-center justify-between gap-3 text-left`}
           >
-            <span className={selectedActivity ? "text-ink" : "text-[#94979C] dark:text-[#A6A6A6]"}>
+            <span className={selectedActivity ? "text-ink" : "text-ink/50"}>
               {selectedActivity?.label ?? copy.activity}
             </span>
             <PartnerThemeIcon
@@ -254,7 +252,7 @@ const PartnerForm = () => {
                   value={customActivity}
                   onChange={(event) => setCustomActivity(event.target.value)}
                   placeholder={copy.customActivity}
-                  className="h-10 min-w-0 flex-1 rounded-lg border border-border-muted bg-page px-3 text-sm outline-none"
+                  className="h-10 min-w-0 flex-1 rounded-lg border border-ink/10 bg-field px-3 text-sm text-ink outline-none placeholder:text-ink/50 focus:border-cyan"
                 />
                 <button
                   type="button"

@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { corporateFormSchema } from "@/schemas/schemas";
 import { sendForm } from "@/lib/api/landing-client";
+import { FIELD_CLASS } from "@/components/common/field";
 import { FormError, FormSuccess, withPhone } from "@/components/common/FormFeedback";
 import { useI18n } from "@/lib/i18n/provider";
 import { cn } from "@/lib/utils";
@@ -13,9 +14,6 @@ import ContactThemeIcon from "@/features/contact/ContactThemeIcon";
 import HomeArrow from "@/features/home/components/HomeArrow";
 
 type CorporateFormValues = z.infer<typeof corporateFormSchema>;
-
-const fieldClass =
-  "w-full rounded-xl border border-border-muted bg-surface px-4 py-4 text-base leading-6 text-ink outline-none placeholder:text-[#94979C] dark:placeholder:text-[#A6A6A6]";
 
 const CorporateForm = ({ className }: { className?: string }) => {
   const { t } = useI18n();
@@ -109,7 +107,7 @@ const CorporateForm = ({ className }: { className?: string }) => {
               {...form.register("name")}
               autoComplete="name"
               placeholder={copy.name}
-              className={fieldClass}
+              className={FIELD_CLASS}
             />
             {form.formState.errors.name ? (
               <span className="text-sm text-energy">{form.formState.errors.name.message}</span>
@@ -120,7 +118,7 @@ const CorporateForm = ({ className }: { className?: string }) => {
               {...form.register("company")}
               autoComplete="organization"
               placeholder={copy.company}
-              className={fieldClass}
+              className={FIELD_CLASS}
             />
             {form.formState.errors.company ? (
               <span className="text-sm text-energy">{form.formState.errors.company.message}</span>
@@ -135,7 +133,7 @@ const CorporateForm = ({ className }: { className?: string }) => {
               type="tel"
               autoComplete="tel"
               placeholder={copy.phone}
-              className={fieldClass}
+              className={FIELD_CLASS}
             />
             {form.formState.errors.phone ? (
               <span className="text-sm text-energy">{form.formState.errors.phone.message}</span>
@@ -147,7 +145,7 @@ const CorporateForm = ({ className }: { className?: string }) => {
               type="email"
               autoComplete="email"
               placeholder={copy.email}
-              className={fieldClass}
+              className={FIELD_CLASS}
             />
             {form.formState.errors.email ? (
               <span className="text-sm text-energy">{form.formState.errors.email.message}</span>
@@ -162,9 +160,9 @@ const CorporateForm = ({ className }: { className?: string }) => {
             aria-expanded={employeesOpen}
             aria-controls={menuId}
             onClick={() => setEmployeesOpen((open) => !open)}
-            className={`${fieldClass} flex items-center justify-between gap-3 text-left`}
+            className={`${FIELD_CLASS} flex items-center justify-between gap-3 text-left`}
           >
-            <span className={selectedEmployees ? "text-ink" : "text-[#94979C] dark:text-[#A6A6A6]"}>
+            <span className={selectedEmployees ? "text-ink" : "text-ink/50"}>
               {selectedEmployees?.label ?? copy.employees}
             </span>
             <ContactThemeIcon
@@ -210,7 +208,7 @@ const CorporateForm = ({ className }: { className?: string }) => {
             {...form.register("notes")}
             rows={3}
             placeholder={copy.notes}
-            className={`${fieldClass} field-sizing-content max-h-72 min-h-[106px] resize-none text-sm leading-5`}
+            className={`${FIELD_CLASS} field-sizing-content max-h-72 min-h-[106px] resize-none text-sm leading-5`}
           />
           {form.formState.errors.notes ? (
             <span className="text-sm text-energy">{form.formState.errors.notes.message}</span>

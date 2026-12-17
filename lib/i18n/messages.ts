@@ -198,6 +198,8 @@ export type Messages = {
     eyebrow: string;
     listDescription: string;
     otherTitle: string;
+    stepsTitle: string;
+    stepsDescription: string;
     calculator: { plan: string; payments: string; total: string; basis: string };
     birbankTitle: string;
     birbankDescription: string;
@@ -872,6 +874,8 @@ const az: Messages = {
     eyebrow: "Xüsusi ödəniş imkanları",
     listDescription: "Abunəliyi birdəfəlik, taksitlə və ya Coin ilə ödə.",
     otherTitle: "Digər ödəniş imkanları",
+    stepsTitle: "Necə ödəmək olar?",
+    stepsDescription: "Üç addımda abunəliyini taksitlə al.",
     calculator: {
       plan: "Abunəlik planı",
       payments: "{n} bərabər ödəniş",
@@ -981,7 +985,7 @@ const az: Messages = {
     },
     bobDetail: {
       back: "Xüsusi təkliflər",
-      howTitle: "Necə istifadə etməli?",
+      howTitle: "Kartlar",
       howDescription:
         "Bank of Baku kart sahibləri FitNest abunəliyini taksit imkanından istifadə edərək əldə edə bilərlər. Abunəlik ödənişini daha rahat şəkildə hissələrə böl və məşqlərinə davam et.",
       steps: [
@@ -1832,6 +1836,8 @@ const en: Messages = {
     eyebrow: "Special payment options",
     listDescription: "Pay for your subscription at once, in installments or with Coin.",
     otherTitle: "Other ways to pay",
+    stepsTitle: "How do you pay?",
+    stepsDescription: "Get your subscription in installments in three steps.",
     calculator: {
       plan: "Subscription plan",
       payments: "{n} equal payments",
@@ -1943,7 +1949,7 @@ const en: Messages = {
     bobDetail: {
       ...az.paymentOptions.bobDetail,
       back: "Special offers",
-      howTitle: "How to use it?",
+      howTitle: "Cards",
       howDescription:
         "Bank of Baku cardholders can get a FitNest subscription with installment payments. Split the payment more easily and keep training.",
       steps: [
@@ -2784,6 +2790,8 @@ const ru: Messages = {
     eyebrow: "Особые способы оплаты",
     listDescription: "Оплатите подписку сразу, в рассрочку или с помощью Coin.",
     otherTitle: "Другие способы оплаты",
+    stepsTitle: "Как оплатить?",
+    stepsDescription: "Оформите подписку в рассрочку за три шага.",
     calculator: {
       plan: "Тариф подписки",
       payments: "Равных платежей: {n}",
@@ -2895,7 +2903,7 @@ const ru: Messages = {
     bobDetail: {
       ...en.paymentOptions.bobDetail,
       back: "Спецпредложения",
-      howTitle: "Как пользоваться?",
+      howTitle: "Карты",
       howDescription:
         "Держатели карт Bank of Baku могут оформить подписку FitNest в рассрочку. Разделите платёж удобнее и продолжайте тренировки.",
       steps: [

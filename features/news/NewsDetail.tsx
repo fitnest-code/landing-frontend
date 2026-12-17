@@ -71,12 +71,12 @@ const NewsDetailPage = async ({ locale, slug }: NewsDetailPageProps) => {
           </Reveal>
 
           <Reveal variant="scale" duration={0.7} className="w-full">
-            <div className="flex w-full flex-col gap-3 rounded-2xl bg-brand-navy-800 p-7 sm:flex-row sm:items-center sm:justify-between dark:bg-[#F4F7FB]">
+            <div className="flex w-full flex-col gap-3 rounded-2xl bg-(image:--fn-panel) p-7 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex max-w-[539px] flex-col gap-3">
-                <h2 className="text-2xl font-bold leading-9 text-white dark:text-[#011729]">
+                <h2 className="text-2xl font-bold leading-9 text-heading">
                   {t.ctaTitle}
                 </h2>
-                <p className="text-base leading-6 text-desc dark:text-[#10334D]">
+                <p className="text-base leading-6 text-ink/75 dark:text-white/80">
                   {t.ctaDescription}
                 </p>
               </div>

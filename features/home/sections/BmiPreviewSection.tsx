@@ -13,7 +13,7 @@ const BmiPreviewSection = async () => {
         <BmiGauge>
           <SectionHeading
             title={messages.home.bmiHeading}
-            titleClassName="font-medium text-[2rem] leading-[1.2] text-white md:text-5xl md:leading-[1.2]"
+            titleClassName="font-medium text-[2rem] leading-[1.2] text-heading md:text-5xl md:leading-[1.2]"
           />
         </BmiGauge>
       </FocusZoom>

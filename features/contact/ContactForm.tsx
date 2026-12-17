@@ -6,14 +6,12 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { contactFormSchema } from "@/schemas/schemas";
 import { sendForm } from "@/lib/api/landing-client";
+import { FIELD_CLASS } from "@/components/common/field";
 import { FormError, FormSuccess, withPhone } from "@/components/common/FormFeedback";
 import { useI18n } from "@/lib/i18n/provider";
 import ContactThemeIcon from "./ContactThemeIcon";
 
 type ContactFormValues = z.infer<typeof contactFormSchema>;
-
-const fieldClass =
-  "w-full rounded-xl border border-border-muted bg-surface px-4 py-4 text-base leading-6 text-ink outline-none placeholder:text-[#94979C] dark:placeholder:text-[#A6A6A6]";
 
 const ContactForm = () => {
   const { t } = useI18n();
@@ -79,7 +77,7 @@ const ContactForm = () => {
               {...form.register("name")}
               autoComplete="name"
               placeholder={t.contact.name}
-              className={fieldClass}
+              className={FIELD_CLASS}
             />
             {form.formState.errors.name ? (
               <span className="text-sm text-energy">{form.formState.errors.name.message}</span>
@@ -91,7 +89,7 @@ const ContactForm = () => {
               type="email"
               autoComplete="email"
               placeholder={t.contact.email}
-              className={fieldClass}
+              className={FIELD_CLASS}
             />
             {form.formState.errors.email ? (
               <span className="text-sm text-energy">{form.formState.errors.email.message}</span>
@@ -106,9 +104,9 @@ const ContactForm = () => {
             aria-expanded={topicOpen}
             aria-controls={menuId}
             onClick={() => setTopicOpen((open) => !open)}
-            className={`${fieldClass} flex items-center justify-between gap-3 text-left`}
+            className={`${FIELD_CLASS} flex items-center justify-between gap-3 text-left`}
           >
-            <span className={selectedTopic ? "text-ink" : "text-[#94979C] dark:text-[#A6A6A6]"}>
+            <span className={selectedTopic ? "text-ink" : "text-ink/50"}>
               {selectedTopic?.label ?? t.contact.topic}
             </span>
             <ContactThemeIcon
@@ -154,7 +152,7 @@ const ContactForm = () => {
             {...form.register("message")}
             rows={3}
             placeholder={t.contact.message}
-            className={`${fieldClass} field-sizing-content max-h-72 min-h-[106px] resize-none`}
+            className={`${FIELD_CLASS} field-sizing-content max-h-72 min-h-[106px] resize-none`}
           />
           {form.formState.errors.message ? (
             <span className="text-sm text-energy">{form.formState.errors.message.message}</span>
@@ -165,7 +163,7 @@ const ContactForm = () => {
       <button
         type="submit"
         disabled={form.formState.isSubmitting}
-        className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-button px-4 text-base font-semibold leading-6 text-white transition-shadow hover:shadow-[0px_4px_4px_rgba(0,0,0,0.25)] disabled:opacity-60"
+        className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-button px-4 text-base font-semibold leading-6 text-white transition-shadow dark:text-brand hover:shadow-[0px_4px_4px_rgba(0,0,0,0.25)] disabled:opacity-60"
       >
         {form.formState.isSubmitting ? t.contact.sending : t.contact.send}
       </button>

@@ -13,7 +13,7 @@ const ValuesShowcase = ({ values }: { values: { title: string; text: string }[] 
 
   return (
     <div className="grid overflow-hidden rounded-3xl border border-border-muted bg-surface lg:grid-cols-2">
-      <div className="relative isolate h-[26rem] overflow-hidden bg-[linear-gradient(150deg,#011729,#0a2a47_50%,#14527a)] sm:h-[32rem] lg:order-last lg:h-[42rem]">
+      <div className="relative isolate h-[26rem] overflow-hidden bg-(image:--fn-panel) sm:h-[32rem] lg:order-last lg:h-[42rem]">
         <div
           aria-hidden
           className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_60%_85%,rgb(0_219_219/0.45),transparent_60%)]"
@@ -27,7 +27,7 @@ const ValuesShowcase = ({ values }: { values: { title: string; text: string }[] 
             height={1155}
             unoptimized
             className={cn(
-              "absolute top-10 left-1/2 w-72 -translate-x-1/2 drop-shadow-[16px_20px_28px_rgb(0_0_0/0.45)] transition-[opacity,translate] duration-500 ease-out motion-reduce:transition-none sm:w-[23rem] lg:top-16 lg:w-[25rem] xl:w-[28rem]",
+              "absolute top-10 left-1/2 w-72 -translate-x-1/2 drop-shadow-[16px_20px_28px_rgb(1_23_41/0.3)] transition-[opacity,translate] duration-500 ease-out motion-reduce:transition-none sm:w-[23rem] lg:top-16 lg:w-[25rem] xl:w-[28rem]",
               index === active ? "opacity-100" : "translate-y-6 opacity-0",
             )}
           />

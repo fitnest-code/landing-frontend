@@ -37,7 +37,7 @@ const PartnerMap = ({ cities }: { cities: MapCity[] }) => {
         fill
         unoptimized
         preload
-        className="opacity-45"
+        className="dark:opacity-45"
       />
       <ul>
         {cities.map((city) => (

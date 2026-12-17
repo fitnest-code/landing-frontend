@@ -259,6 +259,8 @@ html {
 }
 
 @theme inline {
+  --color-field: var(--fn-field);
+  --color-teal-ink: var(--fn-teal-ink);
   --color-background: var(--color-softblue-1000);
   --color-foreground: var(--color-gray-50);
   --font-sans: var(--font-onest-family), "Onest", sans-serif;
@@ -307,6 +309,10 @@ html {
   --fn-surface: #ffffff;
   --fn-ink: #011729;
   --fn-heading: #14234b;
+  /* Banners and big panels: light in light mode, navy in dark mode. Teal is the cyan that can be read on them. */
+  --fn-panel: linear-gradient(120deg, #dff5f7, #c6edf1 55%, #a5e4ea);
+  --fn-teal-ink: #007f8a;
+  --fn-field: #f1f6f9;
   --fn-title: #557c9f;
   --fn-desc-2: #214a6e;
   --fn-border: #eaeaea;
@@ -359,6 +365,9 @@ html {
   --fn-surface: #011729;
   --fn-ink: #ffffff;
   --fn-heading: #ffffff;
+  --fn-panel: linear-gradient(120deg, #011729, #0a2a47 55%, #14426a);
+  --fn-teal-ink: #00dbdb;
+  --fn-field: #0e2a40;
   --fn-title: #8fb1c6;
   --fn-desc-2: #205b7d;
   --fn-border: #22262f;
@@ -374,6 +383,14 @@ html {
   }
 }
 
+
+/* A field filled in by the browser keeps its own colours instead of the pale blue ones. */
+input:autofill,
+textarea:autofill {
+  -webkit-text-fill-color: currentcolor;
+  caret-color: currentcolor;
+  transition: background-color 99999s;
+}
 
 body[data-scroll-locked][data-scroll-locked] {
   overflow: auto !important;

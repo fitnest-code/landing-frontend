@@ -64,7 +64,7 @@ const BmiResult = ({ height, weight, isChild = false, children }: Props) => {
               strokeWidth={14}
               strokeDasharray="23.8 100"
               strokeDashoffset={-(index * 25 + 0.6)}
-              className={cn("transition-opacity duration-500", index === activeIndex ? "text-cyan" : "opacity-15")}
+              className={cn("transition-opacity duration-500", index === activeIndex ? "text-teal-ink" : "opacity-15")}
             />
           ))}
           {LIMITS.map(({ value, x, y }) => (

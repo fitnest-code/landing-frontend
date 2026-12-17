@@ -15,7 +15,7 @@ import { groupByCity, type MapPartner } from "./map-cities";
 import { storeLogos } from "./store-logos";
 
 /** Picture of each reason, in the order of the texts. */
-const REASON_IMAGES = ["/images/coach-banner.jpg", "/images/home/why-scan-partner.webp", "/images/coach-about-hero.webp"];
+const REASON_IMAGES = ["/images/partner/group-training.webp", "/images/partner/handshake.webp", "/images/partner/analytics.webp"];
 
 const PartnerPage = async ({ locale }: { locale: Locale }) => {
   const { messages } = await getMessages(locale);
@@ -66,7 +66,7 @@ const PartnerPage = async ({ locale }: { locale: Locale }) => {
       <section className="relative -mt-[var(--fn-navbar-height,5.5rem)]">
         <div
           aria-hidden
-          className="absolute inset-0 bg-[linear-gradient(160deg,#011729_0%,#0a2a47_55%,#14527a_100%)] [clip-path:polygon(0_0,100%_0,100%_100%,0_calc(100%-5vw))]"
+          className="absolute inset-0 bg-(image:--fn-panel) [clip-path:polygon(0_0,100%_0,100%_100%,0_calc(100%-5vw))]"
         />
         <Container className="relative flex flex-col items-center pt-[calc(var(--fn-navbar-height,5.5rem)+3.5rem)] pb-24 md:pt-[calc(var(--fn-navbar-height,5.5rem)+5rem)] md:pb-28">
           <SectionHeading
@@ -74,8 +74,7 @@ const PartnerPage = async ({ locale }: { locale: Locale }) => {
             titleAs="h1"
             title={t.title}
             description={t.description}
-            titleClassName="text-white"
-            descriptionClassName="text-white/75"
+            descriptionClassName="text-ink/75 dark:text-white/75"
           />
           <div className="mt-8 w-[calc(100%+2*var(--fn-edge))] max-w-[1000px] md:w-full">
             <PartnerMap cities={groupByCity(partners)} />
@@ -106,7 +105,8 @@ const PartnerPage = async ({ locale }: { locale: Locale }) => {
           {/* Not cut at its edges: the list of activities opens over them. */}
           <div className="grid gap-3 rounded-3xl border border-border-muted bg-surface p-3 lg:grid-cols-2">
             <div className="relative overflow-hidden rounded-2xl max-lg:hidden">
-              <Image src="/images/coaches.jpg" alt="" fill sizes="(min-width: 1024px) 50vw, 1px" className="object-cover object-[70%_50%]" />
+              <Image src="/images/light/partner-meeting.webp" alt="" fill sizes="(min-width: 1024px) 50vw, 1px" className="object-cover object-[85%_50%] dark:hidden" />
+              <Image src="/images/dark/partner-meeting.webp" alt="" fill sizes="(min-width: 1024px) 50vw, 1px" className="hidden object-cover dark:block" />
             </div>
             <div className="p-3 sm:p-6 lg:py-10 xl:px-10">
               <PartnerForm />

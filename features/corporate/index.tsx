@@ -22,7 +22,6 @@ import LogoCircles from "./LogoCircles";
 
 const PANEL = "relative overflow-hidden rounded-3xl";
 const CARD = cn(PANEL, "border border-border-muted bg-surface");
-const NAVY = "bg-[linear-gradient(140deg,#14426a,#0a2a47_50%,#011729)] text-white";
 const DOTS = "bg-[radial-gradient(rgb(1_23_41/0.14)_1px,transparent_1.5px)] bg-[length:22px_22px]";
 const BUTTON =
   "inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan";
@@ -40,7 +39,7 @@ const BENEFIT_ICONS = [HeartbeatIcon, StarIcon, MapPinIcon, HandshakeIcon];
 const STEP_PHOTOS = [
   { src: "/images/corporate/step-apply.webp", focus: "object-[60%_22%]" },
   { src: "/images/corporate/step-choose.webp", focus: "object-[45%_10%]" },
-  { src: "/images/home/why-scan-partner.webp", focus: "object-[16%_60%]" },
+  { src: "/images/corporate/step-scan.webp", focus: "object-[70%_50%]" },
 ];
 
 const CorporatePage = async ({ locale }: { locale: Locale }) => {
@@ -72,9 +71,12 @@ const CorporatePage = async ({ locale }: { locale: Locale }) => {
   return (
     <div className="overflow-x-clip bg-page pb-section text-ink">
       <section className="px-(--fn-edge) pt-3">
-        <div className={cn(PANEL, "grid gap-10 bg-brand-navy p-3 pt-12 text-white md:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:gap-x-12 lg:p-10 xl:p-14")}>
-          <Image src="/images/coach-about-hero.webp" alt="" fill preload sizes="100vw" className="object-cover" />
-          <div aria-hidden className="absolute inset-0 bg-[linear-gradient(100deg,rgb(1_23_41/0.92),rgb(10_42_71/0.55)_60%,rgb(1_23_41/0.75)),linear-gradient(rgb(1_23_41/0.7),transparent_45%)]" />
+        <div className={cn(PANEL, "grid gap-10 bg-[#e9f1f6] p-3 pt-12 text-heading dark:bg-brand-navy dark:text-white md:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:gap-x-12 lg:p-10 xl:p-14")}>
+          {/* Lazy, so only the photo of the current theme is downloaded. */}
+          <Image src="/images/light/gym.webp" alt="" fill sizes="100vw" className="object-cover dark:hidden" />
+          <Image src="/images/coach-about-hero.webp" alt="" fill sizes="100vw" className="hidden object-cover dark:block" />
+          <div aria-hidden className="absolute inset-0 bg-[linear-gradient(100deg,rgb(244_248_250/0.95),rgb(244_248_250/0.75)_45%,rgb(244_248_250/0.15)_80%)] dark:hidden" />
+          <div aria-hidden className="absolute inset-0 hidden dark:block bg-[linear-gradient(100deg,rgb(1_23_41/0.92),rgb(10_42_71/0.55)_60%,rgb(1_23_41/0.75)),linear-gradient(rgb(1_23_41/0.7),transparent_45%)]" />
 
           <div className={cn("relative flex flex-col items-start gap-6 max-md:px-3", ENTER)}>
             <h1 className="text-4xl leading-[1.2] font-medium sm:text-5xl xl:text-6xl xl:leading-[1.15]">
@@ -82,20 +84,19 @@ const CorporatePage = async ({ locale }: { locale: Locale }) => {
               <br />
               {titleEnd}
             </h1>
-            <p className="max-w-lg text-lg leading-8 text-white/85 md:text-xl">{t.description}</p>
-            <a href="#corporate-how" className={cn(BUTTON, "border border-white/30 bg-white/15 backdrop-blur-md hover:bg-white/25")}>
+            <p className="max-w-lg text-lg leading-8 text-ink/80 dark:text-white/85 md:text-xl">{t.description}</p>
+            <a href="#corporate-how" className={cn(BUTTON, "border border-ink/15 bg-white/60 backdrop-blur-md hover:bg-white dark:border-white/30 dark:bg-white/15 dark:hover:bg-white/25")}>
               {t.howTitle}
             </a>
           </div>
 
-          {/* The dark theme's form in both themes: a white box was too bright on this panel. */}
-          <div className={cn("dark relative lg:row-span-2 [--color-border-muted:rgb(255_255_255/0.16)] [--color-button:#00dbdb] [--color-ink:#fff] [--color-page:#14426a] [--color-surface:#0b2b45] [--color-title:rgb(255_255_255/0.75)]", ENTER)}>
-            <CorporateForm className="bg-brand-navy/60 shadow-2xl shadow-black/30 backdrop-blur-xl" />
+          <div className={cn("relative lg:row-span-2 dark:[--color-border-muted:rgb(255_255_255/0.16)] dark:[--color-button:#00dbdb] dark:[--color-page:#14426a] dark:[--color-surface:#0b2b45] dark:[--color-title:rgb(255_255_255/0.75)]", ENTER)}>
+            <CorporateForm className="bg-white/85 shadow-2xl shadow-brand-navy/15 backdrop-blur-xl dark:bg-brand-navy/60 dark:shadow-black/30" />
           </div>
 
           {gymCount > 0 && (
             <div className={cn("relative flex items-center gap-5 max-md:px-3 max-md:pb-6 lg:self-end", ENTER)}>
-              <p className="text-7xl leading-none font-medium text-cyan md:text-8xl">
+              <p className="text-7xl leading-none font-medium text-teal-ink md:text-8xl">
                 <NumberTicker value={gymCount} className="proportional-nums" />
               </p>
               <div className="flex flex-col gap-2.5">
@@ -118,7 +119,7 @@ const CorporatePage = async ({ locale }: { locale: Locale }) => {
           <SectionHeading centered title={t.whyTitle} description={t.whyText} />
 
           <Stagger variant="drop" delay={0.15} className="grid gap-5 lg:grid-cols-[2fr_3fr]" itemClassName="grid">
-            <div className={cn(PANEL, NAVY, "flex min-h-[30rem] flex-col items-start p-7 md:p-9")}>
+            <div className={cn(PANEL, "bg-(image:--fn-panel) text-heading flex min-h-[30rem] flex-col items-start p-7 md:p-9")}>
               <Image
                 src="/images/fitnest-3d.webp"
                 alt=""
@@ -127,17 +128,17 @@ const CorporatePage = async ({ locale }: { locale: Locale }) => {
                 sizes="11rem"
                 className="absolute top-12 -right-6 w-36 rotate-12 md:top-10 md:right-2 md:w-44"
               />
-              <h3 className="relative text-lg leading-7 text-white/85">{t.citiesText}</h3>
+              <h3 className="relative text-lg leading-7 text-ink/80 dark:text-white/85">{t.citiesText}</h3>
               {cities.length > 0 && (
-                <p className="mt-1 text-8xl leading-none font-medium text-cyan md:text-9xl">
+                <p className="mt-1 text-8xl leading-none font-medium text-teal-ink md:text-9xl">
                   <NumberTicker value={cities.length} className="proportional-nums" />
                 </p>
               )}
               <Stagger variant="drop" delay={0.12} className="relative my-6 w-full" itemClassName="h-auto">
                 {cityRows.map((city) => (
-                  <p key={city.name} className="flex items-center justify-between border-b border-white/15 py-3 text-xl font-medium">
+                  <p key={city.name} className="flex items-center justify-between border-b border-ink/10 py-3 dark:border-white/15 text-xl font-medium">
                     {city.name}
-                    <span className="flex items-center gap-2 text-cyan">
+                    <span className="flex items-center gap-2 text-teal-ink">
                       <BarbellIcon aria-hidden size={20} />
                       {city.gyms}
                     </span>

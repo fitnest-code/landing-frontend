@@ -9,7 +9,7 @@ const AppDownload = async () => {
   const t = messages.home;
 
   return (
-    <section className="relative isolate grid items-center overflow-hidden rounded-3xl bg-[linear-gradient(120deg,#011729,#0a2a47_50%,#14527a)] text-white xl:grid-cols-[1.3fr_1fr]">
+    <section className="relative isolate grid items-center overflow-hidden rounded-3xl bg-(image:--fn-panel) text-heading xl:grid-cols-[1.3fr_1fr]">
       {/* A soft glow behind the logo. */}
       <div
         aria-hidden
@@ -18,10 +18,10 @@ const AppDownload = async () => {
       <div className="flex flex-col gap-8 p-6 pt-10 md:gap-10 md:p-12 lg:p-16">
         <div className="flex flex-col gap-4">
           <h2 className="text-[2rem] leading-[1.15] font-medium text-balance md:text-5xl">{t.downloadTitle}</h2>
-          <p className="max-w-md text-base leading-7 text-pretty text-white/80 md:text-lg">{t.downloadDescription}</p>
+          <p className="max-w-md text-base leading-7 text-pretty text-ink/75 dark:text-white/80 md:text-lg">{t.downloadDescription}</p>
         </div>
         {/* Scanning is for people on a computer; on a phone only the store buttons are left. */}
-        <div className="flex w-full max-w-xl items-center gap-7 md:rounded-3xl md:border md:border-white/15 md:bg-white/[0.07] md:p-5">
+        <div className="flex w-full max-w-xl items-center gap-7 md:rounded-3xl md:border md:border-white md:bg-white/60 dark:md:border-white/15 dark:md:bg-white/[0.07] md:p-5">
           <div className="hidden size-44 shrink-0 rounded-2xl bg-white p-4 md:block">
             {/* Enlarged, to leave out the frame drawn around the code. */}
             <div className="overflow-hidden">
@@ -29,8 +29,8 @@ const AppDownload = async () => {
             </div>
           </div>
           <div className="flex min-w-0 flex-1 flex-col md:gap-5">
-            <p className="hidden flex-col gap-1 border-b border-white/15 pb-5 text-base leading-6 text-white/80 md:flex">
-              <span className="text-2xl font-medium text-white">{t.qrDownloadTitle}</span>
+            <p className="hidden flex-col gap-1 border-b border-ink/10 pb-5 text-base leading-6 text-ink/75 dark:border-white/15 dark:text-white/80 md:flex">
+              <span className="text-2xl font-medium text-heading">{t.qrDownloadTitle}</span>
               {t.qrDownloadSubtitle}
             </p>
             <StoreBadges dark />
@@ -44,7 +44,7 @@ const AppDownload = async () => {
           width={974}
           height={977}
           unoptimized
-          className="h-auto w-52 drop-shadow-[0_30px_40px_rgb(0_0_0/0.4)] md:w-72 xl:w-full xl:max-w-[24rem]"
+          className="h-auto w-52 drop-shadow-[0_30px_40px_rgb(1_23_41/0.3)] md:w-72 xl:w-full xl:max-w-[24rem]"
         />
       </Reveal>
     </section>

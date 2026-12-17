@@ -33,17 +33,17 @@ const HemreylikPage = async () => {
               return (
                 <li
                   key={item.months}
-                  className="flex flex-col gap-10 rounded-3xl bg-[linear-gradient(120deg,#011729,#0a2a47_55%,#14426a)] p-6 text-white md:p-8"
+                  className="flex flex-col gap-10 rounded-3xl bg-(image:--fn-panel) p-6 text-heading md:p-8"
                 >
                   <p className="text-lg">
                     {item.months} {messages.home.monthShort}
                   </p>
                   <div className="flex flex-col gap-3">
-                    <p className="text-6xl font-medium text-cyan xl:text-7xl">
+                    <p className="text-6xl font-medium text-teal-ink xl:text-7xl">
                       <span aria-hidden>{percent}%</span>
                       <span className="sr-only">{item.percent}</span>
                     </p>
-                    <p className="text-base leading-7 text-white/85">{item.price}</p>
+                    <p className="text-base leading-7 text-ink/80 dark:text-white/85">{item.price}</p>
                   </div>
                 </li>
               );

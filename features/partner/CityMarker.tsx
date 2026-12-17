@@ -17,12 +17,12 @@ const CityMarker = ({ city, onEnter, onLeave }: CityMarkerProps) => (
       // For the mouse the circle is already open.
       onClick={(event) => (event.nativeEvent as globalThis.PointerEvent).pointerType === "mouse" && event.preventDefault()}
       aria-label={`${city.name}: ${city.partners.length}`}
-      className="relative grid size-5 cursor-pointer place-items-center rounded-full bg-cyan text-[9px] font-bold text-brand-navy shadow-lg ring-1 shadow-black/40 ring-white transition-transform duration-200 outline-none hover:scale-110 focus-visible:ring-4 data-[state=open]:scale-110 md:size-11 md:text-base md:ring-2"
+      className="relative grid size-5 cursor-pointer place-items-center rounded-full bg-cyan text-[9px] font-bold text-brand-navy shadow-lg ring-1 shadow-brand-navy/25 dark:shadow-black/40 ring-white transition-transform duration-200 outline-none hover:scale-110 focus-visible:ring-4 data-[state=open]:scale-110 md:size-11 md:text-base md:ring-2"
     >
       {city.partners.length}
       <span
         className={cn(
-          "pointer-events-none absolute left-1/2 -translate-x-1/2 text-xs font-semibold whitespace-nowrap text-white md:text-base",
+          "pointer-events-none absolute left-1/2 -translate-x-1/2 text-xs font-semibold whitespace-nowrap text-heading md:text-base",
           city.nameAbove ? "bottom-full mb-1 md:mb-1.5" : "top-full mt-1 md:mt-1.5",
         )}
       >

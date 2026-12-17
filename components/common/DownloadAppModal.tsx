@@ -40,12 +40,12 @@ const Dialog = ({ onClose }: Pick<DownloadAppModalProps, "onClose">) => {
         type="button"
         onClick={onClose}
         aria-label={t.downloadClose}
-        className="absolute top-4 right-4 z-10 flex size-11 cursor-pointer items-center justify-center rounded-xl text-white transition-colors duration-200 hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-cyan md:text-heading md:hover:bg-black/5 md:dark:hover:bg-white/10"
+        className="absolute top-4 right-4 z-10 flex size-11 cursor-pointer items-center justify-center rounded-xl text-heading transition-colors duration-200 hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-cyan dark:hover:bg-white/10"
       >
         <XIcon aria-hidden weight="bold" className="size-5" />
       </button>
       <div className="grid md:grid-cols-[1fr_1.25fr]">
-        <div className="relative isolate flex h-48 items-center justify-center bg-[linear-gradient(150deg,#011729,#0a2a47_50%,#14527a)] md:h-auto">
+        <div className="relative isolate flex h-48 items-center justify-center bg-(image:--fn-panel) md:h-auto">
           <div
             aria-hidden
             className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_60%_70%,rgb(0_219_219/0.4),transparent_60%)]"
@@ -56,7 +56,7 @@ const Dialog = ({ onClose }: Pick<DownloadAppModalProps, "onClose">) => {
             width={974}
             height={977}
             unoptimized
-            className="h-36 w-auto drop-shadow-[0_24px_30px_rgb(0_0_0/0.4)] md:h-64"
+            className="h-36 w-auto drop-shadow-[0_24px_30px_rgb(1_23_41/0.3)] md:h-64"
           />
         </div>
 

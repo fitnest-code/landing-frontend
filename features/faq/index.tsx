@@ -24,7 +24,7 @@ const FaqPage = async ({ locale, faqs, email }: FaqPageProps) => {
         description={
           <>
             {t.contactBefore}{" "}
-            <a href={toMailtoHref(contactEmail)} className="font-medium text-cyan underline underline-offset-4 transition-colors hover:text-white">
+            <a href={toMailtoHref(contactEmail)} className="font-medium text-teal-ink underline underline-offset-4 transition-colors hover:text-heading">
               {contactEmail}
             </a>{" "}
             {t.contactAfter}
