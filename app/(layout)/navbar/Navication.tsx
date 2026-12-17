@@ -10,10 +10,10 @@ import NavPaymentPanel from "./NavPaymentPanel";
 
 const linkClass = (active: boolean) =>
   cn(
-    "relative whitespace-nowrap text-sm font-medium leading-7 text-ink transition-colors hover:text-turquoise 2xl:text-base",
+    "relative whitespace-nowrap text-sm font-medium leading-7 text-ink transition-colors hover:text-teal-ink 2xl:text-base",
     "after:absolute after:-bottom-1 after:left-1/2 after:h-0.5 after:w-5 after:-translate-x-1/2 after:rounded-full after:bg-turquoise after:transition-all after:duration-300",
     active
-      ? "text-turquoise after:w-5 after:opacity-100"
+      ? "text-teal-ink after:w-5 after:opacity-100"
       : "after:w-0 after:opacity-0 hover:after:w-5 hover:after:opacity-100",
   );
 

@@ -19,7 +19,7 @@ const FitnessCenterBigCard = ({ gym, href }: { gym: LandingGym; href: string }) 
 
       <div className="flex min-w-0 flex-col items-start gap-5 p-4 sm:p-6 xl:p-8">
         <div className="flex max-w-full flex-col gap-2">
-          <p className="truncate text-sm text-turquoise">{gymCategory(gym) || " "}</p>
+          <p className="truncate text-sm text-teal-ink">{gymCategory(gym) || " "}</p>
           <h3 className="text-2xl leading-tight text-balance text-heading md:text-3xl">{gym.name}</h3>
           <p className="flex items-start gap-1.5 text-sm text-title">
             <MapPinIcon size={16} className="mt-0.5 shrink-0" aria-hidden />

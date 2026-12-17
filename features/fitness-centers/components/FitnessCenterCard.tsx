@@ -21,7 +21,7 @@ const FitnessCenterCard = ({ gym, href, className }: FitnessCenterCardProps) => 
     )}
   >
     <div className="flex min-w-0 flex-1 flex-col items-start gap-1 py-2.5">
-      <p className="max-w-full truncate text-sm text-turquoise">{gymCategory(gym) || " "}</p>
+      <p className="max-w-full truncate text-sm text-teal-ink">{gymCategory(gym) || " "}</p>
       <h3 className="line-clamp-2 text-xl leading-snug text-heading">
         {gym.name}
       </h3>

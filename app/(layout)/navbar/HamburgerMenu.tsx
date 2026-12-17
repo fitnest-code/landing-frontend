@@ -119,7 +119,7 @@ const HamburgerMenu = () => {
                           onClick={() => setOpen(false)}
                           className={cn(
                             "flex items-center gap-3 border-b border-border-muted px-2 py-3.5 text-base font-medium leading-6 transition-colors",
-                            isActive(item.href) ? "text-turquoise" : "text-ink",
+                            isActive(item.href) ? "text-teal-ink" : "text-ink",
                           )}
                         >
                           <item.Icon aria-hidden className="size-6 shrink-0" />

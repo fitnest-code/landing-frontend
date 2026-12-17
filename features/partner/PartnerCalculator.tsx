@@ -64,7 +64,7 @@ const PartnerCalculator = () => {
         <div className="flex flex-col gap-5">
           <div className="flex items-center justify-between">
             <p className="text-base font-bold leading-6 text-[#5B6B8F]">{copy.visitsLabel}</p>
-            <p className="text-base font-bold leading-6 text-turquoise">{visits}</p>
+            <p className="text-base font-bold leading-6 text-teal-ink">{visits}</p>
           </div>
           <div className="relative h-2 w-full">
             <div className="absolute inset-0 rounded-xl bg-ink" />
@@ -88,7 +88,7 @@ const PartnerCalculator = () => {
         <div className="flex flex-col gap-5">
           <div className="flex items-start justify-between gap-4">
             <p className="text-base font-bold leading-6 text-title">{copy.levelLabel}</p>
-            <p className="text-base font-bold leading-6 text-turquoise">{rateLabel}</p>
+            <p className="text-base font-bold leading-6 text-teal-ink">{rateLabel}</p>
           </div>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {packages.map((item) => {

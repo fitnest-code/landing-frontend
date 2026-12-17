@@ -31,6 +31,7 @@ html {
   --color-brand-navy-200: #10334d;
   --color-brand-navy-800: #031e36;
   --color-turquoise: var(--fn-turquoise);
+  --color-teal-ink: var(--fn-teal-ink);
   --color-cyan: #00dbdb;
   --color-energy: var(--fn-energy);
   --color-button: var(--fn-button);
@@ -260,7 +261,6 @@ html {
 
 @theme inline {
   --color-field: var(--fn-field);
-  --color-teal-ink: var(--fn-teal-ink);
   --color-background: var(--color-softblue-1000);
   --color-foreground: var(--color-gray-50);
   --font-sans: var(--font-onest-family), "Onest", sans-serif;
@@ -313,7 +313,7 @@ html {
   --fn-panel: linear-gradient(120deg, #dff5f7, #c6edf1 55%, #a5e4ea);
   --fn-teal-ink: #007a85;
   --fn-field: #f1f6f9;
-  --fn-title: #4b7192;
+  --fn-title: #476c8c;
   --fn-desc-2: #214a6e;
   --fn-border: #eaeaea;
   --fn-turquoise: #00dbdb;
@@ -581,6 +581,7 @@ body:has(.fn-status-screen) .fn-over-hero {
 body:not(:has(.fn-status-screen)) .fn-over-hero {
   --color-ink: #fff;
   --color-heading: #fff;
+  --color-teal-ink: #00dbdb;
   --color-border-muted: rgb(255 255 255 / 0.3);
   --color-page: rgb(255 255 255 / 0.15);
 }
@@ -594,7 +595,7 @@ body:has(.fn-status-screen) :is(.fn-over-hero .fn-glass, .fn-over-hero.fn-glass)
 body:not(:has(.fn-status-screen)) .fn-over-hero .bg-surface {
   --color-ink: var(--fn-ink);
   --color-heading: var(--fn-heading);
-  --color-turquoise: var(--fn-turquoise);
+  --color-teal-ink: var(--fn-teal-ink);
   --color-border-muted: var(--fn-border);
   --color-page: var(--fn-page);
 }

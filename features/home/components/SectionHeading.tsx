@@ -33,7 +33,7 @@ const SectionHeading = ({
         <p
           className={cn(
             "text-lg font-bold leading-7",
-            eyebrowClassName ?? (light ? "text-cyan" : "text-turquoise"),
+            eyebrowClassName ?? (light ? "text-cyan" : "text-teal-ink"),
           )}
         >
           {eyebrow}

@@ -25,7 +25,7 @@ const NewsDetailPage = async ({ locale, slug }: NewsDetailPageProps) => {
       <Container className="flex flex-col gap-3 py-10 md:py-16">
         <Link
           href={newsPath}
-          className="inline-flex w-fit items-center gap-2 rounded-lg py-3 text-base font-semibold leading-6 text-turquoise transition-colors hover:text-cyan dark:text-cyan"
+          className="inline-flex w-fit items-center gap-2 rounded-lg py-3 text-base font-semibold leading-6 text-teal-ink transition-colors hover:text-heading dark:text-cyan"
         >
           <img
             src="/icons/news/arrow-left.svg"
@@ -49,7 +49,7 @@ const NewsDetailPage = async ({ locale, slug }: NewsDetailPageProps) => {
             <article className="flex w-full flex-col gap-7 px-4">
               <div className="flex flex-col gap-7">
                 <div className="flex items-center gap-3 pt-3">
-                  <span className="rounded-lg bg-cyan/15 px-3 py-[5px] text-xs font-bold leading-[18px] text-turquoise dark:text-cyan">
+                  <span className="rounded-lg bg-cyan/15 px-3 py-[5px] text-xs font-bold leading-[18px] text-teal-ink dark:text-cyan">
                     {article.category[locale]}
                   </span>
                   <p className="text-sm font-semibold leading-5 text-title">

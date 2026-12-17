@@ -67,7 +67,7 @@ const NavMenu = ({ label, active, linkClass, children }: NavMenuProps) => {
         aria-expanded={open}
         className={cn(
           "inline-flex cursor-pointer items-center gap-1.5 rounded transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan",
-          highlighted ? "text-turquoise" : "text-ink",
+          highlighted ? "text-teal-ink" : "text-ink",
         )}
       >
         {/* The line belongs to the text only, not to the arrow. */}

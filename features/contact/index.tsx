@@ -46,7 +46,7 @@ const ContactPage = async ({ locale, topic }: ContactPageProps) => {
                 <div className="min-w-0">
                   <p className="text-sm leading-6 text-title">{label}</p>
                   {href ? (
-                    <a href={href} className="text-base font-semibold break-words text-ink transition-colors hover:text-turquoise md:text-lg">
+                    <a href={href} className="text-base font-semibold break-words text-ink transition-colors hover:text-teal-ink md:text-lg">
                       {value}
                     </a>
                   ) : (

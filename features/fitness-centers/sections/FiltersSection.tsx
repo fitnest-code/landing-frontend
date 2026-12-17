@@ -80,7 +80,7 @@ const FilterSelect = ({ label, value, options, onChange }: FilterSelectProps) =>
                   }}
                   className={cn(
                     "w-full rounded-xl px-3 py-2.5 text-left text-sm transition-colors hover:bg-black/[0.04] dark:hover:bg-white/10",
-                    option === value ? "text-turquoise" : "text-ink",
+                    option === value ? "text-teal-ink" : "text-ink",
                   )}
                 >
                   {option || t.centers.allOption}

@@ -30,7 +30,7 @@ const LazyGymMap = (props: GymMapProps) => {
 
   if (wanted) return <GymMap {...props} />;
   return (
-    <button type="button" onClick={() => setWanted(true)} className={`${BOX_CLASS} flex cursor-pointer flex-col items-center justify-center gap-2 text-base text-title`}>
+    <button type="button" onClick={() => setWanted(true)} className={`${BOX_CLASS} flex cursor-pointer flex-col items-center justify-center gap-2 text-base text-heading`}>
       <MapPinIcon aria-hidden size={28} />
       {t.centers.showMap}
     </button>

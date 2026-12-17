@@ -137,7 +137,7 @@ const FitnessCenterDetails = async ({ slug }: FitnessCenterDetailsProps) => {
                   href={directionsLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex w-fit items-center gap-1.5 text-base text-turquoise"
+                  className="group inline-flex w-fit items-center gap-1.5 text-base text-teal-ink"
                 >
                   {/* The line draws itself from left to right. */}
                   <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-[position:0_100%] bg-no-repeat pb-0.5 transition-[background-size] duration-300 group-hover:bg-[length:100%_1px]">

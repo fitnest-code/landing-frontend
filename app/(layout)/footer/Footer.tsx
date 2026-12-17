@@ -40,7 +40,7 @@ const Footer = ({ email, phone }: FooterProps) => {
     const active =
       currentPath === path ||
       (path !== "/" && currentPath.startsWith(`${path}/`));
-    return active ? "text-teal-ink" : "transition-colors hover:text-turquoise";
+    return active ? "text-teal-ink" : "transition-colors hover:text-teal-ink";
   };
 
   const to = (path: string) => addLocaleToPathname(path, locale);
@@ -154,10 +154,10 @@ const Footer = ({ email, phone }: FooterProps) => {
           <div className="flex flex-col gap-5">
             <p className="text-xs text-ink/70">{t.footer.contact}</p>
             <div className="flex flex-col items-start gap-4 text-sm">
-              <a href={toTelHref(contactPhone)} className="transition-colors hover:text-turquoise">
+              <a href={toTelHref(contactPhone)} className="transition-colors hover:text-teal-ink">
                 {contactPhone}
               </a>
-              <a href={toMailtoHref(contactEmail)} className="break-all transition-colors hover:text-turquoise">
+              <a href={toMailtoHref(contactEmail)} className="break-all transition-colors hover:text-teal-ink">
                 {contactEmail}
               </a>
             </div>
@@ -175,7 +175,7 @@ const Footer = ({ email, phone }: FooterProps) => {
             <button
               type="button"
               onClick={() => setCookiesOpen(true)}
-              className="cursor-pointer transition-colors hover:text-turquoise"
+              className="cursor-pointer transition-colors hover:text-teal-ink"
             >
               {t.cookies.title}
             </button>

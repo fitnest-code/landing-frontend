@@ -43,7 +43,7 @@ const CityMarker = ({ city, onEnter, onLeave }: CityMarkerProps) => {
       >
         <p className="flex items-baseline justify-between px-4 pt-4 pb-2 text-lg font-semibold">
           {city.name}
-          <span className="text-turquoise">{city.partners.length}</span>
+          <span className="text-teal-ink">{city.partners.length}</span>
         </p>
         <ul className="grid max-h-[min(30rem,60vh)] grid-cols-3 gap-1 overflow-y-auto overscroll-contain px-2 pb-3">
           {shown.map((partner) => (
@@ -60,7 +60,7 @@ const CityMarker = ({ city, onEnter, onLeave }: CityMarkerProps) => {
                   className="size-14 rounded-full border border-border-muted bg-white object-cover"
                 />
                 <span className="line-clamp-2 text-xs leading-4">{partner.name}</span>
-                {partner.isStore && <span className="text-[11px] leading-3 font-semibold text-turquoise">FitStore</span>}
+                {partner.isStore && <span className="text-[11px] leading-3 font-semibold text-teal-ink">FitStore</span>}
               </Link>
             </li>
           ))}
