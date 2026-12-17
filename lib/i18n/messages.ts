@@ -521,6 +521,15 @@ export type Messages = {
     >;
     infoItems: { id: string; title: string; description: string }[];
   };
+  forms: {
+    tooShort: string;
+    tooLong: string;
+    phone: string;
+    email: string;
+    choose: string;
+    limitTitle: string;
+    limit: string;
+  };
   status: {
     notFoundTitle: string;
     notFoundText: string;
@@ -1476,6 +1485,15 @@ const az: Messages = {
         description: "Zülal, karbohidrat və yağı balansda saxla, tərəvəzi artır, şəkəri azalt. Kəskin pəhrizdən sonra çəki çox vaxt geri qayıdır.",
       },
     ],
+  },
+  forms: {
+    tooShort: "Ən azı 2 simvol yazın",
+    tooLong: "Ən çox {max} simvol yazın",
+    phone: "Düzgün telefon nömrəsi yazın",
+    email: "Düzgün e-poçt ünvanı yazın",
+    choose: "Birini seçin",
+    limitTitle: "Çox sayda müraciət göndərildi.",
+    limit: "Bir az gözləyin və yenidən cəhd edin.",
   },
   status: {
     notFoundTitle: "Səhifə tapılmadı",
@@ -2445,6 +2463,15 @@ const en: Messages = {
       },
     ],
   },
+  forms: {
+    tooShort: "Enter at least 2 characters",
+    tooLong: "Enter at most {max} characters",
+    phone: "Enter a valid phone number",
+    email: "Enter a valid email address",
+    choose: "Choose an option",
+    limitTitle: "Too many requests were sent.",
+    limit: "Please wait a little and try again.",
+  },
   status: {
     notFoundTitle: "Page not found",
     notFoundText: "The link may be old, or the address has a typo.",
@@ -3397,6 +3424,15 @@ const ru: Messages = {
         description: "Соблюдайте баланс белков, углеводов и жиров, ешьте больше овощей и меньше сахара. После жёсткой диеты вес часто возвращается.",
       },
     ],
+  },
+  forms: {
+    tooShort: "Введите минимум 2 символа",
+    tooLong: "Введите не более {max} символов",
+    phone: "Введите корректный номер телефона",
+    email: "Введите корректный адрес эл. почты",
+    choose: "Выберите вариант",
+    limitTitle: "Отправлено слишком много заявок.",
+    limit: "Подождите немного и попробуйте снова.",
   },
   status: {
     notFoundTitle: "Страница не найдена",

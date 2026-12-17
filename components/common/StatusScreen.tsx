@@ -32,7 +32,7 @@ const StatusScreen = ({ title, text, code404 = false, children }: StatusScreenPr
 );
 
 export const statusMainAction =
-  "inline-flex min-h-13 cursor-pointer items-center justify-center rounded-xl bg-cyan px-7 text-base font-semibold text-brand transition-colors hover:bg-[#5cebeb] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan";
+  "inline-flex min-h-13 cursor-pointer items-center justify-center rounded-xl bg-cyan px-7 text-base font-semibold text-brand transition-colors hover:bg-[#5cebeb] dark:hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan";
 export const statusOtherAction =
   "inline-flex min-h-13 items-center justify-center rounded-xl border border-ink/15 px-7 text-base font-semibold text-ink transition-colors hover:border-cyan hover:bg-cyan/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan";
 

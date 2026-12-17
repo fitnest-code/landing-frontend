@@ -12,7 +12,7 @@ import { saveConsent, useConsent, type CookieConsent } from "./consent";
 
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan";
 const BUTTON = cn("min-h-11 cursor-pointer rounded-xl px-6 text-sm font-medium whitespace-nowrap transition-colors", FOCUS);
-const FILLED = cn(BUTTON, "bg-brand text-white hover:bg-cyan hover:text-brand dark:bg-cyan dark:text-brand dark:hover:bg-[#5cebeb]");
+const FILLED = cn(BUTTON, "bg-brand text-white hover:bg-cyan hover:text-brand dark:bg-cyan dark:text-brand dark:hover:bg-white");
 const OUTLINED = cn(BUTTON, "border border-brand/25 text-heading hover:border-cyan hover:bg-cyan/15 dark:border-white/30 dark:hover:border-cyan");
 const TEXT_LINK = cn("cursor-pointer rounded font-medium text-heading underline decoration-current/40 underline-offset-4 transition-colors hover:decoration-cyan hover:decoration-2", FOCUS);
 

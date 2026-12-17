@@ -75,7 +75,7 @@ const FaqExplorer = ({ groups, title, description }: FaqExplorerProps) => {
                   aria-label={t.faq.searchPlaceholder}
                   className="h-full w-full min-w-0 bg-transparent text-base outline-none placeholder:text-ink/60"
                 />
-                <button type="submit" className="h-full shrink-0 cursor-pointer rounded-xl bg-cyan px-5 text-base font-medium text-brand transition-colors hover:bg-[#5cebeb] focus-visible:outline-2 focus-visible:outline-brand sm:px-7">
+                <button type="submit" className="h-full shrink-0 cursor-pointer rounded-xl bg-cyan px-5 text-base font-medium text-brand transition-colors hover:bg-[#5cebeb] dark:hover:bg-white focus-visible:outline-2 focus-visible:outline-brand sm:px-7">
                   {t.faq.search}
                 </button>
               </div>

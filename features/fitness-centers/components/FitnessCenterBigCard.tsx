@@ -44,7 +44,7 @@ const FitnessCenterBigCard = ({ gym, href }: { gym: LandingGym; href: string }) 
         <Link
           href={href}
           aria-label={`${gym.name}: ${t.home.details}`}
-          className="flex h-12 items-center gap-2 rounded-xl bg-cyan px-6 text-base font-medium text-brand transition-colors hover:bg-cyan/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan"
+          className="flex h-12 items-center gap-2 rounded-xl bg-cyan px-6 text-base font-medium text-brand transition-colors hover:bg-cyan/80 dark:hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan"
         >
           {t.home.details}
           <ArrowUpRightIcon size={18} weight="bold" aria-hidden />

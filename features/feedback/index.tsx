@@ -18,10 +18,10 @@ import { useI18n } from "@/lib/i18n/provider"
 
 const FeedbackPage = () => {
     const { t } = useI18n()
-    type FeedbackFormValues = z.infer<typeof feedbackSchema>;
+    type FeedbackFormValues = z.infer<ReturnType<typeof feedbackSchema>>;
 
     const form = useForm<FeedbackFormValues>({
-        resolver: zodResolver(feedbackSchema),
+        resolver: zodResolver(feedbackSchema(t.forms)),
         defaultValues: {
             fullname: "",
             email: "",

@@ -2,10 +2,10 @@
 
 import { useMemo, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { FormError, FormSuccess, withPhone } from "@/components/common/FormFeedback";
+import { FormSuccess, SendError, withPhone } from "@/components/common/FormFeedback";
 import { addLocaleToPathname } from "@/lib/i18n/config";
 import { useI18n } from "@/lib/i18n/provider";
-import { sendForm } from "@/lib/api/landing-client";
+import { sendForm, type SendResult } from "@/lib/api/landing-client";
 import type { LandingGoal } from "@/lib/api/landing";
 import { useGoals } from "../hooks/use-goals";
 import {
@@ -49,7 +49,7 @@ const BmiLeadForm = ({ height, weight, age, gender, onMissingMetrics, initialGoa
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
-  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | SendResult>("idle");
   const [showErrors, setShowErrors] = useState(false);
 
   const goals = useMemo<DisplayGoal[]>(() => {
@@ -73,7 +73,7 @@ const BmiLeadForm = ({ height, weight, age, gender, onMissingMetrics, initialGoa
 
     const selected = goals.filter((goal) => goalIds.includes(goal.id));
     setStatus("sending");
-    const ok = await sendForm("bmi-requests", {
+    const result = await sendForm("bmi-requests", {
       phone: formatFullPhone(phone),
       email,
       goalCode: selected.map((goal) => goal.id).join(","),
@@ -84,7 +84,7 @@ const BmiLeadForm = ({ height, weight, age, gender, onMissingMetrics, initialGoa
       gender: gender ?? undefined,
       consent: true,
     });
-    setStatus(ok ? "success" : "error");
+    setStatus(result);
   };
 
   if (status === "success") {
@@ -193,7 +193,7 @@ const BmiLeadForm = ({ height, weight, age, gender, onMissingMetrics, initialGoa
               {t.bmi.metricsError}
             </button>
           )}
-          {status === "error" && <FormError title={t.bmi.contactErrorTitle} body={t.bmi.contactError} />}
+          <SendError status={status} title={t.bmi.contactErrorTitle} body={t.bmi.contactError} />
           <button
             type="submit"
             disabled={status === "sending"}

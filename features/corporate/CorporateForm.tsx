@@ -5,26 +5,26 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { corporateFormSchema } from "@/schemas/schemas";
-import { sendForm } from "@/lib/api/landing-client";
+import { sendForm, type SendResult } from "@/lib/api/landing-client";
 import { FIELD_CLASS } from "@/components/common/field";
-import { FormError, FormSuccess, withPhone } from "@/components/common/FormFeedback";
+import { FormSuccess, SendError, withPhone } from "@/components/common/FormFeedback";
 import { useI18n } from "@/lib/i18n/provider";
 import { cn } from "@/lib/utils";
 import ContactThemeIcon from "@/features/contact/ContactThemeIcon";
 import HomeArrow from "@/features/home/components/HomeArrow";
 
-type CorporateFormValues = z.infer<typeof corporateFormSchema>;
+type CorporateFormValues = z.infer<ReturnType<typeof corporateFormSchema>>;
 
 const CorporateForm = ({ className }: { className?: string }) => {
   const { t } = useI18n();
   const copy = t.corporate;
-  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | SendResult>("idle");
   const [employeesOpen, setEmployeesOpen] = useState(false);
   const employeesRef = useRef<HTMLDivElement>(null);
   const menuId = useId();
 
   const form = useForm<CorporateFormValues>({
-    resolver: zodResolver(corporateFormSchema),
+    resolver: zodResolver(corporateFormSchema(t.forms)),
     defaultValues: {
       name: "",
       company: "",
@@ -62,18 +62,16 @@ const CorporateForm = ({ className }: { className?: string }) => {
       .filter(Boolean)
       .join("\n");
 
-    const ok = await sendForm("contact-messages", {
+    const result = await sendForm("contact-messages", {
       name: values.name,
       email: values.email,
       topic: "partnership",
       message,
     });
-    if (ok) {
+    if (result === "success") {
       form.reset();
-      setStatus("success");
-      return;
     }
-    setStatus("error");
+    setStatus(result);
   }
 
   if (status === "success") {
@@ -219,14 +217,12 @@ const CorporateForm = ({ className }: { className?: string }) => {
       <button
         type="submit"
         disabled={form.formState.isSubmitting}
-        className="group inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-button px-4 text-base font-semibold leading-6 text-white transition-colors duration-300 hover:bg-cyan hover:text-brand dark:text-brand dark:hover:bg-[#5cebeb] disabled:pointer-events-none disabled:opacity-60"
+        className="group inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-button px-4 text-base font-semibold leading-6 text-white transition-colors duration-300 hover:bg-cyan hover:text-brand dark:text-brand dark:hover:bg-white disabled:pointer-events-none disabled:opacity-60"
       >
         {form.formState.isSubmitting ? copy.sending : copy.submit}
         <HomeArrow className="size-6 transition-transform duration-300 group-hover:translate-x-1" />
       </button>
-      {status === "error" ? (
-        <FormError title={copy.errorTitle} body={copy.error} />
-      ) : null}
+      <SendError status={status} title={copy.errorTitle} body={copy.error} />
     </form>
   );
 };

@@ -129,7 +129,7 @@ const PlaceListSection = <T,>({
             <button
               type="button"
               onClick={() => refetch()}
-              className="h-12 cursor-pointer rounded-xl bg-cyan px-6 font-medium text-brand transition-colors hover:bg-cyan/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan"
+              className="h-12 cursor-pointer rounded-xl bg-cyan px-6 font-medium text-brand transition-colors hover:bg-cyan/80 dark:hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan"
             >
               {t.status.retry}
             </button>

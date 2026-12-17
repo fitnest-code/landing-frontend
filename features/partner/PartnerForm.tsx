@@ -5,9 +5,9 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { partnerFormSchema } from "@/schemas/schemas";
-import { fetchGymFilters, sendForm } from "@/lib/api/landing-client";
+import { fetchGymFilters, sendForm, type SendResult } from "@/lib/api/landing-client";
 import { FIELD_CLASS } from "@/components/common/field";
-import { FormError, FormSuccess, withPhone } from "@/components/common/FormFeedback";
+import { FormSuccess, SendError, withPhone } from "@/components/common/FormFeedback";
 import { useI18n } from "@/lib/i18n/provider";
 import {
   PHONE_PREFIX,
@@ -17,12 +17,12 @@ import {
 } from "@/features/bmi/lib/bmi-utils";
 import PartnerThemeIcon from "./PartnerThemeIcon";
 
-type PartnerFormValues = z.infer<typeof partnerFormSchema>;
+type PartnerFormValues = z.infer<ReturnType<typeof partnerFormSchema>>;
 
 const PartnerForm = () => {
   const { t, locale } = useI18n();
   const copy = t.partner;
-  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | SendResult>("idle");
   const [activityOpen, setActivityOpen] = useState(false);
   const [customActivity, setCustomActivity] = useState("");
   const [extraActivities, setExtraActivities] = useState<string[]>([]);
@@ -31,7 +31,7 @@ const PartnerForm = () => {
   const menuId = useId();
 
   const form = useForm<PartnerFormValues>({
-    resolver: zodResolver(partnerFormSchema),
+    resolver: zodResolver(partnerFormSchema(t.forms)),
     defaultValues: {
       gymName: "",
       contactName: "",
@@ -97,20 +97,18 @@ const PartnerForm = () => {
     const activityLabel =
       activityOptions.find((option) => option.value === values.activity)?.label ??
       values.activity;
-    const ok = await sendForm("partner-applications", {
+    const result = await sendForm("partner-applications", {
       gymName: values.gymName,
       contactName: values.contactName,
       phone: formatFullPhone(localPhone),
       email: values.email,
       activity: activityLabel,
     });
-    if (ok) {
+    if (result === "success") {
       form.reset();
       setCustomActivity("");
-      setStatus("success");
-      return;
     }
-    setStatus("error");
+    setStatus(result);
   }
 
   function addCustomActivity() {
@@ -275,13 +273,11 @@ const PartnerForm = () => {
       <button
         type="submit"
         disabled={form.formState.isSubmitting}
-        className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-lg bg-button px-4 text-base font-semibold leading-6 text-white transition-colors hover:bg-cyan hover:text-brand dark:text-brand dark:hover:bg-[#5cebeb] disabled:opacity-60"
+        className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-lg bg-button px-4 text-base font-semibold leading-6 text-white transition-colors hover:bg-cyan hover:text-brand dark:text-brand dark:hover:bg-white disabled:opacity-60"
       >
         {form.formState.isSubmitting ? copy.sending : copy.submit}
       </button>
-      {status === "error" ? (
-        <FormError title={copy.errorTitle} body={copy.error} />
-      ) : null}
+      <SendError status={status} title={copy.errorTitle} body={copy.error} />
     </form>
   );
 };

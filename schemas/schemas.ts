@@ -1,89 +1,58 @@
 import { z } from "zod";
+import type { Messages } from "@/lib/i18n/messages";
 
-export const corporateFormSchema = z.object({
-  name: z
-    .string()
-    .min(2, { message: "Ad ən azı 2 simvol olmalıdır" })
-    .max(80, { message: "Ad ən çox 80 simvol olmalıdır" }),
-  company: z
-    .string()
-    .min(2, { message: "Şirkət adı ən azı 2 simvol olmalıdır" })
-    .max(120, { message: "Şirkət adı ən çox 120 simvol olmalıdır" }),
-  phone: z
-    .string()
-    .min(7, { message: "Telefon nömrəsi tələb olunur" })
-    .max(40, { message: "Telefon nömrəsi çox uzundur" }),
-  email: z
-    .string()
-    .min(1, { message: "Email ünvanı tələb olunur" })
-    .email({ message: "Düzgün email ünvanı daxil edin" }),
-  employees: z.string().min(1, { message: "Əməkdaş sayı seçin" }),
-  notes: z
-    .string()
-    .max(2000, { message: "Qeyd ən çox 2000 simvol olmalıdır" })
-    .optional()
-    .or(z.literal("")),
-});
+/** The texts of the visitor's language. The lengths are the ones the backend accepts. */
+type Texts = Messages["forms"];
 
-export const partnerFormSchema = z.object({
-  gymName: z
-    .string()
-    .min(2, { message: "Zalın və ya mağazanın adı ən azı 2 simvol olmalıdır" })
-    .max(120, { message: "Zalın və ya mağazanın adı ən çox 120 simvol olmalıdır" }),
-  contactName: z
-    .string()
-    .min(2, { message: "Ad ən azı 2 simvol olmalıdır" })
-    .max(80, { message: "Ad ən çox 80 simvol olmalıdır" }),
-  phone: z
-    .string()
-    .min(7, { message: "Telefon nömrəsi tələb olunur" })
-    .max(40, { message: "Telefon nömrəsi çox uzundur" }),
-  email: z
+const text = (t: Texts, max: number) =>
+  z
     .string()
     .trim()
-    .optional()
-    .or(z.literal(""))
-    .refine((value) => !value || z.string().email().safeParse(value).success, {
-      message: "Düzgün email ünvanı daxil edin",
-    }),
-  activity: z.string().min(1, { message: "Fəaliyyət növü seçin" }),
-});
+    .min(2, { message: t.tooShort })
+    .max(max, { message: t.tooLong.replace("{max}", String(max)) });
 
-export const contactFormSchema = z.object({
-  name: z
+const email = (t: Texts) =>
+  z
     .string()
-    .min(2, { message: "Ad ən azı 2 simvol olmalıdır" })
-    .max(80, { message: "Ad ən çox 80 simvol olmalıdır" }),
-  email: z
-    .string()
-    .min(1, { message: "Email ünvanı tələb olunur" })
-    .email({ message: "Düzgün email ünvanı daxil edin" }),
-  topic: z
-    .string()
-    .refine((value) => ["question", "support", "partnership", "other"].includes(value), {
-      message: "Mövzu seçin",
-    }),
-  message: z
-    .string()
-    .min(2, { message: "Mesaj ən azı 2 simvol olmalıdır" })
-    .max(2000, { message: "Mesaj ən çox 2000 simvol olmalıdır" }),
-});
+    .trim()
+    .email({ message: t.email })
+    .max(120, { message: t.tooLong.replace("{max}", "120") });
 
-export const feedbackSchema = z.object({
-  fullname: z
-    .string()
-    .min(2, { message: "Ad soyad ən azı 2 simvol olmalıdır" })
-    .max(50, { message: "Ad soyad ən çox 50 simvol olmalıdır" }),
-  email: z
-    .string()
-    .min(1, { message: "Email ünvanı tələb olunur" })
-    .email({ message: "Düzgün email ünvanı daxil edin" }),
-  type: z.string().min(1, { message: "Feedback növü tələb olunur" }),
-  message: z
-    .string()
-    .min(2, { message: "Mesaj ən azı 2 simvol olmalıdır" })
-    .max(500, { message: "Mesaj ən çox 500 simvol olmalıdır" }),
-});
+export const corporateFormSchema = (t: Texts) =>
+  z.object({
+    name: text(t, 80),
+    company: text(t, 120),
+    phone: z.string().trim().regex(/^\+?[\d\s()-]{7,30}$/, { message: t.phone }),
+    email: email(t),
+    employees: z.string().min(1, { message: t.choose }),
+    // Sent in one message of at most 2000 characters, together with the company, phone and size.
+    notes: z.string().trim().max(1700, { message: t.tooLong.replace("{max}", "1700") }),
+  });
+
+export const partnerFormSchema = (t: Texts) =>
+  z.object({
+    gymName: text(t, 120),
+    contactName: text(t, 80),
+    phone: z.string().min(7, { message: t.phone }),
+    email: email(t).or(z.literal("")),
+    activity: z.string().min(1, { message: t.choose }),
+  });
+
+export const contactFormSchema = (t: Texts) =>
+  z.object({
+    name: text(t, 80),
+    email: email(t),
+    topic: z.string().min(1, { message: t.choose }),
+    message: text(t, 2000),
+  });
+
+export const feedbackSchema = (t: Texts) =>
+  z.object({
+    fullname: text(t, 50),
+    email: email(t),
+    type: z.string({ message: t.choose }).min(1, { message: t.choose }),
+    message: text(t, 500),
+  });
 
 export const LoginSchema = z.object({
   email: z.email({ message: "Düzgün email ünvanı daxil edin" }),

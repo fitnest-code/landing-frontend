@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import type { SendResult } from "@/lib/api/landing-client";
+import { useI18n } from "@/lib/i18n/provider";
 import { CONTACT_PHONE } from "@/lib/constants/app-links";
 
 export function withPhone(template: string, phone = CONTACT_PHONE): ReactNode {
@@ -44,7 +46,15 @@ export const FormSuccess = ({
   </div>
 );
 
-export const FormError = ({
+/** What went wrong with sending, or nothing. */
+export const SendError = ({ status, title, body }: { status: SendResult | "idle" | "sending"; title: string; body: string }) => {
+  const { t } = useI18n();
+  if (status === "error") return <FormError title={title} body={body} />;
+  if (status === "limited") return <FormError title={t.forms.limitTitle} body={t.forms.limit} />;
+  return null;
+};
+
+const FormError = ({
   title,
   body,
 }: {

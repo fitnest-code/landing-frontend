@@ -63,10 +63,11 @@ const PartnerPage = async ({ locale }: { locale: Locale }) => {
 
   return (
     <div className="overflow-x-clip bg-page text-ink">
+      {/* The map glows on navy in both themes. */}
       <section className="relative -mt-[var(--fn-navbar-height,5.5rem)]">
         <div
           aria-hidden
-          className="absolute inset-0 bg-(image:--fn-panel) [clip-path:polygon(0_0,100%_0,100%_100%,0_calc(100%-5vw))]"
+          className="absolute inset-0 bg-[linear-gradient(160deg,#011729_0%,#0a2a47_55%,#14527a_100%)] [clip-path:polygon(0_0,100%_0,100%_100%,0_calc(100%-5vw))]"
         />
         <Container className="relative flex flex-col items-center pt-[calc(var(--fn-navbar-height,5.5rem)+3.5rem)] pb-24 md:pt-[calc(var(--fn-navbar-height,5.5rem)+5rem)] md:pb-28">
           <SectionHeading
@@ -74,7 +75,8 @@ const PartnerPage = async ({ locale }: { locale: Locale }) => {
             titleAs="h1"
             title={t.title}
             description={t.description}
-            descriptionClassName="text-ink/75 dark:text-white/75"
+            titleClassName="text-white"
+            descriptionClassName="text-white/75"
           />
           <div className="mt-8 w-[calc(100%+2*var(--fn-edge))] max-w-[1000px] md:w-full">
             <PartnerMap cities={groupByCity(partners)} />

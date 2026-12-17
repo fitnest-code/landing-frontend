@@ -22,7 +22,7 @@ import LogoCircles from "./LogoCircles";
 
 const PANEL = "relative overflow-hidden rounded-3xl";
 const CARD = cn(PANEL, "border border-border-muted bg-surface");
-const DOTS = "bg-[radial-gradient(rgb(1_23_41/0.14)_1px,transparent_1.5px)] bg-[length:22px_22px]";
+const DOTS = "bg-[radial-gradient(rgb(1_23_41/0.14)_1px,transparent_1.5px)] bg-[length:22px_22px] dark:bg-[radial-gradient(rgb(255_255_255/0.1)_1px,transparent_1.5px)]";
 const BUTTON =
   "inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan";
 
@@ -71,12 +71,10 @@ const CorporatePage = async ({ locale }: { locale: Locale }) => {
   return (
     <div className="overflow-x-clip bg-page pb-section text-ink">
       <section className="px-(--fn-edge) pt-3">
-        <div className={cn(PANEL, "grid gap-10 bg-[#e9f1f6] p-3 pt-12 text-heading dark:bg-brand-navy dark:text-white md:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:gap-x-12 lg:p-10 xl:p-14")}>
-          {/* Lazy, so only the photo of the current theme is downloaded. */}
-          <Image src="/images/light/gym.webp" alt="" fill sizes="100vw" className="object-cover dark:hidden" />
-          <Image src="/images/coach-about-hero.webp" alt="" fill sizes="100vw" className="hidden object-cover dark:block" />
-          <div aria-hidden className="absolute inset-0 bg-[linear-gradient(100deg,rgb(244_248_250/0.95),rgb(244_248_250/0.75)_45%,rgb(244_248_250/0.15)_80%)] dark:hidden" />
-          <div aria-hidden className="absolute inset-0 hidden dark:block bg-[linear-gradient(100deg,rgb(1_23_41/0.92),rgb(10_42_71/0.55)_60%,rgb(1_23_41/0.75)),linear-gradient(rgb(1_23_41/0.7),transparent_45%)]" />
+        <div className={cn(PANEL, "grid gap-10 bg-brand-navy p-3 pt-12 text-white md:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:gap-x-12 lg:p-10 xl:p-14")}>
+          {/* Dark in both themes; only the form follows the theme. */}
+          <Image src="/images/coach-about-hero.webp" alt="" fill preload sizes="100vw" className="object-cover" />
+          <div aria-hidden className="absolute inset-0 bg-[linear-gradient(100deg,rgb(1_23_41/0.92),rgb(10_42_71/0.55)_60%,rgb(1_23_41/0.75)),linear-gradient(rgb(1_23_41/0.7),transparent_45%)]" />
 
           <div className={cn("relative flex flex-col items-start gap-6 max-md:px-3", ENTER)}>
             <h1 className="text-4xl leading-[1.2] font-medium sm:text-5xl xl:text-6xl xl:leading-[1.15]">
@@ -84,19 +82,19 @@ const CorporatePage = async ({ locale }: { locale: Locale }) => {
               <br />
               {titleEnd}
             </h1>
-            <p className="max-w-lg text-lg leading-8 text-ink/80 dark:text-white/85 md:text-xl">{t.description}</p>
-            <a href="#corporate-how" className={cn(BUTTON, "border border-ink/15 bg-white/60 backdrop-blur-md hover:bg-white dark:border-white/30 dark:bg-white/15 dark:hover:bg-white/25")}>
+            <p className="max-w-lg text-lg leading-8 text-white/85 md:text-xl">{t.description}</p>
+            <a href="#corporate-how" className={cn(BUTTON, "border border-white/30 bg-white/15 backdrop-blur-md hover:bg-white/25")}>
               {t.howTitle}
             </a>
           </div>
 
           <div className={cn("relative lg:row-span-2 dark:[--color-border-muted:rgb(255_255_255/0.16)] dark:[--color-button:#00dbdb] dark:[--color-page:#14426a] dark:[--color-surface:#0b2b45] dark:[--color-title:rgb(255_255_255/0.75)]", ENTER)}>
-            <CorporateForm className="bg-white/85 shadow-2xl shadow-brand-navy/15 backdrop-blur-xl dark:bg-brand-navy/60 dark:shadow-black/30" />
+            <CorporateForm className="bg-white shadow-2xl shadow-black/30 dark:bg-brand-navy/60 dark:backdrop-blur-xl" />
           </div>
 
           {gymCount > 0 && (
             <div className={cn("relative flex items-center gap-5 max-md:px-3 max-md:pb-6 lg:self-end", ENTER)}>
-              <p className="text-7xl leading-none font-medium text-teal-ink md:text-8xl">
+              <p className="text-7xl leading-none font-medium text-cyan md:text-8xl">
                 <NumberTicker value={gymCount} className="proportional-nums" />
               </p>
               <div className="flex flex-col gap-2.5">
@@ -191,7 +189,7 @@ const CorporatePage = async ({ locale }: { locale: Locale }) => {
           <SectionHeading centered title={t.benefitsTitle} />
           <div className={cn("grid gap-5", hasCircles && "xl:grid-cols-[2fr_3fr]")}>
             {hasCircles && (
-              <div className={cn(PANEL, DOTS, "mx-auto flex w-full max-w-md items-center bg-[#e9f1f6] p-4 xl:max-w-none")}>
+              <div className={cn(PANEL, DOTS, "mx-auto flex w-full max-w-md items-center bg-[#e9f1f6] p-4 dark:border dark:border-border-muted dark:bg-surface xl:max-w-none")}>
                 <LogoCircles logos={partnerLogos} />
               </div>
             )}

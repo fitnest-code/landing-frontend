@@ -5,23 +5,23 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { contactFormSchema } from "@/schemas/schemas";
-import { sendForm } from "@/lib/api/landing-client";
+import { sendForm, type SendResult } from "@/lib/api/landing-client";
 import { FIELD_CLASS } from "@/components/common/field";
-import { FormError, FormSuccess, withPhone } from "@/components/common/FormFeedback";
+import { FormSuccess, SendError, withPhone } from "@/components/common/FormFeedback";
 import { useI18n } from "@/lib/i18n/provider";
 import ContactThemeIcon from "./ContactThemeIcon";
 
-type ContactFormValues = z.infer<typeof contactFormSchema>;
+type ContactFormValues = z.infer<ReturnType<typeof contactFormSchema>>;
 
 const ContactForm = () => {
   const { t } = useI18n();
-  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | SendResult>("idle");
   const [topicOpen, setTopicOpen] = useState(false);
   const topicRef = useRef<HTMLDivElement>(null);
   const menuId = useId();
 
   const form = useForm<ContactFormValues>({
-    resolver: zodResolver(contactFormSchema),
+    resolver: zodResolver(contactFormSchema(t.forms)),
     defaultValues: {
       name: "",
       email: "",
@@ -45,13 +45,11 @@ const ContactForm = () => {
 
   async function onSubmit(values: ContactFormValues) {
     setStatus("idle");
-    const ok = await sendForm("contact-messages", values);
-    if (ok) {
+    const result = await sendForm("contact-messages", values);
+    if (result === "success") {
       form.reset();
-      setStatus("success");
-      return;
     }
-    setStatus("error");
+    setStatus(result);
   }
 
   if (status === "success") {
@@ -163,13 +161,11 @@ const ContactForm = () => {
       <button
         type="submit"
         disabled={form.formState.isSubmitting}
-        className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-button px-4 text-base font-semibold leading-6 text-white transition-colors hover:bg-cyan hover:text-brand dark:text-brand dark:hover:bg-[#5cebeb] disabled:opacity-60"
+        className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-button px-4 text-base font-semibold leading-6 text-white transition-colors hover:bg-cyan hover:text-brand dark:text-brand dark:hover:bg-white disabled:opacity-60"
       >
         {form.formState.isSubmitting ? t.contact.sending : t.contact.send}
       </button>
-      {status === "error" ? (
-        <FormError title={t.contact.errorTitle} body={t.contact.error} />
-      ) : null}
+      <SendError status={status} title={t.contact.errorTitle} body={t.contact.error} />
     </form>
   );
 };

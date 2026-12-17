@@ -137,7 +137,7 @@ const HamburgerMenu = () => {
                   setOpen(false);
                   setDownloadModalOpen(true);
                 }}
-                className="mt-6 inline-flex h-11 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-cyan px-4 text-base font-semibold text-brand transition-colors duration-300 hover:bg-[#5ce9e9]"
+                className="mt-6 inline-flex h-11 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-cyan px-4 text-base font-semibold text-brand transition-colors duration-300 hover:bg-[#5ce9e9] dark:hover:bg-white"
               >
                 {t.nav.downloadApp}
               </button>

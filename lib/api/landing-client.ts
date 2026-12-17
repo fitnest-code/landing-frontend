@@ -63,8 +63,10 @@ type Forms = {
   };
 };
 
-/** True when the form was received. */
-export async function sendForm<K extends keyof Forms>(form: K, values: Forms[K]): Promise<boolean> {
+/** "limited": too many were sent from this address, so it helps to wait. */
+export type SendResult = "success" | "limited" | "error";
+
+export async function sendForm<K extends keyof Forms>(form: K, values: Forms[K]): Promise<SendResult> {
   // An optional field left empty is not sent.
   const body = Object.fromEntries(
     Object.entries(values)
@@ -78,8 +80,9 @@ export async function sendForm<K extends keyof Forms>(form: K, values: Forms[K])
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(15_000),
     });
-    return response.ok;
+    if (response.ok) return "success";
+    return response.status === 429 ? "limited" : "error";
   } catch {
-    return false;
+    return "error";
   }
 }

@@ -57,7 +57,7 @@ const CityBubbles = ({ city, onEnter, onLeave }: CityBubblesProps) => {
         animate={{ opacity: 1 }}
         transition={{ duration: 0.6, ease: "easeInOut", delay: (partners.length * step) / 2 }}
         exit={{ opacity: 0, transition: { duration: reduceMotion ? 0 : 0.25 } }}
-        className="absolute -inset-[4%] rounded-full bg-[radial-gradient(closest-side,#c6edf1_80%,transparent)] dark:bg-[radial-gradient(closest-side,#0a2a47_80%,transparent)]"
+        className="absolute -inset-[4%] rounded-full bg-[radial-gradient(closest-side,#0a2a47_80%,transparent)]"
       />
 
       <motion.div {...motionOf(0)} className="absolute -translate-1/2 p-px md:p-1" style={box({ x: 0, y: 0 })}>
@@ -87,10 +87,10 @@ const CityBubbles = ({ city, onEnter, onLeave }: CityBubblesProps) => {
               fill
               sizes="6rem"
               loading="eager"
-              className={cn("rounded-full bg-white object-cover", partner.isStore ? "border-2 border-cyan" : "border border-ink/10 dark:border-white/25")}
+              className={cn("rounded-full bg-white object-cover", partner.isStore ? "border-2 border-cyan" : "border border-white/25")}
             />
             {partner.isStore && (
-              <span className="absolute -right-0.5 -bottom-0.5 grid size-[36%] place-items-center rounded-full bg-cyan text-brand-navy ring-2 ring-white dark:ring-[#0a2a47]">
+              <span className="absolute -right-0.5 -bottom-0.5 grid size-[36%] place-items-center rounded-full bg-cyan text-brand-navy ring-2 ring-[#0a2a47]">
                 <StorefrontIcon weight="fill" className="size-[62%]" />
               </span>
             )}

@@ -49,7 +49,8 @@ export async function POST(request: Request, { params }: RouteContext) {
     "Content-Type": contentType,
     "X-FitNest-Landing-Key": process.env.LANDING_API_KEY?.trim() ?? "",
   });
-  const visitor = request.headers.get("x-forwarded-for");
-  if (visitor) headers.set("x-forwarded-for", visitor);
+  // Cloudflare sets it. X-Forwarded-For only has the address of our own server, the same for everyone.
+  const visitor = request.headers.get("cf-connecting-ip");
+  if (visitor) headers.set("X-FitNest-Visitor-IP", visitor);
   return forward(path, { method: "POST", headers, body });
 }

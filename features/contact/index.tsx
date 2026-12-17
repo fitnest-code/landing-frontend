@@ -73,7 +73,7 @@ const ContactPage = async ({ locale, topic }: ContactPageProps) => {
                 </p>
               </div>
               <div className="flex flex-col gap-3">
-                <a href={toTelHref(phone)} className={cn(BUTTON, "bg-cyan text-brand hover:bg-[#5cebeb]")}>
+                <a href={toTelHref(phone)} className={cn(BUTTON, "bg-cyan text-brand hover:bg-[#5cebeb] dark:hover:bg-white")}>
                   <PhoneIcon aria-hidden size={20} />
                   {t.callNow}
                 </a>
