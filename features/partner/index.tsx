@@ -1,9 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
-import {
-  ArrowDownIcon,
-  ArrowUpRightIcon,
-} from "@phosphor-icons/react/ssr";
+import { ArrowDownIcon } from "@phosphor-icons/react/ssr";
 import Container from "@/components/common/Container";
 import { Reveal } from "@/components/animation";
 import SectionHeading from "@/features/home/components/SectionHeading";
@@ -12,6 +8,7 @@ import { addLocaleToPathname, type Locale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/server";
 import { withGymCount } from "@/lib/i18n/with-gym-count";
 import { cn } from "@/lib/utils";
+import PartnerForm from "./PartnerForm";
 import PartnerLogoSlider from "./PartnerLogoSlider";
 import PartnerMap from "./PartnerMap";
 import { groupByCity, type MapPartner } from "./map-cities";
@@ -19,9 +16,6 @@ import { storeLogos } from "./store-logos";
 
 /** Picture of each reason, in the order of the texts. */
 const REASON_IMAGES = ["/images/coach-banner.jpg", "/images/home/why-scan-partner.webp", "/images/coach-about-hero.webp"];
-
-const BUTTON =
-  "inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan";
 
 const PartnerPage = async ({ locale }: { locale: Locale }) => {
   const { messages } = await getMessages(locale);
@@ -32,7 +26,6 @@ const PartnerPage = async ({ locale }: { locale: Locale }) => {
     getLandingLogos(),
     getLandingStats(),
   ]);
-  const applyHref = `${addLocaleToPathname("/contact", locale)}?for=partner`;
   const gymsHref = addLocaleToPathname("/fitness-centers", locale);
   const partners: MapPartner[] = [
     ...gyms.map((gym) => ({
@@ -105,12 +98,22 @@ const PartnerPage = async ({ locale }: { locale: Locale }) => {
           <div className="w-full">
             <PartnerLogoSlider logos={partnerLogos} />
           </div>
-          <Link href={applyHref} className={cn(BUTTON, "border border-ink/15 text-ink hover:border-cyan hover:bg-cyan/10")}>
-            {t.heroCta}
-            <ArrowUpRightIcon aria-hidden weight="bold" size={16} />
-          </Link>
         </section>
       )}
+
+      <section id="partner-apply" className="scroll-mt-20 pt-section">
+        <Container>
+          {/* Not cut at its edges: the list of activities opens over them. */}
+          <div className="grid gap-3 rounded-3xl border border-border-muted bg-surface p-3 lg:grid-cols-2">
+            <div className="relative overflow-hidden rounded-2xl max-lg:hidden">
+              <Image src="/images/coaches.jpg" alt="" fill sizes="(min-width: 1024px) 50vw, 1px" className="object-cover object-[70%_50%]" />
+            </div>
+            <div className="p-3 sm:p-6 lg:py-10 xl:px-10">
+              <PartnerForm />
+            </div>
+          </div>
+        </Container>
+      </section>
 
       <section id="partner-why" className="scroll-mt-20 py-section">
         <Container className="flex flex-col gap-14 md:gap-20">

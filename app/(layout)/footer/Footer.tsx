@@ -43,27 +43,39 @@ const Footer = ({ email, phone }: FooterProps) => {
     return active ? "text-turquoise" : "transition-colors hover:text-turquoise";
   };
 
-  const platformLinks = [
-    { label: t.footer.howItWorks, href: `${homePath}#how-it-works` },
-    { label: t.footer.halls, href: addLocaleToPathname("/fitness-centers", locale) },
-    { label: t.footer.plans, href: addLocaleToPathname("/offers", locale) },
-    { label: t.footer.fitStore, href: addLocaleToPathname("/fit-market", locale) },
-    { label: t.footer.bmi, href: addLocaleToPathname("/bmi", locale) },
+  const to = (path: string) => addLocaleToPathname(path, locale);
+  const columns = [
+    {
+      title: t.footer.platform,
+      links: [
+        { label: t.footer.howItWorks, href: `${homePath}#how-it-works` },
+        { label: t.footer.halls, href: to("/fitness-centers") },
+        { label: t.footer.fitStore, href: to("/fit-market") },
+        { label: t.footer.plans, href: to("/offers") },
+        { label: t.nav.allPayments, href: to("/payment-options") },
+        { label: t.footer.bmi, href: to("/bmi") },
+      ],
+    },
+    {
+      title: t.footer.company,
+      links: [
+        { label: t.footer.about, href: to("/about") },
+        { label: t.footer.news, href: to("/news") },
+        { label: t.footer.faq, href: to("/faq") },
+        { label: t.footer.contact, href: to("/contact") },
+      ],
+    },
+    {
+      title: t.footer.partnership,
+      links: [
+        { label: t.footer.becomePartner, href: to("/partner") },
+        { label: t.footer.corporate, href: to("/corporate") },
+      ],
+    },
   ];
-
-  const companyLinks = [
-    { label: t.footer.about, href: addLocaleToPathname("/about", locale) },
-    { label: t.footer.corporate, href: addLocaleToPathname("/corporate", locale) },
-    { label: t.footer.privacy, href: addLocaleToPathname("/privacy", locale) },
-    { label: t.footer.terms, href: addLocaleToPathname("/terms", locale) },
-    { label: t.footer.news, href: addLocaleToPathname("/news", locale) },
-    { label: t.footer.contact, href: addLocaleToPathname("/contact", locale) },
-  ];
-
-  const partnershipLinks = [
-    { label: t.footer.becomePartner, href: addLocaleToPathname("/partner", locale) },
-    { label: t.footer.specialOffers, href: addLocaleToPathname("/payment-options", locale) },
-    { label: t.footer.faq, href: addLocaleToPathname("/faq", locale) },
+  const legalLinks = [
+    { label: t.footer.privacy, href: to("/privacy") },
+    { label: t.footer.terms, href: to("/terms") },
   ];
 
   const socials = [
@@ -92,12 +104,6 @@ const Footer = ({ email, phone }: FooterProps) => {
       icon: tiktokIcon,
       label: "TikTok",
     },
-  ];
-
-  const columns = [
-    { title: t.footer.platform, links: platformLinks },
-    { title: t.footer.company, links: companyLinks },
-    { title: t.footer.partnership, links: partnershipLinks },
   ];
 
   return (
@@ -141,22 +147,11 @@ const Footer = ({ email, phone }: FooterProps) => {
                     </Link>
                   </li>
                 ))}
-                {column.links === companyLinks && (
-                  <li>
-                    <button
-                      type="button"
-                      onClick={() => setCookiesOpen(true)}
-                      className="cursor-pointer text-left transition-colors hover:text-turquoise"
-                    >
-                      {t.cookies.title}
-                    </button>
-                  </li>
-                )}
               </ul>
             </nav>
           ))}
 
-          <div className="flex flex-col gap-5 max-md:col-span-full">
+          <div className="flex flex-col gap-5">
             <p className="text-xs text-ink/70">{t.footer.contact}</p>
             <div className="flex flex-col items-start gap-4 text-sm">
               <a href={toTelHref(contactPhone)} className="transition-colors hover:text-turquoise">
@@ -169,8 +164,22 @@ const Footer = ({ email, phone }: FooterProps) => {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-5 border-t border-black/10 py-6 sm:flex-row sm:items-center sm:justify-between dark:border-white/10">
-          <p className="text-sm text-ink/70">{t.footer.copyright}</p>
+        <div className="mt-12 flex flex-col gap-5 border-t border-black/10 py-6 lg:flex-row lg:items-center lg:justify-between dark:border-white/10">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-ink/70">
+            <p className="max-sm:w-full">{t.footer.copyright}</p>
+            {legalLinks.map((item) => (
+              <Link key={item.href} href={item.href} className={footerLinkClass(item.href)}>
+                {item.label}
+              </Link>
+            ))}
+            <button
+              type="button"
+              onClick={() => setCookiesOpen(true)}
+              className="cursor-pointer transition-colors hover:text-turquoise"
+            >
+              {t.cookies.title}
+            </button>
+          </div>
           <StoreBadges />
         </div>
       </Container>

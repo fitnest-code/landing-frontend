@@ -55,7 +55,6 @@ export type Messages = {
     news: string;
     corporate: string;
     becomePartner: string;
-    specialOffers: string;
     faq: string;
     copyright: string;
   };
@@ -384,8 +383,6 @@ export type Messages = {
     gymsLink: string;
     networkText: string;
     networkLabel: string;
-    ctaTitle: string;
-    ctaText: string;
     title: string;
     description: string;
     formTitle: string;
@@ -598,7 +595,6 @@ const az: Messages = {
     news: "Xəbərlər",
     corporate: "Korporativ əməkdaşlıq",
     becomePartner: "Partnyor ol",
-    specialOffers: "Xüsusi təkliflər",
     faq: "FAQ",
     copyright: "© 2026 FitNest",
   },
@@ -1191,8 +1187,6 @@ const az: Messages = {
     gymsLink: "Zallara bax",
     networkText: "Trenajor zalları, yoga və pilates studiyaları, hovuzlar və idman mağazaları.",
     networkLabel: "partnyor zal və mağaza",
-    ctaTitle: "Komandanız üçün təklif alın",
-    ctaText: "Şirkətiniz və əməkdaş sayı haqqında yazın. Komandamız sizə uyğun təklif hazırlayıb əlaqə saxlayacaq.",
     title: "Sağlam komanda,\ngüclü şirkət",
     description: "Əməkdaşlarınıza idman üçün bir abunəlik verin.",
     formTitle: "Korporativ təklif alın",
@@ -1556,7 +1550,6 @@ const en: Messages = {
     news: "News",
     corporate: "Corporate partnership",
     becomePartner: "Become a partner",
-    specialOffers: "Special offers",
     faq: "FAQ",
     copyright: "© 2026 FitNest",
   },
@@ -2159,8 +2152,6 @@ const en: Messages = {
     gymsLink: "See the gyms",
     networkText: "Gyms, yoga and pilates studios, pools and sports shops.",
     networkLabel: "partner gyms and stores",
-    ctaTitle: "Get an offer for your team",
-    ctaText: "Tell us about your company and how many people you have. Our team will prepare an offer and contact you.",
     title: "A healthy team,\na stronger company",
     description: "Give your team one subscription for sport.",
     formTitle: "Get a corporate offer",
@@ -2525,7 +2516,6 @@ const ru: Messages = {
     news: "Новости",
     corporate: "Корпоративное сотрудничество",
     becomePartner: "Стать партнёром",
-    specialOffers: "Спецпредложения",
     faq: "FAQ",
     copyright: "© 2026 FitNest",
   },
@@ -3113,8 +3103,6 @@ const ru: Messages = {
     gymsLink: "Смотреть залы",
     networkText: "Тренажёрные залы, студии йоги и пилатеса, бассейны и спортивные магазины.",
     networkLabel: "залы и магазины-партнёры",
-    ctaTitle: "Получите предложение для команды",
-    ctaText: "Расскажите о компании и числе сотрудников. Мы подготовим подходящее предложение и свяжемся с вами.",
     title: "Здоровая команда,\nсильная компания",
     description: "Дайте команде одну подписку на спорт.",
     formTitle: "Получить корпоративное предложение",

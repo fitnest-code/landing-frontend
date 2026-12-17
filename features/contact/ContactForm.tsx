@@ -154,7 +154,7 @@ const ContactForm = () => {
             {...form.register("message")}
             rows={3}
             placeholder={t.contact.message}
-            className={`${fieldClass} min-h-[72px] resize-y`}
+            className={`${fieldClass} field-sizing-content max-h-72 min-h-[106px] resize-none`}
           />
           {form.formState.errors.message ? (
             <span className="text-sm text-energy">{form.formState.errors.message.message}</span>

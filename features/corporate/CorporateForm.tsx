@@ -128,31 +128,32 @@ const CorporateForm = ({ className }: { className?: string }) => {
           </label>
         </div>
 
-        <label className="flex flex-col gap-1">
-          <input
-            {...form.register("phone")}
-            type="tel"
-            autoComplete="tel"
-            placeholder={copy.phone}
-            className={fieldClass}
-          />
-          {form.formState.errors.phone ? (
-            <span className="text-sm text-energy">{form.formState.errors.phone.message}</span>
-          ) : null}
-        </label>
-
-        <label className="flex flex-col gap-1">
-          <input
-            {...form.register("email")}
-            type="email"
-            autoComplete="email"
-            placeholder={copy.email}
-            className={fieldClass}
-          />
-          {form.formState.errors.email ? (
-            <span className="text-sm text-energy">{form.formState.errors.email.message}</span>
-          ) : null}
-        </label>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <label className="flex flex-col gap-1">
+            <input
+              {...form.register("phone")}
+              type="tel"
+              autoComplete="tel"
+              placeholder={copy.phone}
+              className={fieldClass}
+            />
+            {form.formState.errors.phone ? (
+              <span className="text-sm text-energy">{form.formState.errors.phone.message}</span>
+            ) : null}
+          </label>
+          <label className="flex flex-col gap-1">
+            <input
+              {...form.register("email")}
+              type="email"
+              autoComplete="email"
+              placeholder={copy.email}
+              className={fieldClass}
+            />
+            {form.formState.errors.email ? (
+              <span className="text-sm text-energy">{form.formState.errors.email.message}</span>
+            ) : null}
+          </label>
+        </div>
 
         <div ref={employeesRef} className="relative">
           <button
@@ -209,7 +210,7 @@ const CorporateForm = ({ className }: { className?: string }) => {
             {...form.register("notes")}
             rows={3}
             placeholder={copy.notes}
-            className={`${fieldClass} min-h-[72px] resize-y pr-10 text-sm leading-5`}
+            className={`${fieldClass} field-sizing-content max-h-72 min-h-[106px] resize-none text-sm leading-5`}
           />
           {form.formState.errors.notes ? (
             <span className="text-sm text-energy">{form.formState.errors.notes.message}</span>

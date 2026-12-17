@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowUpRightIcon,
   BarbellIcon,
   HandshakeIcon,
   HeartbeatIcon,
@@ -73,47 +72,44 @@ const CorporatePage = async ({ locale }: { locale: Locale }) => {
   return (
     <div className="overflow-x-clip bg-page pb-section text-ink">
       <section className="px-(--fn-edge) pt-3">
-        <div className={cn(PANEL, "flex flex-col gap-10 bg-brand-navy p-6 pt-12 text-white md:p-10 lg:min-h-[clamp(560px,46vw,740px)] lg:justify-between xl:p-14")}>
+        <div className={cn(PANEL, "grid gap-10 bg-brand-navy p-3 pt-12 text-white md:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:gap-x-12 lg:p-10 xl:p-14")}>
           <Image src="/images/coach-about-hero.webp" alt="" fill preload sizes="100vw" className="object-cover" />
           <div aria-hidden className="absolute inset-0 bg-[linear-gradient(100deg,rgb(1_23_41/0.92),rgb(10_42_71/0.55)_60%,rgb(1_23_41/0.75)),linear-gradient(rgb(1_23_41/0.7),transparent_45%)]" />
 
-          <div className={cn("relative flex flex-col gap-8 max-lg:order-2 lg:flex-row lg:items-start lg:justify-between", ENTER)}>
-            {gymCount > 0 && (
-              <div className="flex items-center gap-5">
-                <p className="text-7xl leading-none font-medium text-cyan md:text-8xl">
-                  <NumberTicker value={gymCount} className="proportional-nums" />
-                </p>
-                <div className="flex flex-col gap-2.5">
-                  <ul aria-hidden className="flex">
-                    {logos.slice(0, HERO_LOGOS).map((logo) => (
-                      <li key={logo.gymId} className="relative -ml-2.5 size-10 overflow-hidden rounded-full border-2 border-white bg-white first:ml-0">
-                        <RemoteImage src={logo.logoUrl} alt="" fill sizes="40px" className="object-cover" />
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="text-lg leading-6 font-medium">{t.gymsText}</p>
-                </div>
-              </div>
-            )}
-            <p className="max-w-md text-xl leading-8 font-medium text-balance lg:text-right lg:text-2xl lg:leading-9">{t.description}</p>
-          </div>
-
-          <div className={cn("relative flex flex-col gap-8 max-lg:order-1 lg:flex-row lg:items-end lg:justify-between", ENTER)}>
-            <h1 className="text-4xl leading-[1.2] font-medium sm:text-5xl xl:text-7xl xl:leading-[1.15]">
+          <div className={cn("relative flex flex-col items-start gap-6 max-md:px-3", ENTER)}>
+            <h1 className="text-4xl leading-[1.2] font-medium sm:text-5xl xl:text-6xl xl:leading-[1.15]">
               {titleStart}
               <br />
               {titleEnd}
             </h1>
-            <div className="flex shrink-0 flex-wrap gap-3">
-              <a href="#corporate-how" className={cn(BUTTON, "border border-white/30 bg-white/15 backdrop-blur-md hover:bg-white/25")}>
-                {t.howTitle}
-              </a>
-              <a href="#corporate-offer" className={cn(BUTTON, "bg-cyan text-brand hover:bg-[#5cebeb]")}>
-                {t.submit}
-                <ArrowUpRightIcon aria-hidden weight="bold" size={16} />
-              </a>
-            </div>
+            <p className="max-w-lg text-lg leading-8 text-white/85 md:text-xl">{t.description}</p>
+            <a href="#corporate-how" className={cn(BUTTON, "border border-white/30 bg-white/15 backdrop-blur-md hover:bg-white/25")}>
+              {t.howTitle}
+            </a>
           </div>
+
+          {/* The dark theme's form in both themes: a white box was too bright on this panel. */}
+          <div className={cn("dark relative lg:row-span-2 [--color-border-muted:rgb(255_255_255/0.16)] [--color-button:#00dbdb] [--color-ink:#fff] [--color-page:#14426a] [--color-surface:#0b2b45] [--color-title:rgb(255_255_255/0.75)]", ENTER)}>
+            <CorporateForm className="bg-brand-navy/60 shadow-2xl shadow-black/30 backdrop-blur-xl" />
+          </div>
+
+          {gymCount > 0 && (
+            <div className={cn("relative flex items-center gap-5 max-md:px-3 max-md:pb-6 lg:self-end", ENTER)}>
+              <p className="text-7xl leading-none font-medium text-cyan md:text-8xl">
+                <NumberTicker value={gymCount} className="proportional-nums" />
+              </p>
+              <div className="flex flex-col gap-2.5">
+                <ul aria-hidden className="flex">
+                  {logos.slice(0, HERO_LOGOS).map((logo) => (
+                    <li key={logo.gymId} className="relative -ml-2.5 size-10 overflow-hidden rounded-full border-2 border-white bg-white first:ml-0">
+                      <RemoteImage src={logo.logoUrl} alt="" fill sizes="40px" className="object-cover" />
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-lg leading-6 font-medium">{t.gymsText}</p>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
@@ -230,19 +226,6 @@ const CorporatePage = async ({ locale }: { locale: Locale }) => {
             </div>
           </div>
         </Container>
-      </section>
-
-      <section className="px-(--fn-edge) pt-section">
-        <div className={cn(PANEL, "grid items-center gap-10 bg-[repeating-linear-gradient(90deg,rgb(0_219_219/0.16)_0,transparent_7%,rgb(1_23_41/0.35)_8.33%),radial-gradient(60%_90%_at_35%_60%,#14527a,#0a2a47_60%,#011729)] p-3 pt-12 md:p-8 lg:grid-cols-2 lg:gap-16 lg:p-14")}>
-          <div className="flex flex-col gap-5 px-3 text-white md:px-0">
-            <h2 className="text-3xl leading-tight font-medium text-balance md:text-5xl md:leading-[1.15]">{t.ctaTitle}</h2>
-            <p className="max-w-md text-base leading-7 text-white/80 md:text-lg">{t.ctaText}</p>
-          </div>
-          {/* The dark theme's form in both themes: a white box was too bright on this panel. */}
-          <div className="dark [--color-border-muted:rgb(255_255_255/0.16)] [--color-button:#00dbdb] [--color-ink:#fff] [--color-page:#14426a] [--color-surface:#0b2b45] [--color-title:rgb(255_255_255/0.75)]">
-            <CorporateForm className="bg-white/10 shadow-2xl shadow-black/30 backdrop-blur-xl" />
-          </div>
-        </div>
       </section>
     </div>
   );

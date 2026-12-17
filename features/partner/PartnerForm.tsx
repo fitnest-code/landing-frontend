@@ -259,7 +259,7 @@ const PartnerForm = () => {
                 <button
                   type="button"
                   onClick={addCustomActivity}
-                  className="h-10 shrink-0 rounded-lg bg-button px-3 text-sm font-semibold text-white"
+                  className="h-10 shrink-0 rounded-lg bg-button px-3 text-sm font-semibold text-white dark:text-brand"
                 >
                   {copy.addActivity}
                 </button>
@@ -277,7 +277,7 @@ const PartnerForm = () => {
       <button
         type="submit"
         disabled={form.formState.isSubmitting}
-        className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-lg bg-button px-4 text-base font-semibold leading-6 text-white transition-colors hover:bg-[#FF6A42] disabled:opacity-60"
+        className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-lg bg-button px-4 text-base font-semibold leading-6 text-white transition-colors hover:bg-[#FF6A42] dark:text-brand dark:hover:bg-[#5cebeb] disabled:opacity-60"
       >
         {form.formState.isSubmitting ? copy.sending : copy.submit}
       </button>
