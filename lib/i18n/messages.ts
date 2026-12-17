@@ -278,6 +278,7 @@ export type Messages = {
     heroTitle: string;
     heroDescription: string;
     found: string;
+    showMap: string;
     mapHintCtrl: string;
     mapHintCommand: string;
     mapHintTouch: string;
@@ -1084,6 +1085,7 @@ const az: Messages = {
     heroDescription:
       "Zallar, hovuzlar, yoqa, pilates studiyaları, boks klubları. Paket səviyyəsinə görə filtrlə, sənə yaxınını tap.",
     found: "Tapıldı: {n}",
+    showMap: "Xəritəni göstər",
     mapHintCtrl: "Xəritəni böyütmək üçün Ctrl düyməsini basıb sürüşdür",
     mapHintCommand: "Xəritəni böyütmək üçün ⌘ düyməsini basıb sürüşdür",
     mapHintTouch: "Xəritəni iki barmaqla hərəkət etdir",
@@ -2059,6 +2061,7 @@ const en: Messages = {
     heroDescription:
       "Gyms, pools, yoga and pilates studios, boxing clubs. Filter by plan level and find what’s near you.",
     found: "Found: {n}",
+    showMap: "Show the map",
     mapHintCtrl: "Hold Ctrl and scroll to zoom the map",
     mapHintCommand: "Hold ⌘ and scroll to zoom the map",
     mapHintTouch: "Use two fingers to move the map",
@@ -3022,6 +3025,7 @@ const ru: Messages = {
     heroDescription:
       "Залы, бассейны, студии йоги и пилатеса, бокс-клубы. Фильтруйте по уровню пакета и найдите ближайший.",
     found: "Найдено: {n}",
+    showMap: "Показать карту",
     mapHintCtrl: "Чтобы изменить масштаб, прокрутите карту с нажатой клавишей Ctrl",
     mapHintCommand: "Чтобы изменить масштаб, прокрутите карту с нажатой клавишей ⌘",
     mapHintTouch: "Двигайте карту двумя пальцами",

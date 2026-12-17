@@ -235,7 +235,7 @@ const GymMap = ({ places, renderCard }: GymMapProps) => {
     <div className={cn("relative h-[420px] overflow-hidden rounded-3xl md:h-[480px]", single && "md:h-full md:min-h-[260px] lg:min-h-[340px]")}>
       <div ref={boxRef} role="region" aria-label={t.centers.map} className="size-full" />
       {card && (
-        <div className="absolute inset-x-3 bottom-3 sm:right-auto sm:w-[400px]">
+        <div className="absolute inset-x-3 bottom-3 z-10 sm:right-auto sm:w-[460px]">
           {card}
           <button
             type="button"

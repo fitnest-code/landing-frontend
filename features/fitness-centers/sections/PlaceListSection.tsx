@@ -101,9 +101,9 @@ const PlaceListSection = <T,>({
         ref={topRef}
         className="flex scroll-mt-[calc(var(--fn-navbar-height,5.5rem)+1rem)] flex-wrap items-center justify-between gap-4"
       >
-        <p aria-live="polite" className="mr-auto text-base text-title">
+        <h2 aria-live="polite" className="mr-auto text-base text-title">
           {data && t.centers.found.replace("{n}", String(data.total))}
-        </p>
+        </h2>
         <MembershipTabs value={query.membership} onChange={(membership) => setFilters({ membership })} />
         <ViewSwitch value={view} onChange={(next) => setView(next, page)} />
       </div>

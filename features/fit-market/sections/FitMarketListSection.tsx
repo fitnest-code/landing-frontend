@@ -36,7 +36,7 @@ const FitMarketListSection = (data: PlaceListData<LandingStore>) => {
           <FitMarketCard store={store} membership={membership} big={view === "big"} />
         )
       }
-      renderMapCard={(store, { membership }) => <FitMarketCard store={store} membership={membership} className="dark:bg-surface" />}
+      renderMapCard={(store, { membership }) => <FitMarketCard store={store} membership={membership} onMap />}
     />
   );
 };
