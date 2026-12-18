@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowUpRightIcon, MapPinIcon } from "@phosphor-icons/react";
-import { MEMBERSHIP_LABELS, TIER_ICON } from "@/features/home/components/MembershipBadge";
+import { MEMBERSHIP_LABELS, TierIcon } from "@/features/home/components/MembershipBadge";
 import { gymCategory, type LandingGym } from "@/lib/api/landing";
 import { useI18n } from "@/lib/i18n/provider";
 import PhotoStrip from "./PhotoStrip";
@@ -34,7 +33,7 @@ const FitnessCenterBigCard = ({ gym, href }: { gym: LandingGym; href: string }) 
           <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-heading">
             {gym.accessMemberships.map((tier) => (
               <li key={tier} className="flex items-center gap-1.5">
-                <HugeiconsIcon aria-hidden icon={TIER_ICON[tier].icon} size={20} className="shrink-0" />
+                <TierIcon tier={tier} size={30} />
                 {MEMBERSHIP_LABELS[tier]}
               </li>
             ))}

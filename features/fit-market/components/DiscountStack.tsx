@@ -1,8 +1,7 @@
 "use client";
 
-import { HugeiconsIcon } from "@hugeicons/react";
 import { useState } from "react";
-import { MEMBERSHIP_LABELS, TIER_FACE, TIER_ICON, TIER_SURFACE, type MembershipTier } from "@/features/home/components/MembershipBadge";
+import { MEMBERSHIP_LABELS, TIER_FACE, TIER_SURFACE, TierIcon, type MembershipTier } from "@/features/home/components/MembershipBadge";
 import { cn } from "@/lib/utils";
 
 type DiscountStackProps = {
@@ -38,13 +37,7 @@ const DiscountStack = ({ plans, picked }: DiscountStackProps) => {
                 TIER_FACE[tier].name,
               )}
             >
-              <HugeiconsIcon
-                aria-hidden
-                icon={TIER_ICON[tier].icon}
-                size={16}
-                strokeWidth={2}
-                className={cn("shrink-0", TIER_ICON[tier].color, open && "@max-2xs:hidden")}
-              />
+              <TierIcon tier={tier} size={28} className={cn(open && "@max-2xs:hidden")} />
               <span
                 className={cn(
                   "overflow-hidden transition-[max-width,opacity,margin] duration-300 motion-reduce:transition-none",

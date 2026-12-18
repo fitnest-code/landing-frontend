@@ -1,5 +1,3 @@
-import { ChampionIcon, Crown03Icon, Medal06Icon, StarCircleIcon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
 import { cn } from "@/lib/utils";
 
 export type MembershipTier = "bronze" | "silver" | "gold" | "platinum";
@@ -12,14 +10,6 @@ export const TIER_SURFACE: Record<MembershipTier, string> = {
   platinum: "bg-[linear-gradient(135deg,#e2e2e4,#9c9ca1_55%,#c8c8cc)] text-brand",
 };
 
-/** Each plan's icon, in a rich tone of its metal. */
-export const TIER_ICON: Record<MembershipTier, { icon: IconSvgElement; color: string }> = {
-  bronze: { icon: Medal06Icon, color: "text-[#94481a]" },
-  silver: { icon: StarCircleIcon, color: "text-[#4f6590]" },
-  gold: { icon: ChampionIcon, color: "text-[#966200]" },
-  platinum: { icon: Crown03Icon, color: "text-[#47474f]" },
-};
-
 export const MEMBERSHIP_LABELS: Record<MembershipTier, string> = {
   bronze: "Bronze",
   silver: "Silver",
@@ -27,30 +17,34 @@ export const MEMBERSHIP_LABELS: Record<MembershipTier, string> = {
   platinum: "Platinum",
 };
 
-const FIGURE = "absolute inset-0 [mask:url(/icons/home/figure.svg)_center/contain_no-repeat]";
 
-/** Each metal's deep shade for the name, and the tone the figure is pressed in. */
-export const TIER_FACE: Record<MembershipTier, { name: string; figure: string }> = {
-  bronze: { name: "text-[#5f3110]", figure: "bg-[linear-gradient(160deg,#e3b98c,#cf9a64)]" },
-  silver: { name: "text-[#35425a]", figure: "bg-[linear-gradient(160deg,#d5dce8,#b3bfd3)]" },
-  gold: { name: "text-[#634400]", figure: "bg-[linear-gradient(160deg,#f5d98f,#e5bb5c)]" },
-  platinum: { name: "text-[#26262b]", figure: "bg-[linear-gradient(160deg,#bcbcc1,#8e8e94)]" },
+/** Each metal's deep shade for the name, the tone the emblem is pressed in, and the emblem: Qobustan, Zorxana, Qız Qalası, Qarabağ atı. */
+export const TIER_FACE: Record<MembershipTier, { name: string; figure: string; emblem: string; icon: string }> = {
+  bronze: { name: "text-[#5f3110]", figure: "bg-[linear-gradient(160deg,#d9a774,#b97f48)]", emblem: "[mask:url(/images/home/emblems/bronze-card.webp)_center/contain_no-repeat]", icon: "[mask:url(/images/home/emblems/bronze-mark.webp)_center/contain_no-repeat]" },
+  silver: { name: "text-[#35425a]", figure: "bg-[linear-gradient(160deg,#a3aec5,#7885a2)]", emblem: "[mask:url(/images/home/emblems/silver-card.webp)_center/contain_no-repeat]", icon: "[mask:url(/images/home/emblems/silver-mark.webp)_center/contain_no-repeat]" },
+  gold: { name: "text-[#634400]", figure: "bg-[linear-gradient(160deg,#e9c66e,#c99a32)]", emblem: "[mask:url(/images/home/emblems/gold-card.webp)_center/contain_no-repeat]", icon: "[mask:url(/images/home/emblems/gold-mark.webp)_center/contain_no-repeat]" },
+  platinum: { name: "text-[#26262b]", figure: "bg-[linear-gradient(160deg,#a9a9af,#7a7a81)]", emblem: "[mask:url(/images/home/emblems/platinum-card.webp)_center/contain_no-repeat]", icon: "[mask:url(/images/home/emblems/platinum-mark.webp)_center/contain_no-repeat]" },
 };
 
-/** Brushed metal, the FitNest figure pressed into it and the plan's name. Fills a positioned card with a TIER_SURFACE. */
+/** Brushed metal, the plan's emblem pressed into it and the plan's name. Fills a positioned card with a TIER_SURFACE. */
 export const MetalFace = ({ tier, as: Name = "span" }: { tier: MembershipTier; as?: "span" | "h3" }) => (
   <>
     <span aria-hidden className="absolute inset-0 bg-[url(/images/home/brushed-metal.svg)] bg-cover opacity-45 mix-blend-soft-light" />
-    {/* The same figure three times: a lit lower edge, a shaded upper edge, and the face between them. */}
-    <span aria-hidden className="absolute top-1/2 -right-[10%] aspect-square max-h-[104%] w-[66%] -translate-y-1/2">
-      <span className={cn(FIGURE, "translate-x-px translate-y-[1.5px] bg-white/80")} />
-      <span className={cn(FIGURE, "-translate-x-px -translate-y-px bg-black/25")} />
-      <span className={cn(FIGURE, TIER_FACE[tier].figure)} />
+    {/* The same emblem three times: a lit lower edge, a shaded upper edge, and the face between them. */}
+    <span aria-hidden className="absolute top-1/2 right-[5%] aspect-square h-[82%] -translate-y-1/2">
+      <span className={cn("absolute inset-0 translate-x-px translate-y-[1.5px] bg-white/80", TIER_FACE[tier].emblem)} />
+      <span className={cn("absolute inset-0 -translate-x-px -translate-y-px bg-black/25", TIER_FACE[tier].emblem)} />
+      <span className={cn("absolute inset-0", TIER_FACE[tier].emblem, TIER_FACE[tier].figure)} />
     </span>
     <Name className={cn("absolute bottom-5 left-6 text-[1.75rem] leading-none font-medium tracking-tight", TIER_FACE[tier].name)}>
       {MEMBERSHIP_LABELS[tier]}
     </Name>
   </>
+);
+
+/** The plan's emblem as a small one-colour icon, in the colour of the text beside it. */
+export const TierIcon = ({ tier, size, className }: { tier: MembershipTier; size: number; className?: string }) => (
+  <span aria-hidden style={{ width: size, height: size }} className={cn("inline-block shrink-0 bg-current", TIER_FACE[tier].icon, className)} />
 );
 
 type MembershipBadgeProps = {
@@ -64,21 +58,20 @@ const MembershipBadge = ({
   size = "sm",
   className,
 }: MembershipBadgeProps) => {
-  const { icon, color } = TIER_ICON[tier];
 
   return (
     <span
       className={cn(
         "inline-flex w-fit shrink-0 items-center justify-center rounded-lg font-medium whitespace-nowrap",
         size === "lg"
-          ? "h-10 gap-2 px-5 text-base"
-          : "h-7 gap-1.5 pr-3 pl-2 text-sm",
+          ? "h-11 gap-2 pr-5 pl-3 text-base"
+          : "h-9 gap-1.5 pr-3 pl-1.5 text-sm",
         TIER_SURFACE[tier],
         TIER_FACE[tier].name,
         className,
       )}
     >
-      <HugeiconsIcon aria-hidden icon={icon} size={size === "lg" ? 20 : 16} strokeWidth={2} className={color} />
+      <TierIcon tier={tier} size={size === "lg" ? 34 : 30} />
       {MEMBERSHIP_LABELS[tier]}
     </span>
   );

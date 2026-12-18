@@ -1,14 +1,13 @@
 "use client";
 
 import { useId, useState } from "react";
-import { HugeiconsIcon } from "@hugeicons/react";
 import { motion, useReducedMotion } from "framer-motion";
 import RollingNumber from "@/components/animation/RollingNumber";
 import PillGroup from "@/components/common/PillGroup";
 import {
   MEMBERSHIP_LABELS,
   TIER_FACE,
-  TIER_ICON,
+  TierIcon,
   TIER_SURFACE,
   type MembershipTier,
 } from "@/features/home/components/MembershipBadge";
@@ -97,12 +96,7 @@ const InstallmentCalculator = ({
                       className={cn("absolute inset-0 rounded-2xl", TIER_SURFACE[tier])}
                     />
                   )}
-                  <HugeiconsIcon
-                    aria-hidden
-                    icon={TIER_ICON[tier].icon}
-                    size={24}
-                    className={cn("relative shrink-0", selected && TIER_ICON[tier].color)}
-                  />
+                  <TierIcon tier={tier} size={34} className="relative" />
                   <span className="relative text-lg font-medium">{MEMBERSHIP_LABELS[tier]}</span>
                   {price != null && (
                     <span className="relative ml-auto whitespace-nowrap">

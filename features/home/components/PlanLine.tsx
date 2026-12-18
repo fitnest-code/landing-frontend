@@ -1,14 +1,5 @@
-import { HugeiconsIcon } from "@hugeicons/react";
 import { cn } from "@/lib/utils";
-import { MEMBERSHIP_LABELS, TIER_ICON, type MembershipTier } from "./MembershipBadge";
-
-/** A light tone of each metal, readable on the dark shade over a photo. */
-const TIER_TONE: Record<MembershipTier, string> = {
-  bronze: "text-[#f2c49c]",
-  silver: "text-[#d3def2]",
-  gold: "text-[#f6d67c]",
-  platinum: "text-[#d6d6db]",
-};
+import { MEMBERSHIP_LABELS, TierIcon, type MembershipTier } from "./MembershipBadge";
 
 type PlanLineProps = {
   plans: { tier: MembershipTier; percent?: number }[];
@@ -38,7 +29,7 @@ const PlanLine = ({ plans, label }: PlanLineProps) => (
         <ul className="flex flex-wrap gap-x-3 gap-y-1 md:gap-x-4">
           {plans.map(({ tier, percent }) => (
             <li key={tier} className="group/plan relative flex items-center gap-1">
-              <HugeiconsIcon aria-hidden icon={TIER_ICON[tier].icon} size={label ? 20 : 18} className={cn("shrink-0", TIER_TONE[tier])} />
+              <TierIcon tier={tier} size={label ? 30 : 28} />
               {/* Opens towards the middle of the card, whose edge would cut it. */}
               <span
                 className={cn(

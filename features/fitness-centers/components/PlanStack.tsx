@@ -10,7 +10,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import {
   MEMBERSHIP_LABELS,
   MetalFace,
-  TIER_ICON,
+  TierIcon,
   TIER_SURFACE,
   type MembershipTier,
 } from "@/features/home/components/MembershipBadge";
@@ -76,8 +76,7 @@ export const PlanPack = ({ tiers, href, linkLabel, className }: PlanPackProps) =
                   after ? "right-0" : "left-0",
                 )}
               >
-                {/* Turned the same way as the name. */}
-                <HugeiconsIcon aria-hidden icon={TIER_ICON[tier].icon} size={24} className={cn("rotate-90", TIER_ICON[tier].color)} />
+                <TierIcon tier={tier} size={34} />
                 <span className="[writing-mode:vertical-rl]">{MEMBERSHIP_LABELS[tier]}</span>
               </button>
             )}
