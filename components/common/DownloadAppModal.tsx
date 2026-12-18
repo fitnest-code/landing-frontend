@@ -61,28 +61,32 @@ const Dialog = ({ onClose }: Pick<DownloadAppModalProps, "onClose">) => {
         </div>
 
         <div className="flex flex-col gap-7 p-6 md:p-10">
-          <div className="flex flex-col gap-3 md:pr-10">
-            <h2 id="download-modal-title" className="text-2xl leading-tight font-medium text-balance text-heading md:text-[2rem]">
+          <div className="flex flex-col gap-3">
+            <h2 id="download-modal-title" className="pr-6 text-2xl leading-tight font-medium text-heading lg:text-[1.75rem]">
               {t.downloadTitle}
             </h2>
-            <p className="text-base leading-7 text-pretty text-desc-2 dark:text-title">{t.downloadDescription}</p>
+            <p className="text-base leading-7 text-desc-2 dark:text-title">{t.downloadDescription}</p>
           </div>
 
           {/* A phone cannot scan its own screen, so there only the store buttons are left. */}
-          <div className="hidden items-center gap-5 rounded-2xl border border-border-muted bg-page p-4 md:flex">
+          {/* Code, scan hint and store buttons in one card, sharing one left edge beside the code. */}
+          <div className="hidden items-center gap-6 rounded-2xl border border-border-muted bg-page p-4 md:flex">
             <div className="size-36 shrink-0 rounded-xl bg-white p-3">
               <div className="overflow-hidden">
                 {/* Enlarged, to leave out the frame drawn around the code. */}
                 <Image src="/icons/payment-options/qr.svg" alt="" width={120} height={120} className="size-full scale-[1.2]" />
               </div>
             </div>
-            <p className="flex flex-col gap-1 text-base leading-6 text-desc-2 dark:text-title">
-              <span className="text-xl font-medium text-heading">{t.qrDownloadTitle}</span>
-              {t.qrDownloadSubtitle}
-            </p>
+            <div className="flex min-w-0 flex-col gap-4">
+              <p className="flex flex-col gap-1 text-base leading-6 text-desc-2 dark:text-title">
+                <span className="text-xl font-medium text-heading">{t.qrDownloadTitle}</span>
+                {t.qrDownloadSubtitle}
+              </p>
+              <StoreBadges dark />
+            </div>
           </div>
 
-          <StoreBadges dark />
+          <StoreBadges dark className="md:hidden" />
         </div>
       </div>
     </dialog>
