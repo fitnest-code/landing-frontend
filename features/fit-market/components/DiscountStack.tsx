@@ -25,7 +25,7 @@ const DiscountStack = ({ plans, picked }: DiscountStackProps) => {
               key={tier}
               type="button"
               aria-label={`${MEMBERSHIP_LABELS[tier]} ${percent}%`}
-              onPointerEnter={(event) => event.pointerType === "mouse" && setHovered(tier)}
+              onPointerMove={(event) => event.pointerType === "mouse" && (event.movementX || event.movementY) && setHovered(tier)}
               onFocus={() => setHovered(tier)}
               onClick={() => setHovered(tier)}
               className={cn(

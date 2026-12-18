@@ -2,14 +2,14 @@
 
 import PlaceListSection, { type PlaceListData } from "@/features/fitness-centers/sections/PlaceListSection";
 import StorePosterCard from "@/features/home/components/StorePosterCard";
-import type { LandingStore } from "@/lib/api/landing";
+import type { LandingPackage, LandingStore } from "@/lib/api/landing";
 import { fetchStore, fetchStores } from "@/lib/api/landing-client";
 import { toTelHref } from "@/lib/constants/app-links";
 import { useI18n } from "@/lib/i18n/provider";
 import FitMarketCard from "../components/FitMarketCard";
 import { planDiscounts } from "../lib/stores";
 
-const FitMarketListSection = (data: PlaceListData<LandingStore>) => {
+const FitMarketListSection = ({ packages, ...data }: PlaceListData<LandingStore> & { packages: LandingPackage[] }) => {
   const { t } = useI18n();
 
   return (
@@ -25,7 +25,7 @@ const FitMarketListSection = (data: PlaceListData<LandingStore>) => {
           <StorePosterCard
             name={store.name}
             subtitle={[store.rayon, store.city].filter(Boolean).join(", ") || store.addressText || ""}
-            discounts={planDiscounts(store)}
+            discounts={planDiscounts(store, packages)}
             image={store.coverImageUrl}
             href={store.socialUrl ?? (store.phone ? toTelHref(store.phone) : undefined)}
             external={Boolean(store.socialUrl)}
@@ -33,10 +33,10 @@ const FitMarketListSection = (data: PlaceListData<LandingStore>) => {
             className="max-sm:aspect-[2/3]"
           />
         ) : (
-          <FitMarketCard store={store} membership={membership} big={view === "big"} />
+          <FitMarketCard store={store} packages={packages} membership={membership} big={view === "big"} />
         )
       }
-      renderMapCard={(store, { membership }) => <FitMarketCard store={store} membership={membership} onMap />}
+      renderMapCard={(store, { membership }) => <FitMarketCard store={store} packages={packages} membership={membership} onMap />}
     />
   );
 };

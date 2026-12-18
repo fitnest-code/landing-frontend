@@ -1,15 +1,16 @@
 import Container from "@/components/common/Container";
 import { toPageRequest, type ListSearch } from "@/features/fitness-centers/lib/list-search";
-import { getLandingFilters, getLandingStats, getStorePage } from "@/lib/api/landing-server";
+import { getLandingFilters, getLandingPackages, getLandingStats, getStorePage } from "@/lib/api/landing-server";
 import { getMessages } from "@/lib/i18n/server";
 import FitMarketListSection from "./sections/FitMarketListSection";
 
 const FitMarketPage = async ({ search }: { search: ListSearch }) => {
   const { locale, messages } = await getMessages();
-  const [stats, first, filters] = await Promise.all([
+  const [stats, first, filters, packages] = await Promise.all([
     getLandingStats(),
     getStorePage(toPageRequest(search)),
     getLandingFilters("stores", locale),
+    getLandingPackages(locale),
   ]);
 
   return (
@@ -21,7 +22,7 @@ const FitMarketPage = async ({ search }: { search: ListSearch }) => {
           </h1>
           <p className="max-w-xl text-balance text-base leading-7 text-title">{messages.fitMarket.heroDescription}</p>
         </div>
-        <FitMarketListSection first={first} firstSearch={search} filters={filters} />
+        <FitMarketListSection first={first} firstSearch={search} filters={filters} packages={packages} />
       </Container>
     </div>
   );

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRightIcon, MapPinIcon } from "@phosphor-icons/react/ssr";
 import CardPicture from "@/components/common/CardPicture";
-import MembershipBadge from "@/features/home/components/MembershipBadge";
+import GymTierChips from "./GymTierChips";
 import { gymCategory, type LandingGym } from "@/lib/api/landing";
 import { cn } from "@/lib/utils";
 
@@ -29,7 +29,7 @@ const FitnessCenterCard = ({ gym, href, className }: FitnessCenterCardProps) => 
         <MapPinIcon size={16} className="shrink-0" />
         <span className="truncate">{[gym.rayon, gym.city].filter(Boolean).join(", ") || gym.location || "-"}</span>
       </p>
-      <MembershipBadge tier={gym.minEntryMembership} className="mt-auto" />
+      <GymTierChips tiers={gym.accessMemberships} />
     </div>
     <div className="relative min-h-40 w-32 shrink-0 max-[359px]:w-24 overflow-hidden rounded-[1.125rem] bg-page sm:w-48">
       <CardPicture src={gym.coverImageUrl} />

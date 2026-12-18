@@ -16,7 +16,7 @@ import {
 } from "@/features/home/components/MembershipBadge";
 import type { LandingPackage } from "@/lib/api/landing";
 import { planFeatures } from "@/features/offers/lib/plan-feature";
-import { PACKAGE_ID, TIER_ORDER } from "@/features/offers/lib/tiers";
+import { packageOf, TIER_ORDER } from "@/features/offers/lib/tiers";
 import { formatManat } from "@/features/offers/lib/price";
 import { cn } from "@/lib/utils";
 import { Stagger } from "@/features/home/components/Reveal";
@@ -85,7 +85,7 @@ const PlanPicker = ({
 
   const plans = useMemo(() => {
     return TIER_ORDER.flatMap((tier) => {
-      const match = packages.find((pkg) => pkg.packageId === PACKAGE_ID[tier]);
+      const match = packageOf(packages, tier);
       // Not on sale. With no packages at all the API is down: still show the plans, without prices.
       if (packages.length > 0 && !match) return [];
       const option = match?.options.find((item) => item.durationMonths === duration);

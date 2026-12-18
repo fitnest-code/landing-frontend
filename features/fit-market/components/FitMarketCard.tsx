@@ -2,7 +2,7 @@
 
 import { ClockIcon, InstagramLogoIcon, MapPinIcon, PhoneIcon } from "@phosphor-icons/react";
 import CardPicture from "@/components/common/CardPicture";
-import type { LandingStore, MembershipTier } from "@/lib/api/landing";
+import type { LandingPackage, LandingStore, MembershipTier } from "@/lib/api/landing";
 import { useI18n } from "@/lib/i18n/provider";
 import { cn } from "@/lib/utils";
 import { planDiscounts } from "../lib/stores";
@@ -13,6 +13,7 @@ const actionClass =
 
 type FitMarketCardProps = {
   store: LandingStore;
+  packages: LandingPackage[];
   /** The plan picked above the list: the card then shows that plan's discount. */
   membership?: MembershipTier | "";
   /** One card across the whole row, the picture first and large. */
@@ -21,9 +22,9 @@ type FitMarketCardProps = {
   onMap?: boolean;
 };
 
-const FitMarketCard = ({ store, membership = "", big = false, onMap = false }: FitMarketCardProps) => {
+const FitMarketCard = ({ store, packages, membership = "", big = false, onMap = false }: FitMarketCardProps) => {
   const { t } = useI18n();
-  const plans = planDiscounts(store);
+  const plans = planDiscounts(store, packages);
   const picked = plans.find(({ tier }) => tier === membership);
   const percents = picked
     ? [picked.percent]

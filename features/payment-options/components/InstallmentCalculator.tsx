@@ -13,7 +13,7 @@ import {
 } from "@/features/home/components/MembershipBadge";
 import type { LandingPackage } from "@/lib/api/landing";
 import { formatManat } from "@/features/offers/lib/price";
-import { PACKAGE_ID, TIER_ORDER } from "@/features/offers/lib/tiers";
+import { packageOf, TIER_ORDER } from "@/features/offers/lib/tiers";
 import { useI18n } from "@/lib/i18n/provider";
 import { cn } from "@/lib/utils";
 import PaymentRing from "./PaymentRing";
@@ -48,11 +48,10 @@ const InstallmentCalculator = ({
   const [term, setTerm] = useState(months[months.length - 1]);
 
   const priceOf = (tier: MembershipTier) =>
-    packages
-      .find((item) => item.packageId === PACKAGE_ID[tier])
+    packageOf(packages, tier)
       ?.options.find((option) => option.durationMonths === term)?.price;
 
-  const tiers = TIER_ORDER.filter((tier) => packages.some((item) => item.packageId === PACKAGE_ID[tier]));
+  const tiers = TIER_ORDER.filter((tier) => packageOf(packages, tier));
   const [chosen, setChosen] = useState<MembershipTier>(tiers.includes("gold") ? "gold" : tiers[0]);
   const total = priceOf(chosen);
 
