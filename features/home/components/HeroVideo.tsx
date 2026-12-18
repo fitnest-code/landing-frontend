@@ -28,8 +28,9 @@ const HeroVideo = ({
   const { resolvedTheme } = useTheme();
   // The clip waits until the page has loaded, so it never competes with it. Undefined = not yet.
   const [size, setSize] = useState<"" | "-phone">();
-  const theme = resolvedTheme === "dark" ? "" : "-light";
-  const src = size === undefined ? undefined : `/videos/hero-loop${theme}${size}.mp4`;
+  // One continuous clip per theme (Pexels, free licence): a walk through a gym at night, treadmills by windows by day.
+  const clip = resolvedTheme === "dark" ? "hero-walk" : "hero-window";
+  const src = size === undefined ? undefined : `/videos/${clip}${size}.mp4`;
   const reduceMotion = useReducedMotion();
   const { scrollY } = useScroll();
   // Parallax: the video drifts and zooms slightly while the hero scrolls away.
@@ -61,9 +62,9 @@ const HeroVideo = ({
         style={reduceMotion ? undefined : { y, scale }}
         className="absolute inset-0 -z-20"
       >
-        <Poster name="hero-poster-light" fetchPriority="high" className="dark:hidden" />
+        <Poster name="hero-window-poster" fetchPriority="high" className="dark:hidden" />
         {/* Hidden and lazy: downloaded only in the dark theme. */}
-        <Poster name="hero-poster" loading="lazy" className="hidden dark:block" />
+        <Poster name="hero-walk-poster" loading="lazy" className="hidden dark:block" />
         {src && (
           <video
             key={src}
