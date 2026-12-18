@@ -69,13 +69,30 @@ export async function getStorePage(request: LandingPageRequest) {
 export const getLandingFilters = (kind: PlaceKind, lang: string) =>
   readOr<LandingFilters>({ cities: [], rayonsByCity: {}, categories: [] }, `${kind}/filters`, { lang });
 
-/** The newest first; without a number, all of them. */
-export const getLandingGyms = cache(async (lang: string, pageSize = ALL) =>
-  (await readOr<{ items: LandingGym[] }>(empty, "gyms", { lang, pageSize })).items.map(toGym),
+/**
+ * The newest first, up to `limit`; without one, all of them. The service caps a page at ALL and answers an
+ * out-of-range page with the last one, so the page count comes from the first page's total.
+ */
+async function readNewest<T>(path: string, params: Record<string, string>, limit?: number): Promise<T[]> {
+  const pageSize = Math.min(limit ?? ALL, ALL);
+  const first = await readOr<LandingPage<T> | null>(null, path, { ...params, page: 1, pageSize });
+  if (!first) return [];
+  const wanted = Math.min(limit ?? first.total, first.total);
+  const pages = Math.ceil(wanted / pageSize);
+  const rest = await Promise.all(
+    Array.from({ length: Math.max(0, pages - 1) }, (_, i) =>
+      readOr<LandingPage<T> | null>(null, path, { ...params, page: i + 2, pageSize }),
+    ),
+  );
+  return [first, ...rest].flatMap((page) => page?.items ?? []).slice(0, wanted);
+}
+
+export const getLandingGyms = cache(async (lang: string, limit?: number) =>
+  (await readNewest<LandingGym>("gyms", { lang }, limit)).map(toGym),
 );
 
-export const getLandingStores = cache(async (pageSize = ALL) =>
-  (await readOr<{ items: LandingStore[] }>(empty, "stores", { pageSize })).items.map(toStore),
+export const getLandingStores = cache(async (limit?: number) =>
+  (await readNewest<LandingStore>("stores", {}, limit)).map(toStore),
 );
 
 /** Null when there is no such gym. Any other failure throws: the gym exists, so the page must not say "not found". */
