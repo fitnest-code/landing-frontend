@@ -10,14 +10,14 @@ type DiscountStackProps = {
   picked?: MembershipTier | "";
 };
 
-/** Each plan's discount as a pack of small cards in one row, so every store card keeps the same height. */
+/** Each plan's discount as small cards in one row, apart from each other: the open one names the plan and percent, the rest show the tier icon. */
 const DiscountStack = ({ plans, picked }: DiscountStackProps) => {
   const [hovered, setHovered] = useState<MembershipTier>();
   const active = Math.max(0, plans.findIndex(({ tier }) => tier === (hovered ?? picked)));
 
   return (
     <div className="@container w-full" onPointerLeave={(event) => event.pointerType === "mouse" && setHovered(undefined)}>
-      <div className="flex">
+      <div className="flex gap-1 @2xs:gap-1.5">
         {plans.map(({ tier, percent }, index) => {
           const open = index === active;
           return (
@@ -28,11 +28,9 @@ const DiscountStack = ({ plans, picked }: DiscountStackProps) => {
               onPointerEnter={(event) => event.pointerType === "mouse" && setHovered(tier)}
               onFocus={() => setHovered(tier)}
               onClick={() => setHovered(tier)}
-              style={{ zIndex: plans.length - Math.abs(index - active) }}
               className={cn(
-                "relative flex h-11 shrink-0 cursor-pointer items-center rounded-xl text-xs font-medium whitespace-nowrap shadow-[0_2px_8px_rgba(2,22,42,0.18)] transition-[padding] duration-300 not-first:-ml-3 focus-visible:outline-2 focus-visible:outline-cyan motion-reduce:transition-none @2xs:text-sm",
-                // The padding on the covered side is what lies under the neighbour.
-                open ? "px-2 @2xs:px-3" : index > active ? "pr-1.5 pl-4.5 @2xs:pr-2.5 @2xs:pl-5.5" : "pr-4.5 pl-1.5 @2xs:pr-5.5 @2xs:pl-2.5",
+                "relative flex h-11 shrink-0 cursor-pointer items-center rounded-xl text-xs font-medium whitespace-nowrap shadow-[0_2px_8px_rgba(2,22,42,0.18)] transition-[padding] duration-300 focus-visible:outline-2 focus-visible:outline-cyan motion-reduce:transition-none @2xs:text-sm",
+                open ? "px-2 @2xs:px-3" : "px-1.5 @2xs:px-2",
                 TIER_SURFACE[tier],
                 TIER_FACE[tier].name,
               )}
@@ -46,7 +44,7 @@ const DiscountStack = ({ plans, picked }: DiscountStackProps) => {
               >
                 {MEMBERSHIP_LABELS[tier]}
               </span>
-              <span className={cn("ml-1", !open && "@max-2xs:hidden")}>{percent}%</span>
+              <span className={cn("ml-1", !open && "hidden")}>{percent}%</span>
             </button>
           );
         })}

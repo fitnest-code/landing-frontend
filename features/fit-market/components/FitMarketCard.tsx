@@ -66,11 +66,11 @@ const FitMarketCard = ({ store, membership = "", big = false, onMap = false }: F
             )}
             {plans.length > 0 && <DiscountStack plans={plans} picked={membership} />}
           </div>
-          {/* The last button stands on the same line as the plans. Phones: across the width of the picture above. */}
+          {/* The last button stands on the same line as the plans. Phones: side by side under the picture, at its right edge. */}
           <div
             className={cn(
               "flex shrink-0 gap-2",
-              !big && "flex-col max-sm:absolute max-sm:right-2.5 max-sm:bottom-5 max-sm:w-28 max-sm:flex-row max-sm:justify-between",
+              !big && "flex-col max-sm:absolute max-sm:right-2.5 max-sm:bottom-5 max-sm:flex-row",
             )}
           >
             {store.phone && (
