@@ -30,7 +30,7 @@ const QuestionList = ({ items, openFirst = true }: QuestionListProps) => (
           </Accordion.Trigger>
         </Accordion.Header>
         <Accordion.Content className="overflow-hidden data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down motion-reduce:animate-none">
-          <p className="max-w-3xl pr-12 pb-6 text-base leading-7 text-pretty whitespace-pre-line text-desc-2 dark:text-title">{answer}</p>
+          <p className="pb-6 text-base leading-7 text-pretty whitespace-pre-line text-desc-2 dark:text-title">{answer}</p>
         </Accordion.Content>
       </Accordion.Item>
     ))}
