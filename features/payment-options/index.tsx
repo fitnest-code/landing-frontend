@@ -15,7 +15,7 @@ const PaymentOptionsPage = async () => {
   ];
 
   return (
-    <div className="bg-page pt-section pb-section text-ink">
+    <div className="bg-page pt-12 pb-section text-ink md:pt-16">
       <Container className="flex flex-col gap-12 md:gap-16">
         <SectionHeading title={t.eyebrow} description={t.listDescription} titleAs="h1" centered />
         <div className="flex flex-col gap-5 lg:gap-10">
