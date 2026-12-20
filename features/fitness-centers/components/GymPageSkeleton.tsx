@@ -23,7 +23,11 @@ const GymPageSkeleton = () => (
     <div className={gymGridClass}>
       <div className={cn(gymCardClass, planCardClass)}>
         <div className={cn(line, "my-1 h-5 w-52")} />
-        <div className={cn(block, "h-56")} />
+        <div className="grid grid-cols-2 gap-3">
+          {[0, 1, 2, 3].map((index) => (
+            <div key={index} className={cn(block, "aspect-[1.586]")} />
+          ))}
+        </div>
       </div>
       <div className={cn(gymCardClass, "flex flex-col divide-y divide-border-muted px-5 md:col-span-2 md:row-start-2 md:px-10 lg:col-span-1 lg:col-start-1 lg:row-span-2 lg:row-start-1")}>
         {["w-1/2", "w-2/3", "w-3/4", "w-full"].map((width) => (

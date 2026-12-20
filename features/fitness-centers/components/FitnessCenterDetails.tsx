@@ -125,7 +125,7 @@ const FitnessCenterDetails = async ({ slug }: FitnessCenterDetailsProps) => {
         <PlanStack
           tiers={gym.accessMemberships}
           href={addLocaleToPathname("/offers", locale)}
-          labels={{ title: t.gymAccess, link: t.viewSubscriptions }}
+          labels={{ title: t.gymAccess, link: t.viewSubscriptions, notIncluded: t.planNotIncluded }}
         />
 
         {/* One card to read from top to bottom. */}
@@ -162,7 +162,10 @@ const FitnessCenterDetails = async ({ slug }: FitnessCenterDetailsProps) => {
           )}
           {gym.planServices?.some((plan) => plan.services.length > 0) ? (
             <section className={rowClass}>
-              <PlanServices plans={gym.planServices} />
+              <PlanServices
+                plans={gym.planServices}
+                labels={{ title: t.amenities, count: t.planServices, included: t.planIncluded, notIncluded: t.planNotIncluded }}
+              />
             </section>
           ) : gym.amenities.length > 0 && (
             <section className={rowClass}>

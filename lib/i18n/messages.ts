@@ -309,7 +309,7 @@ export type Messages = {
     amenities: string;
     /** "{count}" is replaced with the number of services. */
     planServices: string;
-    planServicesAdded: string;
+    planIncluded: string;
     note: string;
     equipment: string;
     equipmentText: string;
@@ -320,6 +320,7 @@ export type Messages = {
     map: string;
     gymAccess: string;
     viewSubscriptions: string;
+    planNotIncluded: string;
     directions: string;
     allPhotos: string;
     pausePhotos: string;
@@ -1115,7 +1116,7 @@ const az: Messages = {
       "ProFit Club geniş məşq zonaları, yenilənmiş avadanlıqlar və rahat mühit ilə həm yeni başlayanlar, həm də peşəkar idmançılar üçün ideal fitness məkanıdır.",
     amenities: "İmkanlar",
     planServices: "{count} imkan",
-    planServicesAdded: "Bu abunəlikdə əlavə",
+    planIncluded: "Daxildir",
     note: "Qeyd",
     equipment: "Avadanlıqlar",
     equipmentText:
@@ -1127,6 +1128,7 @@ const az: Messages = {
     map: "Xəritə",
     gymAccess: "Dəstəklənən abunəliklər",
     viewSubscriptions: "Abunəliklərə bax",
+    planNotIncluded: "Daxil deyil",
     directions: "Yol tarifi al",
     allPhotos: "Bütün şəkillər ({n})",
     pausePhotos: "Şəkilləri dayandır",
@@ -2090,7 +2092,7 @@ const en: Messages = {
       "ProFit Club offers wide workout zones, modern equipment, and a comfortable environment for all levels.",
     amenities: "Amenities",
     planServices: "{count} amenities",
-    planServicesAdded: "Added in this plan",
+    planIncluded: "Included",
     note: "Note",
     equipment: "Equipment",
     equipmentText:
@@ -2102,6 +2104,7 @@ const en: Messages = {
     map: "Map",
     gymAccess: "Supported subscriptions",
     viewSubscriptions: "View subscriptions",
+    planNotIncluded: "Not included",
     directions: "Get directions",
     allPhotos: "All photos ({n})",
     pausePhotos: "Pause photos",
@@ -3051,7 +3054,7 @@ const ru: Messages = {
       "ProFit Club предлагает просторные зоны, современное оборудование и комфортную атмосферу для любого уровня.",
     amenities: "Возможности",
     planServices: "Возможностей: {count}",
-    planServicesAdded: "Добавлено в этом плане",
+    planIncluded: "Входит",
     note: "Примечание",
     equipment: "Оборудование",
     equipmentText:
@@ -3063,6 +3066,7 @@ const ru: Messages = {
     map: "Карта",
     gymAccess: "Поддерживаемые подписки",
     viewSubscriptions: "Смотреть подписки",
+    planNotIncluded: "Не входит",
     directions: "Построить маршрут",
     allPhotos: "Все фото ({n})",
     pausePhotos: "Остановить показ фото",

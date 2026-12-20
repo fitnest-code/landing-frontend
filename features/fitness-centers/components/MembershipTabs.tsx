@@ -8,20 +8,12 @@ import { useI18n } from "@/lib/i18n/provider";
 import { cn } from "@/lib/utils";
 import { MEMBERSHIPS } from "../lib/membership";
 
-type MembershipTabsProps<T extends MembershipTier | ""> = {
-  value: T;
-  onChange: (value: T) => void;
-  /** The plans to choose from; by default every plan and "All" first. */
-  options?: readonly T[];
-  className?: string;
+type MembershipTabsProps = {
+  value: MembershipTier | "";
+  onChange: (value: MembershipTier | "") => void;
 };
 
-const MembershipTabs = <T extends MembershipTier | "">({
-  value,
-  onChange,
-  options = ["", ...MEMBERSHIPS] as unknown as readonly T[],
-  className,
-}: MembershipTabsProps<T>) => {
+const MembershipTabs = ({ value, onChange }: MembershipTabsProps) => {
   const { t } = useI18n();
   const highlightId = useId();
   const reduceMotion = useReducedMotion();
@@ -30,10 +22,10 @@ const MembershipTabs = <T extends MembershipTier | "">({
     <div
       role="group"
       aria-label={t.centers.membership}
-      // Phones (list page): a row of its own, under the view switch.
-      className={cn("flex rounded-2xl bg-black/[0.04] p-1.5 dark:bg-white/5", className ?? "max-md:order-last max-md:w-full")}
+      // Phones: a row of its own, under the view switch.
+      className="flex rounded-2xl bg-black/[0.04] p-1.5 max-md:order-last max-md:w-full dark:bg-white/5"
     >
-      {options.map((tier) => (
+      {(["", ...MEMBERSHIPS] as const).map((tier) => (
         <button
           key={tier}
           type="button"
@@ -50,10 +42,10 @@ const MembershipTabs = <T extends MembershipTier | "">({
               aria-hidden
               layoutId={highlightId}
               transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 32 }}
-              className={cn("absolute inset-0 rounded-xl shadow-md", tier ? TIER_SURFACE[tier as MembershipTier] : "bg-cyan")}
+              className={cn("absolute inset-0 rounded-xl shadow-md", tier ? TIER_SURFACE[tier] : "bg-cyan")}
             />
           )}
-          <span className="relative">{tier ? MEMBERSHIP_LABELS[tier as MembershipTier] : t.centers.allOption}</span>
+          <span className="relative">{tier ? MEMBERSHIP_LABELS[tier] : t.centers.allOption}</span>
         </button>
       ))}
     </div>
