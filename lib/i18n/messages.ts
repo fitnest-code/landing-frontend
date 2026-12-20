@@ -307,6 +307,9 @@ export type Messages = {
     aboutGym: string;
     aboutText: string;
     amenities: string;
+    /** "{count}" is replaced with the number of services. */
+    planServices: string;
+    planServicesAdded: string;
     note: string;
     equipment: string;
     equipmentText: string;
@@ -1111,6 +1114,8 @@ const az: Messages = {
     aboutText:
       "ProFit Club geniş məşq zonaları, yenilənmiş avadanlıqlar və rahat mühit ilə həm yeni başlayanlar, həm də peşəkar idmançılar üçün ideal fitness məkanıdır.",
     amenities: "İmkanlar",
+    planServices: "{count} imkan",
+    planServicesAdded: "Bu abunəlikdə əlavə",
     note: "Qeyd",
     equipment: "Avadanlıqlar",
     equipmentText:
@@ -2084,6 +2089,8 @@ const en: Messages = {
     aboutText:
       "ProFit Club offers wide workout zones, modern equipment, and a comfortable environment for all levels.",
     amenities: "Amenities",
+    planServices: "{count} amenities",
+    planServicesAdded: "Added in this plan",
     note: "Note",
     equipment: "Equipment",
     equipmentText:
@@ -3043,6 +3050,8 @@ const ru: Messages = {
     aboutText:
       "ProFit Club предлагает просторные зоны, современное оборудование и комфортную атмосферу для любого уровня.",
     amenities: "Возможности",
+    planServices: "Возможностей: {count}",
+    planServicesAdded: "Добавлено в этом плане",
     note: "Примечание",
     equipment: "Оборудование",
     equipmentText:

@@ -40,6 +40,8 @@ export type LandingGymDetail = LandingGym & {
   description: string | null;
   amenities: string[];
   note: string | null;
+  /** Per plan the gym admits, lowest first; empty when the gym lists no services per plan. */
+  planServices?: { membership: MembershipTier; services: { name: string; iconUrl: string | null }[] }[];
 };
 
 /** Both lists of the website have the same filters, pages and map. */
@@ -142,6 +144,10 @@ export const toStore = (store: LandingStore): LandingStore => ({
 export const toGymDetail = (gym: LandingGymDetail): LandingGymDetail => ({
   ...toGym(gym),
   galleryImageUrls: gym.galleryImageUrls.flatMap((url) => imageSrc(url) ?? []),
+  planServices: gym.planServices?.map((plan) => ({
+    ...plan,
+    services: plan.services.map((service) => ({ ...service, iconUrl: imageSrc(service.iconUrl) })),
+  })),
 });
 
 export const mapItems = <T, R>(page: LandingPage<T>, change: (item: T) => R): LandingPage<R> => ({

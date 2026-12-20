@@ -2,11 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import {
-  ArrowRight02Icon,
-  CreditCardIcon,
-} from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
+import { CreditCardIcon } from "@hugeicons/core-free-icons";
 import {
   MEMBERSHIP_LABELS,
   MetalFace,
@@ -39,12 +35,13 @@ type PlanPackProps = {
 /** A pack of plan cards: the one under the cursor opens, the others shrink beneath it. The open card leads to the plans. The parent must be a `@container`. */
 export const PlanPack = ({ tiers, href, linkLabel, className }: PlanPackProps) => {
   const [active, setActive] = useState(0);
-  // The strip of a small card that stays visible; narrower when there are many.
-  const peek = tiers.length > 2 ? 44 : 60;
+  // The strip of a small card that stays visible: the same for any number of plans.
+  const peek = 64;
   const openWidth = `(100cqw - ${(tiers.length - 1) * peek}px)`;
 
   return (
-    <div className={cn("relative h-64", className)}>
+    // The open card has the shape of the cards on the plans page (a bank card).
+    <div className={cn("relative", className)} style={{ height: `calc(${openWidth} / 1.586)` }}>
       {tiers.map((tier, index) => {
         const open = index === active;
         const after = index > active;
@@ -93,12 +90,6 @@ export const PlanPack = ({ tiers, href, linkLabel, className }: PlanPackProps) =
             >
               <MetalFace tier={tier} />
               <span className="sr-only">{linkLabel}</span>
-              <HugeiconsIcon
-                aria-hidden
-                icon={ArrowRight02Icon}
-                size={24}
-                className="absolute top-4 right-4 transition-transform duration-300 motion-safe:group-hover:translate-x-1 sm:top-6 sm:right-6"
-              />
             </Link>
           </div>
         );
@@ -117,7 +108,7 @@ type PlanStackProps = {
 const PlanStack = ({ tiers, href, labels }: PlanStackProps) => (
   <section className={cn(gymCardClass, planCardClass, "@container")}>
     <SectionTitle icon={CreditCardIcon}>{labels.title}</SectionTitle>
-    <PlanPack tiers={tiers} href={href} linkLabel={labels.link} className="md:max-lg:h-auto md:max-lg:min-h-64 md:max-lg:flex-1" />
+    <PlanPack tiers={tiers} href={href} linkLabel={labels.link} />
   </section>
 );
 

@@ -19,6 +19,7 @@ import { cn } from "@/lib/utils";
 import { gymCardClass, gymGridClass } from "../lib/gym-page";
 import GymHero from "./GymHero";
 import LazyGymMap from "./LazyGymMap";
+import PlanServices from "./PlanServices";
 import PlanStack from "./PlanStack";
 import SectionTitle from "./SectionTitle";
 import WorkHours from "./WorkHours";
@@ -159,7 +160,11 @@ const FitnessCenterDetails = async ({ slug }: FitnessCenterDetailsProps) => {
               <WorkHours lines={hours} />
             </section>
           )}
-          {gym.amenities.length > 0 && (
+          {gym.planServices?.some((plan) => plan.services.length > 0) ? (
+            <section className={rowClass}>
+              <PlanServices plans={gym.planServices} />
+            </section>
+          ) : gym.amenities.length > 0 && (
             <section className={rowClass}>
               <SectionTitle icon={Dumbbell01Icon}>{t.amenities}</SectionTitle>
               <p className="text-base leading-7 text-title">{gym.amenities.join(", ")}</p>
