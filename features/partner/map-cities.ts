@@ -13,21 +13,27 @@ const BAKU = { latitude: 40.409, longitude: 49.867 };
 const SUMGAIT = { latitude: 40.589, longitude: 49.668 };
 const ABSHERON_DEGREES = 0.5;
 
-/**
- * Baku, Sumgait city and Absheron district (centre Xırdalan, with the settlement Masazır) are separate units,
- * so a partner naming one of them is counted there. They are only 3-25 km apart: each circle starts where its
- * partners are and the small ones move just enough not to cover another (a few km). Sizes are the circles'
- * desktop pixels; on phones the circles and the distances are both halved.
- */
-const AROUND_BAKU: Record<string, { size: number; fixed?: boolean; nameSide: MapCity["nameSide"] }> = {
-  Bakı: { size: 44, fixed: true, nameSide: "below" },
-  Sumqayıt: { size: 28, fixed: true, nameSide: "left" },
-  Xırdalan: { size: 20, nameSide: "left" },
-  Masazır: { size: 20, nameSide: "left" },
-  Abşeron: { size: 20, nameSide: "right" },
+/** Baku's own neighbours: a partner naming one of them is counted there, not in Baku. */
+const BAKU_NEIGHBOURS = new Set(["Sumqayıt", "Xırdalan", "Masazır", "Abşeron"]);
+
+/** Circle size by partners: at least this many make a large or medium one. */
+const TIER_FROM = { lg: 40, md: 10 } as const;
+export type Tier = "lg" | "md" | "sm";
+/** Circle diameters in pixels, desktop and phone. */
+const SIZE: Record<Tier, { desktop: number; phone: number }> = {
+  lg: { desktop: 44, phone: 20 },
+  md: { desktop: 32, phone: 14 },
+  sm: { desktop: 24, phone: 10 },
 };
-/** Map width the pixel distances are worked out for: the widest it gets. */
-const DESKTOP_WIDTH = 1200;
+/** Name height and width per letter, in pixels (desktop font sizes). */
+const NAME: Record<Tier, { height: number; letter: number }> = {
+  lg: { height: 20, letter: 8.8 },
+  md: { height: 18, letter: 7.7 },
+  sm: { height: 16, letter: 6.6 },
+};
+/** Map widths the circles are laid out for: phones, tablets and up, wide desktops. */
+const LAYOUTS = { phone: 375, tablet: 720, desktop: 1200 } as const;
+type Layout = keyof typeof LAYOUTS;
 
 /** Moves circles apart until none covers another; fixed ones stay. All values in pixels. */
 export function spread(circles: { x: number; y: number; size: number; fixed?: boolean }[], gap = 3) {
@@ -54,6 +60,33 @@ export function spread(circles: { x: number; y: number; size: number; fixed?: bo
   return out;
 }
 
+type Box = { left: number; top: number; right: number; bottom: number };
+const overlaps = (a: Box, b: Box) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+const SIDES: MapCity["nameSide"][] = ["below", "right", "left", "above"];
+
+/** Each name on the first side, from below round to above, that covers no circle and no name placed before. */
+export function placeNames(circles: { x: number; y: number; size: number; tier: Tier; name: string }[]) {
+  const discs: Box[] = circles.map(({ x, y, size }) => ({ left: x - size / 2, top: y - size / 2, right: x + size / 2, bottom: y + size / 2 }));
+  const taken: Box[] = [];
+  return circles.map(({ x, y, size, tier, name }, index) => {
+    const { height, letter } = NAME[tier];
+    const width = name.length * letter;
+    const reach = size / 2 + 4;
+    const boxes: Record<MapCity["nameSide"], Box> = {
+      below: { left: x - width / 2, right: x + width / 2, top: y + reach, bottom: y + reach + height },
+      above: { left: x - width / 2, right: x + width / 2, top: y - reach - height, bottom: y - reach },
+      right: { left: x + reach, right: x + reach + width, top: y - height / 2, bottom: y + height / 2 },
+      left: { left: x - reach - width, right: x - reach, top: y - height / 2, bottom: y + height / 2 },
+    };
+    const free = (side: MapCity["nameSide"]) =>
+      !discs.some((disc, other) => other !== index && overlaps(boxes[side], disc)) &&
+      !taken.some((box) => overlaps(boxes[side], box));
+    const side = SIDES.find(free) ?? "below";
+    taken.push(boxes[side]);
+    return side;
+  });
+}
+
 type Place = { latitude: number; longitude: number };
 
 export type MapPartner = {
@@ -72,12 +105,12 @@ export type MapCity = {
   /** Percentages of the map's own width and height. */
   x: number;
   y: number;
-  /** Where its name goes: below the number, or, around Baku, on the side away from Baku. */
+  /** Where its name goes, so it covers no other circle or name. */
   nameSide: "below" | "above" | "left" | "right";
-  /** Desktop size in pixels of the circle, for the places around Baku. */
-  size?: number;
-  /** For those but Baku: where it sits from Baku, in pixels of the desktop map. */
-  offset?: { x: number; y: number };
+  /** Circle size, from the number of partners. */
+  tier: Tier;
+  /** Pixels the circle moves from its real spot so it covers no other, per layout. */
+  nudge: Record<Layout, { x: number; y: number }>;
   /** The gyms page with only this city. */
   href: string;
   partners: MapPartner[];
@@ -97,57 +130,53 @@ export function groupByCity(partners: MapPartner[], gymsHref: string): MapCity[]
     if (!latitude || !longitude) continue;
     if (latitude < AREA.south || latitude > AREA.north || longitude < AREA.west || longitude > AREA.east) continue;
     const located = { ...partner, latitude, longitude };
-    const named = partner.city && partner.city in AROUND_BAKU ? partner.city : null;
+    const named = partner.city && BAKU_NEIGHBOURS.has(partner.city) ? partner.city : null;
     const nearer = distance(located, SUMGAIT) < distance(located, BAKU) ? "Sumqayıt" : "Bakı";
     const key = named ?? (distance(located, nearer === "Bakı" ? BAKU : SUMGAIT) < ABSHERON_DEGREES ? nearer : (partner.city ?? partner.name));
     cities.set(key, [...(cities.get(key) ?? []), located]);
   }
-
-  const toMap = ({ latitude, longitude }: Place) => ({
-    x: ((longitude - AREA.west) / (AREA.east - AREA.west)) * 100,
-    y: ((AREA.north - latitude) / (AREA.north - AREA.south)) * 100,
-  });
-  const centerOf = (here: Place[]) => ({
-    latitude: average(here.map((p) => p.latitude)),
-    longitude: average(here.map((p) => p.longitude)),
-  });
-  const baku = cities.has("Bakı") ? centerOf(cities.get("Bakı")!) : BAKU;
-  const bakuSpot = toMap(baku);
-
-  // Around Baku: real places in desktop pixels from Baku, then apart.
-  const pixelsPerLongitude = DESKTOP_WIDTH / (AREA.east - AREA.west);
-  const pixelsPerLatitude = DESKTOP_WIDTH / MAP_RATIO / (AREA.north - AREA.south);
-  const near = Object.keys(AROUND_BAKU).filter((name) => cities.has(name));
-  const placed = spread(
-    near.map((name) => {
-      const at = centerOf(cities.get(name)!);
-      return {
-        x: (at.longitude - baku.longitude) * pixelsPerLongitude,
-        y: (baku.latitude - at.latitude) * pixelsPerLatitude,
-        size: AROUND_BAKU[name].size,
-        fixed: AROUND_BAKU[name].fixed,
-      };
-    }),
-  );
-
-  const groups = [...cities].map(([key, here]): MapCity => {
-    const around = AROUND_BAKU[key];
-    const name = around ? key : mostUsed(here.flatMap((partner) => partner.city ?? []));
-    const spot = placed[near.indexOf(key)];
-    return {
-      name,
-      href: `${gymsHref}?city=${encodeURIComponent(name)}`,
-      ...(around ? bakuSpot : toMap(centerOf(here))),
-      nameSide: around?.nameSide ?? "below",
-      size: around?.size,
-      offset: around && key !== "Bakı" ? { x: spot.x, y: spot.y } : undefined,
-      partners: here as MapPartner[],
-    };
-  });
-
   // A partner without a pin on the map still counts in its city.
   for (const partner of partners) {
-    if (!partner.latitude || !partner.longitude) groups.find((group) => group.name === partner.city)?.partners.push(partner);
+    if (partner.latitude && partner.longitude) continue;
+    const here = [...cities].find(([key, list]) => key === partner.city || list.some((p) => p.city === partner.city));
+    here?.[1].push(partner as MapPartner & Place);
   }
-  return groups;
+
+  // Biggest first: it stays where it is, and its name is placed first.
+  const groups = [...cities]
+    .map(([key, here]) => {
+      const located = here.filter((p) => p.latitude && p.longitude);
+      const name = key === "Bakı" || BAKU_NEIGHBOURS.has(key) ? key : mostUsed(here.flatMap((partner) => partner.city ?? []));
+      const count = here.length;
+      return {
+        name,
+        href: `${gymsHref}?city=${encodeURIComponent(name)}`,
+        x: ((average(located.map((p) => p.longitude)) - AREA.west) / (AREA.east - AREA.west)) * 100,
+        y: ((AREA.north - average(located.map((p) => p.latitude))) / (AREA.north - AREA.south)) * 100,
+        tier: (count >= TIER_FROM.lg ? "lg" : count >= TIER_FROM.md ? "md" : "sm") as Tier,
+        partners: here as MapPartner[],
+      };
+    })
+    .sort((a, b) => b.partners.length - a.partners.length);
+
+  const layout = (width: number, size: (tier: Tier) => number) => {
+    const real = groups.map((group) => ({ x: (group.x / 100) * width, y: (group.y / 100) * (width / MAP_RATIO) }));
+    const placed = spread(groups.map((group, i) => ({ ...real[i], size: size(group.tier), fixed: i === 0 })));
+    return { real, placed };
+  };
+  const nudges = Object.fromEntries(
+    (Object.keys(LAYOUTS) as Layout[]).map((key) => {
+      const { real, placed } = layout(LAYOUTS[key], (tier) => SIZE[tier][key === "phone" ? "phone" : "desktop"]);
+      return [key, placed.map((spot, i) => ({ x: spot.x - real[i].x, y: spot.y - real[i].y }))];
+    }),
+  ) as Record<Layout, { x: number; y: number }[]>;
+  // Names are placed for the narrowest layout with names: tablets. Wider ones have more room.
+  const tablet = layout(LAYOUTS.tablet, (tier) => SIZE[tier].desktop).placed;
+  const sides = placeNames(groups.map((group, i) => ({ ...tablet[i], size: SIZE[group.tier].desktop, tier: group.tier, name: group.name })));
+
+  return groups.map((group, i) => ({
+    ...group,
+    nameSide: sides[i],
+    nudge: { phone: nudges.phone[i], tablet: nudges.tablet[i], desktop: nudges.desktop[i] },
+  }));
 }

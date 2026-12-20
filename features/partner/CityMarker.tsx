@@ -33,10 +33,10 @@ const CityMarker = ({ city, onEnter, onLeave }: CityMarkerProps) => {
         aria-label={`${city.name}: ${city.partners.length}`}
         className={cn(
           "relative grid cursor-pointer place-items-center rounded-full bg-cyan font-bold text-brand-navy shadow-lg ring-1 shadow-black/40 ring-white transition-transform duration-200 outline-none hover:scale-110 focus-visible:ring-4 data-[state=open]:scale-110 md:ring-2",
-          city.size === 20
-            ? "size-2.5 text-[5px] md:size-5 md:text-[10px] md:ring-1"
-            : city.size === 28
-              ? "size-3.5 text-[7px] md:size-7 md:text-xs"
+          city.tier === "sm"
+            ? "size-2.5 text-[5px] md:size-6 md:text-[11px] md:ring-1"
+            : city.tier === "md"
+              ? "size-3.5 text-[7px] md:size-8 md:text-xs"
               : "size-5 text-[9px] md:size-11 md:text-base",
         )}
       >
@@ -45,8 +45,8 @@ const CityMarker = ({ city, onEnter, onLeave }: CityMarkerProps) => {
           className={cn(
             "pointer-events-none absolute text-xs font-semibold whitespace-nowrap text-white md:text-base",
             // The smallest are too close together for names on phones; tapping shows it.
-            city.size === 20 && "hidden md:block md:text-xs",
-            city.size === 28 && "md:text-sm",
+            city.tier === "sm" && "hidden md:block md:text-xs",
+            city.tier === "md" && "text-[10px] md:text-sm",
             NAME_SIDE[city.nameSide],
           )}
         >

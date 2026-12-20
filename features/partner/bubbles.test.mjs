@@ -56,3 +56,14 @@ test("spread: around Baku nobody overlaps, fixed circles stay", async () => {
   // Each moves only a little from where it really is.
   assert.ok(Math.hypot(placed[2].x + 27, placed[2].y + 18) < 20);
 });
+
+test("placeNames: a name never lands on another circle or name", async () => {
+  const { placeNames } = await import("./map-cities.ts");
+  // Mingəçevir and Yevlax: the second sits right below the first.
+  const sides = placeNames([
+    { x: 100, y: 100, size: 24, tier: "sm", name: "Mingəçevir" },
+    { x: 104, y: 130, size: 24, tier: "sm", name: "Yevlax" },
+  ]);
+  assert.notEqual(sides[0], "below");
+  assert.equal(sides[1], "below");
+});

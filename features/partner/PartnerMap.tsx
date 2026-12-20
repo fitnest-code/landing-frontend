@@ -46,18 +46,25 @@ const PartnerMap = ({ cities }: { cities: MapCity[] }) => {
             key={city.name}
             className={cn(
               "absolute transition-opacity duration-300 hover:z-10",
-              city.offset
-                ? "translate-x-[calc(-50%+var(--dx)/2)] translate-y-[calc(-50%+var(--dy)/2)] md:translate-x-[calc(-50%+var(--dx))] md:translate-y-[calc(-50%+var(--dy))]"
-                : "-translate-1/2",
+              "translate-x-[calc(-50%+var(--px))] translate-y-[calc(-50%+var(--py))]",
+              "md:translate-x-[calc(-50%+var(--tx))] md:translate-y-[calc(-50%+var(--ty))]",
+              "xl:translate-x-[calc(-50%+var(--dx))] xl:translate-y-[calc(-50%+var(--dy))]",
               coveringCity && covers(coveringCity, city) && "opacity-0",
               coveringCity && coveringCity !== city && covers(coveringCity, city) && "pointer-events-none",
             )}
-            style={{
-              left: `${city.x}%`,
-              top: `${city.y}%`,
-              // Around Baku: its own spot, half as far on phones, where the circles are half as big.
-              ...(city.offset && ({ "--dx": `${city.offset.x}px`, "--dy": `${city.offset.y}px` } as React.CSSProperties)),
-            }}
+            style={
+              {
+                left: `${city.x}%`,
+                top: `${city.y}%`,
+                // Moved off its real spot just enough to cover no other circle, worked out per screen width.
+                "--px": `${city.nudge.phone.x}px`,
+                "--py": `${city.nudge.phone.y}px`,
+                "--tx": `${city.nudge.tablet.x}px`,
+                "--ty": `${city.nudge.tablet.y}px`,
+                "--dx": `${city.nudge.desktop.x}px`,
+                "--dy": `${city.nudge.desktop.y}px`,
+              } as React.CSSProperties
+            }
           >
             <CityMarker city={city} onEnter={() => open(city)} onLeave={close} />
           </li>
