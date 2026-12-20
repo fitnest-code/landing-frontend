@@ -12,7 +12,6 @@ import {
   MEMBERSHIP_LABELS,
   MetalFace,
   TIER_SURFACE,
-  type MembershipTier,
 } from "@/features/home/components/MembershipBadge";
 import type { LandingPackage } from "@/lib/api/landing";
 import { planFeatures } from "@/features/offers/lib/plan-feature";
@@ -24,17 +23,15 @@ import { Stagger } from "@/features/home/components/Reveal";
 export const PLAN_DURATIONS = [1, 3, 6, 12] as const;
 export type PlanDuration = (typeof PLAN_DURATIONS)[number];
 
-const POPULAR_TIER: MembershipTier = "platinum";
-
-/** A small white label for the most chosen plan and the best-value period. */
+/** A small orange label for the best-value period. */
 const Tag = ({ icon, className, children }: { icon: IconSvgElement; className?: string; children: string }) => (
   <span
     className={cn(
-      "inline-flex items-center gap-1 rounded-lg bg-white font-medium whitespace-nowrap text-brand shadow-[0_2px_8px_rgba(2,22,42,0.16)]",
+      "inline-flex items-center gap-1 rounded-full bg-energy font-semibold whitespace-nowrap text-white shadow-[0_4px_10px_rgba(255,106,66,0.35)]",
       className,
     )}
   >
-    <HugeiconsIcon aria-hidden icon={icon} size={14} strokeWidth={2} className="text-energy" />
+    <HugeiconsIcon aria-hidden icon={icon} size={14} strokeWidth={2.2} className="text-white" />
     {children}
   </span>
 );
@@ -97,6 +94,7 @@ const PlanPicker = ({
         original: option?.basePrice ?? 0,
         savings: option ? Math.max(0, option.basePrice - option.price) : 0,
         visits: option?.visitLimit,
+        popular: match?.popular === true,
         features: planFeatures(match?.benefits.length ? [...new Set(match.benefits)] : t.home.planFeatures[tier]),
       };
     });
@@ -114,7 +112,7 @@ const PlanPicker = ({
           value: month,
           label: `${month} ${t.home.monthShort}`,
           tag: month === 12 && (
-            <Tag icon={SaleTag01Icon} className="pointer-events-none absolute -top-5 right-0 py-1 pr-2.5 pl-2 text-xs">
+            <Tag icon={SaleTag01Icon} className="pointer-events-none absolute -top-3 -right-2 py-0.5 pr-2.5 pl-2 text-[11px]">
               {t.home.bestValue}
             </Tag>
           ),
@@ -130,20 +128,23 @@ const PlanPicker = ({
           return (
             <article
               key={plan.tier}
-              className="group flex h-full flex-col"
+              className="group relative flex h-full flex-col"
             >
+              {/* The most chosen plan: a tab on the card's top edge, taking no room, so the cards stay level. */}
+              {plan.popular && (
+                <p className="absolute bottom-full left-1/2 flex h-8 -translate-x-1/2 items-center gap-1.5 rounded-t-xl bg-brand px-4 text-xs font-semibold whitespace-nowrap text-white dark:bg-cyan dark:text-brand">
+                  <HugeiconsIcon aria-hidden icon={FavouriteIcon} size={14} strokeWidth={2.2} className="text-energy dark:text-brand" />
+                  {t.home.mostPopular}
+                </p>
+              )}
               <div
                 className={cn(
                   "relative aspect-[1.586] overflow-hidden rounded-2xl shadow-[0_16px_32px_-12px_rgba(2,22,42,0.35)]",
                   TIER_SURFACE[plan.tier],
+                  plan.popular && "ring-2 ring-brand dark:ring-cyan",
                 )}
               >
                 <MetalFace tier={plan.tier} as="h3" />
-                {plan.tier === POPULAR_TIER && (
-                  <Tag icon={FavouriteIcon} className="absolute top-5 left-6 py-1.5 pr-3 pl-2.5 text-xs">
-                    {t.home.mostPopular}
-                  </Tag>
-                )}
               </div>
 
               <div className="border-b border-border-muted pt-7 pb-5 text-heading">
@@ -159,8 +160,8 @@ const PlanPicker = ({
                   <p className="mt-2 flex min-h-6 items-center gap-2 text-sm">
                     {plan.savings > 0 && (
                       <>
-                        <del>{formatManat(plan.original)} ₼</del>
-                        <span className="rounded-lg bg-success-600/10 px-2 py-0.5 font-medium text-success-600 dark:bg-white">
+                        <del className="opacity-60">{formatManat(plan.original)} ₼</del>
+                        <span className="rounded-full bg-success-300/15 px-2.5 py-0.5 font-medium text-success-400 dark:bg-success-300/15 dark:text-success-200">
                           {formatManat(plan.savings)} ₼ {t.home.savingsLabel}
                         </span>
                       </>

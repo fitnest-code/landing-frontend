@@ -89,6 +89,8 @@ export type LandingPackage = {
   packageId: number;
   name: string;
   benefits: string[];
+  /** The plan most customers have now (counted by the API); none is when nobody has a plan yet. */
+  popular?: boolean;
   options: {
     optionId: number;
     durationMonths: number;
