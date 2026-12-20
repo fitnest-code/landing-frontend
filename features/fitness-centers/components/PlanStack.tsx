@@ -22,6 +22,9 @@ const TIER_TEXT: Record<MembershipTier, string> = {
   platinum: "text-[#343439]",
 };
 
+/** The width of a card on the plans page (four in a row) at desktop size. */
+const CARD_WIDTH = 280;
+
 /** How far a small card reaches under the open one. */
 const OVERLAP = 32;
 
@@ -37,7 +40,8 @@ export const PlanPack = ({ tiers, href, linkLabel, className }: PlanPackProps) =
   const [active, setActive] = useState(0);
   // The strip of a small card that stays visible: the same for any number of plans.
   const peek = 64;
-  const openWidth = `(100cqw - ${(tiers.length - 1) * peek}px)`;
+  // As big as a card on the plans page, whatever the number of plans; smaller only when the column is narrow.
+  const openWidth = `min(${CARD_WIDTH}px, 100cqw - ${(tiers.length - 1) * peek}px)`;
 
   return (
     // The open card has the shape of the cards on the plans page (a bank card).
@@ -58,7 +62,7 @@ export const PlanPack = ({ tiers, href, linkLabel, className }: PlanPackProps) =
             style={{
               zIndex: tiers.length - Math.abs(index - active),
               left: after ? `calc(${index * peek - peek - OVERLAP}px + ${openWidth})` : index * peek,
-              width: open ? `calc${openWidth}` : peek + OVERLAP,
+              width: open ? `calc(${openWidth})` : peek + OVERLAP,
             }}
           >
             {/* Before the text, so after opening a card Tab goes to it. */}
@@ -81,7 +85,7 @@ export const PlanPack = ({ tiers, href, linkLabel, className }: PlanPackProps) =
             <Link
               href={href}
               inert={!open}
-              style={{ width: `calc${openWidth}` }}
+              style={{ width: `calc(${openWidth})` }}
               className={cn(
                 "group relative block h-full overflow-hidden rounded-3xl p-4 transition-opacity focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-current motion-reduce:transition-none sm:p-6",
                 TIER_TEXT[tier],
