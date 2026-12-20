@@ -77,7 +77,7 @@ const PartnerPage = async ({ locale }: { locale: Locale }) => {
             titleClassName="text-white"
             descriptionClassName="text-white/75"
           />
-          <div className="mt-8 w-[calc(100%+2*var(--fn-edge))] max-w-[1000px] md:w-full">
+          <div className="mt-8 w-[calc(100%+2*var(--fn-edge))] max-w-[1200px] md:w-full">
             <PartnerMap cities={groupByCity(partners, gymsHref)} />
           </div>
         </Container>

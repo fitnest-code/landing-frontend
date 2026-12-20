@@ -29,8 +29,11 @@ const CityMarker = ({ city, onEnter, onLeave }: CityMarkerProps) => {
         {city.partners.length}
         <span
           className={cn(
-            "pointer-events-none absolute left-1/2 -translate-x-1/2 text-xs font-semibold whitespace-nowrap text-white md:text-base",
-            city.nameAbove ? "bottom-full mb-1 md:mb-1.5" : "top-full mt-1 md:mt-1.5",
+            "pointer-events-none absolute text-xs font-semibold whitespace-nowrap text-white md:text-base",
+            // Absheron column: the name goes left on phones, where there is no room past the edge.
+            city.nameRight
+              ? "top-1/2 right-full mr-1 -translate-y-1/2 md:right-auto md:left-full md:mr-0 md:ml-2.5"
+              : "top-full left-1/2 mt-1 -translate-x-1/2 md:mt-1.5",
           )}
         >
           {city.name}

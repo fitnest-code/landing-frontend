@@ -40,6 +40,38 @@ const PartnerMap = ({ cities }: { cities: MapCity[] }) => {
         fetchPriority="high"
         className="opacity-45"
       />
+      {/* Absheron: a pin where each place is, a line to its number in the column. */}
+      <svg aria-hidden className="pointer-events-none absolute inset-0 size-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+        {cities.map((city) =>
+          city.pin ? (
+            <line
+              key={city.name}
+              x1={city.pin.x}
+              y1={city.pin.y}
+              x2={city.x}
+              y2={city.y}
+              vectorEffect="non-scaling-stroke"
+              className={cn(
+                "stroke-cyan/60 transition-opacity duration-300 [stroke-width:1.25]",
+                coveringCity && covers(coveringCity, city) && "opacity-0",
+              )}
+            />
+          ) : null,
+        )}
+      </svg>
+      {cities.map((city) =>
+        city.pin ? (
+          <span
+            key={city.name}
+            aria-hidden
+            className={cn(
+              "absolute size-1.5 -translate-1/2 rounded-full bg-cyan ring-2 ring-cyan/30 transition-opacity duration-300 md:size-2.5 md:ring-4",
+              coveringCity && covers(coveringCity, city) && "opacity-0",
+            )}
+            style={{ left: `${city.pin.x}%`, top: `${city.pin.y}%` }}
+          />
+        ) : null,
+      )}
       <ul>
         {cities.map((city) => (
           <li
