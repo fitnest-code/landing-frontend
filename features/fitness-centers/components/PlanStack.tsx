@@ -22,8 +22,8 @@ const TIER_TEXT: Record<MembershipTier, string> = {
   platinum: "text-[#343439]",
 };
 
-/** The width of a card on the plans page (four in a row) at desktop size. */
-const CARD_WIDTH = 280;
+/** There are four plans (bronze to platinum). */
+const MAX_PLANS = 4;
 
 /** How far a small card reaches under the open one. */
 const OVERLAP = 32;
@@ -40,12 +40,16 @@ export const PlanPack = ({ tiers, href, linkLabel, className }: PlanPackProps) =
   const [active, setActive] = useState(0);
   // The strip of a small card that stays visible: the same for any number of plans.
   const peek = 64;
-  // As big as a card on the plans page, whatever the number of plans; smaller only when the column is narrow.
-  const openWidth = `min(${CARD_WIDTH}px, 100cqw - ${(tiers.length - 1) * peek}px)`;
+  // The open card is as big as with all four plans, so a gym with one plan does not get a huge card.
+  const openWidth = `100cqw - ${(MAX_PLANS - 1) * peek}px`;
 
   return (
     // The open card has the shape of the cards on the plans page (a bank card).
-    <div className={cn("relative", className)} style={{ height: `calc(${openWidth} / 1.586)` }}>
+    // Centred: with fewer plans the pack is narrower than the column.
+    <div
+      className={cn("relative mx-auto", className)}
+      style={{ height: `calc((${openWidth}) / 1.586)`, width: `calc(${openWidth} + ${(tiers.length - 1) * peek}px)` }}
+    >
       {tiers.map((tier, index) => {
         const open = index === active;
         const after = index > active;
