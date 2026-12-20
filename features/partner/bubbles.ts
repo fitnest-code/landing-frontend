@@ -1,7 +1,7 @@
 import { MAP_RATIO, type MapCity, type MapPartner } from "./map-cities";
 
 /** Everything here is in percent of the map's width. */
-const BUBBLE = 6.8;
+const BUBBLE = 5.2;
 /** How far the circle may reach over the sides of the map. The page has at least this much room there. */
 const OVERHANG = 4;
 /** Half the size of a city's number with its name. */
