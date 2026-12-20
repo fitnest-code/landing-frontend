@@ -39,3 +39,20 @@ test("Baku hides Sumgait but not Ganja", () => {
   const [baku, sumgait, ganja] = [city(89.1, 42.8, 38), city(85.7, 37.8, 6), city(28.8, 35, 6)];
   assert.deepEqual([covers(baku, sumgait), covers(baku, ganja), covers(ganja, baku)], [true, false, false]);
 });
+
+test("spread: around Baku nobody overlaps, fixed circles stay", async () => {
+  const { spread } = await import("./map-cities.ts");
+  const placed = spread([
+    { x: 0, y: 0, size: 44, fixed: true },
+    { x: -38, y: -48, size: 28, fixed: true },
+    { x: -27, y: -18, size: 20 },
+    { x: -25, y: -22, size: 20 },
+    { x: -19, y: -41, size: 20 },
+  ]);
+  assert.deepEqual([placed[0].x, placed[0].y, placed[1].x, placed[1].y], [0, 0, -38, -48]);
+  placed.forEach((a, i) =>
+    placed.slice(i + 1).forEach((b) => assert.ok(Math.hypot(a.x - b.x, a.y - b.y) >= (a.size + b.size) / 2 + 2.9)),
+  );
+  // Each moves only a little from where it really is.
+  assert.ok(Math.hypot(placed[2].x + 27, placed[2].y + 18) < 20);
+});

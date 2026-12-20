@@ -7,6 +7,13 @@ import { cn } from "@/lib/utils";
 import { pickPartners } from "./bubbles";
 import type { MapCity } from "./map-cities";
 
+const NAME_SIDE: Record<MapCity["nameSide"], string> = {
+  below: "top-full left-1/2 mt-1 -translate-x-1/2 md:mt-1.5",
+  above: "bottom-full left-1/2 mb-1 -translate-x-1/2 md:mb-1.5",
+  left: "top-1/2 right-full mr-1 -translate-y-1/2 md:mr-2",
+  right: "top-1/2 left-full ml-1 -translate-y-1/2 md:ml-2",
+};
+
 /** Four full rows of the list. */
 const LIST_PLACES = 12;
 
@@ -24,16 +31,23 @@ const CityMarker = ({ city, onEnter, onLeave }: CityMarkerProps) => {
         // For the mouse the circle is already open.
         onClick={(event) => (event.nativeEvent as globalThis.PointerEvent).pointerType === "mouse" && event.preventDefault()}
         aria-label={`${city.name}: ${city.partners.length}`}
-        className="relative grid size-5 cursor-pointer place-items-center rounded-full bg-cyan text-[9px] font-bold text-brand-navy shadow-lg ring-1 shadow-black/40 ring-white transition-transform duration-200 outline-none hover:scale-110 focus-visible:ring-4 data-[state=open]:scale-110 md:size-11 md:text-base md:ring-2"
+        className={cn(
+          "relative grid cursor-pointer place-items-center rounded-full bg-cyan font-bold text-brand-navy shadow-lg ring-1 shadow-black/40 ring-white transition-transform duration-200 outline-none hover:scale-110 focus-visible:ring-4 data-[state=open]:scale-110 md:ring-2",
+          city.size === 20
+            ? "size-2.5 text-[5px] md:size-5 md:text-[10px] md:ring-1"
+            : city.size === 28
+              ? "size-3.5 text-[7px] md:size-7 md:text-xs"
+              : "size-5 text-[9px] md:size-11 md:text-base",
+        )}
       >
         {city.partners.length}
         <span
           className={cn(
             "pointer-events-none absolute text-xs font-semibold whitespace-nowrap text-white md:text-base",
-            // Absheron column: the name goes left on phones, where there is no room past the edge.
-            city.nameRight
-              ? "top-1/2 right-full mr-1 -translate-y-1/2 md:right-auto md:left-full md:mr-0 md:ml-2.5"
-              : "top-full left-1/2 mt-1 -translate-x-1/2 md:mt-1.5",
+            // The smallest are too close together for names on phones; tapping shows it.
+            city.size === 20 && "hidden md:block md:text-xs",
+            city.size === 28 && "md:text-sm",
+            NAME_SIDE[city.nameSide],
           )}
         >
           {city.name}
