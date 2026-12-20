@@ -1,12 +1,26 @@
 import { Dumbbell01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import RemoteImage from "@/components/common/RemoteImage";
-import { MEMBERSHIP_LABELS, TIER_FACE, TIER_SURFACE, TierIcon } from "@/features/home/components/MembershipBadge";
+import {
+  MEMBERSHIP_LABELS,
+  TIER_FACE,
+  TIER_SURFACE,
+  TierIcon,
+  type MembershipTier,
+} from "@/features/home/components/MembershipBadge";
 import type { LandingGymDetail } from "@/lib/api/landing";
 import { cn } from "@/lib/utils";
 import SectionTitle from "./SectionTitle";
 
 type Plans = NonNullable<LandingGymDetail["planServices"]>;
+
+/** Each plan's metal for its ticks: deep enough to see on white, lighter on the dark page. */
+const TICK: Record<MembershipTier, string> = {
+  bronze: "text-[#a86d38] dark:text-[#d9a774]",
+  silver: "text-[#67749a] dark:text-[#a3aec5]",
+  gold: "text-[#a97f1c] dark:text-[#e9c66e]",
+  platinum: "text-[#6b6b72] dark:text-[#c2c2c8]",
+};
 
 type PlanServicesProps = {
   plans: Plans;
@@ -86,17 +100,14 @@ const PlanServices = ({ plans, labels }: PlanServicesProps) => {
                   return (
                     <td key={membership} className="text-center transition-colors duration-200 last:rounded-r-xl">
                       {has ? (
-                        // A tick in the plan's own metal, so it reads as "this plan has it".
-                        <span
+                        <HugeiconsIcon
                           role="img"
                           aria-label={labels.included}
-                          className={cn(
-                            "mx-auto flex size-6 items-center justify-center rounded-full text-white shadow-[0_2px_6px_rgba(2,22,42,0.18)] transition-transform duration-200 group-hover:scale-110 motion-reduce:transition-none",
-                            TIER_FACE[membership].figure,
-                          )}
-                        >
-                          <HugeiconsIcon aria-hidden icon={Tick02Icon} size={15} strokeWidth={2.6} />
-                        </span>
+                          icon={Tick02Icon}
+                          size={22}
+                          strokeWidth={2.2}
+                          className={cn("mx-auto", TICK[membership])}
+                        />
                       ) : (
                         <span role="img" aria-label={labels.notIncluded} className="mx-auto block h-0.5 w-3 rounded-full bg-border-muted" />
                       )}
