@@ -9,19 +9,59 @@ import CityMarker from "./CityMarker";
 import { covers } from "./bubbles";
 import { MAP_RATIO, type MapCity } from "./map-cities";
 
-/** Cities with their partners. Pointing at a city opens it there; the cities under it are hidden meanwhile. */
+/** A circle opens only after the mouse rests on it this long, so passing over the map opens nothing. */
+const HOLD_MS = 1200;
+
+/**
+ * Cities with their partners. Resting on a city for HOLD_MS (or a click) opens it there, with a ring filling
+ * meanwhile. The cities under the open one are hidden.
+ */
 const PartnerMap = ({ cities }: { cities: MapCity[] }) => {
   const [openCity, setOpenCity] = useState<MapCity | null>(null);
   /** Still there while its circle closes, so the hidden cities do not show between the leaving logos. */
   const [coveringCity, setCoveringCity] = useState<MapCity | null>(null);
+  const [holding, setHolding] = useState<string | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const holdTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const mapRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => () => clearTimeout(closeTimer.current), []);
+  useEffect(
+    () => () => {
+      clearTimeout(closeTimer.current);
+      clearTimeout(holdTimer.current);
+    },
+    [],
+  );
 
-  const open = (city: MapCity) => {
+  /** Opens where the circle is drawn, which may be a little off the city's real spot. */
+  const open = (city: MapCity, marker?: Element) => {
     clearTimeout(closeTimer.current);
-    setOpenCity(city);
-    setCoveringCity(city);
+    clearTimeout(holdTimer.current);
+    setHolding(null);
+    const map = mapRef.current?.getBoundingClientRect();
+    const dot = marker?.getBoundingClientRect();
+    const shown =
+      map && dot
+        ? {
+            ...city,
+            x: ((dot.left + dot.width / 2 - map.left) / map.width) * 100,
+            y: ((dot.top + dot.height / 2 - map.top) / map.height) * 100,
+          }
+        : city;
+    setOpenCity(shown);
+    setCoveringCity(shown);
+  };
+  const enter = (city: MapCity, marker: Element, now = false) => {
+    if (now || openCity?.name === city.name) return open(city, marker);
+    clearTimeout(closeTimer.current);
+    clearTimeout(holdTimer.current);
+    setHolding(city.name);
+    holdTimer.current = setTimeout(() => open(city, marker), HOLD_MS);
+  };
+  const leave = () => {
+    clearTimeout(holdTimer.current);
+    setHolding(null);
+    close();
   };
   // The short wait lets the mouse travel from the number to the circle.
   const close = () => {
@@ -30,7 +70,7 @@ const PartnerMap = ({ cities }: { cities: MapCity[] }) => {
   };
 
   return (
-    <div className="relative w-full" style={{ aspectRatio: MAP_RATIO }}>
+    <div ref={mapRef} className="relative w-full" style={{ aspectRatio: MAP_RATIO }}>
       <Image
         src="/images/partner/azerbaijan-dots.svg"
         alt=""
@@ -50,7 +90,7 @@ const PartnerMap = ({ cities }: { cities: MapCity[] }) => {
               "md:translate-x-[calc(-50%+var(--tx))] md:translate-y-[calc(-50%+var(--ty))]",
               "xl:translate-x-[calc(-50%+var(--dx))] xl:translate-y-[calc(-50%+var(--dy))]",
               coveringCity && covers(coveringCity, city) && "opacity-0",
-              coveringCity && coveringCity !== city && covers(coveringCity, city) && "pointer-events-none",
+              coveringCity && coveringCity.name !== city.name && covers(coveringCity, city) && "pointer-events-none",
             )}
             style={
               {
@@ -66,7 +106,13 @@ const PartnerMap = ({ cities }: { cities: MapCity[] }) => {
               } as React.CSSProperties
             }
           >
-            <CityMarker city={city} onEnter={() => open(city)} onLeave={close} />
+            <CityMarker
+              city={city}
+              holding={holding === city.name}
+              holdMs={HOLD_MS}
+              onEnter={(marker, now) => enter(city, marker, now)}
+              onLeave={leave}
+            />
           </li>
         ))}
       </ul>

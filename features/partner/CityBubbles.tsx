@@ -49,15 +49,6 @@ const CityBubbles = ({ city, onEnter, onLeave }: CityBubblesProps) => {
       className="absolute z-20 aspect-square rounded-full"
       style={{ left: `${x - radius}%`, top: `${(y - radius) * MAP_RATIO}%`, width: `${2 * radius}%` }}
     >
-      {/* Blurs the map behind the logos. Comes softly once half of them are there, so it is never seen alone. */}
-      <motion.div
-        initial={reduceMotion ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, ease: "easeInOut", delay: (count * STEP) / 2 }}
-        exit={{ opacity: 0, transition: { duration: reduceMotion ? 0 : 0.25 } }}
-        className="absolute -inset-[4%] rounded-full mask-[radial-gradient(closest-side,#000_75%,transparent)] backdrop-blur-xs"
-      />
-
       <motion.div {...motionOf(0)} className="absolute -translate-1/2 p-px md:p-1" style={box({ x: 0, y: 0 })}>
         <div className="flex size-full flex-col items-center justify-center gap-0.5 rounded-full bg-cyan text-brand-navy">
           {/* A long name does not fit into the circle at the normal size. */}
