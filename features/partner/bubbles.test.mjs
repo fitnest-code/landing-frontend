@@ -67,3 +67,15 @@ test("placeNames: a name never lands on another circle or name", async () => {
   assert.notEqual(sides[0], "below");
   assert.equal(sides[1], "below");
 });
+
+test("placeNames: a side must be free at every screen width", async () => {
+  const { placeNames } = await import("./map-cities.ts");
+  // Sumqayıt and Abşeron: apart on tablets, but on desktops Abşeron moves under Sumqayıt's name.
+  const circles = [
+    { x: 100, y: 100, size: 32, tier: "md", name: "Sumqayıt" },
+    { x: 100, y: 200, size: 24, tier: "sm", name: "Abşeron" },
+  ];
+  assert.equal(placeNames(circles)[0], "below");
+  const sides = placeNames(circles, [[{ x: 100, y: 100 }, { x: 110, y: 135 }]]);
+  assert.notEqual(sides[0], "below");
+});

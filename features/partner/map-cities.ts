@@ -64,25 +64,33 @@ type Box = { left: number; top: number; right: number; bottom: number };
 const overlaps = (a: Box, b: Box) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
 const SIDES: MapCity["nameSide"][] = ["below", "right", "left", "above"];
 
-/** Each name on the first side, from below round to above, that covers no circle and no name placed before. */
-export function placeNames(circles: { x: number; y: number; size: number; tier: Tier; name: string }[]) {
-  const discs: Box[] = circles.map(({ x, y, size }) => ({ left: x - size / 2, top: y - size / 2, right: x + size / 2, bottom: y + size / 2 }));
-  const taken: Box[] = [];
-  return circles.map(({ x, y, size, tier, name }, index) => {
+/**
+ * Each name on the first side, from below round to above, that covers no circle and no name placed before.
+ * `alsoAt` are the same circles at other screen widths: the side must be free at every one of them.
+ */
+export function placeNames(circles: { x: number; y: number; size: number; tier: Tier; name: string }[], alsoAt: { x: number; y: number }[][] = []) {
+  const layouts = [circles, ...alsoAt.map((spots) => circles.map((circle, i) => ({ ...circle, ...spots[i] })))];
+  const discs: Box[][] = layouts.map((at) => at.map(({ x, y, size }) => ({ left: x - size / 2, top: y - size / 2, right: x + size / 2, bottom: y + size / 2 })));
+  const taken: Box[][] = layouts.map(() => []);
+  return circles.map(({ size, tier, name }, index) => {
     const { height, letter } = NAME[tier];
     const width = name.length * letter;
     const reach = size / 2 + 4;
-    const boxes: Record<MapCity["nameSide"], Box> = {
-      below: { left: x - width / 2, right: x + width / 2, top: y + reach, bottom: y + reach + height },
-      above: { left: x - width / 2, right: x + width / 2, top: y - reach - height, bottom: y - reach },
-      right: { left: x + reach, right: x + reach + width, top: y - height / 2, bottom: y + height / 2 },
-      left: { left: x - reach - width, right: x - reach, top: y - height / 2, bottom: y + height / 2 },
-    };
+    const boxesAt = layouts.map((at): Record<MapCity["nameSide"], Box> => {
+      const { x, y } = at[index];
+      return {
+        below: { left: x - width / 2, right: x + width / 2, top: y + reach, bottom: y + reach + height },
+        above: { left: x - width / 2, right: x + width / 2, top: y - reach - height, bottom: y - reach },
+        right: { left: x + reach, right: x + reach + width, top: y - height / 2, bottom: y + height / 2 },
+        left: { left: x - reach - width, right: x - reach, top: y - height / 2, bottom: y + height / 2 },
+      };
+    });
     const free = (side: MapCity["nameSide"]) =>
-      !discs.some((disc, other) => other !== index && overlaps(boxes[side], disc)) &&
-      !taken.some((box) => overlaps(boxes[side], box));
+      boxesAt.every((boxes, l) =>
+        !discs[l].some((disc, other) => other !== index && overlaps(boxes[side], disc)) &&
+        !taken[l].some((box) => overlaps(boxes[side], box)));
     const side = SIDES.find(free) ?? "below";
-    taken.push(boxes[side]);
+    boxesAt.forEach((boxes, l) => taken[l].push(boxes[side]));
     return side;
   });
 }
@@ -170,9 +178,13 @@ export function groupByCity(partners: MapPartner[], gymsHref: string): MapCity[]
       return [key, placed.map((spot, i) => ({ x: spot.x - real[i].x, y: spot.y - real[i].y }))];
     }),
   ) as Record<Layout, { x: number; y: number }[]>;
-  // Names are placed for the narrowest layout with names: tablets. Wider ones have more room.
+  // Names show from tablets up; circles move differently on wide desktops, so a side must be free in both layouts.
   const tablet = layout(LAYOUTS.tablet, (tier) => SIZE[tier].desktop).placed;
-  const sides = placeNames(groups.map((group, i) => ({ ...tablet[i], size: SIZE[group.tier].desktop, tier: group.tier, name: group.name })));
+  const desktop = layout(LAYOUTS.desktop, (tier) => SIZE[tier].desktop).placed;
+  const sides = placeNames(
+    groups.map((group, i) => ({ ...tablet[i], size: SIZE[group.tier].desktop, tier: group.tier, name: group.name })),
+    [desktop],
+  );
 
   return groups.map((group, i) => ({
     ...group,
