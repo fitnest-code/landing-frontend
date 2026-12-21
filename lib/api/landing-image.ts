@@ -1,4 +1,5 @@
 import "server-only";
+import { LANDING_API } from "@/lib/api/landing-origin";
 
 type ImageContext = { params: Promise<{ fileId: string }> };
 
@@ -13,6 +14,8 @@ export const imageRoute =
     for (const source of sources) {
       try {
         const image = await fetch(`${source}/${fileId}`, {
+          // The gateway serves pictures only to this website (each one opens a storage stream); the key never leaves the server.
+          headers: source.startsWith(LANDING_API) ? { "X-FitNest-Landing-Key": process.env.LANDING_API_KEY?.trim() ?? "" } : undefined,
           next: { revalidate: 86400 },
           signal: AbortSignal.timeout(20_000),
         });
