@@ -1,19 +1,6 @@
 import type { ReactNode } from "react";
 import type { SendResult } from "@/lib/api/landing-client";
 import { useI18n } from "@/lib/i18n/provider";
-import { CONTACT_PHONE } from "@/lib/constants/app-links";
-
-export function withPhone(template: string, phone = CONTACT_PHONE): ReactNode {
-  const parts = template.split("{phone}");
-  if (parts.length === 1) return template;
-  return (
-    <>
-      {parts[0]}
-      <span className="font-semibold">{phone}</span>
-      {parts.slice(1).join("{phone}")}
-    </>
-  );
-}
 
 export const FormSuccess = ({
   title,

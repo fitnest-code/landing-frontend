@@ -7,7 +7,7 @@ import * as z from "zod";
 import { corporateFormSchema } from "@/schemas/schemas";
 import { sendForm, type SendResult } from "@/lib/api/landing-client";
 import { FIELD_CLASS } from "@/components/common/field";
-import { FormSuccess, SendError, withPhone } from "@/components/common/FormFeedback";
+import { FormSuccess, SendError } from "@/components/common/FormFeedback";
 import { useI18n } from "@/lib/i18n/provider";
 import { cn } from "@/lib/utils";
 import ContactThemeIcon from "@/features/contact/ContactThemeIcon";
@@ -80,7 +80,7 @@ const CorporateForm = ({ className }: { className?: string }) => {
         id="corporate-offer"
         className={cn("w-full rounded-3xl border border-border-muted bg-page p-5 sm:p-8", className)}
       >
-        <FormSuccess title={copy.successTitle} body={withPhone(copy.success)} />
+        <FormSuccess title={copy.successTitle} body={copy.success} />
       </div>
     );
   }

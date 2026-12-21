@@ -2,7 +2,7 @@
 
 import { useMemo, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { FormSuccess, SendError, withPhone } from "@/components/common/FormFeedback";
+import { FormSuccess, SendError } from "@/components/common/FormFeedback";
 import { addLocaleToPathname } from "@/lib/i18n/config";
 import { useI18n } from "@/lib/i18n/provider";
 import { sendForm, type SendResult } from "@/lib/api/landing-client";
@@ -88,7 +88,7 @@ const BmiLeadForm = ({ height, weight, age, gender, onMissingMetrics, initialGoa
   };
 
   if (status === "success") {
-    return <FormSuccess title={t.bmi.contactSuccessTitle} body={withPhone(t.bmi.contactSuccess)} />;
+    return <FormSuccess title={t.bmi.contactSuccessTitle} body={t.bmi.contactSuccess} />;
   }
 
   return (
