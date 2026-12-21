@@ -1,115 +1,56 @@
-import { NextResponse } from "next/server";
-import { LANDING_KEY_HEADER } from "@/lib/api/landing-key";
-import {
-  isAllowedProxyPath,
-  proxyRateLimitKey,
-  resolveProxyUpstream,
-} from "@/lib/api/proxy-allowlist";
-import { clientIpFromRequest, consumeRateLimit } from "@/lib/api/proxy-rate-limit";
+import { LANDING_API } from "@/lib/api/landing-origin";
 
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
-
+/** Exactly what the browser needs. Everything else is read on the server. */
+const READS = /^(?:goals|(?:gyms|stores)(?:\/(?:filters|places|[1-9][0-9]{0,17}))?)$/;
+const FORMS = new Set(["contact-messages", "partner-applications", "bmi-requests"]);
 const MAX_BODY_BYTES = 32 * 1024;
-const FORWARD_HEADERS = ["accept", "accept-language", "content-type"] as const;
 
-const apiBase = (
-  process.env.API_BASE_URL ?? "https://api-dev.fitnest.az/api/v1"
-).replace(/\/$/, "");
+type RouteContext = { params: Promise<{ path: string[] }> };
 
-async function proxy(request: Request, segments: string[]) {
-  if (!isAllowedProxyPath(segments)) {
-    return NextResponse.json({ message: "Not found" }, { status: 404 });
-  }
+const refuse = (status: number) => Response.json({ message: "Request refused" }, { status });
 
-  const method = request.method.toUpperCase();
-  if (method === "OPTIONS") {
-    return new NextResponse(null, { status: 204 });
-  }
-  if (method !== "GET" && method !== "POST") {
-    return NextResponse.json({ message: "Method not allowed" }, { status: 405 });
-  }
-
-  const joined = segments.join("/");
-  const ip = clientIpFromRequest(request);
-  const rate = proxyRateLimitKey(method, joined);
-  if (rate && !consumeRateLimit(`${ip}:${rate.key}`, rate.limit)) {
-    return NextResponse.json(
-      { message: "Too many requests. Please wait a moment." },
-      {
-        status: 429,
-        headers: {
-          "Retry-After": "60",
-          "X-RateLimit-Remaining": "0",
-        },
-      },
-    );
-  }
-
-  const incomingLength = Number(request.headers.get("content-length") ?? "0");
-  if (incomingLength > MAX_BODY_BYTES) {
-    return NextResponse.json({ message: "Payload too large" }, { status: 413 });
-  }
-
-  const search = new URL(request.url).search;
-  const target = resolveProxyUpstream(apiBase, joined, search);
-  const headers = new Headers();
-  for (const name of FORWARD_HEADERS) {
-    const value = request.headers.get(name);
-    if (value) headers.set(name, value);
-  }
-  headers.set("x-forwarded-for", ip);
-  const landingKey = process.env.LANDING_API_KEY?.trim();
-  if (landingKey) {
-    headers.set(LANDING_KEY_HEADER, landingKey);
-  }
-
-  let body: ArrayBuffer | undefined;
-  if (method === "POST") {
-    body = await request.arrayBuffer();
-    if (body.byteLength > MAX_BODY_BYTES) {
-      return NextResponse.json({ message: "Payload too large" }, { status: 413 });
-    }
-  }
-
-  let upstream: Response;
+/** Limits for forms are in the gateway. */
+async function forward(path: string, init: RequestInit) {
+  let answer: Response;
   try {
-    upstream = await fetch(target, {
-      method,
-      headers,
-      body,
+    answer = await fetch(`${LANDING_API}/${path}`, {
+      ...init,
       redirect: "manual",
       cache: "no-store",
       signal: AbortSignal.timeout(15_000),
     });
   } catch {
-    return NextResponse.json({ message: "Service unavailable" }, { status: 502 });
+    return refuse(502);
   }
+  const headers = new Headers();
+  for (const name of ["content-type", "cache-control", "retry-after"]) {
+    const value = answer.headers.get(name);
+    if (value) headers.set(name, value);
+  }
+  return new Response(answer.body, { status: answer.status, headers });
+}
 
-  const responseHeaders = new Headers();
-  const contentType = upstream.headers.get("content-type");
-  if (contentType) responseHeaders.set("content-type", contentType);
-  const retryAfter = upstream.headers.get("retry-after");
-  if (retryAfter) responseHeaders.set("retry-after", retryAfter);
+export async function GET(request: Request, { params }: RouteContext) {
+  const path = (await params).path.join("/");
+  return READS.test(path) ? forward(path + new URL(request.url).search, {}) : refuse(404);
+}
 
-  return new NextResponse(upstream.body, {
-    status: upstream.status,
-    headers: responseHeaders,
+export async function POST(request: Request, { params }: RouteContext) {
+  const path = (await params).path.join("/");
+  if (!FORMS.has(path)) return refuse(404);
+  // Another website cannot send JSON here without the browser asking first, and that is never allowed.
+  const contentType = request.headers.get("content-type") ?? "";
+  if (!contentType.startsWith("application/json")) return refuse(415);
+  if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY_BYTES) return refuse(413);
+  const body = await request.arrayBuffer();
+  if (body.byteLength > MAX_BODY_BYTES) return refuse(413);
+
+  const headers = new Headers({
+    "Content-Type": contentType,
+    "X-FitNest-Landing-Key": process.env.LANDING_API_KEY?.trim() ?? "",
   });
-}
-
-type RouteContext = { params: Promise<{ path: string[] }> };
-
-export async function GET(request: Request, context: RouteContext) {
-  const { path } = await context.params;
-  return proxy(request, path ?? []);
-}
-
-export async function POST(request: Request, context: RouteContext) {
-  const { path } = await context.params;
-  return proxy(request, path ?? []);
-}
-
-export async function OPTIONS() {
-  return new NextResponse(null, { status: 204 });
+  // Cloudflare sets it. X-Forwarded-For only has the address of our own server, the same for everyone.
+  const visitor = request.headers.get("cf-connecting-ip");
+  if (visitor) headers.set("X-FitNest-Visitor-IP", visitor);
+  return forward(path, { method: "POST", headers, body });
 }

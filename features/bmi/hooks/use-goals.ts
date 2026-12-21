@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { getGoals } from "../api/goals";
-import type { GoalItem } from "../api/types";
+import type { LandingGoal } from "@/lib/api/landing";
+import { fetchGoals } from "@/lib/api/landing-client";
 
 export const goalsKeys = {
   all: ["goals"] as const,
@@ -8,7 +8,7 @@ export const goalsKeys = {
 };
 
 type UseGoalsOptions = {
-  initialGoals?: GoalItem[];
+  initialGoals?: LandingGoal[];
   initialLocale?: string;
 };
 
@@ -18,7 +18,7 @@ export function useGoals(locale: string, options: UseGoalsOptions = {}) {
 
   return useQuery({
     queryKey: goalsKeys.list(locale),
-    queryFn: () => getGoals(locale),
+    queryFn: () => fetchGoals(locale),
     initialData: seeded ? options.initialGoals : undefined,
     staleTime: 30 * 1000,
     refetchOnMount: "always",

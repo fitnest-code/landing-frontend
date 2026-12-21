@@ -87,7 +87,7 @@ export default function ElaqeLinksPage() {
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex w-full items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3.5 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#00dbdb]/40 hover:bg-white/[0.1] active:translate-y-0 active:scale-[0.99]"
+              className="group flex w-full items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3.5 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#00dbdb]/40 hover:bg-white/[0.1]"
             >
               <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-white">
                 <Icon />

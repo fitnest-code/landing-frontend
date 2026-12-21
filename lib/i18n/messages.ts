@@ -2,8 +2,14 @@ import type { Locale } from "./config";
 
 export type Messages = {
   nav: {
+    payment: string;
+    allPayments: string;
+    hallsHint: string;
+    fitStoreHint: string;
+    aboutHint: string;
+    corporate: string;
+    contactHint: string;
     halls: string;
-    hallsDropdown: string;
     plans: string;
     market: string;
     faq: string;
@@ -13,9 +19,23 @@ export type Messages = {
     howItWorks: string;
     business: string;
     downloadApp: string;
-    corporate: string;
-    becomePartner: string;
+    partners: string;
     toggleTheme: string;
+  };
+  cookies: {
+    title: string;
+    text: string;
+    allow: string;
+    decline: string;
+    manage: string;
+    close: string;
+    alwaysOn: string;
+    necessary: string;
+    necessaryText: string;
+    statistics: string;
+    statisticsText: string;
+    confirm: string;
+    allowAll: string;
   };
   footer: {
     privacy: string;
@@ -35,7 +55,6 @@ export type Messages = {
     news: string;
     corporate: string;
     becomePartner: string;
-    specialOffers: string;
     faq: string;
     copyright: string;
   };
@@ -47,6 +66,15 @@ export type Messages = {
     heroLine2: string;
     heroLine3: string;
     viewPackages: string;
+    heroGyms: string;
+    heroTrainers: string;
+    heroPlatinum: string;
+    heroPlans: string;
+    heroPause: string;
+    heroPlay: string;
+    downloadTitle: string;
+    downloadDescription: string;
+    downloadClose: string;
     qrDownloadTitle: string;
     qrDownloadSubtitle: string;
     packageTiers: string;
@@ -60,14 +88,14 @@ export type Messages = {
     stats: { value: string; label: string }[];
     howTitle: string;
     howEyebrow: string;
+    trustedBy: string;
     howHeading: string;
-    howItems: { title: string; desc: string }[];
+    howItems: { step: string; title: string; tag: string }[];
+    howQrChips: string[];
     whyEyebrow: string;
     whyHeading: string;
-    whyLeftTitle: string;
-    whyLeftItems: string[];
-    whyRightTitle: string;
-    whyRightItems: string[];
+    whySubtitle: string;
+    whyCards: { title: string; desc: string }[];
     gymsEyebrow: string;
     gymsHeading: string;
     allGyms: string;
@@ -77,7 +105,6 @@ export type Messages = {
     viewPlans: string;
     plansEyebrow: string;
     plansHeading: string;
-    plansDescription: string;
     monthShort: string;
     mostPopular: string;
     bestValue: string;
@@ -111,9 +138,9 @@ export type Messages = {
     bmiEyebrow: string;
     bmiHeading: string;
     bmiDescription: string;
-    bmiCta: string;
     heightLabel: string;
     weightLabel: string;
+    bmiHealthyWeight: string;
     bmiLow: string;
     bmiNormal: string;
     bmiOver: string;
@@ -139,14 +166,43 @@ export type Messages = {
     appHeading: string;
     appDescription: string;
     benefits: { label: string; value?: string; checked?: boolean }[];
-    durationsEyebrow: string;
-    durationsHeading: string;
-    durationCards: { months: number; label: string; description: string }[];
+    moreFeatures: string;
+    lessFeatures: string;
+    faq: {
+      title: string;
+      description: string;
+      contact: string;
+      items: { question: string; answer: string }[];
+    };
     ctaTitle: string;
     ctaDescription: string;
   };
+  hemreylik: {
+    title: string;
+    subtitle: string;
+    termsTitle: string;
+    termsDescription: string;
+    discounts: { months: string; text: string; percent: string; price: string }[];
+    period: { title: string; description: string };
+    rules: { title: string; description: string }[];
+    slides: {
+      bolOdeTitle: string;
+      bolOdeSubtitle: string;
+      abbTitle: string;
+      abbSubtitle: string;
+      cardTitle: string;
+    };
+    tabs: { hemreylik: string; bolOde: string; abb: string; card: string };
+  };
   paymentOptions: {
     eyebrow: string;
+    listDescription: string;
+    otherTitle: string;
+    stepsTitle: string;
+    stepsDescription: string;
+    calculator: { plan: string; payments: string; total: string; basis: string };
+    birbankTitle: string;
+    birbankDescription: string;
     abbTitle: string;
     abbDescription: string;
     coinEyebrow: string;
@@ -158,14 +214,9 @@ export type Messages = {
     commission: string;
     upTo12Months: string;
     installment: string;
-    fast: string;
-    easyPayment: string;
     learnMore: string;
     abbDetail: {
       back: string;
-      heroTitle: string;
-      cardsValue: string;
-      cardsLabel: string;
       howTitle: string;
       howDescription: string;
       steps: { title: string; description: string }[];
@@ -173,13 +224,31 @@ export type Messages = {
       termsDescription: string;
       periodColumn: string;
       commissionColumn: string;
-      rows: { period: string; fee: string }[];
+      planTitle: string;
+      planDescription: string;
+      planFacts: { label: string; value: string }[];
+      planNotes: string[];
+      planListTitle: string;
+      planItems: { title: string; description: string }[];
+    };
+    birbankDetail: {
+      back: string;
+      howTitle: string;
+      howDescription: string;
+      steps: { title: string; description: string }[];
+      termsTitle: string;
+      termsDescription: string;
+      periodColumn: string;
+      commissionColumn: string;
+      planTitle: string;
+      planDescription: string;
+      planFacts: { label: string; value: string }[];
+      planNotes: string[];
+      planListTitle: string;
+      planItems: string[];
     };
     bobDetail: {
       back: string;
-      heroTitle: string;
-      cardsValue: string;
-      cardsLabel: string;
       howTitle: string;
       howDescription: string;
       steps: { title: string; description: string }[];
@@ -187,61 +256,49 @@ export type Messages = {
       termsDescription: string;
       periodColumn: string;
       commissionColumn: string;
-      rows: { period: string; fee: string }[];
     };
     coinDetail: {
       back: string;
-      heroTitle: string;
+      calcTitle: string;
+      calcDescription: string;
+      facts: { value: string; label: string }[];
+      rulesTitle: string;
       sections: { title: string; body: string }[];
     };
   };
   fitMarket: {
-    eyebrow: string;
     heroTitle: string;
     heroDescription: string;
-    searchPlace: string;
     newBadge: string;
-    cardDetailsAria: string;
-    detailsDescription: string;
-    contact: string;
-    address: string;
-    workHours: string;
-    map: string;
-    visit: string;
-    visitShort: string;
-    discountHint: string;
+    discount: string;
+    listEmpty: string;
   };
   centers: {
     eyebrow: string;
     heroTitle: string;
     heroDescription: string;
+    found: string;
+    showMap: string;
+    mapHintCtrl: string;
+    mapHintCommand: string;
+    mapHintTouch: string;
     searchPlace: string;
     cityDistrict: string;
     rayon: string;
     trainingTypes: string;
     membership: string;
+    view: string;
+    viewBig: string;
+    viewList: string;
+    viewGrid: string;
+    pages: string;
+    previousPage: string;
+    nextPage: string;
     loadMore: string;
     allOption: string;
     reset: string;
-    filtersTitle: string;
-    filtersSubtitle: string;
-    notSelected: string;
-    membershipPackage: string;
-    membershipPackageHint: string;
-    membershipAllHint: string;
-    showAll: string;
-    workoutTypes: string;
-    forWhom: string;
-    forMale: string;
-    forFemale: string;
-    forMixed: string;
-    clearFilters: string;
-    showResults: string;
     closeFilters: string;
-    listTitle: string;
-    listSubtitle: string;
     listEmpty: string;
-    openDetails: string;
     workHours: string;
     detailsAria: string;
     detailsSubtitle: string;
@@ -250,6 +307,9 @@ export type Messages = {
     aboutGym: string;
     aboutText: string;
     amenities: string;
+    /** "{count}" is replaced with the number of services. */
+    planServices: string;
+    planIncluded: string;
     note: string;
     equipment: string;
     equipmentText: string;
@@ -259,17 +319,29 @@ export type Messages = {
     workHoursTitle: string;
     map: string;
     gymAccess: string;
-    gymAccessHint: string;
-    gymAccessHintSingle: string;
     viewSubscriptions: string;
+    planNotIncluded: string;
+    directions: string;
+    allPhotos: string;
+    pausePhotos: string;
+    playPhotos: string;
+    openUntil: string;
+    opensAt: string;
+    closedNow: string;
+    closedDay: string;
+    everyDay: string;
+    women: string;
+    men: string;
   };
   faq: {
-    eyebrow: string;
     title: string;
     contactBefore: string;
     contactAfter: string;
     searchPlaceholder: string;
-    all: string;
+    search: string;
+    categories: string;
+    count: string;
+    other: string;
     empty: string;
     emptySearch: string;
   };
@@ -283,7 +355,6 @@ export type Messages = {
     ctaButton: string;
   };
   contact: {
-    eyebrow: string;
     title: string;
     description: string;
     emailLabel: string;
@@ -291,6 +362,11 @@ export type Messages = {
     address: string;
     hoursLabel: string;
     hours: string;
+    phoneLabel: string;
+    talkTitle: string;
+    callNow: string;
+    questionTab: string;
+    partnerTab: string;
     formTitle: string;
     formSubtitle: string;
     name: string;
@@ -306,14 +382,16 @@ export type Messages = {
     error: string;
   };
   corporate: {
-    eyebrow: string;
+    gymsText: string;
+    whyTitle: string;
+    whyText: string;
+    citiesText: string;
+    otherCities: string;
+    gymsLink: string;
+    networkText: string;
+    networkLabel: string;
     title: string;
     description: string;
-    gymsLabel: string;
-    contractValue: string;
-    contractLabel: string;
-    supportValue: string;
-    supportLabel: string;
     formTitle: string;
     formSubtitle: string;
     name: string;
@@ -330,17 +408,12 @@ export type Messages = {
     errorTitle: string;
     error: string;
     benefitsTitle: string;
-    benefitsSubtitle: string;
     benefits: { title: string; text: string }[];
     howTitle: string;
+    howText: string;
     steps: { title: string; text: string }[];
-    ctaTitle: string;
-    ctaBefore: string;
-    ctaEmail: string;
-    ctaButton: string;
   };
   partner: {
-    eyebrow: string;
     title: string;
     description: string;
     heroCta: string;
@@ -373,42 +446,32 @@ export type Messages = {
     error: string;
   };
   about: {
-    eyebrow: string;
     title: string;
     description: string;
-    gymsLabel: string;
-    packagesLabel: string;
-    languagesLabel: string;
-    teamLabel: string;
+    introTitle: string;
+    introText: string;
     missionTitle: string;
     missionText: string;
     goalsTitle: string;
     goalsText: string;
-    valuesEyebrow: string;
     valuesTitle: string;
     values: { title: string; text: string }[];
   };
   feedback: {
     title: string;
     subtitle: string;
-    fullName: string;
-    email: string;
     requestType: string;
     complaint: string;
     suggestion: string;
     other: string;
-    message: string;
-    send: string;
   };
   privacy: {
-    eyebrow: string;
     title: string;
     subtitle: string;
     updatedLabel: string;
     empty: string;
   };
   terms: {
-    eyebrow: string;
     title: string;
     subtitle: string;
     updatedLabel: string;
@@ -417,31 +480,29 @@ export type Messages = {
   bmi: {
     heroTitle: string;
     heroDescription: string;
-    params: string;
-    weight: string;
-    height: string;
+    panelTitle: string;
+    meaningTitle: string;
+    meaningDescription: string;
+    ranges: Record<"underweight" | "normal" | "overweight" | "obesity", string>;
+    limitsTitle: string;
+    limitsDescription: string;
+    limits: { id: "muscle" | "gender" | "age" | "pregnancy"; title: string; description: string }[];
     age: string;
-    weightPlaceholder: string;
-    heightPlaceholder: string;
-    agePlaceholder: string;
     gender: string;
     male: string;
     female: string;
-    calculate: string;
-    resultLabel: string;
-    underweight: string;
-    normal: string;
-    overweight: string;
-    obesity: string;
     noResult: string;
     facts: string;
+    goalLabel: string;
+    restingCalories: string;
+    kcal: string;
+    childNote: string;
     goalsTitle: string;
     goalsDescription: string;
-    goals: { id: string; title: string; description: string }[];
+    goals: { id: string; title: string }[];
     phone: string;
     phonePlaceholder: string;
     email: string;
-    emailPlaceholder: string;
     consent: string;
     contactCta: string;
     contactSuccess: string;
@@ -455,12 +516,29 @@ export type Messages = {
     metricsError: string;
     goalError: string;
     consentError: string;
-    formError: string;
     metaMessages: Record<
       "underweight" | "normal" | "overweight" | "obesity",
       string
     >;
     infoItems: { id: string; title: string; description: string }[];
+  };
+  forms: {
+    tooShort: string;
+    tooLong: string;
+    phone: string;
+    email: string;
+    choose: string;
+    limitTitle: string;
+    limit: string;
+  };
+  status: {
+    notFoundTitle: string;
+    notFoundText: string;
+    home: string;
+    gyms: string;
+    errorTitle: string;
+    errorText: string;
+    retry: string;
   };
   payment: {
     success: string;
@@ -475,8 +553,14 @@ export type Messages = {
 
 const az: Messages = {
   nav: {
+    payment: "Ödəniş",
+    allPayments: "Bütün ödəniş imkanları",
+    hallsHint: "Sənə yaxın zalı tap",
+    fitStoreHint: "Partnyor mağazalarda endirim",
+    aboutHint: "FitNest nədir, məqsədimiz nədir",
+    corporate: "Korporativ əməkdaşlıq",
+    contactHint: "Sualını yaz, cavab verək",
     halls: "Fitness mərkəzləri",
-    hallsDropdown: "Zallar",
     plans: "Abunəlik",
     market: "Fit market",
     faq: "FAQ",
@@ -486,9 +570,23 @@ const az: Messages = {
     howItWorks: "Necə işləyir",
     business: "Biznes",
     downloadApp: "Tətbiqi yüklə",
-    corporate: "Korporativ",
-    becomePartner: "Tərəfdaş olun",
+    partners: "Partnyorlarımız",
     toggleTheme: "İşıqlı / qaranlıq rejim",
+  },
+  cookies: {
+    title: "Kuki ayarları",
+    text: "Saytı yaxşılaşdırmaq üçün statistika kukilərindən istifadə etmək istəyirik.",
+    allow: "İcazə ver",
+    decline: "İmtina et",
+    manage: "Ayarlar",
+    close: "Bağla",
+    alwaysOn: "Həmişə aktiv",
+    necessary: "Zəruri kukilər",
+    necessaryText: "Dili, açıq və ya tünd rejimi və kuki seçiminizi yadda saxlayır. Onlarsız sayt düzgün işləmir.",
+    statistics: "Statistika kukiləri",
+    statisticsText: "Google Analytics və Yandex Metrika açılan səhifələri, klikləri və səhifədəki hərəkətləri qeyd edir.",
+    confirm: "Seçimi saxla",
+    allowAll: "Hamısına icazə ver",
   },
   footer: {
     privacy: "Məxfilik siyasəti",
@@ -498,30 +596,38 @@ const az: Messages = {
     tagline:
       "Bir abunə ilə yüzlərlə fitness mərkəzinə çıxış. Azərbaycanın fitness və sağlam həyat ekosistemi.",
     platform: "Platforma",
-    company: "Şirkət",
+    company: "Haqqımızda",
     partnership: "Əməkdaşlıq",
     howItWorks: "Necə işləyir",
     halls: "Fitness mərkəzləri",
     plans: "Abunəlik",
     fitStore: "FitStore",
     bmi: "BMİ",
-    about: "Haqqımızda",
+    about: "Biz kimik",
     news: "Xəbərlər",
-    corporate: "Korporativ",
-    becomePartner: "Tərəfdaş olun",
-    specialOffers: "Xüsusi təkliflər",
+    corporate: "Korporativ əməkdaşlıq",
+    becomePartner: "Partnyor ol",
     faq: "FAQ",
     copyright: "© 2026 FitNest",
   },
   home: {
-    heroTitle: "Bir abunə — aktiv həyatın bütün imkanları",
+    heroTitle: "Bir abunə: aktiv həyatın bütün imkanları",
     heroDescription:
-      "FitNest tətbiqini endir, sənə uyğun paketi seç və {n} fitness\nmərkəzinə QR kodla daxil ol. Zallar, hovuzlar, yoqa studiyaları\n— hamısı bir tətbiqdə.",
+      "FitNest tətbiqini endir, sənə uyğun paketi seç və {n} fitness\nmərkəzinə QR kodla daxil ol. Zallar, hovuzlar, yoqa studiyaları:\nhamısı bir tətbiqdə.",
     heroLine1Before: "Bir",
     heroLine1Accent: "abunə",
     heroLine2: "Aktiv həyatın",
     heroLine3: "bütün imkanları.",
     viewPackages: "Paketlərə bax",
+    heroGyms: "Fitness mərkəzi",
+    heroTrainers: "Məşqçi",
+    heroPlatinum: "Platinum zal",
+    heroPlans: "Paket səviyyəsi",
+    heroPause: "Videonu dayandır",
+    heroPlay: "Videonu oynat",
+    downloadTitle: "FitNest‑i telefonuna yüklə",
+    downloadDescription: "Planını seç, ödə və zala QR kodla daxil ol.",
+    downloadClose: "Bağla",
     qrDownloadTitle: "QR-kodu oxut",
     qrDownloadSubtitle: "Kamerayla skan et, tətbiqə keç",
     packageTiers: "Bronze · Silver · Gold · Platinum",
@@ -538,44 +644,25 @@ const az: Messages = {
       { value: "12", label: "Giriş hər ay,\nistənilən mərkəzə" },
       { value: "4", label: "Paket səviyyəsi\nBronze     Platinum" },
     ],
-    howTitle: "Dörd sadə addım — məşqə hazırsan.",
-    howEyebrow: "NECƏ İŞLƏYİR?",
-    howHeading: "Dörd sadə addım —\nməşqə hazırsan.",
+    howTitle: "Dörd sadə addım. Məşqə hazırsan.",
+    howEyebrow: "Necə işləyir",
+    trustedBy: "{n} partnyor bizə güvənir",
+    howHeading: "Dörd sadə addım.\nMəşqə hazırsan.",
     howItems: [
-      {
-        title: "Tətbiqi endir",
-        desc: "App Store və ya Google Play-dən\nFitNest-i endir və qeydiyyatdan\nkeç.",
-      },
-      {
-        title: "Abunəliyini seç",
-        desc: "Bronze, Silver, Gold və ya Platinum\n— büdcənə və hədəfinə uyğun\nolanı seç.",
-      },
-      {
-        title: "Uyğun məkanı tap",
-        desc: "Olduğun yerə ən yaxın mərkəzləri, xidmət və üstünlükləri araşdır",
-      },
-      {
-        title: "QR ilə daxil ol",
-        desc: "Girişdə QR kodu oxut və məşqə\nbaşla. Kart, müqavilə, növbə — heç\nbiri lazım deyil.",
-      },
+      { step: "Birinci addım", title: "Tətbiqi endir", tag: "App Store və Google Play" },
+      { step: "İkinci addım", title: "Abunəliyini seç", tag: "Bronze-dan Platinum-a" },
+      { step: "Üçüncü addım", title: "Uyğun məkanı tap", tag: "Sənə ən yaxın" },
+      { step: "Dördüncü addım", title: "QR ilə daxil ol", tag: "Kart lazım deyil" },
     ],
-    whyEyebrow: "Niyə  bir abunə?",
+    howQrChips: ["Skan et", "Giriş təsdiqləndi", "Məşqə başla"],
+    whyEyebrow: "Niyə bir abunə?",
     whyHeading: "Bir zala bağlı qalma.\nÖz ritmini seç.",
-    whyLeftTitle: "1 zala üzvlük",
-    whyLeftItems: [
-      "Yalnız bir məkan",
-      "Məhdud aktivlik seçimi",
-      "Uzunmüddətli müqavilə",
-      "Fiziki üzvlük kartı",
-      "Məşqlərini bir zalın qrafikinə uyğunlaşdırırsan",
-    ],
-    whyRightTitle: "FitNest ilə abunəlik",
-    whyRightItems: [
-      "{n} fitness mərkəzi",
-      "Zal, hovuz, yoqa, pilates və daha çox",
-      "1, 3, 6 və 12 aylıq çevik seçim",
-      "Tətbiqdə sürətli QR giriş",
-      "Harada olsan, yaxınlıqdakı mərkəzi seçirsən",
+    whySubtitle: "Öz qrafikinə uyğun məşq et:\n1, 3, 6 və ya 12 aylıq çevik seçim.",
+    whyCards: [
+      { title: "QR ilə sürətli giriş", desc: "Fiziki üzvlük kartı lazım deyil. Tətbiqi aç, kodu oxut." },
+      { title: "{n} fitness mərkəzi", desc: "Bir zalın qrafikinə bağlı qalma. Paketinə uyğun məkanı özün seç." },
+      { title: "Yaxınlığındakı mərkəz", desc: "Harada olsan, sənə ən yaxın mərkəzi seçirsən." },
+      { title: "Fərqli aktivliklər", desc: "Zal, hovuz, yoqa, pilates və daha çox." },
     ],
     gymsEyebrow: "Zallar",
     gymsHeading: "Şəhərin ən yaxşı məkanları.",
@@ -585,12 +672,10 @@ const az: Messages = {
     subscriptionDescription: "ilə daha balanslı, sağlam və aktiv həyata addım at.",
     viewPlans: "Planlara bax",
     plansEyebrow: "Abunəlik",
-    plansHeading: "Hər abunəlikdə 12 giriş.\nFərq - zallarda.",
-    plansDescription:
-      "Bronze, Silver, Gold və Platinum abunəlikləri daxil olan məkanların sayı və xidmət çeşidinin genişliyinə görə fərqlənir. Hər növbəti abunəlik əvvəlki abunəliklərə daxil olan bütün məkan və xidmətləri də əhatə edir.",
+    plansHeading: "Ayda 12 giriş.\nZalı sən seç.",
     monthShort: "ay",
     mostPopular: "Ən çox seçilən",
-    bestValue: "ƏN SƏRFƏLİ",
+    bestValue: "Ən sərfəli",
     selectPackage: "Paketi seç",
     savingsLabel: "qənaət",
     planFeatures: {
@@ -627,9 +712,9 @@ const az: Messages = {
     mobileHeading: "Sağlam həyat tərzinə bir addım da yaxınlaş",
     mobileDescription: "ilə bədənini, zehnini və motivasiyanı balansda saxla.",
     appEyebrow: "FitNest tətbiqi",
-    appHeading: "Hərəkət et, kəşf et -\nFitNest-lə yaşa",
+    appHeading: "Hərəkət et, kəşf et.\nFitNest-lə yaşa",
     appDescription:
-      "Fitnessdən yoga və pilatesə, üzgüçülükdən wellness-ə — aktiv həyat üçün ehtiyacın olan hər şey bir tətbiqdə.",
+      "Fitnessdən yoqa və pilatesə, üzgüçülükdən wellness-ə: aktiv həyat üçün ehtiyacın olan hər şey bir tətbiqdə.",
     appFeatures: [
       {
         title: "Öz məkanını tap",
@@ -656,12 +741,12 @@ const az: Messages = {
     corporateCta: "Korporativ təklif al",
     partnerTitle: "Fitness mərkəzləri",
     partnerDesc:
-      "Mərkəzinizi FitNest şəbəkəsinə qoşun — yeni üzvlər qazanın, doluluq artırın, gəlirinizi böyüdün.",
+      "Mərkəzinizi FitNest şəbəkəsinə qoşun. Yeni üzvlər qazanın, doluluq artırın, gəlirinizi böyüdün.",
     partnerCta: "Tərəfdaş ol",
     storeEyebrow: "FitStore",
-    storeHeading: "Məşqdən\nsonrasıda bizdə.",
+    storeHeading: "Məşqdən sonrası da bizdə.",
     storeDescription:
-      "FitStore— FitNest tətbiqinin daxilində idman və sağlamlıq məhsulları bölməsi. Tərəfdaş mağazaların təkliflərini kəşf et, endirimlə sifariş ver.",
+      "FitStore: FitNest tətbiqinin daxilində idman və sağlamlıq məhsulları bölməsi. Tərəfdaş mağazaların təkliflərini kəşf et, endirimlə sifariş ver.",
     storeCta: "FitStore tanı",
     storeItems: [
       { title: "Protein və qida əlavələri", subtitle: "5%-dək endirim" },
@@ -672,9 +757,9 @@ const az: Messages = {
     bmiHeading: "Bədən kütlə\nindeksini öyrən.",
     bmiDescription:
       "Boy və çəki məlumatlarını daxil et, BMI-ni hesabla və nəticən haqqında məlumat al.",
-    bmiCta: "BMİ-ni hesabla",
     heightLabel: "Boy",
     weightLabel: "Çəki",
+    bmiHealthyWeight: "Boyuna uyğun normal çəki",
     bmiLow: "Aşağı",
     bmiNormal: "Normal",
     bmiOver: "Artıq çəki",
@@ -692,9 +777,9 @@ const az: Messages = {
   },
   offers: {
     eyebrow: "Abunəlik",
-    heroTitle: "Hər abunəlikdə 12 giriş.\nFərq - zallarda.",
+    heroTitle: "Ayda 12 giriş.\nZalı sən seç.",
     heroDescription:
-      "Bronze, Silver, Gold və Platinum abunəlikləri daxil olan məkanların sayı və xidmət çeşidinin genişliyinə görə fərqlənir. Hər növbəti abunəlik əvvəlki abunəliklərə daxil olan bütün məkan və xidmətləri də əhatə edir.",
+      "Bronze ilə başla, Platinum ilə bütün zalların qapısını aç.",
     months: "ay",
     whatAwaits: "planlarında səni nələr gözləyir?",
     includedGyms: "Paketə daxil olan zallar",
@@ -713,39 +798,106 @@ const az: Messages = {
       { label: "Nutrisioloq qəbulu", value: "ayda 1 dəfə" },
       { label: "Məşqçi ilə konsultasiya", value: "ayda 3 dəfə" },
     ],
-    durationsEyebrow: "Müddətlər",
-    durationsHeading: "Öz ritminə uyğun müddət seç",
-    durationCards: [
-      {
-        months: 1,
-        label: "çevik",
-        description: "Öhdəliksiz sına — istənilən vaxt dayandır.",
-      },
-      {
-        months: 3,
-        label: "populyar",
-        description: "Vərdiş yaratmaq üçün optimal başlanğıc.",
-      },
-      {
-        months: 6,
-        label: "sərfəli",
-        description: "Ciddi hədəflər üçün daha yaxşı şərtlər.",
-      },
-      {
-        months: 12,
-        label: "maksimum",
-        description: "İl boyu məşq — ən sərfəli tarif.",
-      },
-    ],
+    moreFeatures: "Daha {n} üstünlük",
+    lessFeatures: "Daha az göstər",
+    faq: {
+      title: "Tez-tez verilən suallar",
+      description: "Abunəlik və ödəniş haqqında bilməli olduqların.",
+      contact: "Bizə yaz",
+      items: [
+        {
+          question: "Abunəliyi necə alım?",
+          answer:
+            "FitNest tətbiqində “Abunəlik” bölməsinə keç, paketini seç və ödəniş et. Paket ödənişdən dərhal sonra aktiv olur.",
+        },
+        {
+          question: "Paketlər nə ilə fərqlənir?",
+          answer:
+            "Zalların sayı, xidmətlər və tərəfdaş endirimləri ilə. Hər növbəti paketə əvvəlki paketlərin zalları və xidmətləri də daxildir.",
+        },
+        {
+          question: "Giriş sayı nə deməkdir?",
+          answer:
+            "Paketə daxil olan bütün zallar üzrə ümumi giriş limitindir. Girişlərini bir zalda da, fərqli zallarda da istifadə edə bilərsən.",
+        },
+        {
+          question: "Hansı üsullarla ödəmək olar?",
+          answer:
+            "Bank kartı, Apple Pay və ya Google Pay ilə.",
+        },
+        {
+          question: "Paketimi dəyişə bilərəm?",
+          answer:
+            "Bəli, cari paketin giriş limiti bitəndən sonra. Tətbiqdə “Abunəliyi dəyiş” düyməsinə toxun.",
+        },
+        {
+          question: "Abunəlik avtomatik yenilənir?",
+          answer:
+            "Yalnız 1 aylıq abunəlikdə “Avtomatik yenilənmə”ni aktiv etmisənsə. Onu aktiv abunəlik ekranında söndürə bilərsən.",
+        },
+        {
+          question: "Abunəliyi ləğv edə bilərəm?",
+          answer:
+            "Xeyr, alınmış abunəlik ləğv edilmir. Avtomatik yenilənməni isə söndürə bilərsən.",
+        },
+      ],
+    },
     ctaTitle: "Abunəliyini seçdin? Tətbiqdə aktivləşdir.",
     ctaDescription:
       "Abunəlik yalnız FitNest tətbiqi üzərindən alınır. Endir, paketini seç və ilk məşqinə bu gün başla.",
   },
+  hemreylik: {
+    title: "Həmrəylik endirimləri",
+    subtitle: "3, 6 və 12 aylıq abunəlikləri\nHəmrəylik qiyməti ilə al.",
+    termsTitle: "Kampaniya şərtləri",
+    termsDescription: "3, 6 və 12 aylıq abunəliklərdə 50%-dək endirim qazan!",
+    discounts: [
+      { months: "3", text: "aylıq al - ", percent: "20 % endirim", price: "Platinum • 600 AZN əvəzinə 480 AZN" },
+      { months: "6", text: "aylıq al - ", percent: "25 % endirim", price: "Platinum • 1.218 AZN əvəzinə 913,50 AZN" },
+      { months: "12", text: "aylıq al - ", percent: "50 % endirim", price: "Platinum • 2.400 AZN əvəzinə 1.200 AZN" },
+    ],
+    period: {
+      title: "Kampaniya 1-31 dekabr keçərlidir.",
+      description: "31 dekabr 23:59, Bakı vaxtı",
+    },
+    rules: [
+      { title: "Hər istifadəçi", description: "1 dəfə yararlana bilər." },
+      { title: "1 aylıq abunəlik", description: "kampaniyaya daxil deyil." },
+      { title: "Endirim", description: "avtomatik əlavə olunur." },
+      { title: "FitCoin", description: "endirimli məbləğə tətbiq olunur." },
+    ],
+    slides: {
+      bolOdeTitle: "Məşqi yox,\nÖdənişi **BÖL**",
+      bolOdeSubtitle: "FitNest abunəliyini Birbank “Böl ödə” ilə hissə-hissə ödə",
+      abbTitle: "ABB ilə indi al, sonra ödə",
+      abbSubtitle: "3, 6 və 12 aylıq abunəliklər üçün keçərlidir.",
+      cardTitle: "Birbank debet və taksit kartları ilə ödə",
+    },
+    tabs: {
+      hemreylik: "Həmrəylik endirimləri",
+      bolOde: "Birbank ilə Böl-Ödə",
+      abb: "ABB ilə indi al, sonra ödə",
+      card: "Birbank debet və taksit kartları ilə ödə",
+    },
+  },
   paymentOptions: {
     eyebrow: "Xüsusi ödəniş imkanları",
-    abbTitle: "Abb kartı ilə ödə",
+    listDescription: "Abunəliyi birdəfəlik, taksitlə və ya Coin ilə ödə.",
+    otherTitle: "Digər ödəniş imkanları",
+    stepsTitle: "Necə ödəmək olar?",
+    stepsDescription: "Üç addımda abunəliyini taksitlə al.",
+    calculator: {
+      plan: "Abunəlik planı",
+      payments: "{n} bərabər ödəniş",
+      total: "Cəmi",
+      basis: "{n} aylıq abunəliyin qiymətinə görə",
+    },
+    birbankTitle: "Birbank kartı ilə ödə",
+    birbankDescription:
+      "FitNest abunəliyini Birbank debet və taksit kartları, həmçinin “Böl ödə” imkanı ilə əldə et.",
+    abbTitle: "ABB kartı ilə ödə",
     abbDescription:
-      "Debet və taksit kartlarından istifadə et, FitNest abunəliyini daha rahat əldə et.",
+      "FitNest abunəliyini ABB debet və taksit kartları, həmçinin “İndi al, sonra ödə” imkanı ilə əldə et.",
     coinEyebrow: "FitNest Coin",
     coinTitle: "Coin qazan və daha\nçox faydalan",
     coinDescription:
@@ -757,15 +909,10 @@ const az: Messages = {
     commission: "komissiya",
     upTo12Months: "12 ayadək",
     installment: "taksit imkanı",
-    fast: "Sürətli",
-    easyPayment: "və daha rahat ödəniş",
     learnMore: "Ətraflı bax",
     abbDetail: {
       back: "Xüsusi təkliflər",
-      heroTitle: "ABB kartı ilə FitNest abunəliyini taksitlə əldə et",
-      cardsValue: "ABB kartları",
-      cardsLabel: "Debet və taksit kartları",
-      howTitle: "Necə istifadə etməli?",
+      howTitle: "Kartlar",
       howDescription:
         "ABB kart sahibləri FitNest abunəliyini taksit imkanından istifadə edərək əldə edə bilərlər. Abunəlik ödənişini daha rahat şəkildə hissələrə böl və məşqlərinə davam et.",
       steps: [
@@ -774,7 +921,7 @@ const az: Messages = {
           description: "Sənə uyğun FitNest abunəliyini seç.",
         },
         {
-          title: "Abb kartını seç",
+          title: "ABB kartını seç",
           description: "Ödəniş zamanı ABB kartından\nistifadə et.",
         },
         {
@@ -787,18 +934,68 @@ const az: Messages = {
         "FitNest abunəliyini aşağıdakı taksit müddətləri ilə komissiyasız əldə edə bilərsiz.",
       periodColumn: "Taksit müddəti",
       commissionColumn: "Komissiya",
-      rows: [
-        { period: "3 ay", fee: "0 %" },
-        { period: "6 ay", fee: "0 %" },
-        { period: "12 ay", fee: "0 %" },
+      planTitle: "İndi al, sonra ödə",
+      planDescription: "Konkret limit və müddət müraciətin nəticəsinə görə müəyyən olunur.",
+      planFacts: [
+        { label: "Məbləğ", value: "100–5000 ₼" },
+        { label: "Müddət", value: "24 ayadək" },
+        { label: "İllik faiz", value: "Müştəri üçün yoxdur" },
+        { label: "FİFD", value: "0% – 30.23%" },
+      ],
+      planNotes: ["Zaminsiz və girovsuz"],
+      planListTitle: "Ödəniş planı",
+      planItems: [
+        { title: "2 həftədən bir", description: "Daha tez-tez, kiçik hissələrlə" },
+        { title: "Ayda 1 dəfə", description: "Aylıq rahat ödəniş" },
+      ],
+    },
+    birbankDetail: {
+      back: "Xüsusi təkliflər",
+      howTitle: "Kartlar",
+      howDescription:
+        "Birkart sahibləri FitNest abunəliyini taksit imkanından istifadə edərək əldə edə bilərlər. Abunəlik ödənişini daha rahat şəkildə hissələrə böl və məşqlərinə davam et.",
+      steps: [
+        {
+          title: "Abunəliyi seç",
+          description: "Sənə uyğun FitNest abunəliyini seç.",
+        },
+        {
+          title: "Birbank kartını seç",
+          description: "Ödəniş zamanı Birbank kartından\nistifadə et.",
+        },
+        {
+          title: "Taksitlə ödə",
+          description: "Seçdiyin taksit müddətinə böl və məşqlərinə başla.",
+        },
+      ],
+      termsTitle: "Taksit şərtləri",
+      termsDescription:
+        "FitNest abunəliyini aşağıdakı taksit müddətləri ilə komissiyasız əldə edə bilərsiz.",
+      periodColumn: "Taksit müddəti",
+      commissionColumn: "Komissiya",
+      planTitle: "Böl-Ödə",
+      planDescription: "Abunəliyi dərhal əldə et, məbləği 2 ay ərzində 4 bərabər hissədə ödə.",
+      planFacts: [
+        { label: "Limit", value: "50-400 ₼" },
+        { label: "Ödəniş", value: "4 hissə" },
+        { label: "Müddət", value: "2 ay" },
+        { label: "Faiz", value: "0%" },
+      ],
+      planNotes: [
+        "Ödənişə əməl etsən, faiz və komissiya yoxdur.",
+        "Kartında pul olması tələb olunmur.",
+      ],
+      planListTitle: "Kimlər müraciət edə bilər",
+      planItems: [
+        "18–67 yaş",
+        "Rəsmi gəlir",
+        "Son iş yerində ən azı 3 ay staj (pensiyaçılar üçün staj tələbi yoxdur)",
+        "FİN kod və Birbank-da qeydiyyatlı mobil nömrə",
       ],
     },
     bobDetail: {
       back: "Xüsusi təkliflər",
-      heroTitle: "Bank of Baku kartı ilə FitNest abunəliyini taksitlə əldə et",
-      cardsValue: "BOB kartları",
-      cardsLabel: "Debet və taksit kartları",
-      howTitle: "Necə istifadə etməli?",
+      howTitle: "Kartlar",
       howDescription:
         "Bank of Baku kart sahibləri FitNest abunəliyini taksit imkanından istifadə edərək əldə edə bilərlər. Abunəlik ödənişini daha rahat şəkildə hissələrə böl və məşqlərinə davam et.",
       steps: [
@@ -820,35 +1017,36 @@ const az: Messages = {
         "FitNest abunəliyini aşağıdakı taksit müddətləri ilə komissiyasız əldə edə bilərsiz.",
       periodColumn: "Taksit müddəti",
       commissionColumn: "Komissiya",
-      rows: [
-        { period: "1 ay", fee: "0 %" },
-        { period: "3 ay", fee: "0 %" },
-        { period: "6 ay", fee: "0 %" },
-        { period: "12 ay", fee: "0 %" },
-      ],
     },
     coinDetail: {
       back: "Xüsusi təkliflər",
-      heroTitle: "Coin qazan və daha çox\nfaydalan",
+      calcTitle: "Coin-lərin neçə manatdır?",
+      calcDescription: "Coin sayını seç, abunəlik alanda nə qədər az ödəyəcəyini gör.",
+      facts: [
+        { value: "50 Coin", label: "qeydiyyatdan keçəndə hədiyyə" },
+        { value: "1 ₼ = 1 Coin", label: "faktiki ödədiyin hər manat üçün" },
+        { value: "12 ay", label: "ilk Coin-dən sonra etibarlıdır" },
+      ],
+      rulesTitle: "Coin qaydaları",
       sections: [
         {
-          title: "1. Ümumi müddəalar",
+          title: "Ümumi müddəalar",
           body: "FitNest Coin istifadəçilərə platformada aktivliklərinə görə Coin qazanmaq və əldə etdikləri Coin-lərdən abunəlik alışında istifadə etmək imkanı yaradır. Coin sistemi istifadəçilərin FitNest-də daha aktiv olmasını və platformanın imkanlarından faydalanmasını dəstəkləyir.",
         },
         {
-          title: "2. Coin hesablanması",
+          title: "Coin hesablanması",
           body: "Yeni qeydiyyatdan keçən istifadəçiyə 50 Coin hədiyyə edilir. Endirimlər tətbiq edildikdən sonra faktiki ödənilən hər 1 AZN üçün 1 Coin qazanılır.",
         },
         {
-          title: "3. Coin-lərin dəyəri",
+          title: "Coin-lərin dəyəri",
           body: "20 Coin = 1 AZN. Topladığınız Coin-lərdən FitNest abunəliyi zamanı istifadə edə bilərsiniz.",
         },
         {
-          title: "4. Coin-lərin istifadəsi",
+          title: "Coin-lərin istifadəsi",
           body: "Coin-lər yalnız FitNest abunəliyinin alınması zamanı istifadə olunur. Coin-lər nağdlaşdırılmır və başqa istifadəçi hesabına köçürülmür.",
         },
         {
-          title: "5. Coin-lərin etibarlılıq müddəti",
+          title: "Coin-lərin etibarlılıq müddəti",
           body: "Coin-lərin etibarlılıq müddəti ilk Coin-in qazanıldığı tarixdən etibarən 12 ay hesablanır. Müddəti bitmiş Coin-lər istifadə edilə bilməz.",
         },
         {
@@ -875,54 +1073,39 @@ const az: Messages = {
     },
   },
   fitMarket: {
-    eyebrow: "FitStore",
-    heroTitle: "Abunəliyin sənə daha çox qazandırsın!",
-    heroDescription:
-      "Tərəfdaş mağazalarda idman geyimi, qida əlavələri, avadanlıq və digər məhsulları FitNest abunəliyinə uyğun xüsusi endirimlə əldə et. Mağazada aktiv abunəliyini göstər və uyğun endirimdən yararlan.",
-    searchPlace: "Axtar.....",
+    heroTitle: "{n} tərəfdaşda endirim",
+    heroDescription: "İdman malları, klinikalar, səyahət. Aktiv FitNest abunəliyini göstər və endirimini al.",
     newBadge: "Yeni",
-    cardDetailsAria: "detalına keç",
-    detailsDescription: "Multivitamin, D vitamini, Omega 3 və ümumi sağlamlıq əlavələri.",
-    contact: "Əlaqə",
-    address: "Ünvan",
-    workHours: "İş saatları",
-    map: "Xəritə",
-    visit: "Keçid et",
-    visitShort: "Keçid",
-    discountHint: "{tier} abunəlik ilə {n}% endirim qazan",
+    discount: "endirim",
+    listEmpty: "Uyğun tərəfdaş tapılmadı.",
   },
   centers: {
     eyebrow: "Fitness mərkəzləri",
     heroTitle: "{n} mərkəz  bir abunədə",
     heroDescription:
       "Zallar, hovuzlar, yoqa, pilates studiyaları, boks klubları. Paket səviyyəsinə görə filtrlə, sənə yaxınını tap.",
+    found: "Tapıldı: {n}",
+    showMap: "Xəritəni göstər",
+    mapHintCtrl: "Xəritəni böyütmək üçün Ctrl düyməsini basıb sürüşdür",
+    mapHintCommand: "Xəritəni böyütmək üçün ⌘ düyməsini basıb sürüşdür",
+    mapHintTouch: "Xəritəni iki barmaqla hərəkət etdir",
     searchPlace: "Məkan axtar",
     cityDistrict: "Şəhər",
     rayon: "Rayon",
     trainingTypes: "Kateqoriya",
     membership: "Abunəlik",
+    view: "Görünüş",
+    viewBig: "Böyük şəkillərlə",
+    viewList: "Sırada iki",
+    viewGrid: "Sırada dörd",
+    pages: "Səhifələr",
+    previousPage: "Əvvəlki səhifə",
+    nextPage: "Növbəti səhifə",
     loadMore: "Daha çox",
     allOption: "Hamısı",
     reset: "Sıfırla",
-    filtersTitle: "Filterlər",
-    filtersSubtitle: "Nəticələri dəqiqləşdir",
-    notSelected: "Seçilməyib",
-    membershipPackage: "Abunəlik paketi",
-    membershipPackageHint: "Paketinə daxil olan zallar",
-    membershipAllHint: "Bütün abunəlik paketləri göstərilir",
-    showAll: "Hamısını göstər",
-    workoutTypes: "Məşq növləri",
-    forWhom: "Kim üçün",
-    forMale: "Kişi",
-    forFemale: "Qadın",
-    forMixed: "Qarışıq",
-    clearFilters: "Təmizlə",
-    showResults: "{n} nəticəni göstər",
     closeFilters: "Bağla",
-    listTitle: "BÜTÜN ZALLAR",
-    listSubtitle: "Sənə yaxın mərkəzlər",
     listEmpty: "Uyğun mərkəz tapılmadı.",
-    openDetails: "Tam detal səhifəsi",
     workHours: "İş saatları",
     detailsAria: "detalları",
     detailsSubtitle: "Daha güclü, sağlam və enerjili olmaq üçün ideal məkan.",
@@ -932,6 +1115,8 @@ const az: Messages = {
     aboutText:
       "ProFit Club geniş məşq zonaları, yenilənmiş avadanlıqlar və rahat mühit ilə həm yeni başlayanlar, həm də peşəkar idmançılar üçün ideal fitness məkanıdır.",
     amenities: "İmkanlar",
+    planServices: "{count} imkan",
+    planIncluded: "Daxildir",
     note: "Qeyd",
     equipment: "Avadanlıqlar",
     equipmentText:
@@ -941,20 +1126,30 @@ const az: Messages = {
     address: "Ünvan",
     workHoursTitle: "İş saatları",
     map: "Xəritə",
-    gymAccess: "Bu zala giriş",
-    gymAccessHint:
-      "{tier} və daha yuxarı paketlərlə giriş. Tətbiqdə QR oxut, məşqə başla.",
-    gymAccessHintSingle:
-      "{tier} paketi ilə giriş. Tətbiqdə QR oxut, məşqə başla.",
+    gymAccess: "Dəstəklənən abunəliklər",
     viewSubscriptions: "Abunəliklərə bax",
+    planNotIncluded: "Daxil deyil",
+    directions: "Yol tarifi al",
+    allPhotos: "Bütün şəkillər ({n})",
+    pausePhotos: "Şəkilləri dayandır",
+    playPhotos: "Şəkilləri oynat",
+    openUntil: "İndi açıqdır, {time}-dək",
+    opensAt: "Bağlıdır, açılış: {time}",
+    closedNow: "İndi bağlıdır",
+    closedDay: "Bağlıdır",
+    everyDay: "Hər gün",
+    women: "Qadınlar",
+    men: "Kişilər",
   },
   faq: {
-    eyebrow: "FAQ",
     title: "Tez-tez verilən suallar",
     contactBefore: "Cavabını tapmadın?",
-    contactAfter: "ünvanına yaz — komandamız kömək edəcək.",
-    searchPlaceholder: "Axtar....",
-    all: "Hamısı",
+    contactAfter: "ünvanına yaz. Komandamız kömək edəcək.",
+    searchPlaceholder: "Sual axtar",
+    search: "Axtar",
+    categories: "Kateqoriyalar",
+    count: "{n} sual",
+    other: "Digər suallar",
     empty: "Hələ sual əlavə olunmayıb.",
     emptySearch: "Axtarışa uyğun sual tapılmadı.",
   },
@@ -962,14 +1157,13 @@ const az: Messages = {
     eyebrow: "Xəbərlər",
     title: "FitNest-dən yeniliklər",
     description:
-      "Yeni zallar, tətbiq yenilikləri və kommunity tədbirləri — hamısı burada.",
+      "Yeni zallar, tətbiq yenilikləri və kommunity tədbirləri. Hamısı burada.",
     backToList: "Bütün xəbərlər",
     ctaTitle: "FitNest ilə məşqə başla",
-    ctaDescription: "Bir abunə — {n} fitness mərkəzi.",
+    ctaDescription: "Bir abunə: {n} fitness mərkəzi.",
     ctaButton: "Tətbiqi endir",
   },
   contact: {
-    eyebrow: "Əlaqə",
     title: "Sualın var? Buradayıq.",
     description:
       "Dəstək komandamız hər gün 09:00-21:00 arası cavab verir. Adətən 1 iş günü ərzində geri dönürük.",
@@ -978,8 +1172,13 @@ const az: Messages = {
     address: "Bakı, Azərbaycan",
     hoursLabel: "İş saatları",
     hours: "Hər gün, 09:00-21:00",
-    formTitle: "Sualın var? Buradayıq.",
-    formSubtitle: "Formanı doldur — ən qısa zamanda cavablandıraq",
+    phoneLabel: "Telefon",
+    talkTitle: "Danışmaq istəyirsən?",
+    callNow: "Zəng et",
+    questionTab: "Sualım var",
+    partnerTab: "Partnyor olmaq istəyirəm",
+    formTitle: "Bizə yaz",
+    formSubtitle: "Formanı doldur. Ən qısa zamanda cavablandıraq",
     name: "Ad",
     email: "E-poçt",
     topic: "Mövzu seçin",
@@ -998,15 +1197,16 @@ const az: Messages = {
     error: "Xahiş edirik yenidən cəhd edəsiniz",
   },
   corporate: {
-    eyebrow: "Korporativ",
-    title: "Sağlam komanda\n— güclü şirkət",
-    description:
-      "Əməkdaşlarınıza {count} fitness mərkəzinə girişi olan wellness benefiti təqdim edin. Motivasiya, sağlamlıq və komanda ruhu — bir paketdə.",
-    gymsLabel: "fitness mərkəzi",
-    contractValue: "1",
-    contractLabel: "abunə, bir müqavilə",
-    supportValue: "24/7",
-    supportLabel: "dəstək komandası",
+    gymsText: "fitness mərkəzi",
+    whyTitle: "Bir abunəlik, bütün komanda",
+    whyText: "Əməkdaşınız evinə və ya işinə yaxın zalı seçir və məşqə gedir.",
+    citiesText: "Partnyor zallarımız olan şəhərlər",
+    otherCities: "Digər şəhərlər",
+    gymsLink: "Zallara bax",
+    networkText: "Trenajor zalları, yoga və pilates studiyaları, hovuzlar və idman mağazaları.",
+    networkLabel: "partnyor zal və mağaza",
+    title: "Sağlam komanda,\ngüclü şirkət",
+    description: "Əməkdaşlarınıza idman üçün bir abunəlik verin.",
     formTitle: "Korporativ təklif alın",
     formSubtitle: "1 iş günü ərzində sizinlə əlaqə saxlayacağıq.",
     name: "Ad",
@@ -1028,7 +1228,6 @@ const az: Messages = {
     errorTitle: "Müraciət qeydə alınmadı.",
     error: "Xahiş edirik yenidən cəhd edəsiniz",
     benefitsTitle: "Şirkətinizə nə qazandırır?",
-    benefitsSubtitle: "Auditoriyası olan hər kəs - platformadan asılı olmayaraq",
     benefits: [
       {
         title: "Enerjili komanda",
@@ -1036,14 +1235,19 @@ const az: Messages = {
       },
       {
         title: "Cəlbedici benefit",
-        text: "İstedadları cəlb edin və saxlayın — fitness benefiti ən çox istənilən bonuslardandır.",
+        text: "İstedadları cəlb edin və saxlayın, fitness benefiti ən çox istənilən bonuslardandır.",
       },
       {
-        title: "Sadə idarəetmə",
-        text: "Admin paneldən istifadəni izləyin, lisenziyaları bir kliklə əlavə edin və ya dayandırın.",
+        title: "Seçim azadlığı",
+        text: "Hər kəs öz qrafikinə və maraqlarına uyğun zalı və məşqi seçir.",
+      },
+      {
+        title: "Sadə təşkilat",
+        text: "Zallarla ayrı-ayrı müqavilə bağlamırsınız, hər sualı bir komanda ilə həll edirsiniz.",
       },
     ],
     howTitle: "Necə işləyir?",
+    howText: "Müraciətdən ilk məşqə qədər üç addım.",
     steps: [
       {
         title: "Müraciət edin",
@@ -1055,24 +1259,15 @@ const az: Messages = {
       },
       {
         title: "Aktivləşdirin",
-        text: "Əməkdaşlar tətbiqi endirib koda qoşulur.",
-      },
-      {
-        title: "İzləyin",
-        text: "Admin paneldən istifadəni izləyin, lisenziyaları əlavə edin və ya dayandırın.",
+        text: "Əməkdaşlar tətbiqi endirir və zala QR kodla daxil olur.",
       },
     ],
-    ctaTitle: "Komandanız üçün ilk addımı atın",
-    ctaBefore: "Suallarınız üçün: ",
-    ctaEmail: "support@fitnest.az",
-    ctaButton: "Təklif alın",
   },
   partner: {
-    eyebrow: "Zallar üçün",
-    title: "Zalınızı FitNest-ə qoşun, gəlirinizi artırın",
+    title: "Zalınızı və ya mağazanızı FitNest-ə qoşun",
     description:
-      "Boş saatlarınızı yeni müştərilərlə doldurun. FitNest istifadəçiləri zalınızı kəşf etsin — siz yalnız gələn ziyarətlərə görə qazanın.",
-    heroCta: "Tərəfdaş olun",
+      "FitNest istifadəçiləri yaxınlıqdakı fitness mərkəzlərini və FitStore mağazalarını tətbiqdə tapır. Zalınızın boş saatlarını doldurun, mağazanıza yeni alıcılar gətirin.",
+    heroCta: "Partnyor ol",
     calculatorTitle: "Qazancınızı hesablayın",
     visitsLabel: "Aylıq FitNest ziyarəti",
     levelLabel: "Zalın səviyyəsi",
@@ -1082,24 +1277,24 @@ const az: Messages = {
     gold: "Gold",
     platinum: "Platinum",
     revenueLabel: "Təxmini aylıq əlavə gəlir",
-    whyTitle: "Niyə FitNest tərəfdaşı?",
+    whyTitle: "Niyə FitNest partnyoru?",
     reasons: [
       {
         title: "Yeni müştəri axını",
-        text: "Minlərlə aktiv istifadəçi zalınızı tətbiqdə görür və kəşf edir — reklam xərci olmadan.",
+        text: "Minlərlə aktiv istifadəçi zalınızı və ya mağazanızı tətbiqdə görür, reklam xərci olmadan.",
       },
       {
         title: "Risk yoxdur",
-        text: "Abunə haqqı, gizli ödəniş yoxdur. Yalnız real gələn ziyarətlərə görə gəlir əldə edirsiniz.",
+        text: "Abunə haqqı və gizli ödəniş yoxdur. Zallar real ziyarətlərə görə qazanır, mağazalar isə FitNest istifadəçilərinə endirim təklif edir.",
       },
       {
         title: "Şəffaf hesabat",
-        text: "Tərəfdaş panelində hər ziyarət, hər ödəniş real vaxtda görünür.",
+        text: "Partnyor panelində zalınızın hər ziyarəti və hər ödənişi real vaxtda görünür.",
       },
     ],
-    formTitle: "Zalınızı qoşmaq üçün müraciət edin",
+    formTitle: "Zalınızı və ya mağazanızı qoşmaq üçün müraciət edin",
     formSubtitle: "Komandamız 1 iş günü ərzində əlaqə saxlayacaq.",
-    gymName: "Zalın adı",
+    gymName: "Zalın və ya mağazanın adı",
     contactName: "Əlaqədar şəxs",
     phone: "+994-xx xxx xx xx",
     email: "E-poçt",
@@ -1111,6 +1306,7 @@ const az: Messages = {
       { value: "yoga", label: "Yoga / pilates" },
       { value: "pool", label: "Hovuz" },
       { value: "martial", label: "Döyüş sənətləri" },
+      { value: "store", label: "İdman mağazası" },
       { value: "other", label: "Digər" },
     ],
     submit: "Müraciət göndər",
@@ -1121,21 +1317,17 @@ const az: Messages = {
     error: "Xahiş edirik yenidən cəhd edəsiniz",
   },
   about: {
-    eyebrow: "Haqqımızda",
     title: "Azərbaycanın fitness və sağlam\nhəyat ekosistemini qururuq.",
     description:
-      "FitNest — bir abunə ilə yüzlərlə fitness mərkəzinə çıxış verən mobil platformadır. Məqsədimiz sadədir: idmanı hər kəs üçün əlçatan, çevik və zövqlü etmək.",
-    gymsLabel: "Fitness mərkəzi",
-    packagesLabel: "Paket səviyyəsi",
-    languagesLabel: "Dildə",
-    teamLabel: "Nəfərlik komanda",
+      "FitNest bir abunə ilə yüzlərlə fitness mərkəzinə çıxış verən mobil platformadır. Məqsədimiz sadədir: idmanı hər kəs üçün əlçatan, çevik və zövqlü etmək.",
+    introTitle: "İdmana gedən yolu sadələşdiririk",
+    introText: "Hər zala ayrıca yazılmağa ehtiyac yoxdur. Planını seçirsən, sənə yaxın olan zalda məşq edirsən.",
     missionTitle: "Missiyamız",
     missionText:
       "İnsanlarla fitness mərkəzləri arasındakı bütün maneələri aradan qaldırmaq: bir tətbiq, bir abunə, yüzlərlə məkan. Hər kəsin öz ritminə uyğun idman həyatı qura bilməsi üçün texnologiya ilə dəstək olmaq.",
     goalsTitle: "Hədəflərimiz",
     goalsText:
-      "Azərbaycanda sağlam həyat axtaran hər kəsin 1 nömrəli platforması olmaq — idman, wellness, məzmun və alış-verişin bir araya gəldiyi ekosistem kimi regionda nümunə göstərilmək.",
-    valuesEyebrow: "Dəyərlərimiz",
+      "Azərbaycanda sağlam həyat axtaran hər kəsin 1 nömrəli platforması olmaq, idman, wellness, məzmun və alış-verişin bir araya gəldiyi ekosistem kimi regionda nümunə göstərilmək.",
     valuesTitle: "Bizi irəli aparan prinsiplər",
     values: [
       {
@@ -1148,7 +1340,7 @@ const az: Messages = {
       },
       {
         title: "Texnologiya",
-        text: "QR giriş, ağıllı kəşfiyyat, rəqəmsal idarəetmə — hamısı bir tətbiqdə.",
+        text: "QR giriş, ağıllı kəşfiyyat, rəqəmsal idarəetmə: hamısı bir tətbiqdə.",
       },
       {
         title: "Yerli ekosistem",
@@ -1158,90 +1350,100 @@ const az: Messages = {
   },
   feedback: {
     title: "Şikayət və təkliflər",
-    subtitle: "Sizin fikirləriniz bizim üçün dəyərlidir - paylaşın, biz qulaq asırıq!",
-    fullName: "Ad, Soyad",
-    email: "E-poçt",
+    subtitle: "Nəyi bəyənmədin, nəyi yaxşılaşdıraq? Bizə yaz.",
     requestType: "Müraciət növü",
     complaint: "Şikayət",
     suggestion: "Təklif",
     other: "Digər",
-    message: "Mesajınızı daxil edin",
-    send: "Göndər",
   },
   privacy: {
-    eyebrow: "Hüquqi sənəd",
     title: "Məxfilik siyasəti",
     subtitle:
       "FitNest platformasında şəxsi məlumatların toplanması,\nistifadəsi və qorunması siyasəti.",
-    updatedLabel: "Son yenilənmə :",
+    updatedLabel: "Son yenilənmə:",
     empty: "Məxfilik siyasəti hazırda əlçatan deyil.",
   },
   terms: {
-    eyebrow: "Hüquqi sənəd",
     title: "İstifadə şərtləri",
     subtitle:
       "FitNest xidmətlərindən istifadə zamanı qüvvədə olan şərtlər və hüquqi müddəalar. Vebsaytdan və FitNest mobil tətbiqindən istifadə etməklə siz bu şərtləri qəbul etmiş sayılırsınız.",
-    updatedLabel: "Son yenilənmə :",
+    updatedLabel: "Son yenilənmə:",
     empty: "İstifadə şərtləri hazırda əlçatan deyil.",
   },
   bmi: {
     heroTitle: "Bədən kütlə indeksi",
-    heroDescription:
-      "Boy və çəkinizə əsasən bədən kütlə indeksinizi hesablayın və sağlam həyat tərzinə ilk addımı atın.",
-    params: "Parametrlər",
-    weight: "Çəki (kq)",
-    height: "Boy (sm)",
+    heroDescription: "Çəkinin boyuna uyğun olub-olmadığını yoxla.",
+    panelTitle: "Boyunu və çəkini yaz, nəticəni dərhal gör.",
+    meaningTitle: "Nəticən nə deməkdir?",
+    meaningDescription:
+      "Aralıqlar 18 yaşdan yuxarı şəxslər üçündür. Nəticən normadan kənardadırsa, hərəkət və qidalanmadan başla, çəkini tədricən dəyiş.",
+    ranges: {
+      underweight: "18,5-dən aşağı",
+      normal: "18,5–24,9",
+      overweight: "25–29,9",
+      obesity: "30 və yuxarı",
+    },
+    limitsTitle: "BMİ nəyi göstərmir?",
+    limitsDescription: "BMİ faydalı göstəricidir, amma hər bədəni eyni dəqiqliklə qiymətləndirmir.",
+    limits: [
+      {
+        id: "muscle",
+        title: "Əzələ",
+        description: "BMİ əzələni yağdan ayırmır. Əzələli insanda nəticə yüksək çıxa bilər.",
+      },
+      {
+        id: "gender",
+        title: "Cinsiyyət",
+        description: "Eyni BMİ-də qadınların bədənində yağ faizi adətən kişilərdən yüksək olur.",
+      },
+      {
+        id: "age",
+        title: "Yaş",
+        description: "Yaş artdıqca əzələ azalır, yağ artır. BMİ bunu göstərməyə bilər.",
+      },
+      {
+        id: "pregnancy",
+        title: "Hamiləlik",
+        description: "Hamiləlikdə çəki təbii olaraq artır. Hamiləlikdən əvvəlki çəkiyə görə hesabla.",
+      },
+    ],
     age: "Yaş",
-    weightPlaceholder: "Məs: 64",
-    heightPlaceholder: "Məs: 175",
-    agePlaceholder: "36",
     gender: "Cinsiyyət",
     male: "Kişi",
     female: "Qadın",
-    calculate: "Hesabla",
-    resultLabel: "Sizin BKİ göstəriciniz:",
-    underweight: "Az Çəki",
-    normal: "Normal Çəki",
-    overweight: "Artıq Çəki",
-    obesity: "Piylənmə",
-    noResult:
-      'Nəticəni görmək üçün parametrləri daxil edib "Hesabla" düyməsini sıxın.',
+    noResult: "Nəticəni görmək üçün boyunu və çəkini yaz.",
     facts: "Faktlar və tövsiyələr",
+    goalLabel: "Hədəfin (bir neçəsini seçə bilərsən)",
+    restingCalories: "Sakit halda gündəlik kalori sərfi",
+    kcal: "kkal",
+    childNote: "Bu cədvəl böyüklər üçündür. 18 yaşa qədər nəticəni həkim qiymətləndirməlidir.",
     goalsTitle: "Hədəfinə uyğun ilk addımı at",
-    goalsDescription:
-      "Hədəfini seç, nömrəni qeyd et. Fərdi məşq və qidalanma proqramları, eləcə də FitNest imkanları barədə səninlə əlaqə saxlayaq.",
+    goalsDescription: "Hədəfini seç, nömrəni yaz. Məşq, qidalanma və FitNest imkanları barədə sənə zəng edək.",
     goals: [
       {
         id: "muscle",
         title: "Əzələ qazanmaq",
-        description: "Güc və əzələ kütləsini artırmaq.",
       },
       {
         id: "endurance",
         title: "Dözümlülüyü artırmaq",
-        description: "Enerji və davamlılığı yüksəltmək",
       },
       {
         id: "lifestyle",
         title: "Sağlam həyat tərzi",
-        description:
-          "Ümumi sağlamlığınızı yaxşılaşdırmaq , enerji və davamlılığı yüksəltmək.",
       },
       {
         id: "shape",
         title: "Formada qalmaq",
-        description: "Mövcud fiziki formanı qorumaq.",
       },
       {
         id: "weight-loss",
         title: "Çəki itirmək",
-        description: "Daha fit bədən quruluşuna çatmaq.",
       },
     ],
     phone: "Mobil nömrə",
     phonePlaceholder: "xxxxxxxxx",
     email: "E-poçt (istəyə bağlı)",
-    emailPlaceholder: "E-poçt",
     consent:
       "Məlumatlarımın müraciətim üzrə istifadə edilməsinə və FitNest komandasının mənimlə əlaqə saxlamasına razıyam.",
     contactCta: "Mənimlə əlaqə saxlayın",
@@ -1253,42 +1455,55 @@ const az: Messages = {
     privacy: "Məxfilik siyasəti",
     phoneError: "Düzgün mobil nömrə daxil edin",
     emailError: "Düzgün email ünvanı daxil edin",
-    metricsError: "Əvvəlcə soldakı formada boy, çəki və yaşı daxil edib BMİ-ni hesabla.",
-    goalError: "Hədəf seçin.",
-    consentError: "Razılığı təsdiqləyin.",
-    formError: "Boy və çəkini daxil edib BMİ-ni hesabla, hədəf seç, nömrəni yaz və razılıq ver.",
+    metricsError: "Əvvəlcə yuxarıda boyunu və çəkini yaz.",
+    goalError: "Hədəf seç.",
+    consentError: "Razılığı təsdiqlə.",
     metaMessages: {
-      underweight: "Tövsiyə: qidalanma və məşq planını balanslaşdırın.",
-      normal: "Təbriklər! Çəkiniz idealdır. Bu formanı qoruyub saxlayın.",
-      overweight: "Tövsiyə: gündəlik hərəkəti artırın və qidalanmanı izləyin.",
-      obesity: "Mütəxəssis məsləhəti ilə fərdi plan qurmağınız tövsiyə edilir.",
+      underweight: "Çəkin boyuna görə azdır. Güc məşqi və kifayət qədər qida kömək edə bilər.",
+      normal: "Çəkin normadadır. Müntəzəm məşqlə bu formanı qoru.",
+      overweight: "Hər gün bir az çox hərəkət və ölçülü qidalanma yaxşı başlanğıcdır.",
+      obesity: "Məşqə başlamazdan əvvəl həkimlə məsləhətləş.",
     },
     infoItems: [
       {
+        id: "formula",
+        title: "BMİ necə hesablanır?",
+        description: "Çəki (kq) boyun kvadratına (m²) bölünür. Məsələn, 70 kq və 175 sm üçün: 70 / (1,75 × 1,75) = 22,9.",
+      },
+      {
         id: "risks",
-        title: "Risklər",
-        description:
-          "Yüksək BKİ ürək xəstəlikləri, diabet və digər sağlamlıq problemləri riskini artıra bilər.",
+        title: "Yüksək BMİ nə üçün risklidir?",
+        description: "Ürək-damar xəstəlikləri, 2-ci tip diabet və yüksək təzyiq riski artır. BMİ diaqnoz deyil: narahatsansa, həkimə müraciət et.",
       },
       {
-        id: "what",
-        title: "BKİ nədir?",
-        description:
-          "BKİ boyunuza görə çəkinizin uyğun olub-olmadığını qiymətləndirən sadə bir ölçüdür.",
-      },
-      {
-        id: "range",
-        title: "Sağlam aralıq",
-        description:
-          "18.5 - 24.9 arası BKİ normal hesab olunur. Bu aralıqda qalmaq uzunömürlülüyü artırır.",
+        id: "activity",
+        title: "Həftədə nə qədər hərəkət etməliyəm?",
+        description: "Böyüklərə həftədə ən azı 150 dəqiqə orta templi hərəkət və 2 gün güc məşqi tövsiyə olunur.",
       },
       {
         id: "nutrition",
-        title: "Balanslı qidalanma",
-        description:
-          "Gündəlik rasionunuzda zülal, karbohidrat və yağların balansını qorumaq çəkinizi nəzarətdə saxlamaq üçün vacibdir.",
+        title: "Qidalanmada nəyə diqqət edim?",
+        description: "Zülal, karbohidrat və yağı balansda saxla, tərəvəzi artır, şəkəri azalt. Kəskin pəhrizdən sonra çəki çox vaxt geri qayıdır.",
       },
     ],
+  },
+  forms: {
+    tooShort: "Ən azı 2 simvol yazın",
+    tooLong: "Ən çox {max} simvol yazın",
+    phone: "Düzgün telefon nömrəsi yazın",
+    email: "Düzgün e-poçt ünvanı yazın",
+    choose: "Birini seçin",
+    limitTitle: "Çox sayda müraciət göndərildi.",
+    limit: "Bir az gözləyin və yenidən cəhd edin.",
+  },
+  status: {
+    notFoundTitle: "Səhifə tapılmadı",
+    notFoundText: "Link köhnə ola bilər və ya ünvan səhv yazılıb.",
+    home: "Ana səhifə",
+    gyms: "İdman zalları",
+    errorTitle: "Səhifə açılmadı",
+    errorText: "Bir az sonra yenidən yoxlayın.",
+    retry: "Yenidən yoxla",
   },
   payment: {
     success: "Ödənişiniz uğurla tamamlandı",
@@ -1304,8 +1519,14 @@ const az: Messages = {
 const en: Messages = {
   ...az,
   nav: {
+    payment: "Payment",
+    allPayments: "All payment options",
+    hallsHint: "Find a gym near you",
+    fitStoreHint: "Discounts at partner stores",
+    aboutHint: "What FitNest is and what we aim for",
+    corporate: "Corporate partnership",
+    contactHint: "Send us your question",
     halls: "Fitness centers",
-    hallsDropdown: "Gyms",
     plans: "Plans",
     market: "Fit Market",
     faq: "FAQ",
@@ -1315,9 +1536,23 @@ const en: Messages = {
     howItWorks: "How it works",
     business: "Business",
     downloadApp: "Download app",
-    corporate: "Corporate",
-    becomePartner: "Become a partner",
+    partners: "Our partners",
     toggleTheme: "Toggle light/dark mode",
+  },
+  cookies: {
+    title: "Cookie settings",
+    text: "We would like to use statistics cookies to improve the site.",
+    allow: "Allow",
+    decline: "Decline",
+    manage: "Settings",
+    close: "Close",
+    alwaysOn: "Always on",
+    necessary: "Necessary cookies",
+    necessaryText: "They remember your language, light or dark mode, and your cookie choice. The site does not work properly without them.",
+    statistics: "Statistics cookies",
+    statisticsText: "Google Analytics and Yandex Metrica record the pages opened, clicks, and movements on the page.",
+    confirm: "Save my choice",
+    allowAll: "Allow all",
   },
   footer: {
     privacy: "Privacy policy",
@@ -1327,31 +1562,39 @@ const en: Messages = {
     tagline:
       "One subscription. Access to hundreds of fitness centers. Azerbaijan's fitness and healthy living ecosystem.",
     platform: "Platform",
-    company: "Company",
+    company: "About us",
     partnership: "Partnership",
     howItWorks: "How it works",
     halls: "Fitness centers",
     plans: "Plans",
     fitStore: "FitStore",
     bmi: "BMI",
-    about: "About us",
+    about: "Who we are",
     news: "News",
-    corporate: "Corporate",
+    corporate: "Corporate partnership",
     becomePartner: "Become a partner",
-    specialOffers: "Special offers",
     faq: "FAQ",
     copyright: "© 2026 FitNest",
   },
   home: {
     ...az.home,
-    heroTitle: "One subscription — every way to live active",
+    heroTitle: "One subscription: every way to live active",
     heroDescription:
-      "Download FitNest, pick a plan, and enter {n} fitness\ncenters with a QR code. Gyms, pools, yoga studios\n— all in one app.",
+      "Download FitNest, pick a plan, and enter {n} fitness\ncenters with a QR code. Gyms, pools, yoga studios:\nall in one app.",
     heroLine1Before: "One",
     heroLine1Accent: "plan",
     heroLine2: "Every way to live",
     heroLine3: "an active life.",
     viewPackages: "View plans",
+    heroGyms: "Fitness centers",
+    heroTrainers: "Trainers",
+    heroPlatinum: "Platinum gyms",
+    heroPlans: "Plan levels",
+    heroPause: "Pause video",
+    heroPlay: "Play video",
+    downloadTitle: "Get FitNest on your phone",
+    downloadDescription: "Choose a plan, pay and enter the gym with a QR code.",
+    downloadClose: "Close",
     qrDownloadTitle: "Scan the QR code",
     qrDownloadSubtitle: "Scan with your camera, open the app",
     packageTiers: "Bronze · Silver · Gold · Platinum",
@@ -1368,44 +1611,25 @@ const en: Messages = {
       { value: "12", label: "Visits each month,\nany center" },
       { value: "4", label: "Plan levels\nBronze     Platinum" },
     ],
-    howTitle: "Four simple steps — you're ready to train.",
-    howEyebrow: "HOW IT WORKS",
-    howHeading: "Four simple steps —\nyou're ready to train.",
+    howTitle: "Four simple steps. You're ready to train.",
+    howEyebrow: "How it works",
+    trustedBy: "Trusted by {n} partners",
+    howHeading: "Four simple steps.\nYou're ready to train.",
     howItems: [
-      {
-        title: "Download the app",
-        desc: "Get FitNest from the App Store or Google Play\nand create an account.",
-      },
-      {
-        title: "Choose a plan",
-        desc: "Bronze, Silver, Gold or Platinum —\npick the one that fits your budget and goals.",
-      },
-      {
-        title: "Find a venue",
-        desc: "Explore nearby centers, services and perks wherever you are.",
-      },
-      {
-        title: "Check in with QR",
-        desc: "Scan at the door and start training.\nNo card, contract or queue.",
-      },
+      { step: "Step one", title: "Download the app", tag: "App Store and Google Play" },
+      { step: "Step two", title: "Choose your plan", tag: "Bronze to Platinum" },
+      { step: "Step three", title: "Find your place", tag: "Closest to you" },
+      { step: "Step four", title: "Enter with QR", tag: "No card needed" },
     ],
+    howQrChips: ["Scan", "Access confirmed", "Start training"],
     whyEyebrow: "Why one subscription?",
     whyHeading: "Don't stay tied to one gym.\nChoose your own rhythm.",
-    whyLeftTitle: "Single-gym membership",
-    whyLeftItems: [
-      "Only one venue",
-      "Limited activity options",
-      "Long-term contract",
-      "Physical membership card",
-      "You adapt workouts to one gym's schedule",
-    ],
-    whyRightTitle: "FitNest subscription",
-    whyRightItems: [
-      "{n} fitness centers",
-      "Gym, pool, yoga, pilates and more",
-      "Flexible 1, 3, 6 and 12 month options",
-      "Fast QR check-in in the app",
-      "Pick the nearest center wherever you are",
+    whySubtitle: "Train on your own schedule, with flexible\n1, 3, 6 or 12 month options.",
+    whyCards: [
+      { title: "Fast QR check-in", desc: "No physical membership card. Open the app and scan." },
+      { title: "{n} fitness centers", desc: "Don't adapt to one gym's schedule. Pick the venue that suits you on your plan." },
+      { title: "A center near you", desc: "Wherever you are, choose the closest one." },
+      { title: "Many activities", desc: "Gym, pool, yoga, pilates and more." },
     ],
     gymsEyebrow: "Gyms",
     gymsHeading: "The city's best venues.",
@@ -1416,12 +1640,10 @@ const en: Messages = {
       "for a healthier, balanced and more active lifestyle.",
     viewPlans: "View plans",
     plansEyebrow: "Plans",
-    plansHeading: "12 visits on every plan.\nThe difference is the gyms.",
-    plansDescription:
-      "Bronze, Silver, Gold and Platinum differ by the number of venues and the range of services. Each higher plan also includes everything from the levels below.",
+    plansHeading: "12 visits a month.\nYou pick the gym.",
     monthShort: "mo",
     mostPopular: "Most popular",
-    bestValue: "BEST VALUE",
+    bestValue: "Best value",
     selectPackage: "Choose plan",
     savingsLabel: "saved",
     planFeatures: {
@@ -1461,7 +1683,7 @@ const en: Messages = {
     appEyebrow: "FitNest app",
     appHeading: "Move, explore -\nlive with FitNest",
     appDescription:
-      "From fitness to yoga and pilates, swimming to wellness — everything you need for an active life in one app.",
+      "From fitness to yoga and pilates, swimming to wellness: everything you need for an active life in one app.",
     appFeatures: [
       {
         title: "Find your place",
@@ -1488,10 +1710,10 @@ const en: Messages = {
     corporateCta: "Get a corporate offer",
     partnerTitle: "Fitness centers",
     partnerDesc:
-      "Join the FitNest network — gain new members, fill more slots, grow revenue.",
+      "Join the FitNest network. Gain new members, fill more slots, grow revenue.",
     partnerCta: "Become a partner",
     storeEyebrow: "FitStore",
-    storeHeading: "We're here after\nthe workout too.",
+    storeHeading: "We're here after the workout too.",
     storeDescription:
       "FitStore is the sports and wellness shop inside the FitNest app. Browse partner offers and order at a discount.",
     storeCta: "Explore FitStore",
@@ -1504,9 +1726,9 @@ const en: Messages = {
     bmiHeading: "Learn your\nbody mass index.",
     bmiDescription:
       "Enter your height and weight, calculate BMI, and get context on your result.",
-    bmiCta: "Calculate BMI",
     heightLabel: "Height",
     weightLabel: "Weight",
+    bmiHealthyWeight: "Healthy weight for your height",
     bmiLow: "Underweight",
     bmiNormal: "Normal",
     bmiOver: "Overweight",
@@ -1525,9 +1747,9 @@ const en: Messages = {
   offers: {
     ...az.offers,
     eyebrow: "Plans",
-    heroTitle: "12 visits on every plan.\nThe difference is the gyms.",
+    heroTitle: "12 visits a month.\nYou pick the gym.",
     heroDescription:
-      "Bronze, Silver, Gold and Platinum differ by the number of venues and the range of services. Each higher plan also includes everything from the levels below.",
+      "Start with Bronze. Open every gym door with Platinum.",
     months: "mo",
     whatAwaits: "plans: what is included?",
     includedGyms: "Gyms included in package",
@@ -1546,40 +1768,107 @@ const en: Messages = {
       { label: "Nutritionist session", value: "once per month" },
       { label: "Coach consultation", value: "3 times per month" },
     ],
-    durationsEyebrow: "Durations",
-    durationsHeading: "Pick the term that matches your rhythm",
-    durationCards: [
-      {
-        months: 1,
-        label: "flexible",
-        description: "Try with no commitment — stop anytime.",
-      },
-      {
-        months: 3,
-        label: "popular",
-        description: "The best start for building a habit.",
-      },
-      {
-        months: 6,
-        label: "value",
-        description: "Better terms for serious goals.",
-      },
-      {
-        months: 12,
-        label: "maximum",
-        description: "Train all year — the best rate.",
-      },
-    ],
+    moreFeatures: "{n} more benefits",
+    lessFeatures: "Show less",
+    faq: {
+      title: "Frequently asked questions",
+      description: "What to know about plans and payment.",
+      contact: "Contact us",
+      items: [
+        {
+          question: "How do I get a subscription?",
+          answer:
+            "Open “Subscription” in the FitNest app, choose your plan and pay. The plan becomes active right after payment.",
+        },
+        {
+          question: "How do the plans differ?",
+          answer:
+            "By the number of gyms, the services and the partner discounts. Each higher plan also includes the gyms and services of the plans below it.",
+        },
+        {
+          question: "What does the number of visits mean?",
+          answer:
+            "It is your total visit limit across all gyms in your plan. Use your visits at one gym or at different ones.",
+        },
+        {
+          question: "How can I pay?",
+          answer:
+            "By bank card, Apple Pay or Google Pay.",
+        },
+        {
+          question: "Can I change my plan?",
+          answer:
+            "Yes, once you have used all the visits on your current plan. Tap “Change subscription” in the app.",
+        },
+        {
+          question: "Does my subscription renew automatically?",
+          answer:
+            "Only if you turned on auto-renewal for a 1-month subscription. You can turn it off on the active subscription screen.",
+        },
+        {
+          question: "Can I cancel my subscription?",
+          answer:
+            "No, a purchased subscription cannot be cancelled. You can turn off auto-renewal.",
+        },
+      ],
+    },
     ctaTitle: "Chose a plan? Activate it in the app.",
     ctaDescription:
       "Subscriptions are purchased only in the FitNest app. Download it, pick your plan, and start your first workout today.",
   },
+  hemreylik: {
+    title: "Solidarity discounts",
+    subtitle: "Get 3, 6 and 12 month memberships\nat the Solidarity price.",
+    termsTitle: "Campaign terms",
+    termsDescription: "Save up to 50% on 3, 6 and 12 month memberships!",
+    discounts: [
+      { months: "3", text: "months - ", percent: "20% off", price: "Platinum • 480 AZN instead of 600 AZN" },
+      { months: "6", text: "months - ", percent: "25% off", price: "Platinum • 913.50 AZN instead of 1,218 AZN" },
+      { months: "12", text: "months - ", percent: "50% off", price: "Platinum • 1,200 AZN instead of 2,400 AZN" },
+    ],
+    period: {
+      title: "Valid from 1 to 31 December.",
+      description: "Until 31 December 23:59, Baku time",
+    },
+    rules: [
+      { title: "Each user", description: "can use the offer once." },
+      { title: "1 month membership", description: "is not part of the campaign." },
+      { title: "The discount", description: "is applied automatically." },
+      { title: "FitCoin", description: "applies to the discounted amount." },
+    ],
+    slides: {
+      bolOdeTitle: "Don't split your workout,\n**SPLIT** the payment",
+      bolOdeSubtitle: "Pay for your FitNest membership in parts with Birbank “Böl ödə”",
+      abbTitle: "Buy now, pay later with ABB",
+      abbSubtitle: "Valid for 3, 6 and 12 month memberships.",
+      cardTitle: "Pay with Birbank debit and installment cards",
+    },
+    tabs: {
+      hemreylik: "Solidarity discounts",
+      bolOde: "Birbank Böl-Ödə",
+      abb: "Buy now, pay later with ABB",
+      card: "Birbank debit and installment cards",
+    },
+  },
   paymentOptions: {
     ...az.paymentOptions,
     eyebrow: "Special payment options",
+    listDescription: "Pay for your subscription at once, in installments or with Coin.",
+    otherTitle: "Other ways to pay",
+    stepsTitle: "How do you pay?",
+    stepsDescription: "Get your subscription in installments in three steps.",
+    calculator: {
+      plan: "Subscription plan",
+      payments: "{n} equal payments",
+      total: "Total",
+      basis: "Based on the {n}-month subscription price",
+    },
+    birbankTitle: "Pay with a Birbank card",
+    birbankDescription:
+      "Get your FitNest subscription with Birbank debit and installment cards, or with “Böl ödə”.",
     abbTitle: "Pay with an ABB card",
     abbDescription:
-      "Use debit and installment cards to get your FitNest subscription more easily.",
+      "Get your FitNest subscription with ABB debit and installment cards, or with “Buy now, pay later”.",
     coinEyebrow: "FitNest Coin",
     coinTitle: "Earn Coin and get\nmore out of it",
     coinDescription:
@@ -1591,16 +1880,11 @@ const en: Messages = {
     commission: "commission",
     upTo12Months: "Up to 12 months",
     installment: "installment option",
-    fast: "Fast",
-    easyPayment: "and easier payment",
     learnMore: "Learn more",
     abbDetail: {
       ...az.paymentOptions.abbDetail,
       back: "Special offers",
-      heroTitle: "Get a FitNest subscription in installments with an ABB card",
-      cardsValue: "ABB cards",
-      cardsLabel: "Debit and installment cards",
-      howTitle: "How to use it?",
+      howTitle: "Cards",
       howDescription:
         "ABB cardholders can get a FitNest subscription with installment payments. Split the payment more easily and keep training.",
       steps: [
@@ -1622,20 +1906,69 @@ const en: Messages = {
         "You can get a FitNest subscription with the installment terms below, commission-free.",
       periodColumn: "Installment term",
       commissionColumn: "Commission",
-      rows: [
-        { period: "3 months", fee: "0 %" },
-        { period: "6 months", fee: "0 %" },
-        { period: "12 months", fee: "0 %" },
+      planTitle: "Buy now, pay later",
+      planDescription: "Your exact limit and term depend on the result of your application.",
+      planFacts: [
+        { label: "Amount", value: "100–5000 ₼" },
+        { label: "Term", value: "Up to 24 months" },
+        { label: "Annual interest", value: "None for customers" },
+        { label: "APR", value: "0% – 30.23%" },
+      ],
+      planNotes: ["No guarantor or collateral"],
+      planListTitle: "Payment plan",
+      planItems: [
+        { title: "Every 2 weeks", description: "More often, in smaller parts" },
+        { title: "Once a month", description: "Easy monthly payment" },
+      ],
+    },
+    birbankDetail: {
+      back: "Special offers",
+      howTitle: "Cards",
+      howDescription:
+        "Birkart holders can get a FitNest subscription with installment payments. Split the payment more easily and keep training.",
+      steps: [
+        {
+          title: "Choose a plan",
+          description: "Pick the FitNest subscription that fits you.",
+        },
+        {
+          title: "Choose a Birbank card",
+          description: "Use your Birbank card\nat checkout.",
+        },
+        {
+          title: "Pay in installments",
+          description: "Split it over your chosen term and start training.",
+        },
+      ],
+      termsTitle: "Installment terms",
+      termsDescription:
+        "You can get a FitNest subscription with the installment terms below, commission-free.",
+      periodColumn: "Installment term",
+      commissionColumn: "Commission",
+      planTitle: "Böl-Ödə",
+      planDescription: "Get your subscription right away and pay in 4 equal parts over 2 months.",
+      planFacts: [
+        { label: "Limit", value: "50-400 ₼" },
+        { label: "Payment", value: "4 parts" },
+        { label: "Term", value: "2 months" },
+        { label: "Interest", value: "0%" },
+      ],
+      planNotes: [
+        "No interest or commission if you pay on time.",
+        "You don't need money on your card.",
+      ],
+      planListTitle: "Who can apply",
+      planItems: [
+        "Age 18–67",
+        "Official income",
+        "At least 3 months at your current job (not required for pensioners)",
+        "FIN code and a mobile number registered with Birbank",
       ],
     },
     bobDetail: {
       ...az.paymentOptions.bobDetail,
       back: "Special offers",
-      heroTitle:
-        "Get a FitNest subscription in installments with a Bank of Baku card",
-      cardsValue: "BOB cards",
-      cardsLabel: "Debit and installment cards",
-      howTitle: "How to use it?",
+      howTitle: "Cards",
       howDescription:
         "Bank of Baku cardholders can get a FitNest subscription with installment payments. Split the payment more easily and keep training.",
       steps: [
@@ -1657,36 +1990,37 @@ const en: Messages = {
         "You can get a FitNest subscription with the installment terms below, commission-free.",
       periodColumn: "Installment term",
       commissionColumn: "Commission",
-      rows: [
-        { period: "1 month", fee: "0 %" },
-        { period: "3 months", fee: "0 %" },
-        { period: "6 months", fee: "0 %" },
-        { period: "12 months", fee: "0 %" },
-      ],
     },
     coinDetail: {
       ...az.paymentOptions.coinDetail,
       back: "Special offers",
-      heroTitle: "Earn Coin and get\nmore out of it",
+      calcTitle: "What are your Coins worth?",
+      calcDescription: "Choose how many Coins you have and see how much less you pay for a subscription.",
+      facts: [
+        { value: "50 Coin", label: "as a gift when you sign up" },
+        { value: "1 ₼ = 1 Coin", label: "for every manat you actually pay" },
+        { value: "12 months", label: "valid from your first Coin" },
+      ],
+      rulesTitle: "Coin rules",
       sections: [
         {
-          title: "1. General terms",
+          title: "General terms",
           body: "FitNest Coin lets users earn Coin for activity on the platform and use it when buying a subscription. The Coin system supports staying more active on FitNest and getting more from the platform.",
         },
         {
-          title: "2. How Coin is calculated",
+          title: "How Coin is calculated",
           body: "New users receive 50 Coin as a gift. After discounts are applied, 1 Coin is earned for every 1 AZN actually paid.",
         },
         {
-          title: "3. Coin value",
+          title: "Coin value",
           body: "20 Coin = 1 AZN. You can use the Coin you collect when paying for a FitNest subscription.",
         },
         {
-          title: "4. Using Coin",
+          title: "Using Coin",
           body: "Coin can only be used when buying a FitNest subscription. Coin cannot be cashed out or transferred to another user account.",
         },
         {
-          title: "5. Coin validity period",
+          title: "Coin validity period",
           body: "Coin is valid for 12 months from the date the first Coin is earned. Expired Coin cannot be used.",
         },
         {
@@ -1713,23 +2047,11 @@ const en: Messages = {
     },
   },
   fitMarket: {
-    ...az.fitMarket,
-    eyebrow: "FitStore",
-    heroTitle: "Make your subscription earn you more!",
-    heroDescription:
-      "Get sportswear, supplements, equipment, and more at partner stores with special discounts based on your FitNest subscription. Show your active subscription in-store and enjoy the matching discount.",
-    searchPlace: "Search.....",
+    heroTitle: "Discounts at {n} partners",
+    heroDescription: "Sports shops, clinics, travel. Show your active FitNest subscription and get your discount.",
     newBadge: "New",
-    cardDetailsAria: "open details",
-    detailsDescription:
-      "Multivitamins, vitamin D, omega-3, and general wellness supplements.",
-    contact: "Contact",
-    address: "Address",
-    workHours: "Working hours",
-    map: "Map",
-    visit: "Visit",
-    visitShort: "Go",
-    discountHint: "Get {n}% off with {tier} membership",
+    discount: "discount",
+    listEmpty: "No matching partner found.",
   },
   centers: {
     ...az.centers,
@@ -1737,33 +2059,28 @@ const en: Messages = {
     heroTitle: "{n} centers in one subscription",
     heroDescription:
       "Gyms, pools, yoga and pilates studios, boxing clubs. Filter by plan level and find what’s near you.",
+    found: "Found: {n}",
+    showMap: "Show the map",
+    mapHintCtrl: "Hold Ctrl and scroll to zoom the map",
+    mapHintCommand: "Hold ⌘ and scroll to zoom the map",
+    mapHintTouch: "Use two fingers to move the map",
     searchPlace: "Search location",
     cityDistrict: "City",
     rayon: "District",
     trainingTypes: "Category",
     membership: "Membership",
+    view: "View",
+    viewBig: "Large photos",
+    viewList: "Two in a row",
+    viewGrid: "Four in a row",
+    pages: "Pages",
+    previousPage: "Previous page",
+    nextPage: "Next page",
     loadMore: "Load more",
     allOption: "All",
     reset: "Reset",
-    filtersTitle: "Filters",
-    filtersSubtitle: "Refine results",
-    notSelected: "Not selected",
-    membershipPackage: "Membership package",
-    membershipPackageHint: "Gyms in your plan",
-    membershipAllHint: "All membership packages are shown",
-    showAll: "Show all",
-    workoutTypes: "Workout types",
-    forWhom: "For whom",
-    forMale: "Men",
-    forFemale: "Women",
-    forMixed: "Mixed",
-    clearFilters: "Clear",
-    showResults: "Show {n} results",
     closeFilters: "Close",
-    listTitle: "ALL GYMS",
-    listSubtitle: "Centers near you",
     listEmpty: "No matching centers found.",
-    openDetails: "Full details page",
     workHours: "Working hours",
     detailsAria: "details",
     detailsSubtitle:
@@ -1774,6 +2091,8 @@ const en: Messages = {
     aboutText:
       "ProFit Club offers wide workout zones, modern equipment, and a comfortable environment for all levels.",
     amenities: "Amenities",
+    planServices: "{count} amenities",
+    planIncluded: "Included",
     note: "Note",
     equipment: "Equipment",
     equipmentText:
@@ -1783,20 +2102,30 @@ const en: Messages = {
     address: "Address",
     workHoursTitle: "Working hours",
     map: "Map",
-    gymAccess: "Access to this gym",
-    gymAccessHint:
-      "Access with {tier} and above. Scan the QR in the app and start training.",
-    gymAccessHintSingle:
-      "Access with the {tier} plan. Scan the QR in the app and start training.",
+    gymAccess: "Supported subscriptions",
     viewSubscriptions: "View subscriptions",
+    planNotIncluded: "Not included",
+    directions: "Get directions",
+    allPhotos: "All photos ({n})",
+    pausePhotos: "Pause photos",
+    playPhotos: "Play photos",
+    openUntil: "Open now, until {time}",
+    opensAt: "Closed, opens at {time}",
+    closedNow: "Closed now",
+    closedDay: "Closed",
+    everyDay: "Every day",
+    women: "Women",
+    men: "Men",
   },
   faq: {
-    eyebrow: "FAQ",
     title: "Frequently asked questions",
     contactBefore: "Didn't find an answer?",
-    contactAfter: "write to this address — our team will help.",
-    searchPlaceholder: "Search....",
-    all: "All",
+    contactAfter: "write to this address. Our team will help.",
+    searchPlaceholder: "Search questions",
+    search: "Search",
+    categories: "Categories",
+    count: "Questions: {n}",
+    other: "Other questions",
     empty: "No questions have been added yet.",
     emptySearch: "No questions match your search.",
   },
@@ -1804,14 +2133,13 @@ const en: Messages = {
     eyebrow: "News",
     title: "What's new at FitNest",
     description:
-      "New gyms, app updates and community events — all in one place.",
+      "New gyms, app updates and community events, all in one place.",
     backToList: "All news",
     ctaTitle: "Start training with FitNest",
-    ctaDescription: "One subscription — {n} fitness centers.",
+    ctaDescription: "One subscription: {n} fitness centers.",
     ctaButton: "Download the app",
   },
   contact: {
-    eyebrow: "Contact",
     title: "Have a question? We're here.",
     description:
       "Our support team replies every day from 09:00 to 21:00. We usually get back within 1 business day.",
@@ -1820,8 +2148,13 @@ const en: Messages = {
     address: "Baku, Azerbaijan",
     hoursLabel: "Working hours",
     hours: "Every day, 09:00–21:00",
-    formTitle: "Have a question? We're here.",
-    formSubtitle: "Fill in the form — we'll reply as soon as we can",
+    phoneLabel: "Phone",
+    talkTitle: "Prefer to talk?",
+    callNow: "Call now",
+    questionTab: "I have a question",
+    partnerTab: "I want to become a partner",
+    formTitle: "Write to us",
+    formSubtitle: "Fill in the form. We'll reply as soon as we can",
     name: "Name",
     email: "Email",
     topic: "Choose a topic",
@@ -1840,15 +2173,16 @@ const en: Messages = {
     error: "Please try again",
   },
   corporate: {
-    eyebrow: "Corporate",
-    title: "A healthy team\n— a stronger company",
-    description:
-      "Give your employees a wellness benefit with access to {count} fitness centers. Motivation, health, and team spirit — in one package.",
-    gymsLabel: "fitness centers",
-    contractValue: "1",
-    contractLabel: "subscription, one contract",
-    supportValue: "24/7",
-    supportLabel: "support team",
+    gymsText: "fitness centers",
+    whyTitle: "One subscription, the whole team",
+    whyText: "Your employee picks a gym close to home or work and goes to train.",
+    citiesText: "Cities with our partner gyms",
+    otherCities: "Other cities",
+    gymsLink: "See the gyms",
+    networkText: "Gyms, yoga and pilates studios, pools and sports shops.",
+    networkLabel: "partner gyms and stores",
+    title: "A healthy team,\na stronger company",
+    description: "Give your team one subscription for sport.",
     formTitle: "Get a corporate offer",
     formSubtitle: "We'll get in touch within 1 business day.",
     name: "Name",
@@ -1870,7 +2204,6 @@ const en: Messages = {
     errorTitle: "The request was not saved.",
     error: "Please try again",
     benefitsTitle: "What does your company gain?",
-    benefitsSubtitle: "Anyone with an audience — regardless of platform",
     benefits: [
       {
         title: "An energized team",
@@ -1878,14 +2211,19 @@ const en: Messages = {
       },
       {
         title: "A compelling benefit",
-        text: "Attract and keep talent — a fitness benefit is one of the most wanted perks.",
+        text: "Attract and keep talent, a fitness benefit is one of the most wanted perks.",
       },
       {
-        title: "Simple management",
-        text: "Track usage from the admin panel and add or pause licenses in one click.",
+        title: "Freedom to choose",
+        text: "Everyone picks the gym and the workout that suit their schedule and interests.",
+      },
+      {
+        title: "Simple to run",
+        text: "You don't sign a contract with each gym, one team handles every question.",
       },
     ],
     howTitle: "How it works",
+    howText: "Three steps from the form to the first workout.",
     steps: [
       {
         title: "Apply",
@@ -1897,23 +2235,14 @@ const en: Messages = {
       },
       {
         title: "Activate",
-        text: "Employees download the app and join with a code.",
-      },
-      {
-        title: "Track",
-        text: "Track usage from the admin panel and add or pause licenses.",
+        text: "Employees download the app and enter the gym with a QR code.",
       },
     ],
-    ctaTitle: "Take the first step for your team",
-    ctaBefore: "For questions: ",
-    ctaEmail: "support@fitnest.az",
-    ctaButton: "Get an offer",
   },
   partner: {
-    eyebrow: "For gyms",
-    title: "Connect your gym to FitNest and grow your revenue",
+    title: "Connect your gym or store to FitNest",
     description:
-      "Fill empty hours with new customers. FitNest users discover your gym — you earn only from visits that actually happen.",
+      "FitNest users find nearby fitness centers and FitStore shops in the app. Fill the empty hours of your gym, bring new buyers to your store.",
     heroCta: "Become a partner",
     calculatorTitle: "Calculate your earnings",
     visitsLabel: "Monthly FitNest visits",
@@ -1928,20 +2257,20 @@ const en: Messages = {
     reasons: [
       {
         title: "New customer flow",
-        text: "Thousands of active users see and discover your gym in the app — with no ad spend.",
+        text: "Thousands of active users see your gym or store in the app, with no ad spend.",
       },
       {
         title: "No risk",
-        text: "No membership fee, no hidden charges. You earn only from real visits.",
+        text: "No membership fee, no hidden charges. Gyms earn from real visits, stores offer a discount to FitNest users.",
       },
       {
         title: "Transparent reporting",
-        text: "Every visit and every payment is visible in real time on the partner panel.",
+        text: "Every visit and payment of your gym is visible in real time on the partner panel.",
       },
     ],
-    formTitle: "Apply to connect your gym",
+    formTitle: "Apply to connect your gym or store",
     formSubtitle: "Our team will get in touch within 1 business day.",
-    gymName: "Gym name",
+    gymName: "Gym or store name",
     contactName: "Contact person",
     phone: "+994-xx xxx xx xx",
     email: "Email",
@@ -1953,6 +2282,7 @@ const en: Messages = {
       { value: "yoga", label: "Yoga / pilates" },
       { value: "pool", label: "Pool" },
       { value: "martial", label: "Martial arts" },
+      { value: "store", label: "Sports store" },
       { value: "other", label: "Other" },
     ],
     submit: "Send application",
@@ -1963,21 +2293,17 @@ const en: Messages = {
     error: "Please try again",
   },
   about: {
-    eyebrow: "About us",
     title: "We're building Azerbaijan's fitness\nand healthy living ecosystem.",
     description:
       "FitNest is a mobile platform that gives access to hundreds of fitness centers with one subscription. Our goal is simple: make sport accessible, flexible, and enjoyable for everyone.",
-    gymsLabel: "Fitness centers",
-    packagesLabel: "Package tiers",
-    languagesLabel: "Languages",
-    teamLabel: "Team members",
+    introTitle: "We make it easier to train",
+    introText: "You no longer need a separate membership for every gym. Choose a plan and train at the one near you.",
     missionTitle: "Our mission",
     missionText:
       "Remove every barrier between people and fitness centers: one app, one subscription, hundreds of venues. Use technology so everyone can build a training life that matches their own rhythm.",
     goalsTitle: "Our goals",
     goalsText:
-      "Become the number-one platform for anyone in Azerbaijan looking for a healthier life — a regional example where sport, wellness, content, and shopping come together as one ecosystem.",
-    valuesEyebrow: "Our values",
+      "Become the number-one platform for anyone in Azerbaijan looking for a healthier life, a regional example where sport, wellness, content, and shopping come together as one ecosystem.",
     valuesTitle: "The principles that move us forward",
     values: [
       {
@@ -1990,7 +2316,7 @@ const en: Messages = {
       },
       {
         title: "Technology",
-        text: "QR access, smart discovery, and digital management — all in one app.",
+        text: "QR access, smart discovery, and digital management: all in one app.",
       },
       {
         title: "Local ecosystem",
@@ -2000,18 +2326,13 @@ const en: Messages = {
   },
   feedback: {
     title: "Complaints and suggestions",
-    subtitle: "Your feedback matters to us - share it and we will listen!",
-    fullName: "Full name",
-    email: "Email",
+    subtitle: "What went wrong, or what can we do better? Write to us.",
     requestType: "Request type",
     complaint: "Complaint",
     suggestion: "Suggestion",
     other: "Other",
-    message: "Enter your message",
-    send: "Send",
   },
   privacy: {
-    eyebrow: "Legal document",
     title: "Privacy policy",
     subtitle:
       "The policy for collecting, using, and protecting\npersonal data on the FitNest platform.",
@@ -2019,7 +2340,6 @@ const en: Messages = {
     empty: "The privacy policy is not available right now.",
   },
   terms: {
-    eyebrow: "Legal document",
     title: "Terms of use",
     subtitle:
       "Terms and legal provisions that apply when using FitNest services. By using the website and the FitNest mobile app, you are deemed to have accepted these terms.",
@@ -2029,60 +2349,78 @@ const en: Messages = {
   bmi: {
     ...az.bmi,
     heroTitle: "Body mass index",
-    heroDescription:
-      "Calculate your body mass index from your height and weight, and take the first step toward a healthier lifestyle.",
-    params: "Parameters",
-    weight: "Weight (kg)",
-    height: "Height (cm)",
+    heroDescription: "Check whether your weight suits your height.",
+    panelTitle: "Enter your height and weight to see your result right away.",
+    meaningTitle: "What does your result mean?",
+    meaningDescription:
+      "These ranges are for adults over 18. If your result is outside the normal range, start with movement and nutrition, and change your weight gradually.",
+    ranges: {
+      underweight: "Below 18.5",
+      normal: "18.5–24.9",
+      overweight: "25–29.9",
+      obesity: "30 and above",
+    },
+    limitsTitle: "What doesn’t BMI show?",
+    limitsDescription: "BMI is a useful guide, but it does not fit every body equally well.",
+    limits: [
+      {
+        id: "muscle",
+        title: "Muscle",
+        description: "BMI cannot tell muscle from fat, so a muscular person may get a high result.",
+      },
+      {
+        id: "gender",
+        title: "Gender",
+        description: "At the same BMI, women usually have a higher share of body fat than men.",
+      },
+      {
+        id: "age",
+        title: "Age",
+        description: "With age, muscle goes down and fat goes up. BMI may not show this.",
+      },
+      {
+        id: "pregnancy",
+        title: "Pregnancy",
+        description: "Weight naturally goes up during pregnancy. Use your weight from before it.",
+      },
+    ],
     age: "Age",
-    weightPlaceholder: "E.g. 64",
-    heightPlaceholder: "E.g. 175",
-    agePlaceholder: "36",
     gender: "Gender",
     male: "Male",
     female: "Female",
-    calculate: "Calculate",
-    resultLabel: "Your BMI result:",
-    underweight: "Underweight",
-    normal: "Normal weight",
-    overweight: "Overweight",
-    obesity: "Obesity",
-    noResult: 'Enter your parameters and press "Calculate" to see the result.',
+    noResult: "Enter your height and weight to see the result.",
     facts: "Facts and recommendations",
+    goalLabel: "Your goal (you can choose several)",
+    restingCalories: "Calories burned at rest per day",
+    kcal: "kcal",
+    childNote: "These ranges are for adults. Under 18, a doctor should assess the result.",
     goalsTitle: "Take the first step toward your goal",
-    goalsDescription:
-      "Choose your goal and leave your number. We will contact you about personal training, nutrition programs, and FitNest options.",
+    goalsDescription: "Choose your goal and leave your number. We will call you about training, nutrition and FitNest options.",
     goals: [
       {
         id: "muscle",
         title: "Build muscle",
-        description: "Increase strength and muscle mass.",
       },
       {
         id: "endurance",
         title: "Improve endurance",
-        description: "Boost energy and stamina",
       },
       {
         id: "lifestyle",
         title: "Healthy lifestyle",
-        description: "Improve overall health, energy, and stamina.",
       },
       {
         id: "shape",
         title: "Stay in shape",
-        description: "Maintain your current physical form.",
       },
       {
         id: "weight-loss",
         title: "Lose weight",
-        description: "Reach a fitter body composition.",
       },
     ],
     phone: "Mobile number",
     phonePlaceholder: "xxxxxxxxx",
     email: "Email (optional)",
-    emailPlaceholder: "Email",
     consent:
       "I agree that my data may be used for this request and that the FitNest team may contact me.",
     contactCta: "Contact me",
@@ -2094,43 +2432,55 @@ const en: Messages = {
     privacy: "Privacy policy",
     phoneError: "Enter a valid mobile number",
     emailError: "Enter a valid email address",
-    metricsError: "First enter your height, weight, and age on the left and calculate BMI.",
+    metricsError: "First enter your height and weight above.",
     goalError: "Choose a goal.",
     consentError: "Please accept the consent.",
-    formError: "Calculate BMI, choose a goal, enter your number, and accept the consent.",
     metaMessages: {
-      underweight: "Tip: balance your nutrition and workout routine.",
-      normal: "Great job! Your weight is ideal. Keep this form.",
-      overweight: "Tip: increase daily movement and track your nutrition.",
-      obesity:
-        "Consider creating a personal plan with specialist guidance.",
+      underweight: "Your weight is low for your height. Strength training and enough food can help.",
+      normal: "Your weight is in the normal range. Keep it up with regular training.",
+      overweight: "A little more movement each day and balanced portions are a good start.",
+      obesity: "Talk to a doctor before you start training.",
     },
     infoItems: [
       {
+        id: "formula",
+        title: "How is BMI calculated?",
+        description: "Your weight (kg) is divided by your height squared (m²). For example, for 70 kg and 175 cm: 70 / (1.75 × 1.75) = 22.9.",
+      },
+      {
         id: "risks",
-        title: "Risks",
-        description:
-          "A high BMI can increase the risk of heart disease, diabetes, and other health problems.",
+        title: "Why is a high BMI a risk?",
+        description: "The risk of heart disease, type 2 diabetes and high blood pressure goes up. BMI is not a diagnosis: if you are worried, see a doctor.",
       },
       {
-        id: "what",
-        title: "What is BMI?",
-        description:
-          "BMI is a simple measure of whether your weight is appropriate for your height.",
-      },
-      {
-        id: "range",
-        title: "Healthy range",
-        description:
-          "A BMI between 18.5 and 24.9 is considered normal. Staying in this range supports longevity.",
+        id: "activity",
+        title: "How much should I move each week?",
+        description: "Adults are advised to get at least 150 minutes of moderate activity and 2 days of strength training a week.",
       },
       {
         id: "nutrition",
-        title: "Balanced nutrition",
-        description:
-          "Keeping protein, carbs, and fats in balance in your daily diet is key to managing your weight.",
+        title: "What should I watch in my diet?",
+        description: "Balance protein, carbs and fats, eat more vegetables and less sugar. After a crash diet, the weight often comes back.",
       },
     ],
+  },
+  forms: {
+    tooShort: "Enter at least 2 characters",
+    tooLong: "Enter at most {max} characters",
+    phone: "Enter a valid phone number",
+    email: "Enter a valid email address",
+    choose: "Choose an option",
+    limitTitle: "Too many requests were sent.",
+    limit: "Please wait a little and try again.",
+  },
+  status: {
+    notFoundTitle: "Page not found",
+    notFoundText: "The link may be old, or the address has a typo.",
+    home: "Home page",
+    gyms: "Gyms",
+    errorTitle: "This page did not load",
+    errorText: "Wait a moment and try again.",
+    retry: "Try again",
   },
   payment: {
     success: "Your payment was completed successfully",
@@ -2146,8 +2496,14 @@ const en: Messages = {
 const ru: Messages = {
   ...en,
   nav: {
+    payment: "Оплата",
+    allPayments: "Все способы оплаты",
+    hallsHint: "Найдите зал рядом",
+    fitStoreHint: "Скидки в магазинах партнёров",
+    aboutHint: "Что такое FitNest и наша цель",
+    corporate: "Для бизнеса",
+    contactHint: "Напишите нам свой вопрос",
     halls: "Фитнес-центры",
-    hallsDropdown: "Залы",
     plans: "Подписка",
     market: "Fit market",
     faq: "FAQ",
@@ -2157,9 +2513,23 @@ const ru: Messages = {
     howItWorks: "Как это работает",
     business: "Бизнес",
     downloadApp: "Скачать приложение",
-    corporate: "Корпоративным",
-    becomePartner: "Стать партнёром",
+    partners: "Наши партнёры",
     toggleTheme: "Светлая / тёмная тема",
+  },
+  cookies: {
+    title: "Настройки cookie",
+    text: "Мы хотим использовать статистические cookie, чтобы улучшать сайт.",
+    allow: "Разрешить",
+    decline: "Отклонить",
+    manage: "Настройки",
+    close: "Закрыть",
+    alwaysOn: "Всегда включены",
+    necessary: "Необходимые cookie",
+    necessaryText: "Запоминают язык, светлую или тёмную тему и ваш выбор cookie. Без них сайт не работает правильно.",
+    statistics: "Статистические cookie",
+    statisticsText: "Google Analytics и Яндекс Метрика записывают открытые страницы, клики и движения на странице.",
+    confirm: "Сохранить выбор",
+    allowAll: "Разрешить все",
   },
   footer: {
     privacy: "Политика конфиденциальности",
@@ -2167,33 +2537,41 @@ const ru: Messages = {
     feedback: "Обратная связь",
     contact: "Контакты",
     tagline:
-      "Одна подписка — доступ к сотням фитнес-центров. Экосистема фитнеса и здоровой жизни в Азербайджане.",
+      "Одна подписка: доступ к сотням фитнес-центров. Экосистема фитнеса и здоровой жизни в Азербайджане.",
     platform: "Платформа",
-    company: "Компания",
+    company: "О нас",
     partnership: "Сотрудничество",
     howItWorks: "Как это работает",
     halls: "Фитнес-центры",
     plans: "Подписка",
     fitStore: "FitStore",
     bmi: "ИМТ",
-    about: "О нас",
+    about: "Кто мы",
     news: "Новости",
-    corporate: "Корпоративным",
+    corporate: "Корпоративное сотрудничество",
     becomePartner: "Стать партнёром",
-    specialOffers: "Спецпредложения",
     faq: "FAQ",
     copyright: "© 2026 FitNest",
   },
   home: {
     ...en.home,
-    heroTitle: "Одна подписка — все возможности активной жизни",
+    heroTitle: "Одна подписка: все возможности активной жизни",
     heroDescription:
-      "Скачайте FitNest, выберите пакет и входите в {n} фитнес-центров\nпо QR-коду. Залы, бассейны, студии йоги — всё в одном приложении.",
+      "Скачайте FitNest, выберите пакет и входите по QR-коду. Фитнес-центров в сети: {n}. Залы, бассейны, студии йоги: всё в одном приложении.",
     heroLine1Before: "Одна",
     heroLine1Accent: "подписка",
     heroLine2: "Все возможности",
     heroLine3: "активной жизни.",
     viewPackages: "Смотреть пакеты",
+    heroGyms: "Фитнес-центры",
+    heroTrainers: "Тренеры",
+    heroPlatinum: "Platinum-залы",
+    heroPlans: "Уровни пакетов",
+    heroPause: "Остановить видео",
+    heroPlay: "Включить видео",
+    downloadTitle: "Установите FitNest на телефон",
+    downloadDescription: "Выберите тариф, оплатите и входите в зал по QR-коду.",
+    downloadClose: "Закрыть",
     qrDownloadTitle: "Считайте QR-код",
     qrDownloadSubtitle: "Отсканируйте камерой и откройте приложение",
     packageTiers: "Bronze · Silver · Gold · Platinum",
@@ -2210,44 +2588,25 @@ const ru: Messages = {
       { value: "12", label: "Визитов каждый месяц\nв любой центр" },
       { value: "4", label: "Уровня пакетов\nBronze     Platinum" },
     ],
-    howTitle: "Четыре простых шага — и вы готовы к тренировке.",
-    howEyebrow: "КАК ЭТО РАБОТАЕТ?",
-    howHeading: "Четыре простых шага —\nи вы готовы к тренировке.",
+    howTitle: "Четыре простых шага. И вы готовы к тренировке.",
+    howEyebrow: "Как это работает",
+    trustedBy: "Нам доверяют партнёры: {n}",
+    howHeading: "Четыре простых шага.\nИ вы готовы к тренировке.",
     howItems: [
-      {
-        title: "Скачайте приложение",
-        desc: "Установите FitNest из App Store или Google Play\nи зарегистрируйтесь.",
-      },
-      {
-        title: "Выберите подписку",
-        desc: "Bronze, Silver, Gold или Platinum —\nподберите вариант под бюджет и цели.",
-      },
-      {
-        title: "Найдите площадку",
-        desc: "Смотрите ближайшие центры, сервисы и преимущества.",
-      },
-      {
-        title: "Входите по QR",
-        desc: "Отсканируйте код на входе и начинайте.\nБез карты, договора и очереди.",
-      },
+      { step: "Шаг первый", title: "Скачайте приложение", tag: "App Store и Google Play" },
+      { step: "Шаг второй", title: "Выберите подписку", tag: "От Bronze до Platinum" },
+      { step: "Шаг третий", title: "Найдите место", tag: "Ближе всего к вам" },
+      { step: "Шаг четвёртый", title: "Войдите по QR", tag: "Без карты" },
     ],
+    howQrChips: ["Сканируйте", "Доступ открыт", "Начинайте"],
     whyEyebrow: "Зачем одна подписка?",
     whyHeading: "Не привязывайтесь к одному залу.\nВыбирайте свой ритм.",
-    whyLeftTitle: "Членство в одном зале",
-    whyLeftItems: [
-      "Только одна площадка",
-      "Ограниченный выбор активностей",
-      "Долгосрочный договор",
-      "Физическая карта члена клуба",
-      "Тренировки подстраиваются под график одного зала",
-    ],
-    whyRightTitle: "Подписка FitNest",
-    whyRightItems: [
-      "{n} фитнес-центров",
-      "Зал, бассейн, йога, пилатес и больше",
-      "Гибкий выбор на 1, 3, 6 и 12 месяцев",
-      "Быстрый QR-вход в приложении",
-      "Выбираете ближайший центр, где бы ни были",
+    whySubtitle: "Тренируйтесь по своему графику:\nподписка на 1, 3, 6 или 12 месяцев.",
+    whyCards: [
+      { title: "Быстрый вход по QR", desc: "Физическая карта не нужна. Откройте приложение и отсканируйте код." },
+      { title: "Фитнес-центров в сети: {n}", desc: "Не подстраивайтесь под график одного зала. Выбирайте место по своему тарифу." },
+      { title: "Центр рядом с вами", desc: "Где бы вы ни были, выбирайте ближайший." },
+      { title: "Разные активности", desc: "Зал, бассейн, йога, пилатес и не только." },
     ],
     gymsEyebrow: "Залы",
     gymsHeading: "Лучшие площадки города.",
@@ -2258,12 +2617,10 @@ const ru: Messages = {
       "для более сбалансированной и активной жизни.",
     viewPlans: "Смотреть планы",
     plansEyebrow: "Подписка",
-    plansHeading: "12 визитов в каждом тарифе.\nРазница — в залах.",
-    plansDescription:
-      "Bronze, Silver, Gold и Platinum отличаются числом площадок и набором услуг. Каждый следующий тариф включает всё из предыдущих.",
+    plansHeading: "12 посещений в месяц.\nЗал выбираете вы.",
     monthShort: "мес",
     mostPopular: "Самый популярный",
-    bestValue: "ВЫГОДНЕЕ ВСЕГО",
+    bestValue: "Выгоднее всего",
     selectPackage: "Выбрать пакет",
     savingsLabel: "экономия",
     planFeatures: {
@@ -2294,15 +2651,15 @@ const ru: Messages = {
     },
     paymentEyebrow: "Гибкие способы оплаты",
     paymentHeading: "Оплачивайте картой ABB",
-    paymentSubtitle: "Используйте дебетовые и рассрочные карты",
+    paymentSubtitle: "Используйте дебетовые карты и карты рассрочки",
     details: "Подробнее",
     mobileTitle: "Мобильный FitNest",
     mobileHeading: "Станьте ближе к здоровому образу жизни",
     mobileDescription: "чтобы держать в балансе тело, мысли и мотивацию.",
     appEyebrow: "Приложение FitNest",
-    appHeading: "Двигайся, открывай -\nживи с FitNest",
+    appHeading: "Двигайся, открывай.\nЖиви с FitNest",
     appDescription:
-      "От фитнеса до йоги и пилатеса, от плавания до wellness — всё для активного образа жизни в одном приложении.",
+      "От фитнеса до йоги и пилатеса, от плавания до wellness: всё для активного образа жизни в одном приложении.",
     appFeatures: [
       {
         title: "Найди своё место",
@@ -2314,7 +2671,7 @@ const ru: Messages = {
       },
       {
         title: "Открой предложения FitStore",
-        desc: "Спортивное питание, одежду и аксессуары у партнёров — со специальными скидками.",
+        desc: "Спортивное питание, одежду и аксессуары у партнёров, со специальными скидками.",
       },
       {
         title: "Отслеживай результаты",
@@ -2329,12 +2686,12 @@ const ru: Messages = {
     corporateCta: "Получить корпоративное предложение",
     partnerTitle: "Фитнес-центрам",
     partnerDesc:
-      "Подключите центр к сети FitNest — новые гости, выше загрузка, больше доход.",
+      "Подключите центр к сети FitNest. Новые гости, выше загрузка, больше доход.",
     partnerCta: "Стать партнёром",
     storeEyebrow: "FitStore",
-    storeHeading: "Мы рядом и после\nтренировки.",
+    storeHeading: "Мы рядом и после тренировки.",
     storeDescription:
-      "FitStore — раздел спорта и здоровья внутри приложения FitNest. Смотрите предложения партнёров и заказывайте со скидкой.",
+      "FitStore: раздел спорта и здоровья внутри приложения FitNest. Смотрите предложения партнёров и заказывайте со скидкой.",
     storeCta: "Узнать FitStore",
     storeItems: [
       { title: "Протеин и добавки", subtitle: "Скидка до 5%" },
@@ -2345,9 +2702,9 @@ const ru: Messages = {
     bmiHeading: "Узнайте индекс\nмассы тела.",
     bmiDescription:
       "Введите рост и вес, рассчитайте ИМТ и получите пояснение к результату.",
-    bmiCta: "Рассчитать ИМТ",
     heightLabel: "Рост",
     weightLabel: "Вес",
+    bmiHealthyWeight: "Нормальный вес для вашего роста",
     bmiLow: "Недостаток",
     bmiNormal: "Норма",
     bmiOver: "Избыточный вес",
@@ -2366,48 +2723,115 @@ const ru: Messages = {
   offers: {
     ...en.offers,
     eyebrow: "Подписка",
-    heroTitle: "12 визитов в каждом тарифе.\nРазница — в залах.",
+    heroTitle: "12 посещений в месяц.\nЗал выбираете вы.",
     heroDescription:
-      "Bronze, Silver, Gold и Platinum отличаются числом площадок и набором услуг. Каждый следующий тариф включает всё из предыдущих.",
+      "Начните с Bronze. С Platinum открыты двери всех залов.",
     months: "мес",
     whatAwaits: "планах: что включено?",
     includedGyms: "Залы в составе пакета",
     appHeading: "Сделайте шаг к здоровому образу жизни",
     appDescription: "чтобы держать тело, разум и мотивацию в балансе.",
-    durationsEyebrow: "Сроки",
-    durationsHeading: "Выберите срок под свой ритм",
-    durationCards: [
-      {
-        months: 1,
-        label: "гибкий",
-        description: "Без обязательств — остановите в любой момент.",
-      },
-      {
-        months: 3,
-        label: "популярный",
-        description: "Оптимальный старт, чтобы закрепить привычку.",
-      },
-      {
-        months: 6,
-        label: "выгодный",
-        description: "Лучшие условия для серьёзных целей.",
-      },
-      {
-        months: 12,
-        label: "максимум",
-        description: "Тренировки весь год — самый выгодный тариф.",
-      },
-    ],
+    moreFeatures: "Ещё преимущества: {n}",
+    lessFeatures: "Свернуть",
+    faq: {
+      title: "Частые вопросы",
+      description: "Что нужно знать о подписке и оплате.",
+      contact: "Напишите нам",
+      items: [
+        {
+          question: "Как оформить подписку?",
+          answer:
+            "Откройте раздел «Подписка» в приложении FitNest, выберите пакет и оплатите. Пакет станет активным сразу после оплаты.",
+        },
+        {
+          question: "Чем отличаются пакеты?",
+          answer:
+            "Числом залов, услугами и скидками у партнёров. В каждый следующий пакет входят залы и услуги предыдущих.",
+        },
+        {
+          question: "Что означает число посещений?",
+          answer:
+            "Это общий лимит посещений для всех залов пакета. Можно ходить в один зал или в разные.",
+        },
+        {
+          question: "Как можно оплатить?",
+          answer:
+            "Банковской картой, через Apple Pay или Google Pay.",
+        },
+        {
+          question: "Можно ли сменить пакет?",
+          answer:
+            "Да, когда закончатся посещения в текущем пакете. Нажмите «Изменить подписку» в приложении.",
+        },
+        {
+          question: "Продлевается ли подписка автоматически?",
+          answer:
+            "Только если вы включили автопродление для подписки на 1 месяц. Отключить его можно на экране активной подписки.",
+        },
+        {
+          question: "Можно ли отменить подписку?",
+          answer:
+            "Нет, купленную подписку отменить нельзя. Автопродление можно отключить.",
+        },
+      ],
+    },
     ctaTitle: "Выбрали тариф? Активируйте в приложении.",
     ctaDescription:
       "Подписка оформляется только в приложении FitNest. Скачайте, выберите пакет и начните первую тренировку сегодня.",
   },
+  hemreylik: {
+    title: "Скидки солидарности",
+    subtitle: "Абонементы на 3, 6 и 12 месяцев\nпо цене кампании солидарности.",
+    termsTitle: "Условия кампании",
+    termsDescription: "Скидка до 50% на абонементы на 3, 6 и 12 месяцев!",
+    discounts: [
+      { months: "3", text: "месяца - ", percent: "скидка 20 %", price: "Platinum • 480 AZN вместо 600 AZN" },
+      { months: "6", text: "месяцев - ", percent: "скидка 25 %", price: "Platinum • 913,50 AZN вместо 1 218 AZN" },
+      { months: "12", text: "месяцев - ", percent: "скидка 50 %", price: "Platinum • 1 200 AZN вместо 2 400 AZN" },
+    ],
+    period: {
+      title: "Кампания действует 1–31 декабря.",
+      description: "До 31 декабря 23:59 по бакинскому времени",
+    },
+    rules: [
+      { title: "Каждый пользователь", description: "может воспользоваться 1 раз." },
+      { title: "Абонемент на 1 месяц", description: "не участвует в кампании." },
+      { title: "Скидка", description: "применяется автоматически." },
+      { title: "FitCoin", description: "применяется к сумме со скидкой." },
+    ],
+    slides: {
+      bolOdeTitle: "Делите не тренировку,\nа **ОПЛАТУ**",
+      bolOdeSubtitle: "Оплачивайте подписку FitNest частями с Birbank «Böl ödə»",
+      abbTitle: "Купите сейчас, платите позже с ABB",
+      abbSubtitle: "Действует для абонементов на 3, 6 и 12 месяцев.",
+      cardTitle: "Оплачивайте дебетовыми и рассрочными картами Birbank",
+    },
+    tabs: {
+      hemreylik: "Скидки солидарности",
+      bolOde: "Birbank Böl-Ödə",
+      abb: "ABB: купите сейчас, платите позже",
+      card: "Дебетовые и рассрочные карты Birbank",
+    },
+  },
   paymentOptions: {
     ...en.paymentOptions,
     eyebrow: "Особые способы оплаты",
+    listDescription: "Оплатите подписку сразу, в рассрочку или с помощью Coin.",
+    otherTitle: "Другие способы оплаты",
+    stepsTitle: "Как оплатить?",
+    stepsDescription: "Оформите подписку в рассрочку за три шага.",
+    calculator: {
+      plan: "Тариф подписки",
+      payments: "Равных платежей: {n}",
+      total: "Итого",
+      basis: "По цене подписки на {n} мес.",
+    },
+    birbankTitle: "Оплачивайте картой Birbank",
+    birbankDescription:
+      "Оформите подписку FitNest дебетовыми и рассрочными картами Birbank или через «Böl ödə».",
     abbTitle: "Оплачивайте картой ABB",
     abbDescription:
-      "Используйте дебетовые и рассрочные карты, чтобы оформить подписку FitNest удобнее.",
+      "Оформите подписку FitNest дебетовыми и рассрочными картами ABB или по программе «Купи сейчас, плати позже».",
     coinEyebrow: "FitNest Coin",
     coinTitle: "Копите Coin и\nполучайте больше",
     coinDescription:
@@ -2419,16 +2843,11 @@ const ru: Messages = {
     commission: "комиссия",
     upTo12Months: "До 12 месяцев",
     installment: "рассрочка",
-    fast: "Быстро",
-    easyPayment: "и удобнее оплата",
     learnMore: "Подробнее",
     abbDetail: {
       ...en.paymentOptions.abbDetail,
       back: "Спецпредложения",
-      heroTitle: "Оформите подписку FitNest в рассрочку картой ABB",
-      cardsValue: "Карты ABB",
-      cardsLabel: "Дебетовые и рассрочные карты",
-      howTitle: "Как пользоваться?",
+      howTitle: "Карты",
       howDescription:
         "Держатели карт ABB могут оформить подписку FitNest в рассрочку. Разделите платёж удобнее и продолжайте тренировки.",
       steps: [
@@ -2450,19 +2869,69 @@ const ru: Messages = {
         "Подписку FitNest можно оформить на указанные сроки без комиссии.",
       periodColumn: "Срок рассрочки",
       commissionColumn: "Комиссия",
-      rows: [
-        { period: "3 месяца", fee: "0 %" },
-        { period: "6 месяцев", fee: "0 %" },
-        { period: "12 месяцев", fee: "0 %" },
+      planTitle: "Купи сейчас, плати позже",
+      planDescription: "Точный лимит и срок определяются по результату заявки.",
+      planFacts: [
+        { label: "Сумма", value: "100–5000 ₼" },
+        { label: "Срок", value: "До 24 месяцев" },
+        { label: "Годовой процент", value: "Для клиента нет" },
+        { label: "ФГПС", value: "0% – 30.23%" },
+      ],
+      planNotes: ["Без поручителя и залога"],
+      planListTitle: "План платежей",
+      planItems: [
+        { title: "Раз в 2 недели", description: "Чаще, небольшими частями" },
+        { title: "Раз в месяц", description: "Удобный ежемесячный платёж" },
+      ],
+    },
+    birbankDetail: {
+      back: "Спецпредложения",
+      howTitle: "Карты",
+      howDescription:
+        "Держатели Birkart могут оформить подписку FitNest в рассрочку. Разделите платёж удобнее и продолжайте тренировки.",
+      steps: [
+        {
+          title: "Выберите тариф",
+          description: "Выберите подходящую подписку FitNest.",
+        },
+        {
+          title: "Выберите карту Birbank",
+          description: "При оплате используйте\nкарту Birbank.",
+        },
+        {
+          title: "Оплатите в рассрочку",
+          description: "Разделите на выбранный срок и начните тренировки.",
+        },
+      ],
+      termsTitle: "Условия рассрочки",
+      termsDescription:
+        "Подписку FitNest можно оформить на указанные сроки без комиссии.",
+      periodColumn: "Срок рассрочки",
+      commissionColumn: "Комиссия",
+      planTitle: "Böl-Ödə",
+      planDescription: "Получите подписку сразу и оплатите 4 равными частями за 2 месяца.",
+      planFacts: [
+        { label: "Лимит", value: "50-400 ₼" },
+        { label: "Оплата", value: "4 части" },
+        { label: "Срок", value: "2 месяца" },
+        { label: "Процент", value: "0%" },
+      ],
+      planNotes: [
+        "При своевременной оплате нет процентов и комиссии.",
+        "Деньги на карте не требуются.",
+      ],
+      planListTitle: "Кто может подать заявку",
+      planItems: [
+        "Возраст 18–67 лет",
+        "Официальный доход",
+        "Стаж на последнем месте работы от 3 месяцев (для пенсионеров не требуется)",
+        "FİN-код и мобильный номер, зарегистрированный в Birbank",
       ],
     },
     bobDetail: {
       ...en.paymentOptions.bobDetail,
       back: "Спецпредложения",
-      heroTitle: "Оформите подписку FitNest в рассрочку картой Bank of Baku",
-      cardsValue: "Карты BOB",
-      cardsLabel: "Дебетовые и рассрочные карты",
-      howTitle: "Как пользоваться?",
+      howTitle: "Карты",
       howDescription:
         "Держатели карт Bank of Baku могут оформить подписку FitNest в рассрочку. Разделите платёж удобнее и продолжайте тренировки.",
       steps: [
@@ -2484,36 +2953,37 @@ const ru: Messages = {
         "Подписку FitNest можно оформить на указанные сроки без комиссии.",
       periodColumn: "Срок рассрочки",
       commissionColumn: "Комиссия",
-      rows: [
-        { period: "1 месяц", fee: "0 %" },
-        { period: "3 месяца", fee: "0 %" },
-        { period: "6 месяцев", fee: "0 %" },
-        { period: "12 месяцев", fee: "0 %" },
-      ],
     },
     coinDetail: {
       ...en.paymentOptions.coinDetail,
       back: "Спецпредложения",
-      heroTitle: "Копите Coin и\nполучайте больше",
+      calcTitle: "Сколько стоят ваши Coin?",
+      calcDescription: "Выберите количество Coin и узнайте, насколько меньше вы заплатите за подписку.",
+      facts: [
+        { value: "50 Coin", label: "в подарок за регистрацию" },
+        { value: "1 ₼ = 1 Coin", label: "за каждый фактически оплаченный манат" },
+        { value: "12 месяцев", label: "действуют с первого Coin" },
+      ],
+      rulesTitle: "Правила Coin",
       sections: [
         {
-          title: "1. Общие положения",
+          title: "Общие положения",
           body: "FitNest Coin позволяет пользователям получать Coin за активность на платформе и использовать их при покупке подписки. Система Coin поддерживает активность в FitNest и помогает пользоваться возможностями платформы.",
         },
         {
-          title: "2. Начисление Coin",
+          title: "Начисление Coin",
           body: "Новым пользователям начисляется 50 Coin в подарок. После применения скидок за каждый фактически оплаченный 1 AZN начисляется 1 Coin.",
         },
         {
-          title: "3. Стоимость Coin",
+          title: "Стоимость Coin",
           body: "20 Coin = 1 AZN. Накопленные Coin можно использовать при оформлении подписки FitNest.",
         },
         {
-          title: "4. Использование Coin",
+          title: "Использование Coin",
           body: "Coin используются только при покупке подписки FitNest. Coin нельзя обналичить или перевести на другой аккаунт.",
         },
         {
-          title: "5. Срок действия Coin",
+          title: "Срок действия Coin",
           body: "Срок действия Coin составляет 12 месяцев с даты получения первого Coin. Просроченные Coin использовать нельзя.",
         },
         {
@@ -2540,23 +3010,11 @@ const ru: Messages = {
     },
   },
   fitMarket: {
-    ...en.fitMarket,
-    eyebrow: "FitStore",
-    heroTitle: "Пусть подписка приносит тебе больше!",
-    heroDescription:
-      "В магазинах-партнёрах покупай спортивную одежду, добавки, оборудование и другие товары со специальными скидками по подписке FitNest. Покажи активную подписку в магазине и получи подходящую скидку.",
-    searchPlace: "Поиск.....",
+    heroTitle: "Скидки у {n} партнёров",
+    heroDescription: "Спорттовары, клиники, путешествия. Покажи активную подписку FitNest и получи скидку.",
     newBadge: "Новое",
-    cardDetailsAria: "к деталям",
-    detailsDescription:
-      "Мультивитамины, витамин D, омега-3 и добавки для общего здоровья.",
-    contact: "Контакт",
-    address: "Адрес",
-    workHours: "Часы работы",
-    map: "Карта",
-    visit: "Перейти",
-    visitShort: "Перейти",
-    discountHint: "Скидка {n}% с подпиской {tier}",
+    discount: "скидка",
+    listEmpty: "Подходящих партнёров не найдено.",
   },
   centers: {
     ...en.centers,
@@ -2564,33 +3022,28 @@ const ru: Messages = {
     heroTitle: "{n} центров в одной подписке",
     heroDescription:
       "Залы, бассейны, студии йоги и пилатеса, бокс-клубы. Фильтруйте по уровню пакета и найдите ближайший.",
+    found: "Найдено: {n}",
+    showMap: "Показать карту",
+    mapHintCtrl: "Чтобы изменить масштаб, прокрутите карту с нажатой клавишей Ctrl",
+    mapHintCommand: "Чтобы изменить масштаб, прокрутите карту с нажатой клавишей ⌘",
+    mapHintTouch: "Двигайте карту двумя пальцами",
     searchPlace: "Поиск места",
     cityDistrict: "Город",
     rayon: "Район",
     trainingTypes: "Категория",
     membership: "Подписка",
+    view: "Вид",
+    viewBig: "С большими фото",
+    viewList: "По два в ряд",
+    viewGrid: "По четыре в ряд",
+    pages: "Страницы",
+    previousPage: "Предыдущая страница",
+    nextPage: "Следующая страница",
     loadMore: "Ещё",
     allOption: "Все",
     reset: "Сброс",
-    filtersTitle: "Фильтры",
-    filtersSubtitle: "Уточните результаты",
-    notSelected: "Не выбрано",
-    membershipPackage: "Пакет подписки",
-    membershipPackageHint: "Залы вашего пакета",
-    membershipAllHint: "Показаны все пакеты",
-    showAll: "Показать все",
-    workoutTypes: "Виды тренировок",
-    forWhom: "Для кого",
-    forMale: "Мужчины",
-    forFemale: "Женщины",
-    forMixed: "Смешанный",
-    clearFilters: "Очистить",
-    showResults: "Показать {n} результатов",
     closeFilters: "Закрыть",
-    listTitle: "ВСЕ ЗАЛЫ",
-    listSubtitle: "Центры рядом с вами",
     listEmpty: "Подходящих центров не найдено.",
-    openDetails: "Полная страница",
     workHours: "Часы работы",
     detailsAria: "подробности",
     detailsSubtitle: "Идеальное место, чтобы стать сильнее и энергичнее.",
@@ -2600,6 +3053,8 @@ const ru: Messages = {
     aboutText:
       "ProFit Club предлагает просторные зоны, современное оборудование и комфортную атмосферу для любого уровня.",
     amenities: "Возможности",
+    planServices: "Возможностей: {count}",
+    planIncluded: "Входит",
     note: "Примечание",
     equipment: "Оборудование",
     equipmentText:
@@ -2609,20 +3064,30 @@ const ru: Messages = {
     address: "Адрес",
     workHoursTitle: "Часы работы",
     map: "Карта",
-    gymAccess: "Вход в этот зал",
-    gymAccessHint:
-      "Вход с пакетом {tier} и выше. Отсканируйте QR в приложении и начинайте.",
-    gymAccessHintSingle:
-      "Вход с пакетом {tier}. Отсканируйте QR в приложении и начинайте.",
+    gymAccess: "Поддерживаемые подписки",
     viewSubscriptions: "Смотреть подписки",
+    planNotIncluded: "Не входит",
+    directions: "Построить маршрут",
+    allPhotos: "Все фото ({n})",
+    pausePhotos: "Остановить показ фото",
+    playPhotos: "Включить показ фото",
+    openUntil: "Открыто до {time}",
+    opensAt: "Закрыто, откроется в {time}",
+    closedNow: "Сейчас закрыто",
+    closedDay: "Закрыто",
+    everyDay: "Каждый день",
+    women: "Женщины",
+    men: "Мужчины",
   },
   faq: {
-    eyebrow: "FAQ",
     title: "Часто задаваемые вопросы",
     contactBefore: "Не нашли ответ?",
-    contactAfter: "напишите на этот адрес — наша команда поможет.",
-    searchPlaceholder: "Поиск....",
-    all: "Все",
+    contactAfter: "напишите на этот адрес. Наша команда поможет.",
+    searchPlaceholder: "Найти вопрос",
+    search: "Найти",
+    categories: "Категории",
+    count: "Вопросов: {n}",
+    other: "Другие вопросы",
     empty: "Пока нет добавленных вопросов.",
     emptySearch: "Подходящих вопросов не найдено.",
   },
@@ -2630,14 +3095,13 @@ const ru: Messages = {
     eyebrow: "Новости",
     title: "Новости FitNest",
     description:
-      "Новые залы, обновления приложения и события сообщества — всё здесь.",
+      "Новые залы, обновления приложения и события сообщества. Всё здесь.",
     backToList: "Все новости",
     ctaTitle: "Начни тренироваться с FitNest",
-    ctaDescription: "Одна подписка — {n} фитнес-центров.",
+    ctaDescription: "Одна подписка: {n} фитнес-центров.",
     ctaButton: "Скачать приложение",
   },
   contact: {
-    eyebrow: "Контакты",
     title: "Есть вопрос? Мы на связи.",
     description:
       "Команда поддержки отвечает каждый день с 09:00 до 21:00. Обычно отвечаем в течение 1 рабочего дня.",
@@ -2646,8 +3110,13 @@ const ru: Messages = {
     address: "Баку, Азербайджан",
     hoursLabel: "Часы работы",
     hours: "Ежедневно, 09:00–21:00",
-    formTitle: "Есть вопрос? Мы на связи.",
-    formSubtitle: "Заполните форму — ответим как можно скорее",
+    phoneLabel: "Телефон",
+    talkTitle: "Удобнее поговорить?",
+    callNow: "Позвонить",
+    questionTab: "У меня вопрос",
+    partnerTab: "Хочу стать партнёром",
+    formTitle: "Напишите нам",
+    formSubtitle: "Заполните форму. Ответим как можно скорее",
     name: "Имя",
     email: "Эл. почта",
     topic: "Выберите тему",
@@ -2666,15 +3135,16 @@ const ru: Messages = {
     error: "Пожалуйста, попробуйте ещё раз",
   },
   corporate: {
-    eyebrow: "Корпоративным",
-    title: "Здоровая команда\n— сильная компания",
-    description:
-      "Дайте сотрудникам wellness-benefit с доступом к {count} фитнес-центрам. Мотивация, здоровье и командный дух — в одном пакете.",
-    gymsLabel: "фитнес-центров",
-    contractValue: "1",
-    contractLabel: "подписка, один договор",
-    supportValue: "24/7",
-    supportLabel: "команда поддержки",
+    gymsText: "фитнес-центры",
+    whyTitle: "Одна подписка на всю команду",
+    whyText: "Сотрудник выбирает зал рядом с домом или работой и идёт на тренировку.",
+    citiesText: "Города с нашими залами-партнёрами",
+    otherCities: "Другие города",
+    gymsLink: "Смотреть залы",
+    networkText: "Тренажёрные залы, студии йоги и пилатеса, бассейны и спортивные магазины.",
+    networkLabel: "залы и магазины-партнёры",
+    title: "Здоровая команда,\nсильная компания",
+    description: "Дайте команде одну подписку на спорт.",
     formTitle: "Получить корпоративное предложение",
     formSubtitle: "Свяжемся с вами в течение 1 рабочего дня.",
     name: "Имя",
@@ -2696,7 +3166,6 @@ const ru: Messages = {
     errorTitle: "Заявка не была сохранена.",
     error: "Пожалуйста, попробуйте ещё раз",
     benefitsTitle: "Что это даёт вашей компании?",
-    benefitsSubtitle: "Для любой аудитории — независимо от платформы",
     benefits: [
       {
         title: "Энергичная команда",
@@ -2704,14 +3173,19 @@ const ru: Messages = {
       },
       {
         title: "Привлекательный benefit",
-        text: "Привлекайте и удерживайте таланты — фитнес-benefit один из самых желанных бонусов.",
+        text: "Привлекайте и удерживайте таланты, фитнес-benefit один из самых желанных бонусов.",
       },
       {
-        title: "Простое управление",
-        text: "Следите за использованием в админ-панели и добавляйте или приостанавливайте лицензии в один клик.",
+        title: "Свобода выбора",
+        text: "Каждый выбирает зал и тренировку под свой график и интересы.",
+      },
+      {
+        title: "Простая организация",
+        text: "Не нужно заключать договор с каждым залом, все вопросы решает одна команда.",
       },
     ],
     howTitle: "Как это работает?",
+    howText: "Три шага от заявки до первой тренировки.",
     steps: [
       {
         title: "Оставьте заявку",
@@ -2723,23 +3197,14 @@ const ru: Messages = {
       },
       {
         title: "Активируйте",
-        text: "Сотрудники скачивают приложение и подключаются по коду.",
-      },
-      {
-        title: "Следите",
-        text: "Следите за использованием в админ-панели и добавляйте или приостанавливайте лицензии.",
+        text: "Сотрудники скачивают приложение и входят в зал по QR-коду.",
       },
     ],
-    ctaTitle: "Сделайте первый шаг для команды",
-    ctaBefore: "По вопросам: ",
-    ctaEmail: "support@fitnest.az",
-    ctaButton: "Получить предложение",
   },
   partner: {
-    eyebrow: "Для залов",
-    title: "Подключите зал к FitNest и увеличьте доход",
+    title: "Подключите зал или магазин к FitNest",
     description:
-      "Заполните пустые часы новыми клиентами. Пользователи FitNest найдут ваш зал — вы зарабатываете только с реальных визитов.",
+      "Пользователи FitNest находят в приложении ближайшие фитнес-центры и магазины FitStore. Заполните пустые часы зала, приведите в магазин новых покупателей.",
     heroCta: "Стать партнёром",
     calculatorTitle: "Рассчитайте доход",
     visitsLabel: "Визиты FitNest в месяц",
@@ -2754,20 +3219,20 @@ const ru: Messages = {
     reasons: [
       {
         title: "Новый поток клиентов",
-        text: "Тысячи активных пользователей видят и находят ваш зал в приложении — без затрат на рекламу.",
+        text: "Тысячи активных пользователей видят ваш зал или магазин в приложении, без затрат на рекламу.",
       },
       {
         title: "Без риска",
-        text: "Нет абонентской платы и скрытых платежей. Доход только с реальных визитов.",
+        text: "Нет абонентской платы и скрытых платежей. Залы зарабатывают на реальных визитах, магазины предлагают скидку пользователям FitNest.",
       },
       {
         title: "Прозрачная отчётность",
-        text: "Каждый визит и каждый платёж видны в реальном времени в партнёрской панели.",
+        text: "Каждый визит и платёж вашего зала видны в реальном времени в партнёрской панели.",
       },
     ],
-    formTitle: "Оставьте заявку, чтобы подключить зал",
+    formTitle: "Оставьте заявку, чтобы подключить зал или магазин",
     formSubtitle: "Команда свяжется с вами в течение 1 рабочего дня.",
-    gymName: "Название зала",
+    gymName: "Название зала или магазина",
     contactName: "Контактное лицо",
     phone: "+994-xx xxx xx xx",
     email: "Эл. почта",
@@ -2779,6 +3244,7 @@ const ru: Messages = {
       { value: "yoga", label: "Йога / пилатес" },
       { value: "pool", label: "Бассейн" },
       { value: "martial", label: "Единоборства" },
+      { value: "store", label: "Спортивный магазин" },
       { value: "other", label: "Другое" },
     ],
     submit: "Отправить заявку",
@@ -2789,21 +3255,17 @@ const ru: Messages = {
     error: "Пожалуйста, попробуйте ещё раз",
   },
   about: {
-    eyebrow: "О нас",
     title: "Строим фитнес-экосистему\nи здоровый образ жизни Азербайджана.",
     description:
-      "FitNest — мобильная платформа, которая даёт доступ к сотням фитнес-центров по одной подписке. Наша цель проста: сделать спорт доступным, гибким и приятным для каждого.",
-    gymsLabel: "Фитнес-центров",
-    packagesLabel: "Уровня пакетов",
-    languagesLabel: "Языка",
-    teamLabel: "Человек в команде",
+      "FitNest это мобильная платформа, которая даёт доступ к сотням фитнес-центров по одной подписке. Наша цель проста: сделать спорт доступным, гибким и приятным для каждого.",
+    introTitle: "Мы упрощаем путь к спорту",
+    introText: "Больше не нужен отдельный абонемент в каждый зал. Выберите план и тренируйтесь там, где вам удобно.",
     missionTitle: "Наша миссия",
     missionText:
       "Убрать все барьеры между людьми и фитнес-центрами: одно приложение, одна подписка, сотни площадок. Поддержать каждого технологией, чтобы можно было строить спортивную жизнь в своём ритме.",
     goalsTitle: "Наши цели",
     goalsText:
-      "Стать платформой №1 для всех в Азербайджане, кто ищет здоровый образ жизни — региональным примером экосистемы, где спорт, wellness, контент и покупки собраны вместе.",
-    valuesEyebrow: "Наши ценности",
+      "Стать платформой №1 для всех в Азербайджане, кто ищет здоровый образ жизни, региональным примером экосистемы, где спорт, wellness, контент и покупки собраны вместе.",
     valuesTitle: "Принципы, которые нас ведут",
     values: [
       {
@@ -2816,7 +3278,7 @@ const ru: Messages = {
       },
       {
         title: "Технологии",
-        text: "QR-вход, умный поиск и цифровое управление — всё в одном приложении.",
+        text: "QR-вход, умный поиск и цифровое управление: всё в одном приложении.",
       },
       {
         title: "Локальная экосистема",
@@ -2826,18 +3288,13 @@ const ru: Messages = {
   },
   feedback: {
     title: "Жалобы и предложения",
-    subtitle: "Ваше мнение важно для нас - поделитесь им, и мы вас услышим!",
-    fullName: "Имя, Фамилия",
-    email: "Email",
+    subtitle: "Что не понравилось или что нам улучшить? Напишите нам.",
     requestType: "Тип обращения",
     complaint: "Жалоба",
     suggestion: "Предложение",
     other: "Другое",
-    message: "Введите сообщение",
-    send: "Отправить",
   },
   privacy: {
-    eyebrow: "Юридический документ",
     title: "Политика конфиденциальности",
     subtitle:
       "Политика сбора, использования и защиты\nперсональных данных на платформе FitNest.",
@@ -2845,7 +3302,6 @@ const ru: Messages = {
     empty: "Политика конфиденциальности сейчас недоступна.",
   },
   terms: {
-    eyebrow: "Юридический документ",
     title: "Условия использования",
     subtitle:
       "Условия и правовые положения, действующие при использовании сервисов FitNest. Пользуясь сайтом и мобильным приложением FitNest, вы считаетесь принявшими эти условия.",
@@ -2855,61 +3311,78 @@ const ru: Messages = {
   bmi: {
     ...en.bmi,
     heroTitle: "Индекс массы тела",
-    heroDescription:
-      "Рассчитайте индекс массы тела по росту и весу и сделайте первый шаг к здоровому образу жизни.",
-    params: "Параметры",
-    weight: "Вес (кг)",
-    height: "Рост (см)",
+    heroDescription: "Проверьте, соответствует ли вес вашему росту.",
+    panelTitle: "Введите рост и вес и сразу увидите результат.",
+    meaningTitle: "Что означает ваш результат?",
+    meaningDescription:
+      "Диапазоны указаны для людей старше 18 лет. Если результат вне нормы, начните с движения и питания и меняйте вес постепенно.",
+    ranges: {
+      underweight: "Ниже 18,5",
+      normal: "18,5–24,9",
+      overweight: "25–29,9",
+      obesity: "30 и выше",
+    },
+    limitsTitle: "Чего не показывает ИМТ?",
+    limitsDescription: "ИМТ полезен как ориентир, но подходит не всем одинаково.",
+    limits: [
+      {
+        id: "muscle",
+        title: "Мышцы",
+        description: "ИМТ не отличает мышцы от жира. У мускулистого человека он может быть высоким.",
+      },
+      {
+        id: "gender",
+        title: "Пол",
+        description: "При одинаковом ИМТ у женщин доля жира обычно выше, чем у мужчин.",
+      },
+      {
+        id: "age",
+        title: "Возраст",
+        description: "С возрастом мышц становится меньше, а жира больше. ИМТ может этого не показать.",
+      },
+      {
+        id: "pregnancy",
+        title: "Беременность",
+        description: "Во время беременности вес естественно растёт. Считайте по весу до неё.",
+      },
+    ],
     age: "Возраст",
-    weightPlaceholder: "Напр. 64",
-    heightPlaceholder: "Напр. 175",
-    agePlaceholder: "36",
     gender: "Пол",
     male: "Мужской",
     female: "Женский",
-    calculate: "Рассчитать",
-    resultLabel: "Ваш результат ИМТ:",
-    underweight: "Недостаточный вес",
-    normal: "Нормальный вес",
-    overweight: "Избыточный вес",
-    obesity: "Ожирение",
-    noResult:
-      'Введите параметры и нажмите "Рассчитать", чтобы увидеть результат.',
+    noResult: "Введите рост и вес, чтобы увидеть результат.",
     facts: "Факты и рекомендации",
+    goalLabel: "Ваша цель (можно выбрать несколько)",
+    restingCalories: "Расход калорий в покое за день",
+    kcal: "ккал",
+    childNote: "Эта шкала для взрослых. До 18 лет результат должен оценить врач.",
     goalsTitle: "Сделайте первый шаг к своей цели",
-    goalsDescription:
-      "Выберите цель и оставьте номер. Мы свяжемся с вами по персональным тренировкам, питанию и возможностям FitNest.",
+    goalsDescription: "Выберите цель и оставьте номер. Мы позвоним и расскажем о тренировках, питании и возможностях FitNest.",
     goals: [
       {
         id: "muscle",
         title: "Набрать мышцы",
-        description: "Увеличить силу и мышечную массу.",
       },
       {
         id: "endurance",
         title: "Повысить выносливость",
-        description: "Поднять энергию и выносливость",
       },
       {
         id: "lifestyle",
         title: "Здоровый образ жизни",
-        description: "Улучшить общее здоровье, энергию и выносливость.",
       },
       {
         id: "shape",
         title: "Оставаться в форме",
-        description: "Сохранить текущую физическую форму.",
       },
       {
         id: "weight-loss",
         title: "Снизить вес",
-        description: "Достичь более подтянутого телосложения.",
       },
     ],
     phone: "Мобильный номер",
     phonePlaceholder: "xxxxxxxxx",
     email: "Эл. почта (необязательно)",
-    emailPlaceholder: "Эл. почта",
     consent:
       "Я согласен(на), что мои данные будут использованы по этой заявке и команда FitNest может со мной связаться.",
     contactCta: "Свяжитесь со мной",
@@ -2921,42 +3394,55 @@ const ru: Messages = {
     privacy: "Политика конфиденциальности",
     phoneError: "Введите корректный мобильный номер",
     emailError: "Введите корректный email",
-    metricsError: "Сначала укажите рост, вес и возраст слева и рассчитайте ИМТ.",
+    metricsError: "Сначала укажите рост и вес выше.",
     goalError: "Выберите цель.",
     consentError: "Подтвердите согласие.",
-    formError: "Рассчитайте ИМТ, выберите цель, укажите номер и подтвердите согласие.",
     metaMessages: {
-      underweight: "Совет: сбалансируйте питание и тренировки.",
-      normal: "Отлично! Ваш вес идеален. Сохраняйте эту форму.",
-      overweight: "Совет: увеличьте активность и следите за рационом.",
-      obesity: "Рекомендуется персональный план со специалистом.",
+      underweight: "Вес маловат для вашего роста. Помогут силовые тренировки и достаточное питание.",
+      normal: "Вес в норме. Поддерживайте форму регулярными тренировками.",
+      overweight: "Чуть больше движения каждый день и умеренные порции станут хорошим началом.",
+      obesity: "Перед началом тренировок проконсультируйтесь с врачом.",
     },
     infoItems: [
       {
+        id: "formula",
+        title: "Как рассчитывается ИМТ?",
+        description: "Вес (кг) делится на рост в квадрате (м²). Например, для 70 кг и 175 см: 70 / (1,75 × 1,75) = 22,9.",
+      },
+      {
         id: "risks",
-        title: "Риски",
-        description:
-          "Высокий ИМТ может повысить риск болезней сердца, диабета и других проблем со здоровьем.",
+        title: "Чем опасен высокий ИМТ?",
+        description: "Растёт риск болезней сердца, диабета 2 типа и высокого давления. ИМТ не диагноз: если вас что-то беспокоит, обратитесь к врачу.",
       },
       {
-        id: "what",
-        title: "Что такое ИМТ?",
-        description:
-          "ИМТ — простой показатель того, соответствует ли вес вашему росту.",
-      },
-      {
-        id: "range",
-        title: "Здоровый диапазон",
-        description:
-          "ИМТ 18.5–24.9 считается нормой. Этот диапазон связан с большей продолжительностью жизни.",
+        id: "activity",
+        title: "Сколько нужно двигаться в неделю?",
+        description: "Взрослым рекомендуют минимум 150 минут умеренной активности и 2 дня силовых тренировок в неделю.",
       },
       {
         id: "nutrition",
-        title: "Сбалансированное питание",
-        description:
-          "Баланс белков, углеводов и жиров в ежедневном рационе важен для контроля веса.",
+        title: "На что обратить внимание в питании?",
+        description: "Соблюдайте баланс белков, углеводов и жиров, ешьте больше овощей и меньше сахара. После жёсткой диеты вес часто возвращается.",
       },
     ],
+  },
+  forms: {
+    tooShort: "Введите минимум 2 символа",
+    tooLong: "Введите не более {max} символов",
+    phone: "Введите корректный номер телефона",
+    email: "Введите корректный адрес эл. почты",
+    choose: "Выберите вариант",
+    limitTitle: "Отправлено слишком много заявок.",
+    limit: "Подождите немного и попробуйте снова.",
+  },
+  status: {
+    notFoundTitle: "Страница не найдена",
+    notFoundText: "Ссылка могла устареть, или в адресе опечатка.",
+    home: "Главная",
+    gyms: "Спортзалы",
+    errorTitle: "Страница не загрузилась",
+    errorText: "Подождите немного и попробуйте снова.",
+    retry: "Попробовать снова",
   },
   payment: {
     success: "Оплата прошла успешно",

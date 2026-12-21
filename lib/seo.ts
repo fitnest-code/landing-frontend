@@ -106,3 +106,6 @@ export const createAbsoluteUrl = (pathname: string) => {
   if (/^https?:\/\//i.test(pathname)) return pathname;
   return new URL(pathname, SITE_URL).toString();
 };
+
+/** For a script tag: a name that contains "</script>" must not end the tag. */
+export const toJsonLd = (schema: object) => JSON.stringify(schema).replace(/</g, "\\u003c");

@@ -1,11 +1,11 @@
 import { getMessages } from "@/lib/i18n/server";
-import { getLandingStatsServer } from "@/lib/api/landing";
+import { getLandingStats } from "@/lib/api/landing-server";
 import { withGymCount } from "@/lib/i18n/with-gym-count";
 import { Reveal } from "@/components/animation";
 
 const OffersActivateBanner = async () => {
-  const { messages, locale } = await getMessages();
-  const stats = await getLandingStatsServer(locale);
+  const { messages } = await getMessages();
+  const stats = await getLandingStats();
   const ctaDescription = withGymCount(
     messages.offers.ctaDescription,
     stats?.gymCount,

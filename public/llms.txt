@@ -1,0 +1,23 @@
+# FitNest
+
+> One subscription for gyms, pools, yoga and Pilates studios in Azerbaijan. Members enter partner venues with a QR code from the FitNest app.
+
+The website is in Azerbaijani (/az), English (/en) and Russian (/ru).
+
+## Main pages
+
+- [Subscriptions](https://fitnest.az/en/offers): Bronze, Silver, Gold and Platinum plans and prices
+- [Gyms](https://fitnest.az/en/fitness-centers): partner gyms, pools and studios on a list and a map
+- [FitStore](https://fitnest.az/en/fit-market): partner shops and services with discounts for members
+- [Payment options](https://fitnest.az/en/payment-options): card and instalment payments
+- [FAQ](https://fitnest.az/en/faq): common questions
+- [BMI calculator](https://fitnest.az/en/bmi)
+
+## Company
+
+- [About](https://fitnest.az/en/about)
+- [For companies](https://fitnest.az/en/corporate): subscriptions for employees
+- [Become a partner](https://fitnest.az/en/partner): for gyms and shops
+- [Contact](https://fitnest.az/en/contact)
+- [Terms](https://fitnest.az/en/terms)
+- [Privacy](https://fitnest.az/en/privacy)

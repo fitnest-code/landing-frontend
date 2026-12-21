@@ -6,8 +6,9 @@ import { APPLE_EASE, type RevealVariant } from "./Reveal";
 import { cn } from "@/lib/utils";
 
 const hiddenFor: Record<RevealVariant, Record<string, number | string>> = {
-  rise: { opacity: 0, y: 32 },
-  up: { opacity: 0, y: 32 },
+  rise: { opacity: 0, y: 56, scale: 0.96 },
+  up: { opacity: 0, y: 56, scale: 0.96 },
+  drop: { opacity: 0, y: -40 },
   blur: { opacity: 0, y: 16, filter: "blur(10px)" },
   scale: { opacity: 0, scale: 0.94, y: 16 },
   left: { opacity: 0, x: -32, filter: "blur(6px)" },
@@ -65,7 +66,7 @@ export const Stagger = ({
     hidden: reduceMotion ? shown : hiddenFor[variant],
     visible: {
       ...shown,
-      transition: { duration: 0.65, ease: APPLE_EASE },
+      transition: { duration: 0.9, ease: APPLE_EASE },
     },
   };
 

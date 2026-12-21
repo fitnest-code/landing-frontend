@@ -22,6 +22,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   });
 }
 
-export default function LocaleFeedbackPage() {
-  return <FeedbackPage />;
+export default async function LocaleFeedbackPage({ params }: PageProps) {
+  const { locale } = await params;
+  return <FeedbackPage locale={parseRouteLocale(locale)} />;
 }

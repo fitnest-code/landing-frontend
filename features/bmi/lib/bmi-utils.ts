@@ -1,7 +1,36 @@
 export type Gender = "male" | "female";
 
-export const BMI_MIN = 15;
-export const BMI_MAX = 40;
+export type BmiCategory = "underweight" | "normal" | "overweight" | "obesity";
+export type Limits = { min: number; max: number; unit?: string };
+
+// The backend accepts requests within the same limits.
+export const HEIGHT: Limits = { min: 80, max: 250, unit: "cm" };
+export const WEIGHT: Limits = { min: 25, max: 300, unit: "kg" };
+export const AGE: Limits = { min: 10, max: 100 };
+
+export const isWithin = (value: string, { min, max }: Limits) => Number(value) >= min && Number(value) <= max;
+
+/** Rounded to one decimal, so the category always matches the number on screen. */
+export const calculateBmi = (height: string, weight: string) =>
+  isWithin(height, HEIGHT) && isWithin(weight, WEIGHT)
+    ? Math.round((Number(weight) / (Number(height) / 100) ** 2) * 10) / 10
+    : null;
+
+/** Mifflin-St Jeor formula for adults, rounded to 10 because it is an estimate. */
+export const restingCalories = ({
+  height,
+  weight,
+  age,
+  gender,
+}: {
+  height: string;
+  weight: string;
+  age: string;
+  gender: Gender | null;
+}) =>
+  gender && isWithin(height, HEIGHT) && isWithin(weight, WEIGHT) && isWithin(age, AGE)
+    ? Math.round((10 * Number(weight) + 6.25 * Number(height) - 5 * Number(age) + (gender === "male" ? 5 : -161)) / 10) * 10
+    : null;
 
 export const normalizeDecimalInput = (value: string) =>
   value.replace(/[^\d.,]/g, "").replace(",", ".");
@@ -17,7 +46,8 @@ export const normalizePhoneInput = (value: string) => {
   const local = digits.startsWith(PHONE_COUNTRY_CODE)
     ? digits.slice(PHONE_COUNTRY_CODE.length)
     : digits;
-  return local.slice(0, 9);
+  // People often type the local form, 050…
+  return local.replace(/^0+/, "").slice(0, 9);
 };
 
 const AZ_MOBILE = /^(10|50|51|55|60|70|77|99)\d{7}$/;
@@ -32,41 +62,4 @@ export const isValidOptionalEmail = (value: string) => {
   const trimmed = value.trim();
   if (!trimmed) return true;
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed);
-};
-
-export const birthDateFromAge = (age: number) => {
-  const date = new Date();
-  date.setFullYear(date.getFullYear() - age);
-  const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, "0");
-  const d = String(date.getDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
-};
-
-export const getBmiMeta = (bmi: number) => {
-  if (bmi < 18.5) {
-    return {
-      key: "underweight" as const,
-      chipClass: "bg-[#2B7FFF]",
-    };
-  }
-
-  if (bmi <= 24.9) {
-    return {
-      key: "normal" as const,
-      chipClass: "bg-[#0B7B10] dark:bg-[#35C83D]",
-    };
-  }
-
-  if (bmi <= 29.9) {
-    return {
-      key: "overweight" as const,
-      chipClass: "bg-[#F59E0B]",
-    };
-  }
-
-  return {
-    key: "obesity" as const,
-    chipClass: "bg-[#EF4444]",
-  };
 };

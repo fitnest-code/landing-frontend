@@ -1,70 +1,133 @@
+import Image from "next/image";
 import Container from "@/components/common/Container";
-import type { Locale } from "@/lib/i18n/config";
+import { Reveal } from "@/components/animation";
+import SectionHeading from "@/features/home/components/SectionHeading";
+import { getLandingGyms, getLandingLogos, getLandingStats, getLandingStores } from "@/lib/api/landing-server";
+import { addLocaleToPathname, type Locale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/server";
-import { Reveal, Stagger, TiltCard } from "@/components/animation";
+import { withGymCount } from "@/lib/i18n/with-gym-count";
+import { cn } from "@/lib/utils";
 import PartnerForm from "./PartnerForm";
+import PartnerLogoSlider from "./PartnerLogoSlider";
+import PartnerMap from "./PartnerMap";
+import { groupByCity, type MapPartner } from "./map-cities";
+import { storeLogos } from "./store-logos";
 
-type PartnerPageProps = {
-  locale: Locale;
-};
+/** Picture of each reason, in the order of the texts. */
+const REASON_IMAGES = ["/images/partner/group-training.webp", "/images/partner/handshake.webp", "/images/partner/analytics.webp"];
 
-const PartnerPage = async ({ locale }: PartnerPageProps) => {
+const PartnerPage = async ({ locale }: { locale: Locale }) => {
   const { messages } = await getMessages(locale);
   const t = messages.partner;
+  const [gyms, stores, logos, stats] = await Promise.all([
+    getLandingGyms(locale),
+    getLandingStores(),
+    getLandingLogos(),
+    getLandingStats(),
+  ]);
+  const gymsHref = addLocaleToPathname("/fitness-centers", locale);
+  const partners: MapPartner[] = [
+    ...gyms.map((gym) => ({
+      id: `gym-${gym.gymId}`,
+      name: gym.name,
+      city: gym.city,
+      imageUrl: gym.coverImageUrl,
+      href: `${gymsHref}/${gym.gymId}`,
+      latitude: gym.latitude,
+      longitude: gym.longitude,
+    })),
+    ...stores.map((store) => ({
+      id: `store-${store.storeId}`,
+      isStore: true,
+      name: store.name,
+      city: store.city,
+      imageUrl: store.coverImageUrl,
+      href: addLocaleToPathname("/fit-market", locale),
+      latitude: store.latitude,
+      longitude: store.longitude,
+    })),
+  ];
+  const uniqueLogos = [...new Map(logos.map((logo) => [logo.logoUrl, logo])).values()];
+  const shops = storeLogos(stores);
+  // Stores are few: spread them evenly between the gyms.
+  const step = Math.max(1, Math.ceil(uniqueLogos.length / (shops.length || 1)));
+  const partnerLogos = [
+    ...uniqueLogos.flatMap((logo, index) => [
+      logo,
+      ...(index % step === step - 1 ? shops.slice((index + 1) / step - 1, (index + 1) / step) : []),
+    ]),
+    ...shops.slice(Math.floor(uniqueLogos.length / step)),
+  ];
+  const gymCount = stats?.gymCount || gyms.length;
 
   return (
-    <div className="bg-page text-ink">
-      <section className="relative bg-brand-navy-800 dark:bg-white">
-        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
-          <div
-            className="absolute -left-[137px] -top-[401px] h-[523px] w-[668px] rounded-full bg-[linear-gradient(180deg,rgba(4,34,86,0.61)_0%,rgba(0,106,133,0.38)_55%,rgba(0,163,179,0.01)_100%)] blur-[150px]"
+    <div className="overflow-x-clip bg-page text-ink">
+      {/* The map glows on navy in both themes. */}
+      <section className="relative -mt-[var(--fn-navbar-height,5.5rem)]">
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-[linear-gradient(160deg,#011729_0%,#0a2a47_55%,#14527a_100%)] [clip-path:polygon(0_0,100%_0,100%_100%,0_calc(100%-5vw))]"
+        />
+        <Container className="relative flex flex-col items-center pt-[calc(var(--fn-navbar-height,5.5rem)+3.5rem)] pb-24 md:pt-[calc(var(--fn-navbar-height,5.5rem)+5rem)] md:pb-28">
+          <SectionHeading
+            centered
+            titleAs="h1"
+            title={t.title}
+            description={t.description}
+            titleClassName="text-white"
+            descriptionClassName="text-white/75"
           />
-        </div>
-        <Container className="relative py-16 md:py-20">
-          <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
-            <Reveal variant="blur" duration={0.8} className="flex w-full max-w-[515px] flex-col gap-10">
-              <div className="flex flex-col gap-4">
-                <p className="font-manrope text-2xl font-extrabold leading-9 text-cyan dark:text-[#00DBDB]">
-                  {t.eyebrow}
-                </p>
-                <h1 className="font-manrope text-[32px] font-extrabold leading-[1.3] text-white md:text-[40px] md:leading-[60px] dark:text-[#011729]">
-                  {t.title}
-                </h1>
-                <p className="max-w-[488px] text-base leading-6 text-title">{t.description}</p>
-              </div>
-              <a
-                href="#partner-apply"
-                className="inline-flex h-11 w-fit items-center justify-center rounded-lg bg-cyan px-5 text-base font-semibold leading-6 text-white transition-all duration-300 hover:scale-[1.03] hover:bg-[#FF6A42] hover:shadow-[0_8px_20px_rgba(0,219,219,0.35)] active:scale-[0.98] dark:text-[#011729]"
-              >
-                {t.heroCta}
-              </a>
-            </Reveal>
-            <Reveal variant="right" duration={0.8} delay={0.15} className="relative z-10 w-full max-w-[684px] overflow-visible">
-              <PartnerForm />
-            </Reveal>
+          <div className="mt-8 w-[calc(100%+2*var(--fn-edge))] max-w-[1200px] md:w-full">
+            <PartnerMap cities={groupByCity(partners, gymsHref)} />
           </div>
         </Container>
       </section>
 
-      <section className="py-16 md:py-20">
-        <Container className="flex flex-col items-center gap-10">
-          <Reveal variant="blur">
-            <h2 className="text-center font-manrope text-[30px] font-extrabold leading-[46px] text-heading">
-              {t.whyTitle}
-            </h2>
-          </Reveal>
-          <Stagger className="grid w-full grid-cols-1 items-stretch gap-6 md:grid-cols-3">
-            {t.reasons.map((reason) => (
-              <TiltCard key={reason.title} maxTilt={6} glare={false} className="h-full">
-                <article className="flex h-full flex-col gap-2 rounded-[20px] border border-border-muted bg-surface p-8 transition-shadow hover:shadow-[0px_4px_16px_rgba(0,219,219,0.12)]">
-                  <h3 className="pt-2.5 font-manrope text-lg font-extrabold text-ink">
+      {partnerLogos.length > 0 && (
+        <section className="flex flex-col items-center gap-10 pt-section">
+          <Container>
+            <SectionHeading centered title={withGymCount(messages.home.trustedBy, gymCount + stores.length)} />
+          </Container>
+          <div className="w-full">
+            <PartnerLogoSlider logos={partnerLogos} />
+          </div>
+        </section>
+      )}
+
+      <section id="partner-apply" className="scroll-mt-20 pt-section">
+        <Container>
+          {/* Not cut at its edges: the list of activities opens over them. */}
+          <div className="grid gap-3 rounded-3xl border border-border-muted bg-surface p-3 lg:grid-cols-2">
+            <div className="relative overflow-hidden rounded-2xl max-lg:hidden">
+              <Image src="/images/light/partner-meeting.webp" alt="" fill sizes="(min-width: 1024px) 50vw, 1px" className="object-cover object-[85%_50%] dark:hidden" />
+              <Image src="/images/dark/partner-meeting.webp" alt="" fill sizes="(min-width: 1024px) 50vw, 1px" className="hidden object-cover dark:block" />
+            </div>
+            <div className="p-3 sm:p-6 lg:py-10 xl:px-10">
+              <PartnerForm />
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-section">
+        <Container className="flex flex-col gap-14 md:gap-20">
+          <SectionHeading centered title={t.whyTitle} />
+          {t.reasons.map((reason, index) => {
+            const flipped = index % 2 === 1;
+            return (
+              <div key={reason.title} className="grid items-center gap-7 md:grid-cols-2 md:gap-16 lg:gap-24">
+                <div className={cn("flex flex-col gap-4", flipped && "md:order-2")}>
+                  <h3 className="font-manrope text-2xl leading-tight font-extrabold text-balance text-heading md:text-4xl">
                     {reason.title}
                   </h3>
-                  <p className="text-[15px] leading-[24.75px] text-title">{reason.text}</p>
-                </article>
-              </TiltCard>
-            ))}
-          </Stagger>
+                  <p className="max-w-md text-base leading-7 text-title md:text-lg">{reason.text}</p>
+                </div>
+                <Reveal variant="scale" className="relative aspect-[3/2] overflow-hidden rounded-3xl">
+                  <Image src={REASON_IMAGES[index % REASON_IMAGES.length]} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+                </Reveal>
+              </div>
+            );
+          })}
         </Container>
       </section>
 

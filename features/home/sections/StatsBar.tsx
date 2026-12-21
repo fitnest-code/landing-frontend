@@ -1,16 +1,16 @@
 import { getMessages } from "@/lib/i18n/server";
 import Container from "@/components/common/Container";
-import { getLandingStatsServer } from "@/lib/api/landing";
+import { getLandingStats } from "@/lib/api/landing-server";
 import { Stagger } from "../components/Reveal";
 
 const formatStat = (value: number | null | undefined) => {
-  if (value === null || value === undefined) return "—";
+  if (value === null || value === undefined) return "-";
   return new Intl.NumberFormat("en-US").format(value);
 };
 
 const StatsBar = async () => {
-  const { messages, locale } = await getMessages();
-  const stats = await getLandingStatsServer(locale);
+  const { messages } = await getMessages();
+  const stats = await getLandingStats();
   const items = [
     { value: formatStat(stats?.gymCount), label: messages.home.stats[0]?.label },
     {

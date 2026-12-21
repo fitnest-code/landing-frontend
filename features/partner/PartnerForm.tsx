@@ -5,9 +5,9 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { partnerFormSchema } from "@/schemas/schemas";
-import { submitLandingPartnerApplication } from "@/lib/api/landing";
-import { apiClient } from "@/lib/api";
-import { FormError, FormSuccess, withPhone } from "@/components/common/FormFeedback";
+import { fetchGymFilters, sendForm, type SendResult } from "@/lib/api/landing-client";
+import { FIELD_CLASS } from "@/components/common/field";
+import { FormSuccess, SendError, withPhone } from "@/components/common/FormFeedback";
 import { useI18n } from "@/lib/i18n/provider";
 import {
   PHONE_PREFIX,
@@ -17,15 +17,12 @@ import {
 } from "@/features/bmi/lib/bmi-utils";
 import PartnerThemeIcon from "./PartnerThemeIcon";
 
-type PartnerFormValues = z.infer<typeof partnerFormSchema>;
-
-const fieldClass =
-  "w-full rounded-xl border border-border-muted bg-surface px-4 py-4 text-base leading-6 text-ink outline-none placeholder:text-[#94979C] dark:placeholder:text-[#A6A6A6]";
+type PartnerFormValues = z.infer<ReturnType<typeof partnerFormSchema>>;
 
 const PartnerForm = () => {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const copy = t.partner;
-  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | SendResult>("idle");
   const [activityOpen, setActivityOpen] = useState(false);
   const [customActivity, setCustomActivity] = useState("");
   const [extraActivities, setExtraActivities] = useState<string[]>([]);
@@ -34,7 +31,7 @@ const PartnerForm = () => {
   const menuId = useId();
 
   const form = useForm<PartnerFormValues>({
-    resolver: zodResolver(partnerFormSchema),
+    resolver: zodResolver(partnerFormSchema(t.forms)),
     defaultValues: {
       gymName: "",
       contactName: "",
@@ -46,16 +43,15 @@ const PartnerForm = () => {
 
   useEffect(() => {
     let cancelled = false;
-    apiClient
-      .get<{ categories?: string[] }>("/public/landing/gyms/filters")
-      .then(({ data }) => {
-        if (!cancelled) setApiCategories(data.categories ?? []);
+    fetchGymFilters(locale)
+      .then(({ categories }) => {
+        if (!cancelled) setApiCategories(categories);
       })
       .catch(() => undefined);
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [locale]);
 
   useEffect(() => {
     if (!activityOpen) return;
@@ -101,20 +97,18 @@ const PartnerForm = () => {
     const activityLabel =
       activityOptions.find((option) => option.value === values.activity)?.label ??
       values.activity;
-    const ok = await submitLandingPartnerApplication({
+    const result = await sendForm("partner-applications", {
       gymName: values.gymName,
       contactName: values.contactName,
       phone: formatFullPhone(localPhone),
       email: values.email,
       activity: activityLabel,
     });
-    if (ok) {
+    if (result === "success") {
       form.reset();
       setCustomActivity("");
-      setStatus("success");
-      return;
     }
-    setStatus("error");
+    setStatus(result);
   }
 
   function addCustomActivity() {
@@ -129,23 +123,15 @@ const PartnerForm = () => {
   }
 
   if (status === "success") {
-    return (
-      <div
-        id="partner-apply"
-        className="w-full max-w-[684px] overflow-visible rounded-2xl border border-border-muted bg-page"
-      >
-        <FormSuccess title={copy.successTitle} body={withPhone(copy.success)} />
-      </div>
-    );
+    return <FormSuccess title={copy.successTitle} body={withPhone(copy.success)} />;
   }
 
   return (
     <form
-      id="partner-apply"
       onSubmit={form.handleSubmit(onSubmit)}
-      className="flex w-full max-w-[684px] flex-col gap-7 overflow-visible rounded-2xl border border-border-muted bg-page p-7"
+      className="flex flex-col gap-7"
     >
-      <div className="flex flex-col items-center gap-1 text-center">
+      <div className="flex flex-col gap-1">
         <h2 className="font-manrope text-xl font-extrabold leading-[30px] text-ink">
           {copy.formTitle}
         </h2>
@@ -159,7 +145,7 @@ const PartnerForm = () => {
               {...form.register("gymName")}
               autoComplete="organization"
               placeholder={copy.gymName}
-              className={fieldClass}
+              className={FIELD_CLASS}
             />
             {form.formState.errors.gymName ? (
               <span className="text-sm text-energy">{form.formState.errors.gymName.message}</span>
@@ -170,7 +156,7 @@ const PartnerForm = () => {
               {...form.register("contactName")}
               autoComplete="name"
               placeholder={copy.contactName}
-              className={fieldClass}
+              className={FIELD_CLASS}
             />
             {form.formState.errors.contactName ? (
               <span className="text-sm text-energy">
@@ -182,8 +168,8 @@ const PartnerForm = () => {
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <label className="flex flex-col gap-1">
-            <div className={`${fieldClass} flex items-center gap-2`}>
-              <span className="shrink-0 text-[#94979C] dark:text-[#A6A6A6]">{PHONE_PREFIX}</span>
+            <div className={`${FIELD_CLASS} flex items-center gap-2`}>
+              <span className="shrink-0 text-ink/65">{PHONE_PREFIX}</span>
               <input
                 value={form.watch("phone")}
                 onChange={(event) =>
@@ -208,7 +194,7 @@ const PartnerForm = () => {
               type="email"
               autoComplete="email"
               placeholder={copy.email}
-              className={fieldClass}
+              className={FIELD_CLASS}
             />
             {form.formState.errors.email ? (
               <span className="text-sm text-energy">{form.formState.errors.email.message}</span>
@@ -223,9 +209,9 @@ const PartnerForm = () => {
             aria-expanded={activityOpen}
             aria-controls={menuId}
             onClick={() => setActivityOpen((open) => !open)}
-            className={`${fieldClass} flex items-center justify-between gap-3 text-left`}
+            className={`${FIELD_CLASS} flex items-center justify-between gap-3 text-left`}
           >
-            <span className={selectedActivity ? "text-ink" : "text-[#94979C] dark:text-[#A6A6A6]"}>
+            <span className={selectedActivity ? "text-ink" : "text-ink/65"}>
               {selectedActivity?.label ?? copy.activity}
             </span>
             <PartnerThemeIcon
@@ -264,12 +250,12 @@ const PartnerForm = () => {
                   value={customActivity}
                   onChange={(event) => setCustomActivity(event.target.value)}
                   placeholder={copy.customActivity}
-                  className="h-10 min-w-0 flex-1 rounded-lg border border-border-muted bg-page px-3 text-sm outline-none"
+                  className="h-10 min-w-0 flex-1 rounded-lg border border-ink/10 bg-field px-3 text-sm text-ink outline-none placeholder:text-ink/65 focus:border-cyan"
                 />
                 <button
                   type="button"
                   onClick={addCustomActivity}
-                  className="h-10 shrink-0 rounded-lg bg-button px-3 text-sm font-semibold text-white"
+                  className="h-10 shrink-0 rounded-lg bg-button px-3 text-sm font-semibold text-white dark:text-brand"
                 >
                   {copy.addActivity}
                 </button>
@@ -287,13 +273,11 @@ const PartnerForm = () => {
       <button
         type="submit"
         disabled={form.formState.isSubmitting}
-        className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-lg bg-button px-4 text-base font-semibold leading-6 text-white transition-colors hover:bg-[#FF6A42] disabled:opacity-60"
+        className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-lg bg-button px-4 text-base font-semibold leading-6 text-white transition-colors hover:bg-cyan hover:text-brand dark:text-brand dark:hover:bg-white disabled:opacity-60"
       >
         {form.formState.isSubmitting ? copy.sending : copy.submit}
       </button>
-      {status === "error" ? (
-        <FormError title={copy.errorTitle} body={copy.error} />
-      ) : null}
+      <SendError status={status} title={copy.errorTitle} body={copy.error} />
     </form>
   );
 };

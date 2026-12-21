@@ -22,19 +22,3 @@ export function formatLegalUpdatedAt(
     year: "numeric",
   }).format(date);
 }
-
-export function sanitizeLegalHtml(html: string): string {
-  return html
-    .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "")
-    .replace(/<iframe[\s\S]*?>[\s\S]*?<\/iframe>/gi, "")
-    .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "")
-    .replace(/javascript:/gi, "");
-}
-
-export function looksLikeHtml(value: string): boolean {
-  return /<\/?[a-z][\s\S]*>/i.test(value);
-}
-
-export function stripLeadingHtmlTitle(html: string): string {
-  return html.replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>/i, "").trim();
-}

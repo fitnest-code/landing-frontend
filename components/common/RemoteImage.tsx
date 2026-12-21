@@ -8,10 +8,6 @@ type RemoteImageProps = Omit<ImageProps, "src"> & {
   fallback?: string;
 };
 
-function isStaticAsset(src: string) {
-  return src.startsWith("/images/") || src.startsWith("/icons/");
-}
-
 const RemoteImage = ({
   src,
   fallback = "/images/main-page.webp",
@@ -24,14 +20,11 @@ const RemoteImage = ({
     setCurrent(src || fallback);
   }, [src, fallback]);
 
-  const remote = !isStaticAsset(current);
-
   return (
     <Image
       {...props}
       alt={alt}
       src={current || fallback}
-      unoptimized={remote}
       onError={() => {
         if (current !== fallback) setCurrent(fallback);
       }}

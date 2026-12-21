@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Navbar from "../../(layout)/navbar/Navbar";
 import Footer from "../../(layout)/footer/Footer";
-import { getLandingContactServer } from "@/lib/api/landing";
+import { getLandingContact } from "@/lib/api/landing-server";
 
 export const metadata: Metadata = {
   title: {
@@ -17,7 +17,7 @@ export default async function LocaleMainLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const contact = await getLandingContactServer();
+  const contact = await getLandingContact();
   return (
     <>
       <Navbar />

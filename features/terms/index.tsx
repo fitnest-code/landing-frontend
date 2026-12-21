@@ -1,4 +1,4 @@
-import { getLandingLegalDocumentServer } from "@/lib/api/landing";
+import { getLandingLegal } from "@/lib/api/landing-server";
 import type { Locale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/server";
 import LegalDocumentView from "@/features/legal/LegalDocumentView";
@@ -10,12 +10,11 @@ type TermsPageProps = {
 const TermsPage = async ({ locale }: TermsPageProps) => {
   const { messages } = await getMessages(locale);
   const t = messages.terms;
-  const document = await getLandingLegalDocumentServer(locale, "terms-of-use");
+  const document = await getLandingLegal(locale, "terms-of-use");
 
   return (
     <LegalDocumentView
       locale={locale}
-      eyebrow={t.eyebrow}
       title={t.title}
       subtitle={t.subtitle}
       updatedLabel={t.updatedLabel}

@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
-import { Sun } from "lucide-react";
+import { flushSync } from "react-dom";
+import { MoonStarsIcon, SunIcon } from "@phosphor-icons/react";
 import { useTheme } from "next-themes";
 import { useI18n } from "@/lib/i18n/provider";
 import { cn } from "@/lib/utils";
@@ -14,24 +14,27 @@ const ThemeToggle = ({ className }: ThemeToggleProps) => {
   const { resolvedTheme, setTheme } = useTheme();
   const { t } = useI18n();
 
+  const toggleTheme = () => {
+    const apply = () => setTheme(resolvedTheme === "dark" ? "light" : "dark");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Older browsers have no view transitions and switch instantly.
+    if (reduceMotion || !document.startViewTransition) return apply();
+    // The new theme must be in the DOM before the browser takes its "after" picture.
+    document.startViewTransition(() => flushSync(apply));
+  };
+
   return (
     <button
       type="button"
       aria-label={t.nav.toggleTheme}
-      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      onClick={toggleTheme}
       className={cn(
-        "inline-flex size-12 cursor-pointer items-center justify-center rounded-xl border border-border-muted text-turquoise transition-colors hover:bg-page",
+        "inline-flex size-11 cursor-pointer items-center justify-center rounded-xl border border-border-muted text-ink backdrop-blur-md focus-visible:outline-2 focus-visible:outline-cyan",
         className,
       )}
     >
-      <Image
-        src="/icons/home/moon.png"
-        alt=""
-        width={24}
-        height={24}
-        className="size-6 dark:hidden"
-      />
-      <Sun className="hidden size-6 dark:block" strokeWidth={1.75} />
+      <MoonStarsIcon weight="fill" className="size-[22px] dark:hidden" />
+      <SunIcon weight="fill" className="hidden size-[22px] dark:block" />
     </button>
   );
 };

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import FitnessCentersPage from "@/features/fitness-centers";
+import { readPageSearch } from "@/features/fitness-centers/lib/list-search";
 import { parseRouteLocale } from "@/lib/i18n/route-locale";
 import { createPageMetadata } from "@/lib/seo";
 import { getSeoContent } from "@/lib/seo-content";
@@ -26,8 +27,5 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function LocaleFitnessCentersPage({ searchParams }: PageProps) {
-  const params = await searchParams;
-  const raw = params.membership;
-  const membership = Array.isArray(raw) ? raw[0] : raw;
-  return <FitnessCentersPage membership={membership} />;
+  return <FitnessCentersPage search={readPageSearch(await searchParams)} />;
 }

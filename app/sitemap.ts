@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getLandingGymsPageServer } from "@/lib/api/landing";
+import { getLandingGyms } from "@/lib/api/landing-server";
 import { newsArticles } from "@/features/news/data";
 import { locales } from "@/lib/i18n/config";
 import { createAbsoluteUrl } from "@/lib/seo";
@@ -7,7 +7,9 @@ import { createAbsoluteUrl } from "@/lib/seo";
 const staticRoutes = [
   "/",
   "/offers",
+  "/hemreylik",
   "/payment-options",
+  "/payment-options/birbank",
   "/payment-options/abb",
   "/payment-options/coin",
   "/payment-options/bob",
@@ -20,6 +22,7 @@ const staticRoutes = [
   "/elaqe",
   "/partner",
   "/about",
+  "/corporate",
   "/feedback",
   "/privacy",
   "/terms",
@@ -42,23 +45,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     routeSet.add(`/news/${article.slug}`);
   }
 
-  try {
-    const pageSize = 50;
-    const first = await getLandingGymsPageServer("az", 1, pageSize);
-    const gyms = [...first.items];
-    const totalPages = Math.max(1, Math.ceil((first.total || gyms.length) / pageSize));
-    for (let page = 2; page <= totalPages && page <= 40; page += 1) {
-      const next = await getLandingGymsPageServer("az", page, pageSize);
-      gyms.push(...next.items);
-    }
-    const seen = new Set<string>();
-    for (const gym of gyms) {
-      if (seen.has(gym.gymId)) continue;
-      seen.add(gym.gymId);
-      routeSet.add(`/fitness-centers/${gym.gymId}`);
-    }
-  } catch {
-    // Ignore upstream errors and return static sitemap routes.
+  for (const gym of await getLandingGyms("az")) {
+    routeSet.add(`/fitness-centers/${gym.gymId}`);
   }
 
   const entries: MetadataRoute.Sitemap = [];

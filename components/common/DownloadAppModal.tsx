@@ -1,130 +1,100 @@
 "use client";
 
-import { useEffect } from "react";
-import { X } from "lucide-react";
-import { APP_STORE_URL, GOOGLE_PLAY_URL } from "@/lib/constants/app-links";
+import { useLayoutEffect, useRef } from "react";
+import Image from "next/image";
+import { XIcon } from "@phosphor-icons/react";
+import StoreBadges from "@/features/home/components/StoreBadges";
+import { useI18n } from "@/lib/i18n/provider";
 import { lockBodyScroll, unlockBodyScroll } from "@/lib/lock-body-scroll";
 
-interface DownloadAppModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-}
+type DownloadAppModalProps = { isOpen: boolean; onClose: () => void };
 
-const DownloadAppModal = ({ isOpen, onClose }: DownloadAppModalProps) => {
-  useEffect(() => {
-    if (!isOpen) return;
+const Dialog = ({ onClose }: Pick<DownloadAppModalProps, "onClose">) => {
+  const t = useI18n().t.home;
+  const ref = useRef<HTMLDialogElement>(null);
 
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        onClose();
-      }
-    };
-
+  // A layout effect, as the browser can only give the focus back to the button while the dialog is still on the page.
+  useLayoutEffect(() => {
+    const dialog = ref.current;
+    dialog?.showModal();
     lockBodyScroll();
-    window.addEventListener("keydown", handleKeyDown);
-
     return () => {
       unlockBodyScroll();
-      window.removeEventListener("keydown", handleKeyDown);
+      dialog?.close();
     };
-  }, [isOpen, onClose]);
-
-  if (!isOpen) return null;
+  }, []);
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
+    <dialog
+      ref={ref}
       aria-labelledby="download-modal-title"
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4"
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      // Only a click outside the card lands on the dialog itself.
+      onClick={(event) => event.target === event.currentTarget && onClose()}
+      className="m-auto w-[min(56rem,calc(100vw-2rem))] max-w-none overflow-x-hidden overflow-y-auto rounded-3xl bg-surface p-0 text-left whitespace-normal text-ink shadow-2xl transition-[opacity,scale] duration-300 ease-out backdrop:bg-brand/60 backdrop:backdrop-blur-md motion-reduce:transition-none starting:open:scale-95 starting:open:opacity-0"
     >
-      <div
+      <button
+        type="button"
         onClick={onClose}
-        className="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity"
-        aria-hidden="true"
-      />
+        aria-label={t.downloadClose}
+        className="absolute top-4 right-4 z-10 flex size-11 cursor-pointer items-center justify-center rounded-xl text-heading transition-colors duration-200 hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-cyan dark:hover:bg-white/10"
+      >
+        <XIcon aria-hidden weight="bold" className="size-5" />
+      </button>
+      <div className="grid md:grid-cols-[1fr_1.25fr]">
+        <div className="relative isolate flex h-48 items-center justify-center bg-(image:--fn-panel) md:h-auto">
+          <div
+            aria-hidden
+            className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_60%_70%,rgb(0_219_219/0.4),transparent_60%)]"
+          />
+          <Image
+            src="/images/fitnest-3d.webp"
+            alt=""
+            width={974}
+            height={977}
+            unoptimized
+            className="h-36 w-auto drop-shadow-[0_24px_30px_rgb(1_23_41/0.3)] md:h-64"
+          />
+        </div>
 
-      <div className="relative z-10 w-full max-w-[420px] overflow-hidden rounded-xl border border-[#EAEAEA] bg-[#F4F8FA] p-6 shadow-2xl sm:max-w-[760px] sm:p-7 md:p-8 dark:border-[#22262F] dark:bg-[#081D2E]">
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Bağla"
-          className="absolute right-4 top-4 z-10 inline-flex size-9 items-center justify-center rounded-lg text-[#011729] transition-colors hover:bg-black/5 dark:text-white dark:hover:bg-white/10"
-        >
-          <X className="size-5" />
-        </button>
+        <div className="flex flex-col gap-7 p-6 md:p-10">
+          <div className="flex flex-col gap-3">
+            <h2 id="download-modal-title" className="pr-6 text-2xl leading-tight font-medium text-heading lg:text-[1.75rem]">
+              {t.downloadTitle}
+            </h2>
+            <p className="text-base leading-7 text-desc-2 dark:text-title">{t.downloadDescription}</p>
+          </div>
 
-        <div className="flex flex-col items-center justify-center gap-6 pt-2 sm:flex-row sm:gap-10 sm:pt-2">
-          <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:items-center sm:gap-3 sm:text-left">
-            <div className="relative size-[168px] shrink-0 overflow-hidden rounded-md bg-white p-2 dark:bg-[#011729] sm:size-[72px] sm:p-1">
-              <img
-                src="/icons/home/app-qr.svg"
-                alt=""
-                width={168}
-                height={168}
-                className="size-full object-contain dark:hidden"
-              />
-              <img
-                src="/icons/home/app-qr-dark.svg"
-                alt=""
-                width={168}
-                height={168}
-                className="hidden size-full object-contain dark:block"
-              />
+          {/* A phone cannot scan its own screen, so there only the store buttons are left. */}
+          {/* Code, scan hint and store buttons in one card, sharing one left edge beside the code. */}
+          <div className="hidden items-center gap-6 rounded-2xl border border-border-muted bg-page p-4 md:flex">
+            <div className="size-36 shrink-0 rounded-xl bg-white p-3">
+              <div className="overflow-hidden">
+                {/* Enlarged, to leave out the frame drawn around the code. */}
+                <Image src="/icons/payment-options/qr.svg" alt="" width={120} height={120} className="size-full scale-[1.2]" />
+              </div>
             </div>
-
-            <div className="flex max-w-[220px] flex-col justify-start gap-0.5 sm:w-[169px]">
-              <span
-                id="download-modal-title"
-                className="text-base font-bold leading-6 text-[#011729] sm:text-sm sm:leading-5 dark:text-white"
-              >
-                QR-kodu oxut
-              </span>
-              <span className="text-sm font-medium leading-5 text-[#557C9F] dark:text-[#8FB1C6]">
-                Kamerayla skan et, tətbiqə keç
-              </span>
+            <div className="flex min-w-0 flex-col gap-4">
+              <p className="flex flex-col gap-1 text-base leading-6 text-desc-2 dark:text-title">
+                <span className="text-xl font-medium text-heading">{t.qrDownloadTitle}</span>
+                {t.qrDownloadSubtitle}
+              </p>
+              <StoreBadges dark />
             </div>
           </div>
 
-          <div className="hidden h-[34px] w-0.5 bg-[#F0F0F1] sm:block dark:bg-[#22262F]" />
-
-          <div className="flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:justify-center">
-            <a
-              href={GOOGLE_PLAY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Google Play"
-              className="inline-flex w-full max-w-[220px] justify-center transition-transform hover:scale-105 active:scale-95 sm:w-auto"
-            >
-              <img
-                src="/icons/home/google-play.svg"
-                alt="Get it on Google Play"
-                width={180}
-                height={53}
-                className="h-12 w-[180px] rounded-[5px] border border-[#A6A6A6] bg-black object-contain sm:h-10 sm:w-[135px]"
-              />
-            </a>
-
-            <a
-              href={APP_STORE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="App Store"
-              className="inline-flex w-full max-w-[220px] justify-center transition-transform hover:scale-105 active:scale-95 sm:w-auto"
-            >
-              <img
-                src="/icons/home/app-store.svg"
-                alt="Download on the App Store"
-                width={180}
-                height={53}
-                className="h-12 w-[180px] rounded-[7px] border border-[#A6A6A6] bg-[#0C0D10] object-contain sm:h-10 sm:w-[120px]"
-              />
-            </a>
-          </div>
+          <StoreBadges dark className="md:hidden" />
         </div>
       </div>
-    </div>
+    </dialog>
   );
 };
+
+/** Invites to install the app; opened by the download buttons. */
+const DownloadAppModal = ({ isOpen, onClose }: DownloadAppModalProps) =>
+  isOpen ? <Dialog onClose={onClose} /> : null;
 
 export default DownloadAppModal;

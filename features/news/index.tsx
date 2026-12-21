@@ -41,10 +41,10 @@ const NewsPage = async ({ locale }: NewsPageProps) => {
                   className="flex flex-col gap-7 rounded-[18px] border border-border-muted bg-surface px-7 py-[26px] transition-shadow hover:shadow-[0px_18px_40px_rgba(0,157,166,0.12)] sm:flex-row sm:items-center"
                 >
                   <div className="flex w-full shrink-0 flex-col items-center gap-2 sm:w-[140px]">
-                    <p className="text-center text-sm font-bold leading-5 text-turquoise dark:text-cyan">
+                    <p className="text-center text-sm font-bold leading-5 text-teal-ink dark:text-cyan">
                       {item.date[locale]}
                     </p>
-                    <span className="rounded-full bg-cyan/15 px-[11px] py-[5px] text-[11.5px] font-extrabold tracking-[0.46px] text-turquoise dark:text-cyan">
+                    <span className="rounded-lg bg-cyan/15 px-[11px] py-[5px] text-[11.5px] font-extrabold tracking-[0.46px] text-teal-ink dark:text-cyan">
                       {item.category[locale]}
                     </span>
                   </div>

@@ -1,4 +1,4 @@
-import { getLandingLegalDocumentServer } from "@/lib/api/landing";
+import { getLandingLegal } from "@/lib/api/landing-server";
 import type { Locale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/server";
 import LegalDocumentView from "@/features/legal/LegalDocumentView";
@@ -10,12 +10,11 @@ type PrivacyPolicyPageProps = {
 const PrivacyPolicyPage = async ({ locale }: PrivacyPolicyPageProps) => {
   const { messages } = await getMessages(locale);
   const t = messages.privacy;
-  const document = await getLandingLegalDocumentServer(locale, "privacy-policy");
+  const document = await getLandingLegal(locale, "privacy-policy");
 
   return (
     <LegalDocumentView
       locale={locale}
-      eyebrow={t.eyebrow}
       title={t.title}
       subtitle={t.subtitle}
       updatedLabel={t.updatedLabel}

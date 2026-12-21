@@ -1,282 +1,162 @@
 "use client";
 
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { CaretDownIcon, MagnifyingGlassIcon } from "@phosphor-icons/react";
 import { useI18n } from "@/lib/i18n/provider";
 import { cn } from "@/lib/utils";
-import GymsFilterModal from "../components/GymsFilterModal";
+
+type Filters = { city: string; rayon: string; category: string };
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+const fieldClass = "flex h-12 w-full items-center gap-3 rounded-xl bg-black/[0.04] px-4 text-base text-ink dark:bg-white/5";
 
 type FilterSelectProps = {
   label: string;
   value: string;
-  options: { value: string; label: string }[];
+  options: string[];
   onChange: (value: string) => void;
 };
 
-const FilterSelect = ({
-  label,
-  value,
-  options,
-  onChange,
-}: FilterSelectProps) => {
+const FilterSelect = ({ label, value, options, onChange }: FilterSelectProps) => {
+  const { t } = useI18n();
+  const reduceMotion = useReducedMotion();
   const [open, setOpen] = useState(false);
-  const [openUp, setOpenUp] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
-  const menuId = useId();
+  const id = useId();
 
   useEffect(() => {
     if (!open) return;
-    const onPointerDown = (event: MouseEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    const close = (event: Event) => {
+      const inside = rootRef.current?.contains(event.target as Node);
+      if (event instanceof KeyboardEvent ? event.key === "Escape" : !inside) setOpen(false);
     };
-    window.addEventListener("mousedown", onPointerDown);
-    return () => window.removeEventListener("mousedown", onPointerDown);
+    window.addEventListener("pointerdown", close);
+    window.addEventListener("keydown", close);
+    return () => {
+      window.removeEventListener("pointerdown", close);
+      window.removeEventListener("keydown", close);
+    };
   }, [open]);
 
-  const selected = options.find((option) => option.value === value);
-
   return (
-    <div ref={rootRef} className="relative">
+    <div ref={rootRef} className="relative flex min-w-0 flex-1 flex-col gap-2">
+      <span id={`${id}-label`} className="truncate text-sm text-title">
+        {label}
+      </span>
       <button
+        id={`${id}-value`}
         type="button"
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-controls={menuId}
-        onClick={() => {
-          if (!open && rootRef.current) {
-            const rect = rootRef.current.getBoundingClientRect();
-            setOpenUp(window.innerHeight - rect.bottom < 280);
-          }
-          setOpen((current) => !current);
-        }}
-        className="inline-flex h-12 items-center gap-3 rounded-[32px] border border-[#90A1B9] bg-surface px-4 text-base font-semibold leading-6 text-ink"
+        aria-labelledby={`${id}-label ${id}-value`}
+        onClick={() => setOpen((current) => !current)}
+        className={fieldClass}
       >
-        <span>{selected?.label ?? label}</span>
-        <img
-          src="/icons/gyms/arrow-down.svg"
-          alt=""
-          width={24}
-          height={24}
-          className={`size-6 shrink-0 transition-transform dark:brightness-0 dark:invert ${open ? "rotate-180" : ""}`}
-        />
+        <span className="truncate">{value || t.centers.allOption}</span>
+        <CaretDownIcon size={18} className={cn("ml-auto shrink-0 transition-transform duration-300", open && "rotate-180")} />
       </button>
-      {open ? (
-        <ul
-          id={menuId}
-          role="listbox"
-          className={`absolute z-[80] max-h-64 min-w-full overflow-auto rounded-2xl border border-border-muted bg-surface py-1 shadow-[0px_8px_24px_rgba(1,23,41,0.12)] ${
-            openUp ? "bottom-full mb-2" : "mt-2"
-          }`}
-        >
-          {options.map((option) => (
-            <li key={option.value}>
-              <button
-                type="button"
-                role="option"
-                aria-selected={option.value === value}
-                className={`flex w-full px-4 py-2.5 text-left text-sm font-medium text-ink hover:bg-page ${
-                  option.value === value ? "text-turquoise" : ""
-                }`}
-                onClick={() => {
-                  onChange(option.value);
-                  setOpen(false);
-                }}
-              >
-                {option.label}
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : null}
+      <AnimatePresence>
+        {open && (
+          <motion.ul
+            initial={{ opacity: 0, y: -10, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.98, transition: { duration: reduceMotion ? 0 : 0.15 } }}
+            transition={{ duration: reduceMotion ? 0 : 0.28, ease: EASE }}
+            role="listbox"
+            aria-labelledby={`${id}-label`}
+            className="absolute inset-x-0 top-full origin-top z-20 mt-2 max-h-72 overflow-auto rounded-2xl border border-border-muted bg-surface p-1 shadow-[0_12px_32px_rgba(1,23,41,0.12)]"
+          >
+            {["", ...options].map((option) => (
+              <li key={option}>
+                <button
+                  type="button"
+                  role="option"
+                  aria-selected={option === value}
+                  onClick={() => {
+                    onChange(option);
+                    setOpen(false);
+                  }}
+                  className={cn(
+                    "w-full rounded-xl px-3 py-2.5 text-left text-sm transition-colors hover:bg-black/[0.04] dark:hover:bg-white/10",
+                    option === value ? "text-teal-ink" : "text-ink",
+                  )}
+                >
+                  {option || t.centers.allOption}
+                </button>
+              </li>
+            ))}
+          </motion.ul>
+        )}
+      </AnimatePresence>
     </div>
   );
-};
-
-export type GymsFiltersValue = {
-  query: string;
-  city: string;
-  rayon: string;
-  category: string;
-  membership: string;
-  /** UI-only (design parity); landing v2 has no gender filter, never sent to the API. */
-  audience?: string;
 };
 
 type FiltersSectionProps = {
-  value: GymsFiltersValue;
+  value: Filters;
+  text: string;
   cities: string[];
   rayons: string[];
   categories: string[];
-  onChange: (value: GymsFiltersValue) => void;
-  onReset: () => void;
-  /** Result count used as the initial label of the modal apply button. */
-  resultTotal?: number;
-  /** Compact search + filter toggle used inside the split list panel. */
-  compact?: boolean;
+  onText: (text: string) => void;
+  onChange: (changes: Partial<Filters>) => void;
 };
 
-const FiltersSection = ({
-  value,
-  cities,
-  rayons,
-  categories,
-  onChange,
-  onReset,
-  resultTotal,
-  compact = false,
-}: FiltersSectionProps) => {
+const FiltersSection = ({ value, text, cities, rayons, categories, onText, onChange }: FiltersSectionProps) => {
   const { t } = useI18n();
-  const [filtersOpen, setFiltersOpen] = useState(false);
-  const closeFilters = useCallback(() => setFiltersOpen(false), []);
-  const activeFilterCount = [
-    value.city,
-    value.rayon,
-    value.category,
-    value.membership,
-  ].filter(Boolean).length;
-
-  const selects = (
-    <div className="flex flex-wrap items-center gap-3">
-      <FilterSelect
-        label={t.centers.cityDistrict}
-        value={value.city}
-        onChange={(city) => onChange({ ...value, city, rayon: "" })}
-        options={[
-          { value: "", label: t.centers.cityDistrict },
-          ...cities.map((city) => ({ value: city, label: city })),
-        ]}
-      />
-      {rayons.length > 0 ? (
-        <FilterSelect
-          label={t.centers.rayon}
-          value={value.rayon}
-          onChange={(rayon) => onChange({ ...value, rayon })}
-          options={[
-            { value: "", label: t.centers.rayon },
-            ...rayons.map((rayon) => ({ value: rayon, label: rayon })),
-          ]}
-        />
-      ) : null}
-      <FilterSelect
-        label={t.centers.trainingTypes}
-        value={value.category}
-        onChange={(category) => onChange({ ...value, category })}
-        options={[
-          { value: "", label: t.centers.trainingTypes },
-          ...categories.map((category) => ({
-            value: category,
-            label: category,
-          })),
-        ]}
-      />
-      <FilterSelect
-        label={t.centers.membership}
-        value={value.membership}
-        onChange={(membership) => onChange({ ...value, membership })}
-        options={[
-          { value: "", label: t.centers.membership },
-          { value: "bronze", label: "Bronze" },
-          { value: "silver", label: "Silver" },
-          { value: "gold", label: "Gold" },
-          { value: "platinum", label: "Platinum" },
-        ]}
-      />
-      <button
-        type="button"
-        onClick={onReset}
-        className="inline-flex h-12 items-center gap-3 rounded-[32px] border border-[#90A1B9] bg-surface px-4 text-base font-semibold leading-6 text-desc"
-      >
-        <img
-          src="/icons/gyms/reset.svg"
-          alt=""
-          width={24}
-          height={24}
-          className="size-6 shrink-0"
-        />
-        {t.centers.reset}
-      </button>
-    </div>
-  );
-
-  if (compact) {
-    return (
-      <div className="flex flex-col gap-3">
-        <div className="flex items-center justify-between gap-3">
-          <label className="flex h-12 min-w-0 flex-1 items-center gap-3 rounded-[32px] border border-[#90A1B9] bg-surface px-4">
-            <img
-              src="/icons/gyms/search.svg"
-              alt=""
-              width={24}
-              height={24}
-              className="size-6 shrink-0"
-            />
-            <input
-              type="search"
-              value={value.query}
-              onChange={(event) =>
-                onChange({ ...value, query: event.target.value })
-              }
-              placeholder={t.centers.searchPlace}
-              className="h-full w-full bg-transparent text-base font-semibold leading-6 text-ink outline-none placeholder:text-[#A6A9A8]"
-            />
-          </label>
-          <button
-            type="button"
-            aria-expanded={filtersOpen}
-            aria-haspopup="dialog"
-            aria-label={t.centers.filtersTitle}
-            onClick={() => setFiltersOpen(true)}
-            className={cn(
-              "relative flex size-12 shrink-0 items-center justify-center rounded-full border border-[#90A1B9] bg-surface transition-colors",
-              (filtersOpen || activeFilterCount > 0) && "border-cyan",
-            )}
-          >
-            <img
-              src="/icons/gyms/filter.svg"
-              alt=""
-              width={24}
-              height={24}
-              className="size-6 dark:brightness-0 dark:invert"
-            />
-            {activeFilterCount > 0 ? (
-              <span className="absolute -right-1 -top-1 flex size-5 items-center justify-center rounded-full bg-cyan text-[10px] font-bold text-white">
-                {activeFilterCount}
-              </span>
-            ) : null}
-          </button>
-        </div>
-        {filtersOpen ? (
-          <GymsFilterModal
-            value={value}
-            cities={cities}
-            categories={categories}
-            resultTotal={resultTotal}
-            onClose={closeFilters}
-            onApply={onChange}
-          />
-        ) : null}
-      </div>
-    );
-  }
+  const reduceMotion = useReducedMotion();
 
   return (
-    <div className="flex flex-col gap-3 border-b border-border-muted pb-3 lg:flex-row lg:items-center lg:justify-between">
-      <label className="flex h-12 w-full items-center gap-3 rounded-[32px] border border-[#90A1B9] bg-surface px-4 lg:max-w-[302px]">
-        <img
-          src="/icons/gyms/search.svg"
-          alt=""
-          width={24}
-          height={24}
-          className="size-6 shrink-0"
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-4 sm:flex-row">
+        <FilterSelect
+          label={t.centers.cityDistrict}
+          value={value.city}
+          options={cities}
+          onChange={(city) => onChange({ city, rayon: "" })}
         />
+        <AnimatePresence initial={false}>
+          {rayons.length > 0 && (
+            // --open runs from 0 to 1: it is the width beside the other fields, and the height on phones.
+            <motion.div
+              initial={{ "--open": 0, opacity: 0 }}
+              animate={{ "--open": 1, opacity: 1 }}
+              exit={{ "--open": 0, opacity: 0 }}
+              transition={{ duration: reduceMotion ? 0 : 0.45, ease: EASE }}
+              className="flex min-w-0 max-sm:-mt-[calc((1-var(--open))*1rem)] max-sm:h-[calc(var(--open)*4.75rem)] sm:-ml-[calc((1-var(--open))*1rem)] sm:basis-0 sm:[flex-grow:var(--open)]"
+            >
+              <FilterSelect
+                label={t.centers.rayon}
+                value={value.rayon}
+                options={rayons}
+                onChange={(rayon) => onChange({ rayon })}
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
+        {categories.length > 0 && (
+          <FilterSelect
+            label={t.centers.trainingTypes}
+            value={value.category}
+            options={categories}
+            onChange={(category) => onChange({ category })}
+          />
+        )}
+      </div>
+      <label className={cn(fieldClass, "focus-within:outline-2 focus-within:outline-cyan")}>
+        <MagnifyingGlassIcon size={20} className="shrink-0 text-title" />
         <input
           type="search"
-          value={value.query}
-          onChange={(event) => onChange({ ...value, query: event.target.value })}
+          value={text}
+          maxLength={80}
+          onChange={(event) => onText(event.target.value)}
           placeholder={t.centers.searchPlace}
-          className="h-full w-full bg-transparent text-base font-semibold leading-6 text-ink outline-none placeholder:text-[#A6A9A8]"
+          aria-label={t.centers.searchPlace}
+          className="h-full w-full bg-transparent outline-none placeholder:text-title"
         />
       </label>
-      {selects}
     </div>
   );
 };
