@@ -55,8 +55,11 @@ const Navbar = () => {
     <div
       ref={navRef}
       className={cn(
-        "fixed inset-x-0 top-0 z-50 px-[calc(var(--fn-edge)+var(--fn-header-inset,0px))] transition-[padding] duration-300",
-        overHero ? "fn-over-hero pt-5 pb-3 md:pt-8" : "py-3",
+        "fixed inset-x-0 z-50 px-[calc(var(--fn-edge)+var(--fn-header-inset,0px))] transition-[padding,top] duration-300",
+        // Over a hero it moves up on scroll and keeps its height: a new --fn-navbar-height restyles the whole page.
+        hasHero ? "pt-5 pb-3 md:pt-8" : "py-3",
+        hasHero && isScrolled ? "-top-2 md:-top-5" : "top-0",
+        overHero && "fn-over-hero",
       )}
     >
       <header className="relative mx-auto grid w-full grid-cols-[auto_1fr_auto] items-center gap-3 rounded-[20px] p-2">

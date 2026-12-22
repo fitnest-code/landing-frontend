@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { PauseIcon, PlayIcon } from "@phosphor-icons/react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useTheme } from "next-themes";
 
 /** Phones show only the middle of the wide picture, so they get a narrow file. */
@@ -24,6 +24,9 @@ const HeroVideo = ({
   playLabel: string;
 }) => {
   const ref = useRef<HTMLVideoElement>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const onScreen = useInView(box);
+  const stopped = useRef(false);
   const [playing, setPlaying] = useState(false);
   const { resolvedTheme } = useTheme();
   // The clip waits until the page has loaded, so it never competes with it. Undefined = not yet.
@@ -50,14 +53,16 @@ const HeroVideo = ({
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     // Autoplay can be refused (e.g. low power mode); the poster and play button remain.
-    ref.current?.play().catch(() => {});
-  }, [src]);
+    if (!onScreen) ref.current?.pause();
+    else if (!stopped.current) ref.current?.play().catch(() => {});
+  }, [src, onScreen]);
 
   const Icon = playing ? PauseIcon : PlayIcon;
 
   return (
     <>
       <motion.div
+        ref={box}
         aria-hidden
         style={reduceMotion ? undefined : { y, scale }}
         className="absolute inset-0 -z-20"
@@ -83,9 +88,11 @@ const HeroVideo = ({
       <button
         type="button"
         aria-label={playing ? pauseLabel : playLabel}
-        onClick={() =>
-          playing ? ref.current?.pause() : ref.current?.play().catch(() => {})
-        }
+        onClick={() => {
+          stopped.current = playing;
+          if (playing) ref.current?.pause();
+          else ref.current?.play().catch(() => {});
+        }}
         className="absolute top-[5.5rem] right-4 flex lg:top-1/2 size-10 cursor-pointer items-center justify-center rounded-xl border border-white/50 bg-black/30 text-white hover:bg-black/50 focus-visible:outline-2 focus-visible:outline-white"
       >
         <Icon weight="fill" className="size-4" />

@@ -1,0 +1,13 @@
+import { useSyncExternalStore } from "react";
+
+/** False on the server and on the first render, then follows the query. */
+export const useMediaQuery = (query: string) =>
+  useSyncExternalStore(
+    (onChange) => {
+      const media = window.matchMedia(query);
+      media.addEventListener("change", onChange);
+      return () => media.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia(query).matches,
+    () => false,
+  );

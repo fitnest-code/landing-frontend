@@ -105,7 +105,7 @@ const CampaignSlider = ({ showHemreylik }: { showHemreylik: boolean }) => {
   };
 
   const section = useRef<HTMLElement>(null);
-  const onScreen = useInView(section);
+  const onScreen = useInView(section, { amount: 0.25 });
   useEffect(() => setPaused(!onScreen), [onScreen]);
 
   return (

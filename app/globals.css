@@ -658,6 +658,28 @@ h3 {
   letter-spacing: -0.01em;
 }
 
+/* ScrollSection. The browser runs it beside the page's scripts. Browsers without it show the section as it is. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* No fill: below the screen the section stays fully visible, as pale text counts as unreadable. */
+    .fn-scroll-fade {
+      animation: fn-fade-in linear, fn-fade-out linear;
+      animation-timeline: view(), view();
+      animation-range: cover 0% cover 32svh, cover calc(100% - 40svh) cover 100%;
+    }
+  }
+}
+@keyframes fn-fade-in {
+  from {
+    opacity: 0.3;
+  }
+}
+@keyframes fn-fade-out {
+  to {
+    opacity: 0.4;
+  }
+}
+
 /* FocusZoom: --fn-zoom goes 0 → 1 → 0 while the panel passes. Short windows are left out, the content would not fit. */
 @media (min-width: 64rem) and (min-height: 42rem) and (prefers-reduced-motion: no-preference) {
   .fn-focus {
