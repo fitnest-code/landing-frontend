@@ -533,9 +533,7 @@ export type Messages = {
   };
   status: {
     notFoundTitle: string;
-    notFoundText: string;
     home: string;
-    gyms: string;
     errorTitle: string;
     errorText: string;
     retry: string;
@@ -1498,9 +1496,7 @@ const az: Messages = {
   },
   status: {
     notFoundTitle: "Səhifə tapılmadı",
-    notFoundText: "Link köhnə ola bilər və ya ünvan səhv yazılıb.",
     home: "Ana səhifə",
-    gyms: "İdman zalları",
     errorTitle: "Səhifə açılmadı",
     errorText: "Bir az sonra yenidən yoxlayın.",
     retry: "Yenidən yoxla",
@@ -2475,9 +2471,7 @@ const en: Messages = {
   },
   status: {
     notFoundTitle: "Page not found",
-    notFoundText: "The link may be old, or the address has a typo.",
     home: "Home page",
-    gyms: "Gyms",
     errorTitle: "This page did not load",
     errorText: "Wait a moment and try again.",
     retry: "Try again",
@@ -3437,9 +3431,7 @@ const ru: Messages = {
   },
   status: {
     notFoundTitle: "Страница не найдена",
-    notFoundText: "Ссылка могла устареть, или в адресе опечатка.",
     home: "Главная",
-    gyms: "Спортзалы",
     errorTitle: "Страница не загрузилась",
     errorText: "Подождите немного и попробуйте снова.",
     retry: "Попробовать снова",
