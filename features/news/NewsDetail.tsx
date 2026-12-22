@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import Container from "@/components/common/Container";
 import { addLocaleToPathname, type Locale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/server";
+import { withGymCount } from "@/lib/i18n/with-gym-count";
+import { getLandingStats } from "@/lib/api/landing-server";
 import { Reveal } from "@/components/animation";
 import { getNewsArticle } from "./data";
 import NewsDownloadCta from "./NewsDownloadCta";
@@ -16,7 +18,7 @@ const NewsDetailPage = async ({ locale, slug }: NewsDetailPageProps) => {
   const article = getNewsArticle(slug);
   if (!article) notFound();
 
-  const { messages } = await getMessages(locale);
+  const [{ messages }, stats] = await Promise.all([getMessages(locale), getLandingStats()]);
   const t = messages.news;
   const newsPath = addLocaleToPathname("/news", locale);
 
@@ -77,7 +79,7 @@ const NewsDetailPage = async ({ locale, slug }: NewsDetailPageProps) => {
                   {t.ctaTitle}
                 </h2>
                 <p className="text-base leading-6 text-ink/75 dark:text-white/80">
-                  {t.ctaDescription}
+                  {withGymCount(t.ctaDescription, stats?.gymCount)}
                 </p>
               </div>
               <NewsDownloadCta buttonText={t.ctaButton} />

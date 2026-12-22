@@ -27,11 +27,11 @@ const PaymentDetailHero = ({
   <section className="px-(--fn-edge) pt-3">
     <div
       className={cn(
-        "relative flex flex-col-reverse overflow-hidden rounded-3xl text-white lg:min-h-[clamp(440px,38vw,680px)] lg:flex-row lg:items-center",
+        "relative flex flex-col-reverse overflow-hidden rounded-3xl text-white xl:min-h-[clamp(440px,38vw,680px)] xl:flex-row xl:items-center",
         background,
       )}
     >
-      <div className="relative z-10 flex flex-col items-start gap-8 p-6 md:p-10 lg:max-w-[48%] lg:py-14 xl:pl-16">
+      <div className="relative z-10 flex flex-col items-start gap-8 p-6 md:p-10 xl:max-w-[48%] xl:py-14 xl:pl-16">
         {back && (
           <Link
             href={back.href}
@@ -45,7 +45,7 @@ const PaymentDetailHero = ({
           <h1 className="text-[2rem] leading-[1.15] font-medium text-balance whitespace-pre-line md:text-5xl xl:text-6xl">
             {title}
           </h1>
-          <p className="max-w-lg text-base leading-7 text-pretty whitespace-pre-line text-white/90 md:text-lg">
+          <p className="max-w-lg text-base leading-7 text-pretty whitespace-pre-line xl:max-w-[26rem] text-white/90 md:text-lg">
             {description}
           </p>
         </div>
@@ -66,12 +66,12 @@ const PaymentDetailHero = ({
         width={1616}
         height={920}
         priority
-        sizes="(min-width: 1024px) 70vw, 130vw"
+        sizes="(min-width: 1280px) 70vw, 130vw"
         className={cn(
-          "h-[230px] w-full object-cover object-right sm:h-[340px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-full",
+          "h-[230px] w-full object-cover object-right sm:h-[340px] lg:h-[26rem] xl:absolute xl:inset-y-0 xl:right-0 xl:h-full",
           fullImage
-            ? "max-lg:mask-b-from-70%"
-            : "max-lg:mask-b-from-75% lg:w-auto lg:max-w-none lg:mask-l-from-55% lg:mask-l-to-95%",
+            ? "max-xl:mask-b-from-70%"
+            : "max-xl:mask-b-from-75% xl:w-auto xl:max-w-none xl:mask-l-from-55% xl:mask-l-to-95%",
         )}
       />
     </div>

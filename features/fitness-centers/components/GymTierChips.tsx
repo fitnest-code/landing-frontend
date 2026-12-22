@@ -19,7 +19,7 @@ const GymTierChips = ({ tiers }: { tiers: MembershipTier[] }) => {
 
   return (
     // Narrow cards keep icons only: no room for a name, and touch has no pointing.
-    <ul className="@container mt-auto flex w-full gap-1.5 pt-2" onPointerLeave={() => setPointed(undefined)}>
+    <ul className="@container mt-auto flex w-full gap-1.5 max-[359px]:gap-1 pt-2" onPointerLeave={() => setPointed(undefined)}>
       {tiers.map((tier) => (
         <li
           key={tier}

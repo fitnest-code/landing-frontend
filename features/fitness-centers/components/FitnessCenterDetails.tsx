@@ -129,7 +129,7 @@ const FitnessCenterDetails = async ({ slug }: FitnessCenterDetailsProps) => {
         />
 
         {/* One card to read from top to bottom. */}
-        <div className={cn(gymCardClass, "flex flex-col divide-y divide-border-muted px-5 md:col-span-2 md:px-10 md:row-start-2 lg:col-span-1 lg:col-start-1 lg:row-span-2 lg:row-start-1")}>
+        <div className={cn(gymCardClass, "flex flex-col divide-y divide-border-muted px-5 md:col-span-2 md:px-10 md:row-start-2 lg:col-span-1 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-start")}>
           {address && (
             <section className={rowClass}>
               <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">

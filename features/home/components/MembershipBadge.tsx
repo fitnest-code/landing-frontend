@@ -36,7 +36,7 @@ export const MetalFace = ({ tier, as: Name = "span" }: { tier: MembershipTier; a
       <span className={cn("absolute inset-0 -translate-x-px -translate-y-px bg-black/25", TIER_FACE[tier].emblem)} />
       <span className={cn("absolute inset-0", TIER_FACE[tier].emblem, TIER_FACE[tier].figure)} />
     </span>
-    <Name className={cn("absolute bottom-5 left-6 text-[1.75rem] leading-none font-medium tracking-tight", TIER_FACE[tier].name)}>
+    <Name className={cn("absolute bottom-5 left-6 text-[1.75rem] @max-[8.5rem]:bottom-3 @max-[8.5rem]:left-3 @max-[8.5rem]:text-xl leading-none font-medium tracking-tight", TIER_FACE[tier].name)}>
       {MEMBERSHIP_LABELS[tier]}
     </Name>
   </>

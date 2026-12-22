@@ -72,7 +72,7 @@ const BmiCalculator = ({ children, initialGoals, initialLocale }: Props) => {
               placeholder="70"
             />
             <BmiField
-              className="col-span-4 sm:col-span-6"
+              className="col-span-4 max-[359px]:px-2 sm:col-span-6"
               label={t.bmi.age}
               value={age}
               onChange={(value) => setAge(normalizeAgeInput(value))}

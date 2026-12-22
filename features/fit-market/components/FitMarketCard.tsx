@@ -99,7 +99,7 @@ const FitMarketCard = ({ store, packages, membership = "", big = false, onMap = 
           </div>
         </div>
       </div>
-      <div className={cn("relative w-28 shrink-0 overflow-hidden rounded-[1.125rem] bg-page max-sm:aspect-square max-sm:self-start sm:w-48", big && "max-sm:aspect-[4/3] max-sm:w-full sm:w-1/2", onMap && "sm:w-40")}>
+      <div className={cn("relative w-28 shrink-0 overflow-hidden rounded-[1.125rem] bg-page max-sm:aspect-square max-sm:self-start sm:w-48 lg:max-xl:w-40", big && "max-sm:aspect-[4/3] max-sm:w-full sm:w-1/2", onMap && "sm:w-40")}>
         <CardPicture src={store.coverImageUrl} sizes={big ? "(min-width: 40rem) 50vw, 100vw" : undefined} />
         {store.isNew && (
           // On the map the close button stands in the right corner.

@@ -44,7 +44,7 @@ const LegalBanner = ({ title, updated }: LegalBannerProps) => (
     >
       <path d={SQUARES} fill="currentColor" />
     </svg>
-    <h1 className="max-w-4xl text-4xl leading-tight font-medium text-balance md:text-6xl">
+    <h1 className="max-w-4xl text-[clamp(1.375rem,7vw,2.25rem)] leading-tight font-medium text-balance md:text-6xl">
       {title}
     </h1>
     {updated && <p className="text-base text-white/90 md:text-lg">{updated}</p>}

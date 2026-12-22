@@ -28,7 +28,7 @@ const HeroSection = async () => {
         <div className="absolute inset-x-0 bottom-0 -z-10 h-56 bg-linear-to-t from-slate-950/70 to-transparent" />
 
         <div className="flex max-w-3xl flex-col gap-6 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-6 motion-safe:duration-1000">
-          <h1 className="text-[2rem] font-medium uppercase leading-[1.1] text-balance md:text-6xl xl:text-7xl">
+          <h1 className="text-[2rem] max-[359px]:text-[1.625rem] font-medium uppercase leading-[1.1] text-balance md:text-6xl xl:text-7xl">
             {t.heroLine1Before} {t.heroLine1Accent}.
             <span className="block">{t.heroLine2}</span>
             <span className="block">{t.heroLine3}</span>

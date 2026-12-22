@@ -31,7 +31,7 @@ const PaymentMethodCard = ({
     style={{ "--stack-offset": `${index * 0.875}rem` } as CSSProperties}
     className={cn(
       // A card covered by the next ones comes forward when its link gets the keyboard focus.
-      "relative flex flex-col overflow-hidden rounded-3xl shadow-[0_-6px_24px_rgba(2,22,42,0.08)] has-[:focus-visible]:z-10 lg:sticky lg:top-[calc(var(--fn-navbar-height)+1rem+var(--stack-offset))] lg:h-[min(40rem,calc(100svh-var(--fn-navbar-height)-5rem))] lg:min-h-[26rem] lg:justify-center",
+      "relative flex flex-col overflow-hidden rounded-3xl shadow-[0_-6px_24px_rgba(2,22,42,0.08)] has-[:focus-visible]:z-10 lg:sticky lg:top-[calc(var(--fn-navbar-height)+1rem+var(--stack-offset))] lg:h-[min(40rem,46vw,calc(100svh-var(--fn-navbar-height)-5rem))] lg:min-h-[26rem] lg:justify-center",
       dark ? "bg-[#011f37] text-white" : "bg-white text-brand-navy",
     )}
   >
@@ -42,11 +42,11 @@ const PaymentMethodCard = ({
       height={1048}
       priority={index === 0}
       sizes="(min-width: 1024px) 80vw, 150vw"
-      className="h-[220px] w-full object-cover object-right sm:h-[320px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-auto lg:max-w-none lg:mask-l-from-70%"
+      className="h-auto min-h-[220px] w-full object-cover object-right lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-auto lg:max-w-none lg:mask-l-from-70%"
     />
-    <div className="relative flex flex-col items-start gap-8 p-6 sm:p-8 lg:max-w-[46%] lg:p-14 xl:max-w-[42%] xl:p-16">
+    <div className="relative flex flex-col items-start gap-8 p-6 sm:p-8 lg:max-w-[44%] lg:p-10 xl:max-w-[42%] xl:p-16">
       <div className="flex flex-col gap-4">
-        <h2 className="text-[2rem] leading-[1.15] font-medium text-balance whitespace-pre-line lg:text-5xl">{title}</h2>
+        <h2 className="text-[2rem] leading-[1.15] font-medium text-balance whitespace-pre-line lg:text-4xl xl:text-5xl">{title}</h2>
         <p className={cn("text-base leading-7 text-pretty", dark ? "text-white/80" : "text-[#3d5a75]")}>{description}</p>
       </div>
       {facts.length > 0 && (

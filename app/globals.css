@@ -573,6 +573,11 @@ body[data-scroll-locked][data-scroll-locked] {
 .fn-over-hero {
   --fn-header-inset: 0.75rem;
 }
+@media (max-width: 359px) {
+  .fn-over-hero {
+    --fn-header-inset: 0px;
+  }
+}
 body:has(.fn-status-screen) .fn-over-hero {
   --fn-header-inset: 0px;
 }

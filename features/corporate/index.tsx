@@ -72,13 +72,13 @@ const CorporatePage = async ({ locale }: { locale: Locale }) => {
   return (
     <div className="overflow-x-clip bg-page pb-section text-ink">
       <section className="px-(--fn-edge) pt-3">
-        <div className={cn(PANEL, "grid gap-10 bg-brand-navy p-3 pt-12 text-white md:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:gap-x-12 lg:p-10 xl:p-14")}>
+        <div className={cn(PANEL, "grid grid-cols-1 gap-10 bg-brand-navy p-3 pt-12 text-white md:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:gap-x-12 lg:p-10 xl:p-14")}>
           {/* Dark in both themes; only the form follows the theme. */}
           <Image src="/images/coach-about-hero.webp" alt="" fill preload sizes="100vw" className="object-cover" />
           <div aria-hidden className="absolute inset-0 bg-[linear-gradient(100deg,rgb(1_23_41/0.92),rgb(10_42_71/0.55)_60%,rgb(1_23_41/0.75)),linear-gradient(rgb(1_23_41/0.7),transparent_45%)]" />
 
           <div className={cn("relative flex flex-col items-start gap-6 max-md:px-3", ENTER)}>
-            <h1 className="text-4xl leading-[1.2] font-medium sm:text-5xl xl:text-6xl xl:leading-[1.15]">
+            <h1 className="text-4xl leading-[1.2] font-medium max-[379px]:text-[1.75rem] sm:text-5xl xl:text-6xl xl:leading-[1.15]">
               {titleStart}
               <br />
               {titleEnd}
@@ -94,7 +94,7 @@ const CorporatePage = async ({ locale }: { locale: Locale }) => {
           </div>
 
           {gymCount > 0 && (
-            <div className={cn("relative flex items-center gap-5 max-md:px-3 max-md:pb-6 lg:self-end", ENTER)}>
+            <div className={cn("relative flex items-center gap-5 max-[359px]:flex-wrap max-md:px-3 max-md:pb-6 lg:self-end", ENTER)}>
               <p className="text-7xl leading-none font-medium text-cyan md:text-8xl">
                 <NumberTicker value={gymCount} className="proportional-nums" />
               </p>

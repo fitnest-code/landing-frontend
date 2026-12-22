@@ -56,7 +56,7 @@ const InstallmentCalculator = ({
   const total = priceOf(chosen);
 
   return (
-    <div className="grid overflow-hidden rounded-3xl bg-surface shadow-[0_24px_64px_rgba(2,22,42,0.08)] lg:grid-cols-2">
+    <div className="grid grid-cols-1 overflow-hidden rounded-3xl bg-surface shadow-[0_24px_64px_rgba(2,22,42,0.08)] lg:grid-cols-2">
       <div className="flex flex-col justify-center gap-8 p-6 sm:p-10 xl:p-14">
         <div className="flex flex-col gap-2">
           <h3 className="text-2xl font-medium text-heading md:text-3xl">{title}</h3>
@@ -82,7 +82,7 @@ const InstallmentCalculator = ({
                   aria-pressed={selected}
                   onClick={() => setChosen(tier)}
                   className={cn(
-                    "relative flex min-h-16 cursor-pointer items-center gap-4 rounded-2xl px-5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan",
+                    "relative flex min-h-16 cursor-pointer items-center gap-4 rounded-2xl px-5 text-left max-[379px]:gap-2 max-[379px]:px-3 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan",
                     selected ? TIER_FACE[tier].name : "text-heading hover:bg-black/[0.04] dark:hover:bg-white/5",
                   )}
                 >

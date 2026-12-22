@@ -531,6 +531,10 @@ export type Messages = {
     limitTitle: string;
     limit: string;
   };
+  links: {
+    title: string;
+    text: string;
+  };
   status: {
     notFoundTitle: string;
     home: string;
@@ -1493,6 +1497,10 @@ const az: Messages = {
     choose: "Birini seçin",
     limitTitle: "Çox sayda müraciət göndərildi.",
     limit: "Bir az gözləyin və yenidən cəhd edin.",
+  },
+  links: {
+    title: "Tətbiqi yüklə və ya bizə yaz",
+    text: "FitNest tətbiqi App Store və Google Play-də. Sualın varsa, WhatsApp-da yaz.",
   },
   status: {
     notFoundTitle: "Səhifə tapılmadı",
@@ -2469,6 +2477,10 @@ const en: Messages = {
     limitTitle: "Too many requests were sent.",
     limit: "Please wait a little and try again.",
   },
+  links: {
+    title: "Get the app or message us",
+    text: "FitNest is on the App Store and Google Play. Questions? Message us on WhatsApp.",
+  },
   status: {
     notFoundTitle: "Page not found",
     home: "Home page",
@@ -3428,6 +3440,10 @@ const ru: Messages = {
     choose: "Выберите вариант",
     limitTitle: "Отправлено слишком много заявок.",
     limit: "Подождите немного и попробуйте снова.",
+  },
+  links: {
+    title: "Скачай приложение или напиши нам",
+    text: "FitNest есть в App Store и Google Play. Есть вопросы? Напиши нам в WhatsApp.",
   },
   status: {
     notFoundTitle: "Страница не найдена",

@@ -22,7 +22,7 @@ const PillGroup = <T extends string | number>({ label, options, value, onChange,
     <div
       role="group"
       aria-label={label}
-      className={cn("grid w-full auto-cols-fr grid-flow-col gap-1 rounded-2xl bg-black/[0.04] p-1.5 dark:bg-white/5", className)}
+      className={cn("grid w-full auto-cols-fr max-[359px]:auto-cols-auto grid-flow-col gap-1 rounded-2xl bg-black/[0.04] p-1.5 dark:bg-white/5", className)}
     >
       {options.map((option) => {
         const selected = option.value === value;
@@ -33,7 +33,7 @@ const PillGroup = <T extends string | number>({ label, options, value, onChange,
             aria-pressed={selected}
             onClick={() => onChange(option.value)}
             className={cn(
-              "group/pill relative h-11 cursor-pointer rounded-xl text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan sm:text-base",
+              "group/pill relative h-11 cursor-pointer rounded-xl text-sm max-[359px]:text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan sm:text-base",
               selected ? (option.highlight ? "text-brand" : "text-white dark:text-brand") : "text-heading",
             )}
           >

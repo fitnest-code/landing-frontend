@@ -17,7 +17,7 @@ type PlanStackProps = {
   labels: { title: string; link: string; notIncluded: string };
 };
 
-const cardClass = "relative block aspect-[1.586] overflow-hidden rounded-2xl";
+const cardClass = "@container relative block aspect-[1.586] overflow-hidden rounded-2xl";
 
 /**
  * All four plans as cards, the size of those on the plans page: the ones this gym admits lead to the plans,

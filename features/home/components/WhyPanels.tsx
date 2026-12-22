@@ -38,8 +38,8 @@ const WhyPanels = ({ cards }: { cards: WhyPanel[] }) => {
               className={cn("-z-20 object-cover", photo.focus)}
             />
             <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-brand-navy/90 via-brand-navy/30 to-brand-navy/10" />
-            <div className={cn("absolute inset-x-0 bottom-0 p-5 lg:p-7", alignRight && "text-right")}>
-              <h3 className="text-xl leading-tight font-medium lg:text-2xl">
+            <div className={cn("absolute inset-x-0 bottom-0 p-5 lg:p-7 lg:max-xl:p-4", alignRight && "text-right")}>
+              <h3 className="text-xl leading-tight font-medium lg:max-xl:text-lg xl:text-2xl">
                 {/* The whole panel is the button. */}
                 <button
                   type="button"

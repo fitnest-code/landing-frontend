@@ -76,14 +76,14 @@ export const AppFeatures = ({ features }: { features: { title: string; desc: str
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.9, delay: (index % 2) * 0.15, ease: APPLE_EASE }}
             className={cn(
-              "fn-app-card [--fn-y:8.25rem] xl:short:[--fn-y:7.75rem] flex flex-col gap-3 rounded-3xl border border-white/70 bg-white/65 p-4 shadow-[0_20px_40px_rgb(2_36_58/0.12)] backdrop-blur-xl md:p-5 xl:absolute xl:w-72 dark:border-white/15 dark:bg-white/10",
+              "fn-app-card [--fn-y:8.25rem] xl:short:[--fn-y:7.75rem] flex flex-col gap-3 rounded-3xl border border-white/70 bg-white/65 p-4 max-[359px]:p-3 shadow-[0_20px_40px_rgb(2_36_58/0.12)] backdrop-blur-xl md:p-5 xl:absolute xl:w-72 dark:border-white/15 dark:bg-white/10",
               place,
             )}
           >
             <span className="flex size-12 items-center justify-center rounded-2xl bg-[linear-gradient(140deg,#2ff0f0,#00b4c4)] text-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.6),0_8px_16px_rgb(0_180_196/0.35)]">
               <Icon size={26} weight="duotone" aria-hidden />
             </span>
-            <h3 className="text-base leading-6 font-semibold text-brand-navy md:text-lg dark:text-white">
+            <h3 className="text-base leading-6 font-semibold text-brand-navy max-[359px]:text-sm max-[359px]:leading-5 md:text-lg dark:text-white">
               {feature.title}
             </h3>
             <p className="hidden text-sm leading-5 text-brand-navy/75 md:block dark:text-white/75">

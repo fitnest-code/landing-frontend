@@ -30,7 +30,7 @@ const DiscountStack = ({ plans, picked }: DiscountStackProps) => {
               onClick={() => setHovered(tier)}
               className={cn(
                 "relative flex h-11 shrink-0 cursor-pointer items-center rounded-xl text-xs font-medium whitespace-nowrap shadow-[0_2px_8px_rgba(2,22,42,0.18)] transition-[padding] duration-300 focus-visible:outline-2 focus-visible:outline-cyan motion-reduce:transition-none @2xs:text-sm",
-                open ? "px-2 @2xs:px-3" : "px-1.5 @2xs:px-2",
+                open ? "px-2 @2xs:px-3" : "px-1.5 max-[359px]:px-0.5 @2xs:px-2",
                 TIER_SURFACE[tier],
                 TIER_FACE[tier].name,
               )}
@@ -38,13 +38,14 @@ const DiscountStack = ({ plans, picked }: DiscountStackProps) => {
               <TierIcon tier={tier} size={28} className={cn(open && "@max-2xs:hidden")} />
               <span
                 className={cn(
-                  "overflow-hidden transition-[max-width,opacity,margin] duration-300 motion-reduce:transition-none",
+                  // The narrowest phones have room for the percent only; the button keeps its full label.
+                  "max-[379px]:hidden overflow-hidden transition-[max-width,opacity,margin] duration-300 motion-reduce:transition-none",
                   open ? "max-w-20 opacity-100 @2xs:ml-1.5" : "max-w-0 opacity-0",
                 )}
               >
                 {MEMBERSHIP_LABELS[tier]}
               </span>
-              <span className={cn("ml-1", !open && "hidden")}>{percent}%</span>
+              <span className={cn("ml-1 max-[379px]:ml-0", !open && "hidden")}>{percent}%</span>
             </button>
           );
         })}
