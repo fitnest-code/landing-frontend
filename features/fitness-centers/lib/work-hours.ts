@@ -39,6 +39,27 @@ export const parseWorkHours = (lines: string[], locale: Locale): Week[] | null =
   return weeks;
 };
 
+export type HoursKind = "general" | "women" | "men";
+/** Hours for one kind of visitor; `week` is null when a line is not understood. */
+export type HoursGroup = { kind: HoursKind | null; lines: string[]; week: Week | null };
+
+/** The hours the gym has, each with who they are for. Lines without that information keep `kind` null. */
+export const hoursGroups = (
+  lines: string[],
+  byGender: Partial<Record<HoursKind, string[]>> | null | undefined,
+  locale: Locale,
+): HoursGroup[] => {
+  const groups = (["general", "women", "men"] as const).flatMap((kind) => {
+    const own = byGender?.[kind] ?? [];
+    const weeks = own.length > 0 ? parseWorkHours(own, locale) : null;
+    return own.length > 0 ? [{ kind, lines: own, week: weeks?.length === 1 ? weeks[0] : null }] : [];
+  });
+  if (groups.length > 0) return groups;
+  const weeks = parseWorkHours(lines, locale);
+  if (weeks?.length === 2) return weeks.map((week, index) => ({ kind: index === 0 ? "women" : "men", lines, week }));
+  return lines.length > 0 ? [{ kind: null, lines, week: weeks?.[0] ?? null }] : [];
+};
+
 /** Neighbouring days with the same hours share a row. */
 export const weekRows = (week: Week) => {
   const rows: { first: number; last: number; ranges: Range[] }[] = [];

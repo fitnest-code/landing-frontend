@@ -36,7 +36,10 @@ export type LandingGym = {
 
 export type LandingGymDetail = LandingGym & {
   galleryImageUrls: string[];
+  /** General hours, or women's then men's without a label. */
   workHours: string[];
+  /** The same hours by who they are for; missing until the server sends it. */
+  workHoursByGender?: { general: string[]; women: string[]; men: string[] } | null;
   description: string | null;
   amenities: string[];
   note: string | null;

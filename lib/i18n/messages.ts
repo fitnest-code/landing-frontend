@@ -330,6 +330,7 @@ export type Messages = {
     closedNow: string;
     closedDay: string;
     everyDay: string;
+    general: string;
     women: string;
     men: string;
   };
@@ -1140,6 +1141,7 @@ const az: Messages = {
     closedNow: "İndi bağlıdır",
     closedDay: "Bağlıdır",
     everyDay: "Hər gün",
+    general: "Ümumi",
     women: "Qadınlar",
     men: "Kişilər",
   },
@@ -2118,6 +2120,7 @@ const en: Messages = {
     closedNow: "Closed now",
     closedDay: "Closed",
     everyDay: "Every day",
+    general: "General",
     women: "Women",
     men: "Men",
   },
@@ -3082,6 +3085,7 @@ const ru: Messages = {
     closedNow: "Сейчас закрыто",
     closedDay: "Закрыто",
     everyDay: "Каждый день",
+    general: "Общие",
     women: "Женщины",
     men: "Мужчины",
   },

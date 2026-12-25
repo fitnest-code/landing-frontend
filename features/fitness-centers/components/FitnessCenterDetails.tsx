@@ -157,7 +157,7 @@ const FitnessCenterDetails = async ({ slug }: FitnessCenterDetailsProps) => {
           )}
           {hours.length > 0 && (
             <section className={rowClass}>
-              <WorkHours lines={hours} />
+              <WorkHours lines={hours} byGender={gym.workHoursByGender} />
             </section>
           )}
           {gym.planServices?.some((plan) => plan.services.length > 0) ? (
