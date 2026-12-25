@@ -43,7 +43,7 @@ const HoursTabs = ({ label, tabs }: HoursTabsProps) => {
             onClick={() => setActive(tab.kind)}
             className={cn(
               boxClass,
-              "cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-cyan max-[359px]:text-sm",
+              "cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-cyan max-sm:gap-1.5 max-sm:px-1 max-sm:text-sm",
               tab.kind === active
                 ? "bg-cyan text-brand"
                 : "bg-black/[0.04] text-title hover:text-heading dark:bg-white/5",
