@@ -14,10 +14,22 @@ const WorkHours = async ({ lines, byGender }: WorkHoursProps) => {
   const t = messages.centers;
   const groups = hoursGroups(lines, byGender, locale as Locale);
   const { day: today, minute } = bakuNow(new Date());
-  // Women's and men's hours differ, so one "open now" would be wrong for someone.
-  const main = groups.length === 1 || groups[0]?.kind === "general" ? groups[0]?.week : null;
-  const status = main ? openStatus(main, today, minute) : null;
-  const open = status?.until !== undefined;
+
+  const statusOf = ({ week }: HoursGroup) => {
+    if (!week) return null;
+    const { until, opens } = openStatus(week, today, minute);
+    const open = until !== undefined;
+    return (
+      <p className={cn("flex items-center gap-2 text-base", open ? "text-heading" : "text-title")}>
+        <span aria-hidden className={cn("size-2 rounded-full", open ? "bg-green-500" : "bg-energy")} />
+        {open
+          ? t.openUntil.replace("{time}", clock(until))
+          : opens !== undefined
+            ? t.opensAt.replace("{time}", clock(opens))
+            : t.closedNow}
+      </p>
+    );
+  };
 
   const panel = ({ week, lines }: HoursGroup) =>
     week ? (
@@ -57,27 +69,29 @@ const WorkHours = async ({ lines, byGender }: WorkHoursProps) => {
       </ul>
     );
 
+  // Hours differ by kind, so one "open now" for the gym would be wrong for someone.
+  const panelOf = (group: HoursGroup) =>
+    groups.length === 1 ? (
+      panel(group)
+    ) : (
+      <div className="flex flex-col gap-2">
+        {statusOf(group)}
+        {panel(group)}
+      </div>
+    );
+
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
         <SectionTitle icon={Clock01Icon}>{t.workHoursTitle}</SectionTitle>
-        {status && (
-          <p className={cn("flex items-center gap-2 text-base", open ? "text-heading" : "text-title")}>
-            <span aria-hidden className={cn("size-2 rounded-full", open ? "bg-green-500" : "bg-energy")} />
-            {status.until !== undefined
-              ? t.openUntil.replace("{time}", clock(status.until))
-              : status.opens !== undefined
-                ? t.opensAt.replace("{time}", clock(status.opens))
-                : t.closedNow}
-          </p>
-        )}
+        {groups.length === 1 && statusOf(groups[0])}
       </div>
 
       {groups[0]?.kind ? (
         <HoursTabs
           label={t.workHoursTitle}
           tabs={groups.flatMap((group) =>
-            group.kind ? [{ kind: group.kind, label: t[group.kind], panel: panel(group) }] : [],
+            group.kind ? [{ kind: group.kind, label: t[group.kind], panel: panelOf(group) }] : [],
           )}
         />
       ) : (
